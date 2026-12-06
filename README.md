@@ -20,10 +20,17 @@ Chapter 1 · Sets and Integers, in `horizon/`:
 - `1-3-modular.html`: 1.3 Modular arithmetic
 - `gate.html`: Horizon Gate (a reading journey that closes the chapter)
 
+Chapter 2 · Rational Numbers, in `horizon/`:
+- `2-1-powers.html`: 2.1 Powers and roots
+- `2-2-fractions.html`: 2.2 Fractions
+- `2-3-rationals.html`: 2.3 Arithmetic of the rationals
+- `2-4-decimals.html`: 2.4 Decimals
+- `gate-2.html`: Horizon Gate II: The Space Between
+
 Horizon sections are listed in `HORIZON` in `index.html`, not in `RESOURCES`.
 
 ## Workflow
-Claude plans and writes task cards in `tasks/`; the executor follows `AGENTS.md`. Check the site with `node tools/check.js`.
+Claude plans and writes task cards in `tasks/`; the executor follows `AGENTS.md`. Check the site with `node tools/check.js`. Known traps: `docs/PITFALLS.md` (read before any card).
 
 ## Add a new resource
 1. Put the files in a new folder, e.g. `cam-y9-geometry/`.

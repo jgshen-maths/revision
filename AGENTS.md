@@ -14,7 +14,7 @@ If the card is unclear or a step fails twice, stop and write the problem in the 
 
 ## 2. The loop (one branch and one pull request per card)
 1. `git checkout main && git pull`
-2. Open the card the producer names, e.g. `tasks/T002-name.md`.
+2. Read `docs/PITFALLS.md` (known traps and their fixes). Then open the card the producer names, e.g. `tasks/T002-name.md`.
 3. Make the branch the card names: `git checkout -b task/T002-name`
    - Some cards start from a **content branch** Claude has pushed (e.g. `draft/horizon-1-4`). The card then says
      `git fetch origin draft/<name>` and which files to take from it with `git checkout origin/draft/<name> -- <file>`.

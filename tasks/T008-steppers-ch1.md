@@ -1,5 +1,5 @@
 # T008 — Write the "Let's do it together" steppers for Chapter 1 (Sections 1.1, 1.2, 1.3)
-Status: ready (T007 merged)
+Status: on hold — run once (PR #8, 2026-11-27); review asked for fix round 2 (rewrite the `end` of the nine 1.2/1.3 steppers as a general method); PR closed 2026-12-01 without merge and the branch deleted. The work is still on GitHub as `refs/pull/8/head` (commit 2e1a429). Next step: Mr Shen decides — reopen with the fix, or drop.
 Size: M (≤ 1 h per section)
 Branch: task/T008-steppers-ch1
 Run on: MacBook
