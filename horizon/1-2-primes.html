@@ -1894,7 +1894,7 @@ window.addEventListener('DOMContentLoaded',()=>{
         ok: 'Arrow of length $24$ pointing left gives $-24$.'
       }
     ],
-    end: 'Done! Applying $-4$ to $-3$ stretches length $3$ to $12$ and flips left to right ($+12$); then applying $-2$ stretches to $24$ and flips back to left, giving $(-4) \\times (-3) \\times (-2) = -24$.'
+    end: 'Done! <b>Method (Technique 2):</b> treat each factor as an operator: its size stretches the length and a negative sign flips the direction. An even number of negative factors gives a positive answer; an odd number gives a negative one.'
   },
 
   t2: {
@@ -1946,7 +1946,7 @@ window.addEventListener('DOMContentLoaded',()=>{
         ok: 'Correct: $187 = 11 \\times 17$ is composite, with smallest prime factor $11$.'
       }
     ],
-    end: 'Done! Testing primes up to $\\sqrt{187} \\approx 13.7$ ruled out $2, 3, 5, 7$ and hit $11$, showing $187 = 11 \\times 17$ is composite.'
+    end: 'Done! <b>Method (Technique 2):</b> to test $n$, divide only by the primes up to $\\sqrt{n}$. If none of them divides $n$, it is prime; if one does, it is composite.'
   },
 
   t3: {
@@ -1998,7 +1998,7 @@ window.addEventListener('DOMContentLoaded',()=>{
         ok: 'Check: $8 \\times 9 \\times 7 = 504$ — and by the Fundamental Theorem, this factorisation is unique.'
       }
     ],
-    end: 'Done! The factor ladder gives $504 = 2^3 \\times 3^2 \\times 7$. Multiply back ($8 \\times 9 \\times 7 = 504$) to be sure.'
+    end: 'Done! <b>Method (Technique 1):</b> on the factor ladder, keep dividing by the smallest prime that works until you reach $1$. Group equal primes as powers, then multiply back to check.'
   },
 
   t4: {
@@ -2050,7 +2050,7 @@ window.addEventListener('DOMContentLoaded',()=>{
         ok: 'Right: the $6$ odd divisors are $1, 3, 7, 9, 21, 63$ (and the other $18 - 6 = 12$ are even).'
       }
     ],
-    end: 'Done! From $252 = 2^2 \\times 3^2 \\times 7^1$, the box method gives $(2+1)(2+1)(1+1) = 18$ divisors in total, and $1 \\times 3 \\times 2 = 6$ odd divisors.'
+    end: 'Done! <b>Method (Techniques 1 and 2):</b> write $n$ in index form and multiply (each exponent $+1$) to count all divisors. For odd divisors, the box for $2$ has only $1$ choice (exponent $0$).'
   },
 
   t5: {
@@ -2102,7 +2102,7 @@ window.addEventListener('DOMContentLoaded',()=>{
         ok: 'Both sides are $10\\,800$ — the prime-factorisation check passes.'
       }
     ],
-    end: 'Done! From $90 = 2^1 \\times 3^2 \\times 5^1$ and $120 = 2^3 \\times 3^1 \\times 5^1$, smaller powers give $\\text{HCF} = 30$ and larger powers give $\\text{LCM} = 360$.'
+    end: 'Done! <b>Method (Technique 1):</b> write both numbers in index form. For each prime, the HCF takes the smaller power and the LCM takes the larger power.'
   }
 };
 </script>

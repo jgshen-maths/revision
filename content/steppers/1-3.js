@@ -48,7 +48,7 @@ window.HZ_STEPPERS = {
         ok: 'Check: $17 = 6 \\times 2 + 5$, so both $-31$ and $17$ land on position $5$ of the $6$-clock.'
       }
     ],
-    end: 'Done! Adding $36$ gave $-31 \\in [5]_6$, and the difference test $17 - (-31) = 48 = 6 \\times 8$ confirmed $-31 \\equiv 17 \\pmod 6$.'
+    end: 'Done! <b>Method (Techniques 1 and 2):</b> for a negative number, add multiples of $m$ until you land in $\\{0, 1, \\ldots, m-1\\}$. To test $a \\equiv b \\pmod m$, check whether $m$ divides $a - b$.'
   },
 
   t2: {
@@ -100,7 +100,7 @@ window.HZ_STEPPERS = {
         ok: 'Check passed: $5 + 6 = 11 \\equiv 3 \\pmod 8$.'
       }
     ],
-    end: 'Done! Reducing first gave $(74 + 65) \\bmod 8 = 3$, and adding the inverse $2$ of $6$ mod $8$ solved $x + 6 \\equiv 3 \\pmod 8$ to give $x = 5$.'
+    end: 'Done! <b>Method (Techniques 1 and 2):</b> replace each number by its remainder before adding. To subtract $k$ modulo $m$, add its inverse $m - k$ instead, then reduce.'
   },
 
   t3: {
@@ -152,7 +152,7 @@ window.HZ_STEPPERS = {
         ok: 'Right: $7^{50} \\equiv 1^{12} \\times 9 = 9 \\pmod{10}$, so the units digit is $9$.'
       }
     ],
-    end: 'Done! The units digits of $7^n$ cycle as $7, 9, 3, 1$ (period $4$), and $50 = 4 \\times 12 + 2$, so $7^{50}$ ends in $9$.'
+    end: 'Done! <b>Method (Technique 1):</b> list units digits until they repeat and find the period $k$, then divide the exponent by $k$. The remainder picks the digit; remainder $0$ means the last digit of the cycle.'
   },
 
   t4: {
@@ -204,6 +204,6 @@ window.HZ_STEPPERS = {
         ok: 'Check passed: $x = 6$ is the unique solution in $\\{0, 1, \\ldots, 10\\}$.'
       }
     ],
-    end: 'Done! Because $\\text{HCF}(3, 11) = 1$, $3$ has inverse $4$ mod $11$; multiplying $3x \\equiv 7$ by $4$ gives $x \\equiv 28 \\equiv 6 \\pmod{11}$.'
+    end: 'Done! <b>Method (Technique 1):</b> check $\\text{HCF}(a, m) = 1$ (Theorem 4), then scan $a \\times 1, a \\times 2, \\ldots$ mod $m$ to find the inverse. Multiply both sides of $ax \\equiv b$ by it and reduce.'
   }
 };
