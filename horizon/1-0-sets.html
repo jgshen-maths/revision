@@ -937,7 +937,7 @@ EX.t2=[
  {id:'t2q6',type:'num',q:R`A set has $64$ subsets. How many elements does it have?`,ans:6,sol:S([R`We need $2^n=64$.`,R`$2^6=64$, so $n=6$.`])}
 ];
 EX.t3=[
- {id:'t3q1',type:'num',q:R`$\mathscr{E}=\{\text{Liam, Mia, Noah, Ava, Ethan, Emma}\}$. Find $n(\mathscr{E})$.`,ans:6,sol:S([R`Count every name: $6$.`])},
+ {id:'t3q1',type:'num',q:R`$\mathscr{E}=\{\text{Liam, Mia, Noah,}$ $\text{Ava, Ethan, Emma}\}$. Find $n(\mathscr{E})$.`,ans:6,sol:S([R`Count every name: $6$.`])},
  {id:'t3q2',type:'num',q:R`$\mathscr{E}=\{\text{red, orange, yellow,}$ $\text{green, blue, purple}\}$ and $A=\{\text{red, yellow, blue}\}$. Find $n(A')$.`,ans:3,sol:S([R`$A'=\{\text{orange, green, purple}\}$.`,R`$n(A')=3$. Check: $n(A)+n(A')=3+3=6=n(\mathscr{E})$.`])},
  {id:'t3q3',type:'set',q:R`Piano $P=\{\text{Lucas, Chloe, Oliver, Ella}\}$ and violin $V=\{\text{Chloe, Ella, Jackson}\}$. List the elements of $P\cap V$ (names separated by commas).`,ans:'Chloe,Ella',sol:S([R`Look for names in <strong>both</strong> lists: Chloe and Ella.`,R`$P\cap V=\{\text{Chloe, Ella}\}$.`])},
  {id:'t3q4',type:'num',q:R`Same sets. Find $n(P\cup V)$.`,ans:5,sol:S([R`$P\cup V=\{\text{Lucas, Chloe, Oliver,}$ $\text{Ella, Jackson}\}$, each name once.`,R`$n(P\cup V)=5$.`])},
@@ -1123,5 +1123,6 @@ window.addEventListener('DOMContentLoaded',()=>{
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4572b9e5c4984cd3a0d53765770f398c"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- table-scroll-fix --><style id="tblfix">.katex{position:relative}.tblwrap{position:relative;display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.tblwrap>table{display:table!important;overflow:visible!important;max-width:none!important}</style><script id="tblfix-js">(function(){function wrap(){document.querySelectorAll("table").forEach(function(t){var p=t.parentElement;if(!p||p.classList.contains("tblwrap"))return;var w=document.createElement("div");w.className="tblwrap";p.insertBefore(w,t);w.appendChild(t);});}function go(){wrap();new MutationObserver(wrap).observe(document.body,{childList:true,subtree:true});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();</script><!-- end table-scroll-fix -->
 </body>
 </html>
