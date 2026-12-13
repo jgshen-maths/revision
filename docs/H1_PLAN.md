@@ -4,8 +4,8 @@ Standard: `docs/HORIZON_STANDARD.md`. Deadline: 30 days from the 2026-12-14 deci
 
 ## Numbering
 Original Chapters 1 and 2 are site Chapter 1, so **site chapter = original chapter − 1** from original Chapter 3 on.
-Section numbers change in the same way (original 4.1 → site 3.1). Fix cross-references in the text ("see 4.2" →
-"see 3.2"), but never change a number that is maths.
+Section numbers do **not** always just shift by one: use the table below (for example original 6.3 → site 5.5,
+original 7.3 → site 6.2). Fix cross-references in the text with this table, and never change a number that is maths.
 
 | Original | Site | Status |
 |---|---|---|
@@ -34,10 +34,10 @@ One page = one work unit (review against the standard, fix, check, PR). File nam
 | 5.4 | 6.2b | Fractional indices and exponential equations | `horizon/5-4-fractional-indices.html` |
 | 5.5 | 6.3 | Formulae | `horizon/5-5-formulae.html` |
 | Gate 5 | Gate Ch6 | The Unknown Letter | `horizon/gate-5.html` |
-| 6.x | 7.2 | Simultaneous equations | see gap 1 |
-| 6.x | 7.3 | Quadratic equations | see gap 1 |
-| 6.x | 7.4a | Linear inequalities | see gap 1 |
-| 6.x | 7.4b | Quadratic inequalities | see gap 1 |
+| 6.1 | 7.2 | Simultaneous equations | `horizon/6-1-simultaneous.html` (gap 1) |
+| 6.2 | 7.3 | Quadratic equations | `horizon/6-2-quadratics.html` (gap 1) |
+| 6.3 | 7.4a | Linear inequalities | `horizon/6-3-linear-inequalities.html` (gap 1) |
+| 6.4 | 7.4b | Quadratic inequalities | `horizon/6-4-quadratic-inequalities.html` (gap 1) |
 | Gate 6 | Gate Ch7 | The Border Country | `horizon/gate-6.html` |
 | 7.1 | 8.1 | Patterns and arithmetic sequences | `horizon/7-1-arithmetic.html` |
 | 7.2 | 8.2 | Geometric sequences and series | `horizon/7-2-geometric.html` |
@@ -53,15 +53,15 @@ One page = one work unit (review against the standard, fix, check, PR). File nam
 
 ## Gaps (Mr Shen to decide, does not block other pages)
 1. **Original Chapter 7 has no Section 7.1** (linear equations?): the reference pages start at 7.2, and 7.4a/7.4b
-   are two pages. Default if no answer: site 6.1 Simultaneous equations, 6.2 Quadratic equations, 6.3 Linear
+   are two pages. Default if no answer (used in the table): site 6.1 Simultaneous equations, 6.2 Quadratic equations, 6.3 Linear
    inequalities, 6.4 Quadratic inequalities. Linear equations are left to the syllabus.
 2. **Original Chapter 10 has no Horizon Gate.** Default if no answer: Chapter 9 goes on the site without a Gate. A Gate is written
    later, after the syllabus arrives.
 
 ## Order and pace
 Chapter by chapter: 3 → 4 → 5 → 6 → 7 → 8 → 9. A chapter's pages are listed in `index.html` when each one passes, and
-its Gate goes on the site last. 32 pages in 30 days needs **at least 1–2 pages a day**. At one revision unit a day, the
-plan finishes in about 32 days, just after the deadline, so the revision weight has to be raised.
+its Gate goes on the site last. 32 pages in 30 days needs **more than one page a day on average**. At exactly one page a day the plan takes 32 days
+and misses the deadline, so some days must finish two pages.
 
 ## Progress
 | Page | Branch / PR | Status |

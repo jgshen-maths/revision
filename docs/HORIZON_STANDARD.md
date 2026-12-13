@@ -1,7 +1,8 @@
 # Horizon launch standard (decided 2026-12-14)
 
-Mr Shen will not provide separate "Launch standard V1" or "Syllabus V2" documents. On 2026-12-14 he set the
-standard below on the board. It replaces both documents for every Horizon page until he says otherwise.
+Mr Shen cannot provide separate "Launch standard V1" or "Syllabus V2" documents for now. On 2026-12-14 he set the
+launch standard below on the board for every page that already has a reference page (original Chapters 1–10). The
+syllabus for original Chapter 11 onwards will come in about 30 days.
 
 ## 1. The decision (summary of the board note, 2026-12-14)
 1. Every interactive lesson that already has a reference page from Mr Shen gets **one more review** before it
@@ -12,7 +13,7 @@ standard below on the board. It replaces both documents for every Horizon page u
    **do the questions**, and there are **no wrong questions**.
 3. The syllabus is needed only for new chapters, i.e. from original Chapter 11 onwards. Mr Shen will provide it in about
    30 days (around 2027-01-13). Until then no new chapters are written.
-4. **Within those 30 days, the first ten original chapters that have reference pages must be on the site.**
+4. **Within those 30 days, every reference page Mr Shen has already provided for original Chapters 1–10 must be on the site.**
 
 ## 2. What this means for each lesson page (review checklist)
 Each item has to be true before a page goes on the site. Items marked *(rule)* come straight from the decision; the
@@ -24,8 +25,9 @@ others are how we check them.
       hidden box.
 - [ ] **Teaching comes first.** Every step teaches the idea (a picture or example, then the rule in plain words) **before**
       any question in that step.
-- [ ] **Scaffolding before practice:** for each new technique there is at least one fully worked example, then one
-      "Let's do it together" guided problem (stepper: 4–7 small steps, hints), and only then the student's own questions.
+- [ ] **Scaffolding before practice:** each new technique has at least one fully worked example, and each teaching
+      tab has one "Let's do it together" guided problem (stepper: 4–7 small steps, feedback on each wrong choice;
+      rules in `content/steppers/README.md`) before the student's own questions.
 - [ ] **No big jumps.** Where a step uses an idea the student has not seen in this or an earlier Horizon page, add the
       missing step or split the step in two.
 - [ ] **Plain English** a 12–14-year-old can read: short sentences; each new word is explained the first time it appears.
@@ -44,10 +46,17 @@ others are how we check them.
 - [ ] A second model (not the author) reviews the page and lists any errors; every point is fixed or answered in the report.
 
 ### D. Site checks (unchanged)
-- [ ] `python3 tools/tblfix.py <page>` → `python3 inject_analytics.py` → `node tools/check.js --shots <pages> index.html`
-      all pass: no overflow at 390 px, 0 KaTeX/JS errors, no raw `<` in maths, no version label in the page.
+- [ ] `python3 tools/tblfix.py <page>` (lesson pages only) → `python3 inject_analytics.py` →
+      `node tools/check.js --shots <pages> index.html` all pass: no overflow at 390 px, 0 KaTeX/JS errors, no version
+      label in the page.
+- [ ] Source check: no raw `<` (or `>` before a letter) in inline maths; use `\lt` / `\gt` (`check.js` does not catch
+      this, see PITFALLS C4).
 - [ ] Home button, 申 seal footer, favicon and learning report are kept. The page is listed in `HORIZON` in `index.html`.
 - [ ] Nothing from source uploads, teacher handouts, homework sheets or question banks is committed (public repo).
+
+### E. Horizon Gates
+A Gate is a reading page with stories and examples, no exercises. Check A (plain English, no unneeded proofs), facts
+and maths are correct (legends are marked as legends), and D. Steppers, `tblfix.py` and the learning report do not apply.
 
 ## 3. Not in scope until the syllabus arrives
 - New chapters (original Chapter 11 onwards).
