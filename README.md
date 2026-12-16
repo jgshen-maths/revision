@@ -27,6 +27,9 @@ Chapter 2 · Rational Numbers, in `horizon/`:
 - `2-4-decimals.html`: 2.4 Decimals
 - `gate-2.html`: Horizon Gate II: The Space Between
 
+Chapter 3 · Percentages and Proportion, in `horizon/` (being added section by section):
+- `3-1-percentages.html`: 3.1 Percentages
+
 Horizon sections are listed in `HORIZON` in `index.html`, not in `RESOURCES`.
 
 ## Workflow

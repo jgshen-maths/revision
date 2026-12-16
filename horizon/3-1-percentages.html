@@ -1,0 +1,2106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style id="tw">/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
+@layer properties;
+@layer theme, base, components, utilities;
+@layer theme {
+  :root, :host {
+    --font-sans: "Avenir Next","Segoe UI",system-ui,sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+    --color-red-700: oklch(50.5% 0.213 27.518);
+    --color-amber-50: oklch(98.7% 0.022 95.277);
+    --color-amber-400: oklch(82.8% 0.189 84.429);
+    --color-amber-700: oklch(55.5% 0.163 48.998);
+    --color-amber-800: oklch(47.3% 0.137 46.201);
+    --color-emerald-700: oklch(50.8% 0.118 165.612);
+    --color-teal-50: #f1f3fb;
+    --color-teal-200: #c9d0ef;
+    --color-teal-600: #3b4fa8;
+    --color-teal-700: #33449a;
+    --color-slate-100: oklch(96.8% 0.007 247.896);
+    --color-slate-300: oklch(86.9% 0.022 252.894);
+    --color-slate-400: oklch(70.4% 0.04 256.788);
+    --color-slate-500: oklch(55.4% 0.046 257.417);
+    --color-slate-600: oklch(44.6% 0.043 257.281);
+    --color-slate-700: oklch(37.2% 0.044 257.287);
+    --color-slate-800: oklch(27.9% 0.041 260.031);
+    --spacing: 0.25rem;
+    --text-xs: 0.75rem;
+    --text-xs--line-height: calc(1 / 0.75);
+    --text-sm: 0.875rem;
+    --text-sm--line-height: calc(1.25 / 0.875);
+    --text-lg: 1.125rem;
+    --text-lg--line-height: calc(1.75 / 1.125);
+    --text-xl: 1.25rem;
+    --text-xl--line-height: calc(1.75 / 1.25);
+    --text-2xl: 1.5rem;
+    --text-2xl--line-height: calc(2 / 1.5);
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --leading-relaxed: 1.625;
+    --radius-lg: 0.5rem;
+    --ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --default-font-family: var(--font-sans);
+    --default-mono-font-family: var(--font-mono);
+  }
+}
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+  html, :host {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    font-family: var(--default-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji');
+    font-feature-settings: var(--default-font-feature-settings, normal);
+    font-variation-settings: var(--default-font-variation-settings, normal);
+    -webkit-tap-highlight-color: transparent;
+  }
+  hr {
+    height: 0;
+    color: inherit;
+    border-top-width: 1px;
+  }
+  abbr:where([title]) {
+    -webkit-text-decoration: underline dotted;
+    text-decoration: underline dotted;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  a {
+    color: inherit;
+    -webkit-text-decoration: inherit;
+    text-decoration: inherit;
+  }
+  b, strong {
+    font-weight: bolder;
+  }
+  code, kbd, samp, pre {
+    font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace);
+    font-feature-settings: var(--default-mono-font-feature-settings, normal);
+    font-variation-settings: var(--default-mono-font-variation-settings, normal);
+    font-size: 1em;
+  }
+  small {
+    font-size: 80%;
+  }
+  sub, sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+  sub {
+    bottom: -0.25em;
+  }
+  sup {
+    top: -0.5em;
+  }
+  table {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+  :-moz-focusring:where(:not(iframe)) {
+    outline: auto;
+  }
+  progress {
+    vertical-align: baseline;
+  }
+  summary {
+    display: list-item;
+  }
+  ol, ul, menu {
+    list-style: none;
+  }
+  img, svg, video, canvas, audio, iframe, embed, object {
+    display: block;
+    vertical-align: middle;
+  }
+  img, video {
+    max-width: 100%;
+    height: auto;
+  }
+  button, input, select, optgroup, textarea, ::file-selector-button {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+  :where(select:is([multiple], [size])) optgroup {
+    font-weight: bolder;
+  }
+  :where(select:is([multiple], [size])) optgroup option {
+    padding-inline-start: 20px;
+  }
+  ::file-selector-button {
+    margin-inline-end: 4px;
+  }
+  ::placeholder {
+    opacity: 1;
+  }
+  @supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
+    ::placeholder {
+      color: currentcolor;
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, currentcolor 50%, transparent);
+      }
+    }
+  }
+  textarea {
+    resize: vertical;
+  }
+  ::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+  ::-webkit-date-and-time-value {
+    min-height: 1lh;
+    text-align: inherit;
+  }
+  ::-webkit-datetime-edit {
+    display: inline-flex;
+  }
+  ::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+  }
+  ::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field {
+    padding-block: 0;
+  }
+  ::-webkit-calendar-picker-indicator {
+    line-height: 1;
+  }
+  :-moz-ui-invalid {
+    box-shadow: none;
+  }
+  button, input:where([type='button'], [type='reset'], [type='submit']), ::file-selector-button {
+    appearance: button;
+  }
+  ::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
+    height: auto;
+  }
+  [hidden]:where(:not([hidden='until-found'])) {
+    display: none !important;
+  }
+}
+@layer utilities {
+  .mt-1 {
+    margin-top: var(--spacing);
+  }
+  .mt-2 {
+    margin-top: calc(var(--spacing) * 2);
+  }
+  .mt-3 {
+    margin-top: calc(var(--spacing) * 3);
+  }
+  .mt-4 {
+    margin-top: calc(var(--spacing) * 4);
+  }
+  .mt-5 {
+    margin-top: calc(var(--spacing) * 5);
+  }
+  .mt-6 {
+    margin-top: calc(var(--spacing) * 6);
+  }
+  .mt-8 {
+    margin-top: calc(var(--spacing) * 8);
+  }
+  .mb-1 {
+    margin-bottom: var(--spacing);
+  }
+  .mb-2 {
+    margin-bottom: calc(var(--spacing) * 2);
+  }
+  .mb-3 {
+    margin-bottom: calc(var(--spacing) * 3);
+  }
+  .mb-4 {
+    margin-bottom: calc(var(--spacing) * 4);
+  }
+  .mb-5 {
+    margin-bottom: calc(var(--spacing) * 5);
+  }
+  .block {
+    display: block;
+  }
+  .flex {
+    display: flex;
+  }
+  .grid {
+    display: grid;
+  }
+  .hidden {
+    display: none;
+  }
+  .inline-block {
+    display: inline-block;
+  }
+  .table {
+    display: table;
+  }
+  .min-w-0 {
+    min-width: 0px;
+  }
+  .flex-1 {
+    flex: 1;
+  }
+  .border-collapse {
+    border-collapse: collapse;
+  }
+  .cursor-pointer {
+    cursor: pointer;
+  }
+  .list-decimal {
+    list-style-type: decimal;
+  }
+  .list-disc {
+    list-style-type: disc;
+  }
+  .grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .flex-wrap {
+    flex-wrap: wrap;
+  }
+  .items-center {
+    align-items: center;
+  }
+  .items-start {
+    align-items: flex-start;
+  }
+  .gap-2 {
+    gap: calc(var(--spacing) * 2);
+  }
+  .gap-3 {
+    gap: calc(var(--spacing) * 3);
+  }
+  .gap-4 {
+    gap: calc(var(--spacing) * 4);
+  }
+  :where(.space-y-1 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(var(--spacing) * var(--tw-space-y-reverse));
+    margin-block-end: calc(var(--spacing) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  .gap-x-6 {
+    column-gap: calc(var(--spacing) * 6);
+  }
+  .gap-y-1 {
+    row-gap: var(--spacing);
+  }
+  .overflow-x-auto {
+    overflow-x: auto;
+  }
+  .rounded {
+    border-radius: 0.25rem;
+  }
+  .rounded-lg {
+    border-radius: var(--radius-lg);
+  }
+  .border {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
+  .border-b-4 {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 4px;
+  }
+  .border-l-4 {
+    border-left-style: var(--tw-border-style);
+    border-left-width: 4px;
+  }
+  .border-amber-400 {
+    border-color: var(--color-amber-400);
+  }
+  .border-teal-200 {
+    border-color: var(--color-teal-200);
+  }
+  .border-teal-600 {
+    border-color: var(--color-teal-600);
+  }
+  .bg-amber-50 {
+    background-color: var(--color-amber-50);
+  }
+  .bg-slate-100 {
+    background-color: var(--color-slate-100);
+  }
+  .bg-teal-50 {
+    background-color: var(--color-teal-50);
+  }
+  .p-3 {
+    padding: calc(var(--spacing) * 3);
+  }
+  .px-2 {
+    padding-inline: calc(var(--spacing) * 2);
+  }
+  .px-3 {
+    padding-inline: calc(var(--spacing) * 3);
+  }
+  .py-1 {
+    padding-block: var(--spacing);
+  }
+  .pl-5 {
+    padding-left: calc(var(--spacing) * 5);
+  }
+  .pl-6 {
+    padding-left: calc(var(--spacing) * 6);
+  }
+  .text-center {
+    text-align: center;
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+  .text-2xl {
+    font-size: var(--text-2xl);
+    line-height: var(--tw-leading, var(--text-2xl--line-height));
+  }
+  .text-lg {
+    font-size: var(--text-lg);
+    line-height: var(--tw-leading, var(--text-lg--line-height));
+  }
+  .text-sm {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+  .text-xl {
+    font-size: var(--text-xl);
+    line-height: var(--tw-leading, var(--text-xl--line-height));
+  }
+  .text-xs {
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+  }
+  .leading-relaxed {
+    --tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
+  }
+  .font-bold {
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+  }
+  .font-semibold {
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+  }
+  .text-amber-700 {
+    color: var(--color-amber-700);
+  }
+  .text-amber-800 {
+    color: var(--color-amber-800);
+  }
+  .text-emerald-700 {
+    color: var(--color-emerald-700);
+  }
+  .text-red-700 {
+    color: var(--color-red-700);
+  }
+  .text-slate-300 {
+    color: var(--color-slate-300);
+  }
+  .text-slate-400 {
+    color: var(--color-slate-400);
+  }
+  .text-slate-500 {
+    color: var(--color-slate-500);
+  }
+  .text-slate-600 {
+    color: var(--color-slate-600);
+  }
+  .text-slate-700 {
+    color: var(--color-slate-700);
+  }
+  .text-slate-800 {
+    color: var(--color-slate-800);
+  }
+  .text-teal-700 {
+    color: var(--color-teal-700);
+  }
+  .overline {
+    text-decoration-line: overline;
+  }
+  .underline {
+    text-decoration-line: underline;
+  }
+  .ease-out {
+    --tw-ease: var(--ease-out);
+    transition-timing-function: var(--ease-out);
+  }
+  @media (width >= 48rem) {
+    .md\:grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .md\:grid-cols-5 {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+}
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ease {
+  syntax: "*";
+  inherits: false;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-space-y-reverse: 0;
+      --tw-border-style: solid;
+      --tw-leading: initial;
+      --tw-font-weight: initial;
+      --tw-ease: initial;
+    }
+  }
+}
+</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Horizon · Section 3.1 · Percentages</title>
+<style>
+  body { font-family: 'Inter', system-ui, sans-serif; background-color: #f1f5f9; color: #0f172a; overflow-x: hidden; }
+  .tab-content { display: none; animation: fadeIn 0.4s ease-out; }
+  .tab-content.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; background: transparent; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; height: 20px; width: 20px; border-radius: 50%; background: #1d4ed8; cursor: pointer; margin-top: -8px; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+  input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 6px; cursor: pointer; background: #cbd5e1; border-radius: 3px; }
+  .btn { background:#1d4ed8; color:#fff; font-weight:700; padding:.45rem 1rem; border-radius:.4rem; font-size:.875rem; transition:.15s; box-shadow:0 1px 2px rgba(0,0,0,.15); }
+  .btn:hover { background:#1e40af; } .btn:disabled { background:#94a3b8; cursor:not-allowed; }
+  .btn-ghost { background:#fff; color:#1e40af; border:2px solid #bfdbfe; font-weight:700; padding:.3rem .75rem; border-radius:.4rem; font-size:.8rem; transition:.15s; }
+  .btn-ghost:hover { background:#eff6ff; border-color:#1d4ed8; } .btn-ghost.on { background:#1d4ed8; color:#fff; border-color:#1d4ed8; }
+  .card { background:#fff; border:1px solid #e2e8f0; border-radius:.75rem; padding:1.25rem; }
+  .key { background:#eff6ff; border-left:5px solid #1d4ed8; border-radius:.5rem; padding:1rem 1.25rem; }
+  .warn { background:#fffbeb; border-left:5px solid #f59e0b; border-radius:.5rem; padding:1rem 1.25rem; }
+  .step-badge { display:inline-flex; align-items:center; justify-content:center; width:1.75rem; height:1.75rem; border-radius:9999px; background:#1d4ed8; color:#fff; font-weight:800; font-size:.85rem; flex-shrink:0; }
+  .ex-card { background:#fff; border:1px solid #cbd5e1; border-radius:.75rem; padding:1.1rem 1.25rem; margin-bottom:1rem; }
+  .ex-card.ok { border-color:#34d399; background:#f0fdf4; } .ex-card.bad { border-color:#fca5a5; background:#fef2f2; }
+  .qnum { width:2rem; height:2rem; border-radius:.5rem; background:#1e3a8a; color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .inp { border:2px solid #cbd5e1; border-radius:.4rem; padding:.45rem .7rem; font-family: ui-monospace, monospace; font-weight:700; width:100%; max-width:22rem; }
+  .inp:focus { outline:none; border-color:#1d4ed8; box-shadow:0 0 0 3px #bfdbfe; }
+  .opt { display:block; width:100%; text-align:left; border:2px solid #cbd5e1; background:#fff; border-radius:.5rem; padding:.5rem .8rem; margin-bottom:.4rem; font-size:.9rem; transition:.15s; }
+  .opt:hover { border-color:#1d4ed8; background:#eff6ff; } .opt.sel { border-color:#1d4ed8; background:#dbeafe; font-weight:700; }
+  .opt.right { border-color:#10b981; background:#d1fae5; } .opt.wrong { border-color:#ef4444; background:#fee2e2; }
+  .chip { display:inline-flex; align-items:center; justify-content:center; min-width:2.6rem; height:2.4rem; padding:0 .5rem; border:2px solid #cbd5e1; border-radius:.5rem; background:#fff; font-weight:700; cursor:pointer; transition:.15s; user-select:none; }
+  .chip:hover { border-color:#1d4ed8; background:#eff6ff; transform:translateY(-2px); }
+  .chip.selA { background:#bfdbfe; border-color:#1d4ed8; color:#1e3a8a; } .chip.selB { background:#fde68a; border-color:#d97706; color:#78350f; }
+  .chip.pos { background:#ecfeff; border-color:#22d3ee; color:#155e75; } .chip.neg { background:#fff1f2; border-color:#fb7185; color:#9f1239; }
+  .chip.pick { outline:4px solid #f59e0b; }
+  .chip.static { cursor:default; } .chip.static:hover { transform:none; }
+  .sol-box { background:#f0fdf4; border:1px solid #bbf7d0; border-radius:.6rem; padding:1rem 1.2rem; } .sol-box.fail { background:#fff7ed; border-color:#fed7aa; }
+  .lvl { background:#1e3a8a; color:#fff; border-radius:.6rem; padding:.6rem 1rem; font-weight:800; margin:1.5rem 0 .8rem; }
+  .tab-done::after { content:" ✓"; color:#10b981; }
+  .ok-t { color:#047857; font-weight:700; } .bad-t { color:#b91c1c; font-weight:700; }
+  table.tb { border-collapse:collapse; font-size:.85rem; } table.tb th, table.tb td { border:1px solid #cbd5e1; padding:.35rem .6rem; text-align:center; }
+  table.tb th { background:#eff6ff; }
+  .tech { background:#fff; border:1px solid #bfdbfe; border-left:6px solid #1d4ed8; border-radius:.6rem; padding:1rem 1.2rem; margin-bottom:1rem; }
+  .tech .tt { font-weight:800; color:#1e40af; margin-bottom:.35rem; }
+  .eg { background:#f8fafc; border:1px dashed #94a3b8; border-radius:.5rem; padding:.6rem .9rem; margin-top:.5rem; font-size:.9rem; }
+  .turn { display:inline-block; background:#fef3c7; color:#92400e; font-weight:800; font-size:.72rem; padding:.1rem .5rem; border-radius:9999px; margin-bottom:.4rem; }
+  .chip.sm { min-width:2.1rem; height:2rem; font-size:.8rem; padding:0 .3rem; }
+  .chip.prime { background:#bfdbfe; border-color:#1d4ed8; color:#1e3a8a; }
+  .chip.struck { background:#f1f5f9; color:#94a3b8; text-decoration:line-through; border-color:#e2e8f0; }
+  .chip.one { background:#fee2e2; border-color:#f87171; color:#991b1b; }
+  .chip.oddd { background:#fef3c7; border-color:#f59e0b; color:#78350f; }
+  .dot { width:1.15rem; height:1.15rem; border-radius:9999px; background:#3b82f6; display:inline-block; }
+  .dot.b { background:#f59e0b; }
+  sup { font-size:.7em; }
+
+  /* ---- additions ---- */
+  .qtext p { margin:.4rem 0; } .qtext p:first-child { margin-top:0; } .qtext p:last-child { margin-bottom:0; }
+  .qtext ul { list-style:disc; padding-left:1.4rem; margin:.4rem 0; } .qtext li { margin:.15rem 0; }
+  .qlabel { display:inline-block; background:#dbeafe; color:#1e3a8a; font-weight:800; font-size:.78rem; letter-spacing:.02em; padding:.1rem .65rem; border-radius:9999px; }
+  .hint { background:#fffbeb; border-left:4px solid #f59e0b; padding:.4rem .75rem; border-radius:.35rem; font-size:.88rem; color:#78350f; }
+  .codetab { margin:.2rem 0 .5rem; } .codetab td, .codetab th { min-width:2.1rem; padding:.2rem .35rem; }
+  .codetab th { background:#dbeafe; }
+  mjx-container[display="true"] { overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .fprev { margin-top:.55rem; border:2px dashed #93c5fd; background:#eff6ff; border-radius:.5rem; padding:.4rem .8rem; min-height:3rem; max-width:34rem; }
+  .fprev .lab { font-size:.68rem; font-weight:800; color:#1e40af; text-transform:uppercase; letter-spacing:.05em; display:block; }
+  .fprev .msg { font-size:.85rem; color:#475569; }
+  kbd.k { background:#f1f5f9; border:1px solid #94a3b8; border-bottom-width:3px; border-radius:.3rem; padding:0 .4rem; font-family:ui-monospace,monospace; font-weight:700; font-size:.85em; }
+  .proof { background:#fff; border:2px solid #1e40af; border-radius:.75rem; padding:1.1rem 1.3rem; margin-bottom:1.2rem; }
+  .proof .ph { font-weight:800; color:#1e40af; font-size:1.05rem; margin-bottom:.4rem; }
+  .proof .ps { margin:.7rem 0; padding-left:.9rem; border-left:4px solid #bfdbfe; font-size:.92rem; color:#1e293b; }
+  .proof .ps b.n { color:#1e40af; }
+  .rp-tile { background:#f8fafc; border:1px solid #cbd5e1; border-radius:.6rem; padding:.7rem .9rem; text-align:center; }
+  .rp-tile .v { font-size:1.6rem; font-weight:800; color:#1e3a8a; } .rp-tile .l { font-size:.72rem; color:#475569; font-weight:700; }
+  .badge { display:inline-block; font-size:.72rem; font-weight:800; padding:.1rem .55rem; border-radius:9999px; white-space:nowrap; }
+  .b-sec { background:#d1fae5; color:#065f46; } .b-dev { background:#fef3c7; color:#92400e; } .b-need { background:#fee2e2; color:#991b1b; }
+  .b-flu { background:#d1fae5; color:#065f46; } .b-per { background:#cffafe; color:#155e75; } .b-gue { background:#fef3c7; color:#92400e; } .b-rus { background:#fee2e2; color:#991b1b; } .b-str { background:#ede9fe; color:#5b21b6; }
+  .rp-bar { display:flex; height:1.6rem; border-radius:.4rem; overflow:hidden; border:1px solid #cbd5e1; }
+  .rp-bar div { display:flex; align-items:center; justify-content:center; font-size:.72rem; font-weight:800; color:#fff; }
+  .meter { height:.6rem; background:#e2e8f0; border-radius:9999px; overflow:hidden; min-width:6rem; } .meter > div { height:100%; background:#1d4ed8; }
+  table.rp { border-collapse:collapse; width:100%; font-size:.84rem; } table.rp th, table.rp td { border-bottom:1px solid #e2e8f0; padding:.45rem .5rem; text-align:left; vertical-align:top; }
+  table.rp th { background:#eff6ff; font-size:.75rem; text-transform:uppercase; letter-spacing:.03em; color:#1e40af; }
+  .heat td.h { text-align:center; font-weight:800; border-radius:.3rem; }
+  .toast { position:fixed; right:1rem; bottom:1rem; background:#1e3a8a; color:#fff; padding:.8rem 1.1rem; border-radius:.6rem; box-shadow:0 6px 18px rgba(0,0,0,.3); z-index:50; max-width:20rem; font-size:.9rem; }
+  @media print { body { background:#fff; } .toast, .tab-link, .no-print { display:none !important; } }
+
+  /* ---- 2.3 additions ---- */
+  .chip.struck-lite { opacity:.55; }
+  select.inp { background:#fff; }
+  /* ---- additions: examples, proof drawers, scenes, scoring, map ---- */
+  .seeit { background:#fffbeb; border:2px solid #fcd34d; border-radius:.6rem; padding:.7rem 1rem; margin:.7rem 0; }
+  .seeit .sh { font-weight:800; color:#92400e; font-size:.95rem; margin-bottom:.35rem; }
+  .seg { margin:.55rem 0; padding:.1rem 0 .1rem .8rem; border-left:4px solid #f59e0b; font-size:.9rem; color:#1e293b; }
+  .seg .et { font-weight:800; color:#78350f; margin-bottom:.15rem; } .seg p { margin:.25rem 0; }
+  details.pf { border:1px dashed #93c5fd; border-radius:.5rem; background:#f8fafc; padding:.45rem .8rem; margin:.6rem 0 .2rem; }
+  details.pf > summary { cursor:pointer; font-weight:800; color:#1e40af; font-size:.92rem; }
+  details.pf[open] > summary { margin-bottom:.4rem; }
+  .scene { border:2px solid #cbd5e1; border-radius:.75rem; padding:.9rem 1.15rem; margin-bottom:1rem; background:#fff; font-size:.92rem; color:#1e293b; }
+  .scene.bad { border-color:#fca5a5; background:#fef2f2; } .scene.good { border-color:#6ee7b7; background:#ecfdf5; }
+  .scene .sh { font-weight:800; color:#1e40af; font-size:.78rem; text-transform:uppercase; letter-spacing:.05em; margin-bottom:.4rem; }
+  .scene.bad .sh { color:#b91c1c; } .scene .ask { margin-top:.7rem; background:#fffbeb; border-left:4px solid #f59e0b; padding:.45rem .75rem; border-radius:.35rem; }
+  .machine { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.8rem; background:#0f172a; color:#a7f3d0; border-radius:.45rem; padding:.45rem .75rem; margin:.5rem 0; overflow-x:auto; }
+  .mono { font-family:ui-monospace,Menlo,Consolas,monospace; font-weight:700; background:#e2e8f0; padding:0 .3rem; border-radius:.25rem; }
+  .pts { display:inline-block; min-width:2.6rem; text-align:center; font-weight:800; font-size:.75rem; padding:.1rem .45rem; border-radius:9999px; color:#fff; }
+  .pts.p3 { background:#059669; } .pts.p2 { background:#0891b2; } .pts.p1 { background:#d97706; } .pts.p0 { background:#dc2626; }
+  .kmswatch { padding:.05rem .6rem; border-radius:9999px; border:1px solid #94a3b8; font-weight:700; }
+
+  /* ---- 3.1 additions ---- */
+  .qlabel { display:inline-block; background:#4f46e5; color:#fff; font-weight:800; font-size:.7rem; letter-spacing:.04em; text-transform:uppercase; border-radius:.35rem; padding:.1rem .5rem; margin-bottom:.35rem; }
+  .mono { font-family:ui-monospace,Menlo,Consolas,monospace; background:#f1f5f9; border-radius:.25rem; padding:0 .25rem; }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+/* MathJax-compatible shim: the lesson code calls MathJax.typesetPromise; we render with KaTeX */
+window.MathJax={typesetPromise:function(els){try{(els&&els.length?els:[document.body]).forEach(function(e){if(e&&window.renderMathInElement)renderMathInElement(e,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}],throwOnError:false,ignoredClasses:['nomath']})})}catch(err){}return Promise.resolve()}};
+</script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%20role%3D%22img%22%20aria-label%3D%22%E7%94%B3%20Shen%20Studio%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2212%22%20fill%3D%22%23B3261E%22/%3E%3Cpath%20d%3D%22M41.57%2027.7V42.46H27.58V27.7ZM15.1%2025.34V70.78H16.95C22.18%2070.78%2027.58%2067.91%2027.58%2066.65V62.18H41.57V90H44.01C48.82%2090%2054.3%2086.88%2054.3%2085.62V62.18H68.97V68.93H71.07C75.37%2068.93%2081.53%2066.65%2081.61%2065.89V29.64C83.38%2029.3%2084.39%2028.55%2084.9%2027.87L73.69%2019.19L68.12%2025.34H54.3V13.96C56.74%2013.62%2057.33%2012.7%2057.5%2011.52L41.57%2010V25.34H28.42L15.1%2020.2ZM54.3%2027.7H68.97V42.46H54.3ZM41.57%2059.82H27.58V44.82H41.57ZM54.3%2059.82V44.82H68.97V59.82Z%22%20fill%3D%22%23FFFFFF%22/%3E%3C/svg%3E">
+<style id="shen-brand">
+.shen-footer{display:flex;align-items:center;justify-content:center;gap:8px;padding:18px 12px 26px;font:500 13px/1.3 Inter,"Helvetica Neue",Arial,sans-serif;color:#6B6458;letter-spacing:.03em;text-align:center}
+.shen-footer svg{width:20px;height:20px;flex-shrink:0}
+.shen-footer b{font-weight:600;color:#1A1A1A}
+.shen-print-mark{display:none}
+@media print{.shen-footer{display:none!important}
+.shen-print-mark{display:flex!important;position:fixed;right:0;bottom:0;align-items:center;gap:1.5mm;font:500 7.5pt/1 Inter,Arial,sans-serif;color:#555;opacity:.75;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.shen-print-mark svg{width:4mm;height:4mm}}
+</style>
+<style id="home-link">
+.homebtn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--line,#ddd);border-radius:999px;background:#fff;color:var(--ink,#1c2230);text-decoration:none;font:600 .88rem/1 Inter,system-ui,sans-serif;white-space:nowrap;flex-shrink:0}
+.homebtn:hover{background:#f1eff6}
+.homebtn svg{width:16px;height:16px}
+@media print{.homebtn{display:none!important}}
+</style>
+<style id="hz">/* ===== Horizon lessons on the Maths Atlas theme ===== */
+:root{--ink:#1c2230;--muted:#5b6475;--paper:#f7f6fb;--line:#e2e0ea;--a:#3b4fa8;--a-soft:#e8ebf8;--b:#b5487a;--hz:#d4693a;--hz-soft:#fdf0e8}
+html,body{margin:0;padding:0}
+body{background:var(--paper)!important;color:var(--ink);font:17px/1.62 "Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif!important;overflow-x:hidden}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif}
+h2{color:var(--ink)}
+header.top{position:sticky;top:0;z-index:30;background:rgba(247,246,251,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.topin{max-width:980px;margin:0 auto;padding:.55rem 1rem .35rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.brand{font-family:Georgia,serif;font-weight:600;font-size:1.02rem;flex:1;min-width:180px;line-height:1.3}
+.brand .hzk{display:inline-block;font:700 .66rem/1 "Avenir Next",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:linear-gradient(90deg,#2b2350,var(--hz));border-radius:999px;padding:.28rem .6rem;margin-right:.4rem;vertical-align:2px}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:.84rem}
+.prog{font-size:.82rem;color:var(--muted);text-align:right;white-space:nowrap}
+nav.tabs{max-width:980px;margin:0 auto;display:flex;gap:.35rem;overflow-x:auto;padding:.1rem 1rem .6rem;scrollbar-width:thin}
+nav.tabs .tab-link{flex:0 0 auto;border:1px solid var(--line)!important;background:#fff!important;color:var(--ink)!important;border-radius:999px!important;padding:.32rem .8rem!important;font:400 .9rem/1.4 "Avenir Next",system-ui,sans-serif!important;cursor:pointer;white-space:nowrap}
+nav.tabs .tab-link.border-teal-600{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
+nav.tabs .tab-link.tab-done::after{color:#2f8a4c}
+nav.tabs .tab-link.border-teal-600.tab-done::after{color:#9be3b0}
+main.hzmain{max-width:980px;margin:0 auto;padding:1.4rem 1rem 3rem}
+main.hzmain h2{font-size:1.65rem!important}
+main.hzmain .card{border-color:var(--line)}
+.katex{font-size:1.06em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+input,select,button,textarea{font-family:inherit}
+@media print{header.top{position:static}}
+
+.hzr h3{font-size:1.15rem;margin:1.4rem 0 .4rem;font-weight:600}
+.hzr .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.8rem 1rem;margin:.5rem 0}
+.hzr-t{overflow-x:auto}.hzr-t table{width:100%;border-collapse:collapse}
+.hzr-t td{padding:.3rem .35rem;vertical-align:middle;font-size:.95rem}
+.hzr-t td:last-child{white-space:nowrap;font-size:.82rem}
+.hzr-ul{list-style:disc;padding-left:1.2rem;margin:.2rem 0}.hzr-ul li{margin:.25rem 0}
+@media(max-width:480px){.hzr-t td:nth-child(2){min-width:70px}.hzr-t td:nth-child(2) div{min-width:60px!important}}
+.codetab,table.tb,table.rp{display:block;overflow-x:auto;max-width:100%}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin"><a class="homebtn" href="../index.html#horizon" aria-label="Back to the Maths Atlas home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Home</a><div class="brand"><span class="hzk">Horizon</span>Chapter 3 · Percentages and Proportion<small>Section 3.1 · Percentages: fractions out of a hundred</small></div><div class="prog"><span id="prog-count">0</span> / <span id="prog-total">0</span> done</div></div><nav class="tabs" id="tabs"><button type="button" class="tab-link text-teal-700 border-b-4 border-teal-600 font-bold" data-tab="t1" onclick="openTab(event,'t1')">1. Percent as a Fraction</button><button type="button" class="tab-link" data-tab="t2" onclick="openTab(event,'t2')">2. Percentage of a Quantity</button><button type="button" class="tab-link" data-tab="t3" onclick="openTab(event,'t3')">3. Increase &amp; Decrease</button><button type="button" class="tab-link" data-tab="t4" onclick="openTab(event,'t4')">4. Percentage Change</button><button type="button" class="tab-link" data-tab="t5" onclick="openTab(event,'t5')">5. Smart Thinking</button><button type="button" class="tab-link" data-tab="t6" onclick="openTab(event,'t6')">6. Homework</button><button type="button" class="tab-link" data-tab="t7" onclick="openTab(event,'t7')"><span id="t7-label">7. Learning Report</span></button></nav></header>
+<main class="hzmain">
+
+  <div id="t1" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 1: Percent, the Fraction Over 100</h2>
+    <p class="text-slate-600 mb-5">Percentages are everywhere: batteries, sales, test marks, interest. In this tab you will see what a percentage <em>really</em> is (a fraction with denominator $100$), and learn to move freely between fractions, decimals and percentages.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">Real life first: which test mark is better?</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: two tests, two totals</div>
+      <p>In Monday's maths test Aroha scored $18$ out of $24$. In Friday's test she scored $21$ out of $30$. On which day did she do better? The totals are different, so the raw marks cannot be compared. We need a <strong>common denominator</strong>, one that everyone can agree on.</p>
+      <p class="mt-2">The most popular choice in the world is $100$, because it matches our decimal system (2.4). Rewrite each score over $100$: $\dfrac{18}{24}=\dfrac{75}{100}$ and $\dfrac{21}{30}=\dfrac{70}{100}$. Aroha did better on Monday: $75$ per hundred against $70$ per hundred.</p>
+      <p class="mt-2">&ldquo;Per hundred&rdquo; is the Latin <em>per centum</em>, and we write it with the sign $\%$. So $75\%$ means $\dfrac{75}{100}$, and that is all a percentage is.</p>
+      <div class="ask">Every percentage is a fraction with denominator $100$, and so also a decimal with two places: $75\%=\dfrac{75}{100}=0.75$. Theorem 1 puts this into one rule.</div>
+    </div>
+
+    <div class="proof">
+      <div class="ph">Theorem 1: percent, fraction and decimal</div>
+      <p class="text-sm">For any number $p$, $\;p\%=\dfrac p{100}=p\times0.01$. To change a fraction or decimal into a percentage, multiply by $100$ (move the decimal point two places to the right and add $\%$). To change a percentage into a decimal, divide by $100$ (move the point two places left).</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: percent to fraction and decimal</p><p>$35\%=\dfrac{35}{100}=\dfrac7{20}=0.35$.</p></div>
+        <div class="seg"><p class="et">Example 2: fraction to percent</p><p>$\dfrac38=\dfrac38\times100\%=37.5\%$. And $\dfrac79=77.\overline7\%\approx77.8\%$, a recurring decimal (2.4).</p></div>
+        <div class="seg"><p class="et">Example 3: more than 100%</p><p>$125\%=\dfrac{125}{100}=\dfrac54=1.25$. A price that has gone up to $125\%$ of what it was is one and a quarter times as big. The whole is $100\%$.</p></div>
+        <div class="seg"><p class="et">Example 4: less than 1%</p><p>$0.4\%=\dfrac{0.4}{100}=0.004=\dfrac1{250}$.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Definition.</b> &ldquo;$p$ per cent&rdquo; means $p$ for every $100$, that is $p\%=\dfrac p{100}$.</div>
+      <div class="ps"><b class="n">Fraction to percent.</b> Any number $x$ can be written $x=\dfrac{100x}{100}$. By the definition, the numerator $100x$ is the percentage: $x=(100x)\%$.</div>
+      <div class="ps"><b class="n">Decimal points.</b> Dividing by $100$ moves each digit two places to the right of its old position, that is two places right of the point (Theorem 1 of 2.4). Multiplying by $100$ moves it two places left of the point back. $\blacksquare$</div>
+      </details>
+    </div>
+
+    <p class="text-sm font-bold text-slate-700 mb-2">Try it: the Percent Converter</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-2 flex-wrap mb-2">
+        <label class="text-sm font-bold" for="pc-x">Type a fraction (3/8), a decimal (0.375) or a percentage (37.5%):</label>
+        <input type="text" id="pc-x" class="inp" style="max-width:9rem" value="3/8" oninput="pcUpdate()" aria-label="a number to convert">
+      </div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="pcSet('3/8')">3/8</button><button class="btn-ghost" onclick="pcSet('0.07')">0.07</button><button class="btn-ghost" onclick="pcSet('125%')">125%</button><button class="btn-ghost" onclick="pcSet('7/9')">7/9</button><button class="btn-ghost" onclick="pcSet('0.4%')">0.4%</button></div>
+      <div id="pc-grid" class="mb-2"></div>
+      <div id="pc-out" class="text-sm space-y-1"></div>
+    </div>
+
+    <div class="tech">
+      <div class="tt">Technique 1: convert between fractions, decimals and percentages</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li><strong>Percent $\to$ fraction:</strong> write it over $100$ and simplify with the HCF.</li>
+        <li><strong>Percent $\to$ decimal:</strong> divide by $100$ (move the point two places left).</li>
+        <li><strong>Fraction $\to$ percent:</strong> either scale the denominator to $100$ when it divides $100$, or divide top by bottom (as in 2.4) and multiply by $100$.</li>
+        <li><strong>Decimal $\to$ percent:</strong> move the point two places right.</li>
+      </ol>
+      <div class="eg"><p><strong>Example 1:</strong> $\dfrac{13}{20}=\dfrac{65}{100}=65\%$ (multiply top and bottom by $5$).</p>
+        <p class="mt-1"><strong>Example 2:</strong> $\dfrac5{16}=5\div16=0.3125=31.25\%$.</p>
+        <p class="mt-1"><strong>Example 3:</strong> $12.5\%=\dfrac{12.5}{100}=\dfrac{125}{1000}=\dfrac18$.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Fractions you should know at once</h3></div>
+    <div class="key mb-4 text-sm text-slate-800">
+      <p>A few conversions come up so often that experts simply remember them. Together they give a quick way to find percentages in your head.</p>
+      <div class="overflow-x-auto mt-2"><table class="text-sm border-collapse"><tr><th class="border px-3 py-1">Fraction</th><td class="border px-3 py-1">$\dfrac12$</td><td class="border px-3 py-1">$\dfrac14$</td><td class="border px-3 py-1">$\dfrac34$</td><td class="border px-3 py-1">$\dfrac15$</td><td class="border px-3 py-1">$\dfrac1{10}$</td><td class="border px-3 py-1">$\dfrac18$</td><td class="border px-3 py-1">$\dfrac13$</td><td class="border px-3 py-1">$\dfrac23$</td></tr>
+      <tr><th class="border px-3 py-1">Percent</th><td class="border px-3 py-1">$50\%$</td><td class="border px-3 py-1">$25\%$</td><td class="border px-3 py-1">$75\%$</td><td class="border px-3 py-1">$20\%$</td><td class="border px-3 py-1">$10\%$</td><td class="border px-3 py-1">$12.5\%$</td><td class="border px-3 py-1">$33\tfrac13\%$</td><td class="border px-3 py-1">$66\tfrac23\%$</td></tr></table></div>
+    </div>
+    <div class="scene">
+      <div class="sh">Scene 2: ordering mixed numbers</div>
+      <p>A survey says $\dfrac25$ of Year 10 take the bus, $0.38$ walk and $37\%$ are driven. Who is the largest group? Put all three in the same form, percentages is best: $40\%$, $38\%$, $37\%$. So the bus is the largest group, then walking, then being driven. The same trick (a common form) works for any mix of fractions, decimals and percentages.</p>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 2: compare quantities in different forms</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Convert everything to percentages (or everything to decimals).</li>
+        <li>Compare place by place, as in Technique 1 of 2.4.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> Order $\dfrac7{20},\ 0.34,\ 36\%,\ \dfrac13$. As percentages: $35\%,\ 34\%,\ 36\%,\ 33.\overline3\%$. Increasing: $\dfrac13<0.34<\dfrac7{20}<36\%$.</p></div>
+    </div>
+
+    <div class="tutor" data-stepper="t1"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t1"></div>
+  </div>
+
+  <div id="t2" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 2: A Percentage of a Quantity</h2>
+    <p class="text-slate-600 mb-5">&ldquo;$15\%$ of this&rdquo; is a multiplication, and a multiplication in which you can choose the easy order. This tab gives you the quickest methods, with and without a calculator.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">Real life first: the school bus survey</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: how many students is $36\%$?</div>
+      <p>A school has $250$ students. A survey finds that $36\%$ of them walk to school. How many walk? &ldquo;$36\%$&rdquo; means $\dfrac{36}{100}$, and &ldquo;of&rdquo; means multiply (2.3), so
+      $$\dfrac{36}{100}\times250=36\times2.5=90.$$
+      There are $90$ walkers. Notice the tidy trick: $\dfrac{250}{100}=2.5$ is &ldquo;one per cent of the school&rdquo;, and we need $36$ of those.</p>
+      <div class="ask">A percentage is an <em>operator</em>, in the sense of Section 2.2: &ldquo;$36\%$ of&rdquo; stretches or shrinks a quantity by the factor $0.36$. Theorem 2 says what you can do with it.</div>
+    </div>
+
+    <div class="proof">
+      <div class="ph">Theorem 2: percentage of a quantity</div>
+      <p class="text-sm">$p\%$ of $Q$ equals $\dfrac p{100}\times Q$. Because multiplication is commutative, $p\%$ of $Q$ is the same as $Q\%$ of $p$. The percentages $10\%$, $1\%$ and $50\%$ are the building blocks: $10\%$ of $Q$ is $Q\div10$, $1\%$ of $Q$ is $Q\div100$, and any percentage is a sum of building blocks.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: the swap trick</p><p>$8\%$ of $50$ is awkward, but $50\%$ of $8$ is just $4$. So $8\%$ of $50=4$.</p></div>
+        <div class="seg"><p class="et">Example 2: building blocks</p><p>$15\%$ of $\$64$: $10\%$ is $\$6.40$ and $5\%$ is half of that, $\$3.20$. Total $\$9.60$.</p></div>
+        <div class="seg"><p class="et">Example 3: a fraction in disguise</p><p>$12.5\%=\dfrac18$ (see Step 1), so $12.5\%$ of $240=240\div8=30$.</p></div>
+        <div class="seg"><p class="et">Example 4: more than 100%</p><p>$130\%$ of $60=60+30\%$ of $60=60+18=78$.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">The formula.</b> By Theorem 1, $p\%=\dfrac p{100}$, and &ldquo;of&rdquo; means multiply, so $p\%$ of $Q=\dfrac p{100}\times Q$.</div>
+      <div class="ps"><b class="n">The swap.</b> $\dfrac p{100}\times Q=\dfrac{pQ}{100}=\dfrac Q{100}\times p=Q\%$ of $p$, since multiplication is commutative.</div>
+      <div class="ps"><b class="n">Building blocks.</b> If $p=p_1+p_2$ then $\dfrac{p}{100}Q=\dfrac{p_1}{100}Q+\dfrac{p_2}{100}Q$ by the distributive law. So we can split $p$ into easy pieces and add the answers. $\blacksquare$</div>
+      </details>
+    </div>
+
+    <p class="text-sm font-bold text-slate-700 mb-2">Try it: the Building-Block Calculator</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-2 flex-wrap mb-2">
+        <label class="text-sm font-bold" for="bb-p">Percentage</label><input type="number" id="bb-p" class="inp" style="max-width:6rem" value="35" min="0" max="500" step="0.5" oninput="bbUpdate()">
+        <span>% of</span><input type="number" id="bb-q" class="inp" style="max-width:8rem" value="240" min="0" step="any" oninput="bbUpdate()" aria-label="the quantity">
+      </div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="bbSet(35,240)">35% of 240</button><button class="btn-ghost" onclick="bbSet(15,64)">15% of 64</button><button class="btn-ghost" onclick="bbSet(8,50)">8% of 50</button><button class="btn-ghost" onclick="bbSet(130,60)">130% of 60</button><button class="btn-ghost" onclick="bbSet(12.5,240)">12.5% of 240</button></div>
+      <div id="bb-out" class="text-sm space-y-1"></div>
+    </div>
+
+    <div class="tech">
+      <div class="tt">Technique 3: find a percentage of a quantity</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li><strong>Calculator:</strong> multiply by the decimal: $p\%$ of $Q$ is $\dfrac p{100}\times Q$.</li>
+        <li><strong>Mental, by blocks:</strong> find $10\%$ ($\div10$) and $1\%$ ($\div100$); build the percentage from them.</li>
+        <li><strong>Mental, by swapping:</strong> if $p\%$ of $Q$ is awkward, try $Q\%$ of $p$.</li>
+        <li><strong>Mental, by fractions:</strong> $25\%=\dfrac14$, $20\%=\dfrac15$, $12.5\%=\dfrac18$, &hellip;</li>
+      </ol>
+      <div class="eg"><p><strong>Example 1:</strong> $35\%$ of $240$: $10\%=24$, so $30\%=72$; $5\%=12$. Total $84$.</p>
+        <p class="mt-1"><strong>Example 2:</strong> $17.5\%$ of $\$80$: $10\%=8$, $5\%=4$, $2.5\%=2$. Total $\$14$.</p>
+        <p class="mt-1"><strong>Example 3:</strong> $4\%$ of $75$: swap to $75\%$ of $4=3$.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Working backwards: finding the whole</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 2: the team that scored $45$</div>
+      <p>A netball team scored $45$ goals in a tournament, which was $15\%$ of all the goals scored by every team. How many goals were scored in total? Now the <em>part</em> and the <em>percentage</em> are given, and the <em>whole</em> is missing.</p>
+      <p class="mt-2">Use the unitary method: if $15\%$ is $45$ goals, then $1\%$ is $45\div15=3$ goals, and the whole, $100\%$, is $3\times100=300$ goals.</p>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 4: find the whole from a percentage of it</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Divide the part by the percentage to find $1\%$.</li>
+        <li>Multiply by $100$ for the whole $(100\%)$.</li>
+        <li>Check: take the percentage of your answer and compare with the part.</li>
+      </ol>
+      <div class="eg"><p><strong>Example 1:</strong> $12\%$ of a number is $30$. $1\%=\dfrac{30}{12}=2.5$, so the number is $250$. Check: $12\%$ of $250=30$ &#10003;.</p>
+        <p class="mt-1"><strong>Example 2:</strong> $85\%$ of the pupils, $102$ of them, passed. All pupils: $102\div85\times100=120$.</p></div>
+    </div>
+
+    <div class="tutor" data-stepper="t2"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t2"></div>
+  </div>
+
+  <div id="t3" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 3: Increase and Decrease, and the Multiplier</h2>
+    <p class="text-slate-600 mb-5">Sales, GST, pay rises, falling populations: all of them are percentage <em>changes</em>. The key idea is to do the whole change in one step, with a single <strong>multiplier</strong>.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">Real life first: the price on the shelf</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: GST and a sale</div>
+      <p>In New Zealand, most prices have <strong>GST</strong> (goods and services tax) of $15\%$ added. A jacket costs $\$80$ before GST. What do you pay at the till?</p>
+      <p class="mt-2"><em>Two-step method:</em> GST is $15\%$ of $80=\$12$, so you pay $80+12=\$92$.</p>
+      <p class="mt-2"><em>One-step method:</em> you pay $100\%+15\%=115\%$ of the price, that is $1.15\times80=\$92$. Same answer, one multiplication.</p>
+      <p class="mt-2">Next month the jacket (at $\$120$ with GST) goes on sale for $30\%$ off. You pay $100\%-30\%=70\%$ of the price: $0.7\times120=\$84$.</p>
+      <div class="ask">The number $1.15$ is the <strong>multiplier</strong> for a $15\%$ increase, and $0.7$ is the multiplier for a $30\%$ decrease. Theorem 3 gives the rule.</div>
+    </div>
+
+    <div class="proof">
+      <div class="ph">Theorem 3: the percentage multiplier</div>
+      <p class="text-sm">Increasing a quantity by $p\%$ multiplies it by $1+\dfrac p{100}$. Decreasing it by $p\%$ multiplies it by $1-\dfrac p{100}$. In both cases $\text{new}=\text{old}\times\text{multiplier}$, and the multiplier is a rational number acting as an operator.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: increase</p><p>Increase by $8\%$: multiplier $1.08$. So $\$250\to250\times1.08=\$270$.</p></div>
+        <div class="seg"><p class="et">Example 2: decrease</p><p>Decrease by $35\%$: multiplier $0.65$. So $60$ kg $\to39$ kg.</p></div>
+        <div class="seg"><p class="et">Example 3: reading a multiplier</p><p>A multiplier of $1.2$ is a $20\%$ increase. A multiplier of $0.88$ is a $12\%$ decrease. A multiplier of $2$ is a $100\%$ increase (it doubles).</p></div>
+        <div class="seg"><p class="et">Example 4: why one step is better</p><p>To add $15\%$ GST to many prices, store $1.15$ in the calculator and multiply each price once.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Increase.</b> The new amount is the old amount plus $p\%$ of it: $\text{old}+\dfrac p{100}\text{old}=\text{old}\left(1+\dfrac p{100}\right)$ by factorising.</div>
+      <div class="ps"><b class="n">Decrease.</b> The new amount is $\text{old}-\dfrac p{100}\text{old}=\text{old}\left(1-\dfrac p{100}\right)$. $\blacksquare$</div>
+      </details>
+    </div>
+
+    <p class="text-sm font-bold text-slate-700 mb-2">Try it: the Multiplier Machine</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-2 flex-wrap mb-2">
+        <label class="text-sm font-bold" for="mm-q">Original</label><input type="number" id="mm-q" class="inp" style="max-width:7rem" value="80" min="0" step="any" oninput="mmUpdate()">
+        <select id="mm-dir" class="inp" style="max-width:9rem" onchange="mmUpdate()"><option value="1">increase by</option><option value="-1">decrease by</option></select>
+        <input type="number" id="mm-p" class="inp" style="max-width:6rem" value="15" min="0" max="300" step="any" oninput="mmUpdate()" aria-label="percent"><span>%</span>
+      </div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="mmSet(80,1,15)">80 + 15% GST</button><button class="btn-ghost" onclick="mmSet(120,-1,30)">120 &minus; 30%</button><button class="btn-ghost" onclick="mmSet(60,-1,35)">60 kg &minus; 35%</button><button class="btn-ghost" onclick="mmSet(250,1,8)">250 + 8%</button></div>
+      <div id="mm-bar" class="mb-2"></div>
+      <div id="mm-out" class="text-sm space-y-1"></div>
+    </div>
+
+    <div class="tech">
+      <div class="tt">Technique 5: increase or decrease by a percentage in one step</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Write the multiplier: $1+\dfrac p{100}$ for an increase, $1-\dfrac p{100}$ for a decrease.</li>
+        <li>Multiply the original by it.</li>
+        <li>Check the size: after an increase the answer must be bigger, after a decrease smaller.</li>
+      </ol>
+      <div class="eg"><p><strong>Example 1:</strong> A tablet costs $\$480$. Sale: $25\%$ off. Multiplier $0.75$, price $480\times0.75=\$360$.</p>
+        <p class="mt-1"><strong>Example 2:</strong> A town of $12\,500$ people grows by $4\%$. New population $12\,500\times1.04=13\,000$.</p>
+        <p class="mt-1"><strong>Example 3:</strong> A pay rise of $3.5\%$ on $\$62\,000$: $62\,000\times1.035=\$64\,170$.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Undoing a change, and the amount of the change</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 2: how much did we save, and what did it cost before?</div>
+      <p>A phone is on sale at $\$340$ after a $15\%$ reduction. What was the original price? Here the <em>new</em> value is known. Since $\text{new}=\text{old}\times0.85$, we undo the multiplication by <strong>dividing</strong>: $\text{old}=340\div0.85=\$400$.</p>
+      <p class="mt-2">This is the inverse operator idea of 2.3: to undo &ldquo;multiply by $0.85$&rdquo; we multiply by the reciprocal, $\dfrac1{0.85}$. (A fuller treatment of reverse percentages is the start of 3.2.)</p>
+      <p class="mt-2">The <strong>amount of the change</strong> is just $\text{new}-\text{old}$. It is $-\$60$ here, or a saving of $\$60$.</p>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 6: find the original from the new value</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Write the multiplier for the change.</li>
+        <li>Divide the new value by the multiplier.</li>
+        <li>Check by multiplying your answer by the multiplier.</li>
+      </ol>
+      <div class="eg"><p><strong>Example 1:</strong> After $15\%$ GST a meal costs $\$57.50$. Before GST: $57.50\div1.15=\$50$.</p>
+        <p class="mt-1"><strong>Example 2:</strong> A bike costs $\$270$ after a $10\%$ discount. Original $270\div0.9=\$300$.</p>
+        <p class="mt-1"><strong>Warning:</strong> do <em>not</em> add $15\%$ of the sale price back. $15\%$ of $340=51$ and $340+51=391\ne400$. The percentage was taken from the <em>original</em>, not the sale price.</p></div>
+    </div>
+
+    <div class="tutor" data-stepper="t3"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t3"></div>
+  </div>
+
+  <div id="t4" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 4: Comparing: Percentage of, and Percentage Change</h2>
+    <p class="text-slate-600 mb-5">Two of the most common questions in the news are &ldquo;what percentage is this of that?&rdquo; and &ldquo;by what percentage did it change?&rdquo;. They look alike, but they have different denominators, and mixing them up is the most common mistake with percentages.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">Real life first: a headline and a price</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: two headlines</div>
+      <p><strong>Headline A:</strong> &ldquo;Of the $40$ students in class $10$B, $14$ are in the school choir.&rdquo; What percentage is in the choir? We compare the part to the <em>whole</em>: $\dfrac{14}{40}=0.35=35\%$.</p>
+      <p class="mt-2"><strong>Headline B:</strong> &ldquo;The price of petrol rose from $\$2.50$ to $\$2.80$ a litre.&rdquo; By what percentage? The change is $2.80-2.50=\$0.30$. We compare the change to the <em>original</em> price: $\dfrac{0.30}{2.50}=0.12=12\%$.</p>
+      <div class="ask">In both cases we divide by the number we are comparing <em>to</em>: the whole in Headline A, the starting value in Headline B. Theorem 4 puts both into formulas.</div>
+    </div>
+
+    <div class="proof">
+      <div class="ph">Theorem 4: percentage of, and percentage change</div>
+      <p class="text-sm"><strong>(i)</strong> $A$ as a percentage of $B$ is $\dfrac AB\times100\%$.</p>
+      <p class="text-sm"><strong>(ii)</strong> The percentage change from an old value to a new value is $\dfrac{\text{new}-\text{old}}{\text{old}}\times100\%$. A positive result is an increase and a negative result is a decrease.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: one as a percentage of another</p><p>$18$ as a percentage of $24$: $\dfrac{18}{24}\times100=75\%$.</p></div>
+        <div class="seg"><p class="et">Example 2: percentage increase</p><p>A rent goes from $\$400$ to $\$440$: $\dfrac{440-400}{400}=0.10$, a $10\%$ increase.</p></div>
+        <div class="seg"><p class="et">Example 3: percentage decrease</p><p>A phone falls from $\$500$ to $\$425$: $\dfrac{425-500}{500}=-0.15$, a $15\%$ decrease.</p></div>
+        <div class="seg"><p class="et">Example 4: the base matters</p><p>From $\$40$ to $\$50$ is a $25\%$ increase. From $\$50$ to $\$40$ is only a $20\%$ decrease, because now the starting value is $50$.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">(i)</b> By Theorem 1, $x\%$ means $\dfrac x{100}$. We want $x$ with $\dfrac x{100}\times B=A$, so $x=\dfrac AB\times100$.</div>
+      <div class="ps"><b class="n">(ii)</b> By Theorem 3, $\text{new}=\text{old}\times\left(1+\dfrac x{100}\right)$ where $x$ is the percentage change. Divide by old and subtract $1$: $\dfrac x{100}=\dfrac{\text{new}}{\text{old}}-1=\dfrac{\text{new}-\text{old}}{\text{old}}$. $\blacksquare$</div>
+      </details>
+    </div>
+
+    <p class="text-sm font-bold text-slate-700 mb-2">Try it: the Percentage Change Calculator</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-2 flex-wrap mb-2">
+        <label class="text-sm font-bold" for="pg-a">Old value</label><input type="number" id="pg-a" class="inp" style="max-width:7rem" value="2.5" step="any" oninput="pgUpdate()">
+        <label class="text-sm font-bold" for="pg-b">New value</label><input type="number" id="pg-b" class="inp" style="max-width:7rem" value="2.8" step="any" oninput="pgUpdate()">
+      </div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="pgSet(2.5,2.8)">petrol 2.50 &rarr; 2.80</button><button class="btn-ghost" onclick="pgSet(40,50)">40 &rarr; 50</button><button class="btn-ghost" onclick="pgSet(50,40)">50 &rarr; 40</button><button class="btn-ghost" onclick="pgSet(500,425)">500 &rarr; 425</button></div>
+      <div id="pg-out" class="text-sm space-y-1"></div>
+    </div>
+
+    <div class="tech">
+      <div class="tt">Technique 7: percentage of, and percentage change</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Decide which is the <strong>base</strong> (the whole, or the old value). It goes on the <em>bottom</em>.</li>
+        <li>For &ldquo;percentage of&rdquo;, divide the part by the whole. For &ldquo;percentage change&rdquo;, divide (new $-$ old) by old.</li>
+        <li>Multiply by $100$ and add the sign: $+$ for an increase, $-$ for a decrease.</li>
+      </ol>
+      <div class="eg"><p><strong>Example 1:</strong> A team wins $21$ of $30$ games: $\dfrac{21}{30}=70\%$.</p>
+        <p class="mt-1"><strong>Example 2:</strong> A town of $8\,000$ shrinks to $7\,600$: $\dfrac{7600-8000}{8000}=-0.05$, a $5\%$ decrease.</p>
+        <p class="mt-1"><strong>Example 3:</strong> Profit: a shop buys at $\$20$ and sells at $\$26$. Profit is $\$6$, which is $\dfrac6{20}=30\%$ of the <em>cost price</em>.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Up and down is not the same as down and up</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 2: the surprising shop</div>
+      <p>A shop raises the price of a $\$100$ coat by $20\%$, then in a sale reduces it by $20\%$. Is the price back to $\$100$? After the rise: $100\times1.2=\$120$. After the cut: $120\times0.8=\$96$. The coat is <strong>cheaper</strong> than it started.</p>
+      <p class="mt-2">The second $20\%$ is taken from the bigger number $\$120$, so it removes $\$24$, but the first only added $\$20$. This is the &ldquo;base matters&rdquo; idea of Example 4 above, in action.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 5: up and down by the same percentage</div>
+      <p class="text-sm">Increasing by $p\%$ and then decreasing by $p\%$ (or the other way round) multiplies by $1-\left(\dfrac p{100}\right)^2$. The result is always <strong>less</strong> than the original (for $p>0$), and the loss is $\left(\dfrac p{100}\right)^2$ of the original.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1</p><p>$p=20$: $1-0.2^2=0.96$, a $4\%$ loss. Matches $100\to96$.</p></div>
+        <div class="seg"><p class="et">Example 2</p><p>$p=50$: $1-0.5^2=0.75$. A $50\%$ rise then a $50\%$ fall leaves $75\%$ of the original, a $25\%$ loss.</p></div>
+        <div class="seg"><p class="et">Example 3</p><p>$p=10$: $1-0.1^2=0.99$, only a $1\%$ loss. Small changes nearly cancel.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Algebra.</b> The multipliers are $(1+x)$ and $(1-x)$ with $x=\dfrac p{100}$. Their product is $(1+x)(1-x)=1-x^2$, by the difference of two squares (Section 2.1). It is less than $1$ because $x^2>0$. Multiplication is commutative, so the order of the two changes does not matter. $\blacksquare$</div>
+      </details>
+    </div>
+    <p class="text-sm font-bold text-slate-700 mb-2">Try it: up then down</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-2 flex-wrap mb-2">
+        <label class="text-sm font-bold" for="ud-p">Rise then fall by</label><input type="number" id="ud-p" class="inp" style="max-width:6rem" value="20" min="0" max="100" step="any" oninput="udUpdate()"><span>% starting from 100</span>
+      </div>
+      <div id="ud-out" class="text-sm space-y-1"></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 8: percentage points, and combining changes</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>A change between two <em>percentages</em> is measured in <strong>percentage points</strong>: from $12\%$ to $15\%$ is $3$ percentage points, but a $25\%$ <em>increase</em> in the rate ($\dfrac3{12}$).</li>
+        <li>To combine two changes, <strong>multiply the multipliers</strong>, never add the percentages.</li>
+      </ol>
+      <div class="eg"><p><strong>Example 1:</strong> Unemployment falls from $5\%$ to $4\%$. That is $1$ percentage point, which is a $20\%$ fall in the rate.</p>
+        <p class="mt-1"><strong>Example 2:</strong> A $10\%$ rise followed by a $10\%$ rise is $1.1\times1.1=1.21$, a $21\%$ rise (not $20\%$).</p>
+        <p class="mt-1"><strong>Example 3:</strong> A $30\%$ discount then a further $20\%$ off: $0.7\times0.8=0.56$, a total reduction of $44\%$, not $50\%$.</p></div>
+    </div>
+
+    <div class="tutor" data-stepper="t4"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t4"></div>
+  </div>
+
+  <div id="t5" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 5: Smart Thinking with Percentages</h2>
+    <p class="text-slate-600 mb-5">Competition problems rarely ask &ldquo;find $15\%$ of $80$&rdquo;. They hide percentages inside sets, mixtures and chains of changes. This tab gives you six powerful ideas, and each one links back to something you already know.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">A percentage of a percentage</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: the school sports day</div>
+      <p>$30\%$ of the students in a school are in Year 10, and $20\%$ of the Year 10 students are in the swimming team. What percentage of the whole school is a Year 10 swimmer? We take $20\%$ <em>of</em> $30\%$: $0.2\times0.3=0.06$, that is $6\%$.</p>
+      <div class="ask">&ldquo;Of&rdquo; always means multiply. So a percentage of a percentage is a product of two multipliers.</div>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 6: a percentage of a percentage</div>
+      <p class="text-sm">$p\%$ of $q\%$ equals $\dfrac{pq}{100}\%$. In particular, taking the same percentage twice gives $\left(\dfrac p{100}\right)^2$ of the whole.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1</p><p>$20\%$ of $30\%$: $\dfrac{20\times30}{100}=6$, so $6\%$.</p></div>
+        <div class="seg"><p class="et">Example 2</p><p>$50\%$ of $50\%$ is $25\%$, a quarter.</p></div>
+        <div class="seg"><p class="et">Example 3</p><p>$10\%$ of $10\%$ of $10\%$ is $0.1^3=0.001=0.1\%$.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Multiply the operators.</b> $p\%$ of $q\%$ is $\dfrac p{100}\times\dfrac q{100}=\dfrac{pq}{10\,000}=\dfrac{pq/100}{100}$, which is $\dfrac{pq}{100}\%$. $\blacksquare$</div>
+      </details>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 9: chains and the swap</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Turn each percentage into a decimal multiplier, then multiply them all.</li>
+        <li>Use $p\%$ of $q=q\%$ of $p$ to pick the easier version.</li>
+      </ol>
+      <div class="eg"><p><strong>Example 1:</strong> $16\%$ of $25$ is $25\%$ of $16$, which is $4$.</p>
+        <p class="mt-1"><strong>Example 2:</strong> A school has $800$ students, $45\%$ are girls and $40\%$ of the girls play sport. Girls who play sport: $800\times0.45\times0.4=144$.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">How much must it fall to undo a rise?</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 2: the bike price</div>
+      <p>A bike's price is increased by $25\%$. What percentage reduction brings it back to the original price? Not $25\%$! A rise of $25\%$ multiplies by $1.25$. To undo it we multiply by $\dfrac1{1.25}=0.8$, which is a decrease of $20\%$.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 7: undoing a percentage change</div>
+      <p class="text-sm">The percentage decrease that undoes a $p\%$ increase is $\dfrac{100p}{100+p}\%$. The percentage increase that undoes a $p\%$ decrease is $\dfrac{100p}{100-p}\%$.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1</p><p>Undo $+25\%$: $\dfrac{100\times25}{125}=20\%$ decrease.</p></div>
+        <div class="seg"><p class="et">Example 2</p><p>Undo $-20\%$: $\dfrac{100\times20}{80}=25\%$ increase.</p></div>
+        <div class="seg"><p class="et">Example 3</p><p>Undo $+100\%$ (doubling): $\dfrac{100\times100}{200}=50\%$ decrease (halving).</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Undo an increase.</b> We need a multiplier $m$ with $\left(1+\dfrac p{100}\right)m=1$, so $m=\dfrac{100}{100+p}$. The decrease is $1-m=\dfrac p{100+p}$, which is $\dfrac{100p}{100+p}\%$.</div>
+      <div class="ps"><b class="n">Undo a decrease.</b> Similarly $m=\dfrac{100}{100-p}$ and the increase is $m-1=\dfrac p{100-p}$. $\blacksquare$</div>
+      </details>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">3</span><h3 class="text-lg font-bold text-slate-800">Percentages and sets: the Venn diagram returns</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 3: tea or coffee?</div>
+      <p>In a staff room, $60\%$ of teachers drink tea, $50\%$ drink coffee and $20\%$ drink neither. What percentage drink <em>both</em>? Think of Section 1.0: the teachers are a universal set and $T$ and $C$ are subsets. The whole is $100\%$, so $n(T\cup C)=100-20=80$. By the counting rule for two sets, $n(T\cup C)=n(T)+n(C)-n(T\cap C)$, so $80=60+50-n(T\cap C)$ and $n(T\cap C)=30$. So $30\%$ drink both.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 8: inclusion&ndash;exclusion in percentages</div>
+      <p class="text-sm">If $a\%$ are in $A$, $b\%$ are in $B$, and $n\%$ are in neither, then the percentage in both is $a+b-(100-n)$.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1</p><p>$60\%$ tea, $50\%$ coffee, $20\%$ neither: both $=60+50-80=30\%$.</p></div>
+        <div class="seg"><p class="et">Example 2</p><p>If everyone does at least one thing, $n=0$, and the overlap is $a+b-100$. With $70\%$ and $60\%$ the overlap is at least $30\%$.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Counting.</b> For finite sets, $n(A\cup B)=n(A)+n(B)-n(A\cap B)$, because the elements in both are counted twice in $n(A)+n(B)$. Taking percentages of a universal set of size $N$ and using $n(A\cup B)=N-n(\text{neither})$ gives the result. $\blacksquare$</div>
+      </details>
+    </div>
+    <p class="text-sm font-bold text-slate-700 mb-2">Try it: the Venn Percent Solver</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-2 flex-wrap mb-2">
+        <label class="text-sm font-bold" for="vn-a">In A (%)</label><input type="number" id="vn-a" class="inp" style="max-width:5rem" value="60" min="0" max="100" step="any" oninput="vnUpdate()">
+        <label class="text-sm font-bold" for="vn-b">In B (%)</label><input type="number" id="vn-b" class="inp" style="max-width:5rem" value="50" min="0" max="100" step="any" oninput="vnUpdate()">
+        <label class="text-sm font-bold" for="vn-n">In neither (%)</label><input type="number" id="vn-n" class="inp" style="max-width:5rem" value="20" min="0" max="100" step="any" oninput="vnUpdate()">
+      </div>
+      <div id="vn-svg" class="mb-2"></div>
+      <div id="vn-out" class="text-sm space-y-1"></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 10: percentages in a Venn diagram</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Treat the whole as $100\%$. Find $n(A\cup B)=100-\text{neither}$.</li>
+        <li>Find the overlap: $n(A\cap B)=a+b-n(A\cup B)$.</li>
+        <li>Fill the Venn diagram from the middle outwards: both, then only $A$ ($a-$ both), then only $B$.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> In a class, $45\%$ study French, $35\%$ study Spanish, and $30\%$ study neither. Union $=70\%$, both $=45+35-70=10\%$, only French $35\%$, only Spanish $25\%$.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">4</span><h3 class="text-lg font-bold text-slate-800">Mixing groups: why you cannot average percentages</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 4: two classes</div>
+      <p>Class A has $20$ students and $12$ of them passed ($60\%$). Class B has $30$ students and $24$ passed ($80\%$). What is the pass rate for the two classes together? The average of $60$ and $80$ is $70$, but that is wrong. Together, $12+24=36$ passed out of $20+30=50$, which is $72\%$. The bigger class counts for more.</p>
+      <p class="mt-2">Notice the strange addition: $\dfrac{12}{20}$ and $\dfrac{24}{30}$ combine to $\dfrac{12+24}{20+30}$, adding the tops and adding the bottoms. You met this in the Horizon Gate of Chapter 2: it is the <strong>mediant</strong>, which always lies between the two fractions.</p>
+      <p class="mt-2"><strong>A surprise (Simpson's paradox).</strong> Dr Aroha treated $10$ easy cases and $90$ hard cases and cured $8$ of the easy ($80\%$) and $20$ of the hard ($22\%$). Dr Ben treated $90$ easy and $10$ hard, curing $70$ of the easy ($78\%$) and $2$ of the hard ($20\%$). Dr Aroha did better on <em>both</em> kinds of case, yet overall her rate is $28\%$ and Dr Ben's is $72\%$! The groups have different sizes, so the totals mislead.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 9: the combined percentage</div>
+      <p class="text-sm">If $x_1$ out of $n_1$ and $x_2$ out of $n_2$ are combined, the combined rate is $\dfrac{x_1+x_2}{n_1+n_2}$. It always lies between the two original rates, and is closer to the rate of the bigger group.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1</p><p>$\dfrac{12}{20}=60\%$ and $\dfrac{24}{30}=80\%$ combine to $\dfrac{36}{50}=72\%$, between $60$ and $80$, nearer to $80$.</p></div>
+        <div class="seg"><p class="et">Example 2: equal groups</p><p>If both groups have the same size, the combined rate is the ordinary average, as in $\dfrac{9}{10}$ and $\dfrac{7}{10}$ giving $\dfrac{16}{20}=80\%$.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Weighted average.</b> $\dfrac{x_1+x_2}{n_1+n_2}=\dfrac{n_1}{n_1+n_2}\cdot\dfrac{x_1}{n_1}+\dfrac{n_2}{n_1+n_2}\cdot\dfrac{x_2}{n_2}$. The two weights are positive and add to $1$, so the result is a weighted average, and it lies between the two rates. $\blacksquare$</div>
+      </details>
+    </div>
+    <p class="text-sm font-bold text-slate-700 mb-2">Try it: the Pooling Machine</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-2 flex-wrap mb-2">
+        <label class="text-sm font-bold" for="pl-x1">Group 1: </label><input type="number" id="pl-x1" class="inp" style="max-width:5rem" value="12" min="0" oninput="plUpdate()"><span>out of</span><input type="number" id="pl-n1" class="inp" style="max-width:5rem" value="20" min="1" oninput="plUpdate()">
+        <label class="text-sm font-bold" for="pl-x2">Group 2: </label><input type="number" id="pl-x2" class="inp" style="max-width:5rem" value="24" min="0" oninput="plUpdate()"><span>out of</span><input type="number" id="pl-n2" class="inp" style="max-width:5rem" value="30" min="1" oninput="plUpdate()">
+      </div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="plSet(12,20,24,30)">two classes</button><button class="btn-ghost" onclick="plSet(8,10,20,90)">Dr Aroha: easy + hard</button><button class="btn-ghost" onclick="plSet(70,90,2,10)">Dr Ben: easy + hard</button></div>
+      <div id="pl-out" class="text-sm space-y-1"></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 11: pooled percentages</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Turn each percentage back into a <em>count</em> (percentage of the group size).</li>
+        <li>Add the counts and add the group sizes, then divide.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $40$ girls, $75\%$ walk; $60$ boys, $50\%$ walk. Walkers: $30+30=60$ of $100$, so $60\%$ (not $62.5\%$).</p></div>
+    </div>
+
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">5</span><h3 class="text-lg font-bold text-slate-800">Turn percentages into counts</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 5: the games that never change</div>
+      <p>Mere has played $50$ games of chess and won $60\%$ of them. She wins every game from now on. How many more games must she play to reach a $75\%$ success rate? Percentages of a <em>changing</em> total are slippery, so do not work with the percentage at all. Work with <strong>counts</strong>, which are honest whole numbers. She has won $30$ and lost $20$. The losses never change, because she keeps winning. At $75\%$ wins, the losses are the other $25\%$ of all games, so $20$ is a quarter of the total, and the total is $80$. She needs $80-50=30$ more games.</p>
+      <div class="ask">The whole changes, the part changes, but sometimes one piece stays fixed. Find the piece that stays fixed and build the percentage around it.</div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 12: turn the percentages into counts</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Write down every percentage as a <strong>count</strong> (a percentage of its own whole, using Technique 3 or 4).</li>
+        <li>Keep a small table of <strong>part</strong> and <strong>whole</strong>. Update both whenever something is added or removed.</li>
+        <li>Only at the very end divide part by whole and write the answer as a percentage. If one count never changes, build the new total around it.</li>
+      </ol>
+      <div class="eg"><p><strong>Example 1 (the missing percentage):</strong> $200$ L of drink A ($20\%$ juice) is mixed with $300$ L of drink B. The mixture is $32\%$ juice. Juice in A: $0.2\times200=40$ L. Juice in the mixture: $0.32\times500=160$ L. So the juice in B is $160-40=120$ L, which is $\dfrac{120}{300}=40\%$ of B.</p>
+        <p class="mt-1"><strong>Example 2 (a part is removed):</strong> An empty jar has mass $500$ g. When it is filled with sand, the sand is $60\%$ of the total, so the jar is the other $40\%$: $500=0.4\times\text{total}$, giving total $1250$ g and sand $750$ g. A third of the sand ($250$ g) is poured out. Sand left $500$ g, total left $1000$ g, so the sand is now $\dfrac{500}{1000}=50\%$ of the total mass.</p>
+        <p class="mt-1"><strong>Example 3 (a fixed piece):</strong> The chess example above: losses fixed at $20$, which is $25\%$ of the final total.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">6</span><h3 class="text-lg font-bold text-slate-800">Squeezing: &ldquo;more than&rdquo;, &ldquo;less than&rdquo;, &ldquo;at most&rdquo;</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 6: the fraction in a gap</div>
+      <p>In a class, the boys make up more than $35\%$ but less than $40\%$ of the pupils. What is the smallest possible number of boys? Percentages with no exact value are <strong>inequalities</strong>. Trying a small number of boys $b$, the class size $N$ has to satisfy $0.35<\dfrac bN<0.4$, which means $\dfrac b{0.4}\lt N<\dfrac b{0.35}$. For $b=1$ the gap is $2.5\lt N<2.86$: no whole number. For $b=2$ it is $5\lt N<5.71$: none. For $b=3$ it is $7.5\lt N<8.57$: $N=8$ works, since $\dfrac38=37.5\%$. So the smallest number of boys is $3$.</p>
+      <div class="ask">Try the smallest counts first, and let the inequality tell you which class sizes are allowed.</div>
+    </div>
+    <p class="text-sm font-bold text-slate-700 mb-2">Try it: the Gap Finder</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-2 flex-wrap mb-2">
+        <label class="text-sm font-bold" for="rf-a">More than </label><input type="number" id="rf-a" class="inp" style="max-width:5rem" value="35" min="0" max="99" oninput="rfUpdate()"><span>% and less than</span>
+        <input type="number" id="rf-b" class="inp" style="max-width:5rem" value="40" min="1" max="100" oninput="rfUpdate()" aria-label="upper percentage"><span>%</span>
+      </div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="rfSet(35,40)">35% to 40%</button><button class="btn-ghost" onclick="rfSet(20,25)">20% to 25%</button><button class="btn-ghost" onclick="rfSet(60,65)">60% to 65%</button></div>
+      <div id="rf-out" class="text-sm space-y-1"></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 13: squeeze a fraction between two percentages</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Write the condition as $a\%<\dfrac PN<b\%$, where $P$ is the part and $N$ the whole.</li>
+        <li>Try $P=1,2,3,\ldots$ in order. For each $P$ the whole must satisfy $\dfrac{100P}b\lt N<\dfrac{100P}a$. The first $P$ with a <strong>whole number strictly inside</strong> its gap is the smallest.</li>
+        <li>&ldquo;At most $x\%$&rdquo; allows $x\%$ itself; &ldquo;less than&rdquo; does not. The leftover is the <strong>complement</strong>: if at most $1\%$ remains, at least $99\%$ goes.</li>
+      </ol>
+      <div class="eg"><p><strong>Example 1:</strong> More than $20\%$ but less than $25\%$. $P=1$: $4\lt N<5$, none. $P=2$: $8\lt N<10$, so $N=9$ works ($\dfrac29=22.2\%$). Smallest $P=2$.</p>
+        <p class="mt-1"><strong>Example 2 (at most):</strong> A cleaner leaves at most $2\%$ of $5000$ germs. At most $100$ remain, so at least $4900$ are removed.</p></div>
+    </div>
+
+    <h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Smart-thinking questions</h3>
+    <div id="ex-t5"></div>
+  </div>
+
+  <div id="t6" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Homework: Percentages</h2>
+    <p class="text-slate-600 mb-3">Three levels, from understanding to challenge, including set notation (Section 1.0) and HCF and coprime numbers (Chapter 1). Each question gives you 3 attempts, then shows the full solution. When every question in the chapter is finished, your <strong>Learning Report</strong> unlocks in Tab 7.</p>
+    <div class="card mb-3 bg-blue-50 border-blue-200"><p class="text-sm text-slate-800" id="hw-score">Homework status: 0 correct, 0 revealed, 0 remaining</p></div>
+    <div id="ex-t6"></div>
+  </div>
+
+  <div id="t7" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Your Learning Report</h2>
+    <div id="report-root"></div>
+  </div>
+
+
+  </main>
+<footer class="shen-footer"><svg viewBox="0 0 100 100" role="img" aria-label="申 Shen Studio"><rect width="100" height="100" rx="12" fill="#B3261E"/><path d="M41.57 27.7V42.46H27.58V27.7ZM15.1 25.34V70.78H16.95C22.18 70.78 27.58 67.91 27.58 66.65V62.18H41.57V90H44.01C48.82 90 54.3 86.88 54.3 85.62V62.18H68.97V68.93H71.07C75.37 68.93 81.53 66.65 81.61 65.89V29.64C83.38 29.3 84.39 28.55 84.9 27.87L73.69 19.19L68.12 25.34H54.3V13.96C56.74 13.62 57.33 12.7 57.5 11.52L41.57 10V25.34H28.42L15.1 20.2ZM54.3 27.7H68.97V42.46H54.3ZM41.57 59.82H27.58V44.82H41.57ZM54.3 59.82V44.82H68.97V59.82Z" fill="#FFFFFF"/></svg><span><b>Shen Studio</b> · Designed by Mr. Shen</span></footer>
+<div class="shen-print-mark" aria-hidden="true"><svg viewBox="0 0 100 100" role="img" aria-label="申 Shen Studio"><rect width="100" height="100" rx="12" fill="#B3261E"/><path d="M41.57 27.7V42.46H27.58V27.7ZM15.1 25.34V70.78H16.95C22.18 70.78 27.58 67.91 27.58 66.65V62.18H41.57V90H44.01C48.82 90 54.3 86.88 54.3 85.62V62.18H68.97V68.93H71.07C75.37 68.93 81.53 66.65 81.61 65.89V29.64C83.38 29.3 84.39 28.55 84.9 27.87L73.69 19.19L68.12 25.34H54.3V13.96C56.74 13.62 57.33 12.7 57.5 11.52L41.57 10V25.34H28.42L15.1 20.2ZM54.3 27.7H68.97V42.46H54.3ZM41.57 59.82H27.58V44.82H41.57ZM54.3 59.82V44.82H68.97V59.82Z" fill="#FFFFFF"/></svg><span>Shen Studio</span></div>
+
+
+<script>
+
+/* ============ helpers ============ */
+const R = String.raw;
+function typeset(el){ try{ if(window.MathJax && MathJax.typesetPromise){ MathJax.typesetPromise(el?[el]:undefined).catch(()=>{}); } }catch(e){} }
+function sorter(a,b){ const na=Number(a), nb=Number(b); if(!isNaN(na)&&!isNaN(nb)) return na-nb; return String(a)<String(b)?-1:String(a)>String(b)?1:0; }
+function fm(n){ return n<0 ? '−'+(-n) : ''+n; }
+function fp(n){ return n<0 ? '(−'+(-n)+')' : ''+n; }
+function range(a,b){ const r=[]; for(let i=a;i<=b;i++) r.push(i); return r; }
+function fmtSet(arr){ return arr.length? '{ '+arr.join(', ')+' }' : '∅'; }
+function cleanNum(s){ return String(s).replace(/[−–—]/g,'-'); }
+function gcd(a,b){ while(b){ [a,b]=[b,a%b]; } return a; }
+function isPrime(n){ if(n<2) return false; for(let i=2;i*i<=n;i++) if(n%i===0) return false; return true; }
+function factorize(n){ const f={}; let d=2; while(d*d<=n){ while(n%d===0){ f[d]=(f[d]||0)+1; n/=d; } d++; } if(n>1) f[n]=(f[n]||0)+1; return f; }
+function indexForm(f){ const ks=Object.keys(f).map(Number).sort((a,b)=>a-b); return ks.map(p=>f[p]>1? p+'<sup>'+f[p]+'</sup>' : ''+p).join(' × ') || '1'; }
+function divisorsOf(n){ const r=[]; for(let d=1; d<=n; d++) if(n%d===0) r.push(d); return r; }
+function clampInt(v,lo,hi){ v=parseInt(v); if(isNaN(v)) return lo; return Math.max(lo,Math.min(hi,v)); }
+
+function openTab(evt, id){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-link').forEach(b=>{ b.classList.remove('text-teal-700','border-b-4','border-teal-600','font-bold'); b.classList.add('text-slate-500','font-semibold'); });
+  document.getElementById(id).classList.add('active');
+  const btn=document.querySelector('.tab-link[data-tab="'+id+'"]'); btn.classList.remove('text-slate-500','font-semibold'); btn.classList.add('text-teal-700','border-b-4','border-teal-600','font-bold');
+  if(id==='t7') buildReport();
+  typeset(document.getElementById(id)); window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ============ modular helpers ============ */
+
+function S(steps){ return '<ol class="list-decimal pl-5 space-y-1 text-sm text-slate-700">'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol>'; }
+const EX={};
+const P=(...ps)=>ps.map(p=>`<p>${p}</p>`).join('');
+
+function parseFrac(raw){ const v=cleanNum(raw).replace(/\s/g,''); const m=v.match(/^(-?\d+)(?:\/(-?\d+))?$/); if(!m) return null; return {n:parseInt(m[1],10), d:m[2]===undefined?1:parseInt(m[2],10)}; }
+var _pf={};
+function fracPreview(id){
+  const el=document.getElementById('prev-'+id), inp=document.getElementById('inp-'+id); if(!el||!inp) return;
+  const f=parseFrac(inp.value); let h='<span class="lab">Preview</span>';
+  if(inp.value.trim()==='') h+='<span class="msg">Your fraction will appear here as you type, for example $\\dfrac{3}{4}$ is typed as 3/4.</span>';
+  else if(!f) h+='<span class="msg">This cannot be read yet. Type a whole number, or two whole numbers with / between them.</span>';
+  else if(f.d===0) h+='<span class="msg">The denominator cannot be 0.</span>';
+  else if(f.d<0) h+='<span class="block text-xs text-amber-700 font-semibold">Put the minus sign on the top.</span>';
+  else h+='<span class="text-lg">$'+(f.d===1? String(f.n) : (f.n<0?'-':'')+'\\dfrac{'+Math.abs(f.n)+'}{'+f.d+'}')+'$</span>';
+  el.innerHTML=h; clearTimeout(_pf[id]); _pf[id]=setTimeout(()=>typeset(el),120);
+}
+/* ============ 3.1 widgets ============ */
+function gcd2(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ const t=a%b; a=b; b=t; } return a; }
+function gcdB(a,b){ if(a<0n)a=-a; if(b<0n)b=-b; while(b){ [a,b]=[b,a%b]; } return a; }
+function gv(id){ return Number(document.getElementById(id).value); }
+function fmtN(x,dp){ dp=dp===undefined?4:dp; if(!isFinite(x)) return String(x); let s=(Math.round(x*Math.pow(10,dp))/Math.pow(10,dp)).toString(); return s; }
+function fr(n,d){ return '\\dfrac{'+n+'}{'+d+'}'; }
+/* ---- Tab 1: Percent Converter ---- */
+function pcSet(s){ document.getElementById('pc-x').value=s; pcUpdate(); }
+function pcParse(raw){
+  let s=raw.trim().replace(/\s/g,''); if(!s) return null;
+  let pct=false; if(s.endsWith('%')){ pct=true; s=s.slice(0,-1); }
+  let n,d;
+  if(s.includes('/')){ const m=s.match(/^(\d+)\/(\d+)$/); if(!m||BigInt(m[2])===0n) return null; n=BigInt(m[1]); d=BigInt(m[2]); }
+  else { const m=s.match(/^(\d*)\.?(\d*)$/); if(!m||(m[1]===''&&m[2]==='')||m[2].length>8) return null; n=BigInt((m[1]||'0')+m[2]); d=10n**BigInt(m[2].length); }
+  if(pct) d*=100n;
+  const g=gcdB(n,d)||1n; n/=g; d/=g; if(n>10n**9n||d>10n**9n) return null;
+  return {n,d};
+}
+function decStr(n,d,max){ // decimal expansion of n/d with recurring marker
+  const ip=n/d; let r=n%d; if(r===0n) return {s:ip.toString(), tex:ip.toString(), rec:false};
+  const digs=[], seen=new Map(); let start=-1;
+  while(r!==0n && digs.length<max){ if(seen.has(r)){ start=seen.get(r); break; } seen.set(r,digs.length); r*=10n; digs.push((r/d).toString()); r%=d; }
+  if(r===0n) return {s:ip+'.'+digs.join(''), tex:ip+'.'+digs.join(''), rec:false};
+  if(start<0) return {s:ip+'.'+digs.join('')+'...', tex:ip+'.'+digs.join('')+'\\ldots', rec:true};
+  return {s:ip+'.'+digs.slice(0,start).join('')+'('+digs.slice(start).join('')+')', tex:ip+'.'+digs.slice(0,start).join('')+'\\overline{'+digs.slice(start).join('')+'}', rec:true};
+}
+function pcUpdate(){
+  const out=document.getElementById('pc-out'), gr=document.getElementById('pc-grid');
+  const v=pcParse(document.getElementById('pc-x').value);
+  if(!v){ out.innerHTML='<p class="text-amber-700 font-semibold">Type a fraction like 3/8, a decimal like 0.375 or a percentage like 37.5%.</p>'; gr.innerHTML=''; return; }
+  const {n,d}=v; const dec=decStr(n,d,30); const pc=decStr(n*100n,d,30);
+  const fracTex = d===1n ? String(n) : fr(n,d)+(n>d? '='+(n/d)+'\\dfrac{'+(n%d)+'}{'+d+'}':'');
+  const pnum=Number(n)*100/Number(d);
+  out.innerHTML=`<p>As a fraction: $${fracTex}$</p><p>As a decimal: $${dec.tex}$</p><p>As a percentage: $${pc.tex}\\%$${pc.rec?' &asymp; '+fmtN(pnum,1)+'% (1 d.p.)':''}</p>`;
+  // grids
+  const full=Math.min(3,Math.ceil(pnum/100)||1); let h='<div class="flex gap-3 flex-wrap">';
+  for(let g=0;g<full;g++){ const base=g*100; let s='<svg viewBox="0 0 110 110" width="130" height="130" role="img" aria-label="hundred grid">';
+    for(let i=0;i<100;i++){ const row=Math.floor(i/10), col=i%10; const idx=row*10+col; const amount=Math.max(0,Math.min(1,pnum-base-idx));
+      s+=`<rect x="${5+col*10}" y="${5+(9-row)*10}" width="10" height="10" fill="#fff" stroke="#94a3b8" stroke-width=".5"/>`;
+      if(amount>0) s+=`<rect x="${5+col*10}" y="${5+(9-row)*10}" width="${10*amount}" height="10" fill="#3b82f6" opacity=".85"/>`; }
+    gr.innerHTML=''; h+=s+'</svg>'; }
+  gr.innerHTML=h+'</div>'+(pnum>300?'<p class="text-xs text-slate-500">Only the first three grids are drawn.</p>':'');
+  typeset(out);
+}
+/* ---- Tab 2: Building-Block Calculator ---- */
+function bbSet(p,q){ document.getElementById('bb-p').value=p; document.getElementById('bb-q').value=q; bbUpdate(); }
+function bbUpdate(){
+  const p=gv('bb-p'), q=gv('bb-q'), out=document.getElementById('bb-out');
+  if(!isFinite(p)||!isFinite(q)||p<0||q<0||p>500){ out.innerHTML='<p class="text-amber-700 font-semibold">Use a percentage from 0 to 500 and a positive quantity.</p>'; return; }
+  const total=p*q/100; let rem=Math.round(p*2)/2, lines='', parts=[];
+  const ok = Math.abs(p*2-Math.round(p*2))<1e-9;
+  if(ok){ const blocks=[100,50,25,10,5,2.5,1,0.5]; for(const b of blocks){ while(rem>=b-1e-9){ parts.push(b); rem=Math.round((rem-b)*2)/2; } } 
+    lines=parts.map(b=>`<tr><td>$${b}\\%$ of $${fmtN(q)}$</td><td>$=${fmtN(b*q/100)}$</td></tr>`).join(''); }
+  out.innerHTML=(ok?`<p>Split $${fmtN(p)}\\%=${parts.map(b=>fmtN(b)+'\\%').join('+')}$ and use these blocks:</p><table class="text-sm border-collapse">${lines}</table>`:'<p>This percentage does not split into simple blocks, so use the multiplier.</p>')+
+    `<p class="font-bold">$${fmtN(p)}\\%$ of $${fmtN(q)}=${fr(fmtN(p),100)}\\times${fmtN(q)}=${fmtN(total)}$</p>`;
+  typeset(out);
+}
+/* ---- Tab 3: Multiplier Machine ---- */
+function mmSet(q,dir,p){ document.getElementById('mm-q').value=q; document.getElementById('mm-dir').value=dir; document.getElementById('mm-p').value=p; mmUpdate(); }
+function mmUpdate(){
+  const q=gv('mm-q'), p=gv('mm-p'), dir=Number(document.getElementById('mm-dir').value), out=document.getElementById('mm-out'), bar=document.getElementById('mm-bar');
+  if(!isFinite(q)||!isFinite(p)||q<0||p<0||(dir<0&&p>100)){ out.innerHTML='<p class="text-amber-700 font-semibold">Use a positive amount, and a percentage of at least 0 (and at most 100 for a decrease).</p>'; bar.innerHTML=''; return; }
+  const m=1+dir*p/100, nw=q*m, ch=nw-q;
+  const mx=Math.max(q,nw,1e-9);
+  bar.innerHTML=`<svg viewBox="0 0 320 54" width="320" height="54" style="max-width:100%;height:auto" role="img" aria-label="old and new bars"><rect x="2" y="3" width="${300*q/mx}" height="20" fill="#bfdbfe" stroke="#1e3a8a"/><text x="6" y="17" font-size="11" fill="#1e3a8a">old ${fmtN(q,2)}</text><rect x="2" y="29" width="${300*nw/mx}" height="20" fill="${dir>0?'#3b82f6':'#f59e0b'}" stroke="#1e3a8a"/><text x="6" y="43" font-size="11" fill="#fff">new ${fmtN(nw,2)}</text></svg>`;
+  out.innerHTML=`<p>Multiplier: $1${dir>0?'+':'-'}${fr(fmtN(p),100)}=${fmtN(m,6)}$</p><p>New value: $${fmtN(q,4)}\\times${fmtN(m,6)}=${fmtN(nw,4)}$</p><p>Change: $${ch>=0?'+':''}${fmtN(ch,4)}$ (${dir>0?'increase':'decrease'})</p>`;
+  typeset(out);
+}
+/* ---- Tab 4: Percentage Change ---- */
+function pgSet(a,b){ document.getElementById('pg-a').value=a; document.getElementById('pg-b').value=b; pgUpdate(); }
+function pgUpdate(){
+  const a=gv('pg-a'), b=gv('pg-b'), out=document.getElementById('pg-out');
+  if(!isFinite(a)||!isFinite(b)||a<=0){ out.innerHTML='<p class="text-amber-700 font-semibold">The old value must be a positive number.</p>'; return; }
+  const ch=b-a, pc=ch/a*100, asPct=b/a*100;
+  out.innerHTML=`<p>Change: $${fmtN(b,4)}-${fmtN(a,4)}=${ch>=0?'':'-'}${fmtN(Math.abs(ch),4)}$</p><p>Percentage change $=${fr(fmtN(ch,4),fmtN(a,4))}\\times100=${fmtN(pc,3)}\\%$ <b>${pc>0?'increase':pc<0?'decrease':'(no change)'}</b></p><p>The new value is $${fmtN(asPct,3)}\\%$ of the old value (multiplier $${fmtN(b/a,5)}$).</p>`;
+  typeset(out);
+}
+function udUpdate(){
+  const p=gv('ud-p'), out=document.getElementById('ud-out');
+  if(!isFinite(p)||p<0||p>100){ out.innerHTML='<p class="text-amber-700 font-semibold">Use a percentage from 0 to 100.</p>'; return; }
+  const up=100*(1+p/100), dn=up*(1-p/100), loss=100-dn;
+  out.innerHTML=`<p>After the rise: $100\\times${fmtN(1+p/100,4)}=${fmtN(up,4)}$</p><p>After the fall: $${fmtN(up,4)}\\times${fmtN(1-p/100,4)}=${fmtN(dn,4)}$</p><p class="font-bold">Net change: $-${fmtN(loss,4)}$, that is $-${fmtN(p*p/100,4)}\\%$, matching $1-\\left(${fr(fmtN(p),100)}\\right)^2$.</p>`;
+  typeset(out);
+}
+/* ---- Tab 5: Venn Percent Solver ---- */
+function vnUpdate(){
+  const a=gv('vn-a'), b=gv('vn-b'), n=gv('vn-n'), out=document.getElementById('vn-out'), sv=document.getElementById('vn-svg');
+  if(![a,b,n].every(isFinite)||a<0||b<0||n<0||a>100||b>100||n>100){ out.innerHTML='<p class="text-amber-700 font-semibold">Use percentages from 0 to 100.</p>'; sv.innerHTML=''; return; }
+  const un=100-n, both=a+b-un, onlyA=a-both, onlyB=b-both;
+  if(both<-1e-9||onlyA<-1e-9||onlyB<-1e-9||un<0){ sv.innerHTML=''; out.innerHTML=`<p class="text-amber-700 font-semibold">These numbers cannot all be true together: the overlap would be $${fmtN(both,3)}\\%$, which is impossible. Check them.</p>`; typeset(out); return; }
+  sv.innerHTML=`<svg viewBox="0 0 360 170" width="360" height="170" style="max-width:100%;height:auto" role="img" aria-label="Venn diagram with percentages"><rect x="2" y="2" width="356" height="166" fill="#eff6ff" stroke="#1e3a8a"/><circle cx="140" cy="88" r="62" fill="#3b82f6" fill-opacity=".35" stroke="#1e3a8a"/><circle cx="220" cy="88" r="62" fill="#f59e0b" fill-opacity=".35" stroke="#92400e"/><text x="100" y="92" text-anchor="middle" font-size="14">${fmtN(onlyA,2)}%</text><text x="180" y="92" text-anchor="middle" font-size="14" font-weight="bold">${fmtN(both,2)}%</text><text x="260" y="92" text-anchor="middle" font-size="14">${fmtN(onlyB,2)}%</text><text x="30" y="30" font-size="12">A</text><text x="320" y="30" font-size="12">B</text><text x="330" y="160" text-anchor="end" font-size="13">neither ${fmtN(n,2)}%</text></svg>`;
+  out.innerHTML=`<p>$n(A\\cup B)=100-${fmtN(n,2)}=${fmtN(un,2)}$</p><p>Both $=${fmtN(a,2)}+${fmtN(b,2)}-${fmtN(un,2)}=${fmtN(both,2)}\\%$</p>`;
+  typeset(out);
+}
+/* ---- Tab 5: Pooling Machine ---- */
+function plSet(x1,n1,x2,n2){ document.getElementById('pl-x1').value=x1; document.getElementById('pl-n1').value=n1; document.getElementById('pl-x2').value=x2; document.getElementById('pl-n2').value=n2; plUpdate(); }
+function plUpdate(){
+  const x1=gv('pl-x1'), n1=gv('pl-n1'), x2=gv('pl-x2'), n2=gv('pl-n2'), out=document.getElementById('pl-out');
+  if(![x1,n1,x2,n2].every(Number.isFinite)||n1<=0||n2<=0||x1<0||x2<0||x1>n1||x2>n2){ out.innerHTML='<p class="text-amber-700 font-semibold">Use counts with 0 ≤ part ≤ group size, and positive group sizes.</p>'; return; }
+  const r1=x1/n1*100, r2=x2/n2*100, rc=(x1+x2)/(n1+n2)*100, av=(r1+r2)/2;
+  out.innerHTML=`<p>Group 1: $${fr(x1,n1)}=${fmtN(r1,2)}\\%$ &nbsp; Group 2: $${fr(x2,n2)}=${fmtN(r2,2)}\\%$</p><p>Combined: $${fr(x1+'+'+x2,n1+'+'+n2)}=${fr(x1+x2,n1+n2)}=${fmtN(rc,2)}\\%$</p><p>The plain average of the two percentages would be $${fmtN(av,2)}\\%$, ${Math.abs(av-rc)<1e-9?'the same here because the groups are the same size.':'which is <b>not</b> the combined rate.'}</p>`;
+  typeset(out);
+}
+
+/* ---- Tab 5: Gap Finder (2.1) ---- */
+function rfSet(a,b){ document.getElementById('rf-a').value=a; document.getElementById('rf-b').value=b; rfUpdate(); }
+function rfUpdate(){
+  const a=gv('rf-a'), b=gv('rf-b'), out=document.getElementById('rf-out');
+  if(![a,b].every(Number.isInteger)||a<0||b>100||a>=b){ out.innerHTML='<p class="text-amber-700 font-semibold">Use whole-number percentages with the first smaller than the second (and at most 100).</p>'; return; }
+  let rows='', found=null;
+  for(let P=1;P<=60&&!found;P++){
+    const lo=100*P/b, hi=100*P/a; // lo < N < hi (hi infinite if a=0)
+    const N=Math.floor(lo)+1; const ok=(a===0)||N<hi;
+    const gap=a===0? fmtN(lo,2)+' < N' : fmtN(lo,2)+' < N < '+fmtN(hi,2);
+    rows+=`<tr><td class="px-2">${P}</td><td class="px-2">$${gap.replace('<','\\lt ').replace('<','\\lt ')}$</td><td class="px-2">${ok? '<strong>N = '+N+'</strong> ('+fmtN(P/N*100,2)+'%)' : 'none'}</td></tr>`;
+    if(ok) found={P,N};
+  }
+  out.innerHTML=`<table class="text-sm border-collapse"><thead><tr class="text-left"><th class="px-2">Part $P$</th><th class="px-2">Allowed whole $N$</th><th class="px-2">Result</th></tr></thead><tbody>${rows}</tbody></table>`+(found?`<p class="mt-2">Smallest part: <strong>${found.P}</strong>, with whole <strong>${found.N}</strong>.</p>`:'<p class="mt-2">No answer with a part up to 60.</p>');
+  typeset(out);
+}
+
+EX.t1=[
+ { level:'A. Converting', id:'t1q1', type:'num', q:P(R`Write $35\%$ as a decimal.`), ans:0.35,
+   sol:S([R`$35\%=\dfrac{35}{100}=\mathbf{0.35}$.`]) },
+ { id:'t1q2', type:'frac', q:R`Write $35\%$ as a fraction in simplest form.`, ans:'7/20',
+   sol:S([R`$\dfrac{35}{100}$, divide top and bottom by $5$: $\dfrac7{20}$.`]) },
+ { id:'t1q3', type:'num', q:P(R`Write $\dfrac38$ as a percentage.`,R`Type the number only, without the $\%$ sign.`), ans:37.5,
+   sol:S([R`$\dfrac38=3\div8=0.375$.`,R`$0.375\times100=\mathbf{37.5}\%$.`]) },
+ { id:'t1q4', type:'num', q:P(R`Write $0.07$ as a percentage.`,R`Type the number only.`), ans:7,
+   sol:S([R`Move the point two places right: $0.07\to\mathbf7\%$.`]) },
+ { id:'t1q5', type:'num', q:P(R`Write $\dfrac79$ as a percentage, correct to $1$ decimal place.`,R`Type the number only.`), ans:77.8,
+   sol:S([R`$\dfrac79=0.7777\ldots=77.77\ldots\%$ (a recurring decimal, see 2.4).`,R`To $1$ d.p.: $\mathbf{77.8}\%$.`]) },
+ { id:'t1q6', type:'num', q:R`Write $0.4\%$ as a decimal.`, ans:0.004,
+   sol:S([R`Divide by $100$: $0.4\div100=\mathbf{0.004}$.`]) },
+ { id:'t1q7', type:'frac', q:R`Write $12.5\%$ as a fraction in simplest form.`, ans:'1/8',
+   sol:S([R`$12.5\%=\dfrac{12.5}{100}=\dfrac{125}{1000}$.`,R`Divide by $125$: $\dfrac18$.`]) },
+ { id:'t1q8', type:'mc', q:R`Which of these is equal to $125\%$?`, opts:[R`$1.25$`,R`$0.125$`,R`$12.5$`,R`$\dfrac1{125}$`], ans:0,
+   sol:S([R`$125\%=\dfrac{125}{100}=1.25$.`,R`More than $100\%$ means more than the whole, so the decimal is bigger than $1$.`]) },
+ { id:'t1q9', type:'num', q:P(R`Write $\dfrac{13}{20}$ as a percentage.`,R`Type the number only.`), ans:65,
+   sol:S([R`Multiply top and bottom by $5$: $\dfrac{65}{100}=\mathbf{65}\%$.`]) },
+ { id:'t1q10', type:'num', q:P(R`Write $\dfrac5{16}$ as a percentage.`,R`Type the number only.`), ans:31.25,
+   sol:S([R`$5\div16=0.3125$.`,R`$0.3125\times100=\mathbf{31.25}\%$.`]) },
+ { level:'B. Comparing and applying', id:'t1q11', type:'mc', q:R`A survey says $\dfrac25$ of Year 10 take the bus, $0.38$ walk and $37\%$ are driven. Which is the largest group?`, opts:[R`The bus group`,R`The walking group`,R`The driven group`,R`They are all equal`], ans:0,
+   sol:S([R`Put everything in percentages: $\dfrac25=40\%$, $0.38=38\%$, $37\%$.`,R`$40$ is the largest, so the bus group is.`]) },
+ { id:'t1q12', type:'text', q:P(R`Put these in <strong>increasing</strong> order: A $=\dfrac7{20}$, B $=0.34$, C $=36\%$, D $=\dfrac13$.`,R`Type the four letters in order, for example <span class="mono">badc</span>.`), ans:['dbac'],
+   sol:S([R`As percentages: A $=35\%$, B $=34\%$, C $=36\%$, D $=33.\overline3\%$.`,R`Increasing: D, B, A, C.`]) },
+ { id:'t1q13', type:'num', q:P(R`Calculate $\dfrac13+\dfrac14$ and give the answer as a percentage, correct to $1$ decimal place.`,R`Type the number only.`), ans:58.3,
+   sol:S([R`$\dfrac13+\dfrac14=\dfrac7{12}$.`,R`$7\div12=0.58333\ldots=58.3\%$ to $1$ d.p.`]) },
+ { id:'t1q14', type:'num', q:P(R`A flag has $40$ squares and $11$ of them are red. What percentage of the squares are red?`,R`Type the number only.`), ans:27.5,
+   sol:S([R`$\dfrac{11}{40}=0.275$.`,R`$0.275\times100=\mathbf{27.5}\%$.`]) },
+ { id:'t1q15', type:'num', q:P(R`Aroha scored $18$ out of $24$ on Monday and $21$ out of $30$ on Friday.`,R`By how many percentage points was Monday's mark higher than Friday's?`), ans:5,
+   sol:S([R`Monday: $\dfrac{18}{24}=75\%$. Friday: $\dfrac{21}{30}=70\%$.`,R`The difference is $75-70=\mathbf5$ percentage points.`]) }
+];
+EX.t2=[
+ { level:'A. Percentage of a quantity', id:'t2q1', type:'num', q:R`Find $20\%$ of $150$.`, ans:30,
+   sol:S([R`$10\%$ of $150=15$, so $20\%=\mathbf{30}$.`]) },
+ { id:'t2q2', type:'num', q:R`Find $35\%$ of $240$.`, ans:84,
+   sol:S([R`$10\%=24$, so $30\%=72$. $5\%=12$.`,R`$72+12=\mathbf{84}$.`]) },
+ { id:'t2q3', type:'num', q:R`Find $8\%$ of $50$. (Hint: swap the numbers.)`, ans:4,
+   sol:S([R`$8\%$ of $50=50\%$ of $8=\mathbf4$.`]) },
+ { id:'t2q4', type:'num', q:R`Find $15\%$ of $64$.`, ans:9.6,
+   sol:S([R`$10\%=6.4$ and $5\%=3.2$.`,R`$6.4+3.2=\mathbf{9.6}$.`]) },
+ { id:'t2q5', type:'num', q:R`Find $12.5\%$ of $240$.`, ans:30,
+   sol:S([R`$12.5\%=\dfrac18$.`,R`$240\div8=\mathbf{30}$.`]) },
+ { id:'t2q6', type:'num', q:R`Find $130\%$ of $60$.`, ans:78,
+   sol:S([R`$100\%=60$ and $30\%=18$.`,R`$60+18=\mathbf{78}$.`]) },
+ { id:'t2q7', type:'num', q:R`Find $17.5\%$ of $80$.`, ans:14,
+   sol:S([R`$10\%=8$, $5\%=4$, $2.5\%=2$.`,R`$8+4+2=\mathbf{14}$.`]) },
+ { id:'t2q8', type:'num', q:R`Find $4\%$ of $75$.`, ans:3,
+   sol:S([R`Swap: $75\%$ of $4=\dfrac34\times4=\mathbf3$.`]) },
+ { id:'t2q9', type:'mc', q:R`Which of these is equal to $12\%$ of $25$?`, opts:[R`$25\%$ of $12$`,R`$12\%$ of $52$`,R`$2.5\%$ of $12$`,R`$5\%$ of $21$`], ans:0,
+   sol:S([R`$12\%$ of $25=\dfrac{12\times25}{100}=3$ and $25\%$ of $12=\dfrac{25\times12}{100}=3$.`,R`The others give $6.24$, $0.3$ and $1.05$.`]) },
+ { id:'t2q10', type:'num', q:R`Find $25\%$ of $84$.`, ans:21,
+   sol:S([R`$25\%=\dfrac14$, so $84\div4=\mathbf{21}$.`]) },
+ { id:'t2q11', type:'num', q:R`Find $5\%$ of $2000$.`, ans:100,
+   sol:S([R`$10\%=200$, so $5\%=100$.`]) },
+ { id:'t2q12', type:'num', q:R`Find $0.5\%$ of $3000$.`, ans:15,
+   sol:S([R`$1\%=30$, so $0.5\%=15$.`]) },
+ { level:'B. Problems and the whole', id:'t2q13', type:'num', q:R`A school has $480$ students and $35\%$ of them play a sport. How many play a sport?`, ans:168,
+   sol:S([R`$10\%=48$, so $30\%=144$ and $5\%=24$.`,R`$144+24=\mathbf{168}$.`]) },
+ { id:'t2q14', type:'num', q:R`$12\%$ of a number is $30$. What is the number?`, ans:250,
+   sol:S([R`$1\%=30\div12=2.5$.`,R`$100\%=250$. (Check: $12\%$ of $250=30$.)`]) },
+ { id:'t2q15', type:'num', q:R`A candidate receives $64\%$ of the votes, which is $320$ votes. How many votes were cast in total?`, ans:500,
+   sol:S([R`$1\%=320\div64=5$.`,R`$100\%=\mathbf{500}$.`]) }
+];
+EX.t3=[
+ { level:'A. The multiplier', id:'t3q1', type:'num', q:R`What is the multiplier for an increase of $8\%$?`, ans:1.08,
+   sol:S([R`$1+\dfrac8{100}=\mathbf{1.08}$.`]) },
+ { id:'t3q2', type:'num', q:R`What is the multiplier for a decrease of $35\%$?`, ans:0.65,
+   sol:S([R`$1-0.35=\mathbf{0.65}$.`]) },
+ { id:'t3q3', type:'mc', q:R`A multiplier of $0.88$ means which change?`, opts:[R`A $12\%$ decrease`,R`An $88\%$ decrease`,R`A $12\%$ increase`,R`An $88\%$ increase`], ans:0,
+   sol:S([R`$1-0.88=0.12$, so the quantity falls by $12\%$.`,R`(It keeps $88\%$ of its value.)`]) },
+ { id:'t3q4', type:'num', q:R`A multiplier of $1.2$ is an increase of what percentage?`, ans:20,
+   sol:S([R`$1.2-1=0.2=\mathbf{20}\%$.`]) },
+ { level:'B. Increase and decrease', id:'t3q5', type:'num', q:R`Increase $\$250$ by $8\%$.`, ans:270,
+   sol:S([R`$250\times1.08=\mathbf{270}$.`]) },
+ { id:'t3q6', type:'num', q:R`Decrease $60$ kg by $35\%$.`, ans:39,
+   sol:S([R`$60\times0.65=\mathbf{39}$ kg.`]) },
+ { id:'t3q7', type:'num', q:R`A jacket costs $\$80$ before $15\%$ GST. What is the price with GST?`, ans:92,
+   sol:S([R`$80\times1.15=\mathbf{92}$ dollars.`]) },
+ { id:'t3q8', type:'num', q:R`A tablet costs $\$480$ and is sold with $25\%$ off. What is the sale price?`, ans:360,
+   sol:S([R`$480\times0.75=\mathbf{360}$ dollars.`]) },
+ { id:'t3q9', type:'num', q:R`A town of $12\,500$ people grows by $4\%$. What is the new population?`, ans:13000,
+   sol:S([R`$12\,500\times1.04=\mathbf{13\,000}$.`]) },
+ { id:'t3q10', type:'num', q:R`A $3.5\%$ pay rise is given on a salary of $\$62\,000$. What is the new salary?`, ans:64170,
+   sol:S([R`$62\,000\times1.035=\mathbf{64\,170}$ dollars.`]) },
+ { level:'C. Working backwards', id:'t3q11', type:'num', q:R`A phone costs $\$340$ after a $15\%$ reduction. What was the original price?`, ans:400,
+   sol:S([R`The multiplier is $0.85$, so $\text{old}=340\div0.85=\mathbf{400}$.`]) },
+ { id:'t3q12', type:'num', q:R`A meal costs $\$57.50$ including $15\%$ GST. What does it cost before GST?`, ans:50,
+   sol:S([R`$57.50\div1.15=\mathbf{50}$.`]) },
+ { id:'t3q13', type:'num', q:R`A bike costs $\$270$ after a $10\%$ discount. What was the original price?`, ans:300,
+   sol:S([R`$270\div0.9=\mathbf{300}$ dollars.`]) },
+ { id:'t3q14', type:'mc', q:R`A student says: &ldquo;The sale price is $\$340$ after $15\%$ off, so the old price is $340$ plus $15\%$ of $340$, which is $\$391$.&rdquo; What is wrong?`, opts:[R`Nothing is wrong`,R`The $15\%$ was taken from the <em>original</em> price, not from $\$340$. Divide $340$ by $0.85$ instead`,R`$15\%$ of $340$ is wrong`,R`The student should subtract $15\%$`], ans:1,
+   sol:S([R`The percentage always refers to the amount <em>before</em> the change (the original).`,R`$340\div0.85=400$, while the student's $391$ is too small.`]) },
+ { id:'t3q15', type:'num', q:R`A shopkeeper adds a $40\%$ mark-up to the cost price, then gives a $20\%$ discount, and sells for $\$168$. What was the cost price?`, ans:150,
+   sol:S([R`The total multiplier is $1.4\times0.8=1.12$.`,R`Cost $=168\div1.12=\mathbf{150}$ dollars.`]) }
+];
+EX.t4=[
+ { level:'A. Percentage of, and percentage change', id:'t4q1', type:'num', q:P(R`Write $18$ as a percentage of $24$.`,R`Type the number only.`), ans:75,
+   sol:S([R`$\dfrac{18}{24}\times100=\mathbf{75}\%$.`]) },
+ { id:'t4q2', type:'num', q:P(R`In a class of $40$, $14$ are in the choir. What percentage is in the choir?`,R`Type the number only.`), ans:35,
+   sol:S([R`$\dfrac{14}{40}\times100=\mathbf{35}\%$.`]) },
+ { id:'t4q3', type:'num', q:P(R`A rent rises from $\$400$ to $\$440$. Find the percentage increase.`,R`Type the number only.`), ans:10,
+   sol:S([R`Change $=40$. $\dfrac{40}{400}\times100=\mathbf{10}\%$.`]) },
+ { id:'t4q4', type:'num', q:P(R`A phone price falls from $\$500$ to $\$425$. Find the percentage change.`,R`Type a negative number for a decrease.`), ans:-15,
+   sol:S([R`Change $=-75$.`,R`$\dfrac{-75}{500}\times100=\mathbf{-15}\%$, a $15\%$ decrease.`]) },
+ { id:'t4q5', type:'num', q:P(R`A price rises from $\$40$ to $\$50$. Find the percentage increase.`,R`Type the number only.`), ans:25,
+   sol:S([R`$\dfrac{10}{40}\times100=\mathbf{25}\%$.`]) },
+ { id:'t4q6', type:'num', q:P(R`A price falls from $\$50$ to $\$40$. Find the percentage change.`,R`Type a negative number for a decrease.`), ans:-20,
+   sol:S([R`$\dfrac{-10}{50}\times100=\mathbf{-20}\%$.`,R`The base is now $50$, so it is a smaller percentage than in the last question.`]) },
+ { id:'t4q7', type:'num', q:P(R`Petrol rises from $\$2.50$ to $\$2.80$ a litre. Find the percentage increase.`,R`Type the number only.`), ans:12,
+   sol:S([R`$\dfrac{0.30}{2.50}=0.12=\mathbf{12}\%$.`]) },
+ { id:'t4q8', type:'num', q:P(R`A town shrinks from $8000$ to $7600$ people. Find the percentage change.`,R`Type a negative number for a decrease.`), ans:-5,
+   sol:S([R`$\dfrac{-400}{8000}\times100=\mathbf{-5}\%$.`]) },
+ { id:'t4q9', type:'num', q:P(R`A shop buys an item for $\$20$ and sells it for $\$26$. Find the percentage profit on the cost price.`,R`Type the number only.`), ans:30,
+   sol:S([R`Profit $=6$. $\dfrac6{20}\times100=\mathbf{30}\%$.`]) },
+ { id:'t4q10', type:'mc', q:R`Unemployment falls from $5\%$ to $4\%$. Which statement is correct?`, opts:[R`It fell by $1$ percentage point, which is a $20\%$ fall in the rate`,R`It fell by $1\%$`,R`It fell by $20$ percentage points`,R`It fell by $0.2\%$ of the workforce`], ans:0,
+   sol:S([R`The difference between the two percentages is $1$ percentage point.`,R`As a change in the rate: $\dfrac15=20\%$ fall.`]) },
+ { level:'B. Combining changes', id:'t4q11', type:'num', q:P(R`A price rises by $10\%$ and then by a further $10\%$. What is the total percentage increase?`,R`Type the number only.`), ans:21,
+   sol:S([R`$1.1\times1.1=1.21$.`,R`A total increase of $\mathbf{21}\%$.`]) },
+ { id:'t4q12', type:'num', q:P(R`A coat gets a $30\%$ discount, then a further $20\%$ off the new price. What is the total percentage reduction?`,R`Type the number only.`), ans:44,
+   sol:S([R`$0.7\times0.8=0.56$.`,R`The reduction is $100-56=\mathbf{44}\%$.`]) },
+ { id:'t4q13', type:'num', q:R`A $\$100$ coat is increased by $20\%$ and then reduced by $20\%$. What is the final price in dollars?`, ans:96,
+   sol:S([R`$100\times1.2\times0.8=\mathbf{96}$.`]) },
+ { id:'t4q14', type:'num', q:P(R`A quantity is increased by $50\%$ and then decreased by $50\%$. Find the net percentage change.`,R`Type a negative number for a decrease.`), ans:-25,
+   sol:S([R`$1.5\times0.5=0.75$.`,R`A net change of $\mathbf{-25}\%$. (Theorem 5: $1-0.5^2=0.75$.)`]) },
+ { id:'t4q15', type:'num', q:P(R`A number is increased by $10\%$ and then decreased by $10\%$, giving $198$. What was the original number?`), ans:200,
+   sol:S([R`$1.1\times0.9=0.99$.`,R`Original $=198\div0.99=\mathbf{200}$.`]) } ,
+ { level:'C. Competition problem', id:'t4c1', type:'num', q:P(R`<span class="qlabel">Competition question</span>`,R`A shop advertised &ldquo;Everything half price in our sale&rdquo;, and then advertised that there is &ldquo;An additional $15\%$ off sale prices&rdquo;. Overall, this is equivalent to what percentage reduction on the original prices?`,R`Type the number only.`), ans:57.5,
+   sol:S([R`Half price is a multiplier of $0.5$. A further $15\%$ off is a multiplier of $0.85$.`,R`$0.5\times0.85=0.425$, so the customer pays $42.5\%$ of the original price.`,R`The reduction is $100-42.5=\mathbf{57.5}\%$, not $65\%$. (Technique 8: multiply the multipliers.)`]) }
+];
+EX.t5=[
+ { level:'A. Percentage of a percentage, and undoing', id:'t5q1', type:'num', q:P(R`$30\%$ of a school are in Year 10 and $20\%$ of Year 10 are in the swimming team. What percentage of the whole school is that?`,R`Type the number only.`), ans:6,
+   sol:S([R`$0.2\times0.3=0.06=\mathbf6\%$.`]) },
+ { id:'t5q2', type:'num', q:R`Find $16\%$ of $25$ without a calculator.`, ans:4,
+   sol:S([R`Swap: $25\%$ of $16=\dfrac{16}4=\mathbf4$.`]) },
+ { id:'t5q3', type:'num', q:R`A school has $800$ students. $45\%$ are girls and $40\%$ of the girls play sport. How many girls play sport?`, ans:144,
+   sol:S([R`$800\times0.45=360$ girls.`,R`$360\times0.4=\mathbf{144}$.`]) },
+ { id:'t5q4', type:'num', q:R`Find $10\%$ of $10\%$ of $10\%$ of $5000$.`, ans:5,
+   sol:S([R`$0.1^3=0.001$.`,R`$0.001\times5000=\mathbf5$.`]) },
+ { id:'t5q5', type:'num', q:P(R`A price rises by $25\%$. What percentage decrease brings it back to the original price?`,R`Type the number only.`), ans:20,
+   sol:S([R`$1.25\times m=1$ gives $m=0.8$.`,R`A decrease of $\mathbf{20}\%$.`]) },
+ { id:'t5q6', type:'num', q:P(R`A price falls by $20\%$. What percentage increase brings it back to the original price?`,R`Type the number only.`), ans:25,
+   sol:S([R`$0.8\times m=1$ gives $m=1.25$.`,R`An increase of $\mathbf{25}\%$.`]) },
+ { id:'t5q7', type:'num', q:P(R`A price rises by $60\%$. What percentage decrease brings it back?`,R`Type the number only.`), ans:37.5,
+   sol:S([R`Theorem 7: $\dfrac{100\times60}{160}=\mathbf{37.5}\%$.`]) },
+ { level:'B. Venn diagrams and pooling', id:'t5q8', type:'num', q:P(R`In a staff room $60\%$ drink tea, $50\%$ drink coffee and $20\%$ drink neither. What percentage drink both?`,R`Type the number only.`), ans:30,
+   sol:S([R`$n(T\cup C)=100-20=80$.`,R`Both $=60+50-80=\mathbf{30}\%$.`]) },
+ { id:'t5q9', type:'num', q:P(R`In a class $45\%$ study French, $35\%$ study Spanish and $30\%$ study neither. What percentage study only French?`,R`Type the number only.`), ans:35,
+   sol:S([R`Union $=70\%$. Both $=45+35-70=10\%$.`,R`Only French $=45-10=\mathbf{35}\%$.`]) },
+ { id:'t5q10', type:'num', q:P(R`Everyone in a group likes at least one of music and sport. $70\%$ like music and $60\%$ like sport. What percentage like both?`,R`Type the number only.`), ans:30,
+   sol:S([R`Nobody likes neither, so the union is $100\%$.`,R`Both $=70+60-100=\mathbf{30}\%$.`]) },
+ { id:'t5q11', type:'num', q:P(R`$40$ girls and $60$ boys walk to school: $75\%$ of the girls and $50\%$ of the boys. What percentage of all the students walk?`,R`Type the number only.`), ans:60,
+   sol:S([R`Girls: $0.75\times40=30$. Boys: $0.5\times60=30$.`,R`Together $\dfrac{60}{100}=\mathbf{60}\%$ (not $62.5\%$).`]) },
+ { id:'t5q12', type:'num', q:P(R`Class A has $20$ pupils and a pass rate of $60\%$. When class B ($30$ pupils) is added, the combined pass rate is $72\%$. What is the pass rate of class B?`,R`Type the number only.`), ans:80,
+   sol:S([R`Combined passes: $0.72\times50=36$. Class A passes: $12$.`,R`Class B passes $24$ of $30$, which is $\mathbf{80}\%$.`]) },
+ { id:'t5q13', type:'mc', q:R`Dr Aroha has a higher success rate than Dr Ben on easy cases <em>and</em> on hard cases, but a lower overall rate. How is this possible?`, opts:[R`It is impossible; someone made an arithmetic error`,R`She treated many more hard cases (and he many more easy ones), so the group sizes are different`,R`Success rates cannot be added`,R`Percentages are not numbers`], ans:1,
+   sol:S([R`The combined rate is a weighted average, with weights equal to the group sizes (Theorem 9).`,R`If Aroha's cases are mostly hard, her overall rate is dominated by her low hard-case rate, even though she beats Ben on each type.`]) },
+ { level:'C. Smart combinations', id:'t5q14', type:'num', q:P(R`A number is increased by $20\%$ and the result is decreased by $25\%$. Find the overall percentage change.`,R`Type a negative number for a decrease.`), ans:-10,
+   sol:S([R`$1.2\times0.75=0.9$.`,R`Overall $\mathbf{-10}\%$.`]) },
+ { id:'t5q15', type:'num', q:P(R`A TV's price is raised by $10\%$, then cut by $10\%$, then raised by $10\%$. The final price is what percentage of the original?`,R`Type the number only.`), ans:108.9,
+   sol:S([R`$1.1\times0.9\times1.1=1.089$.`,R`The final price is $\mathbf{108.9}\%$ of the original.`]) },
+ { level:'D. Competition problems', id:'t5c1', type:'num', q:P(R`<span class="qlabel">Competition question</span>`,R`What is $50\%$ of $2007$ plus $2007\%$ of $50$?`), ans:2007,
+   sol:S([R`Use the swap (Technique 9): $2007\%$ of $50=50\%$ of $2007$.`,R`So the two parts are equal: $50\%$ of $2007=1003.5$, twice that is $\mathbf{2007}$.`]) },
+ { id:'t5c2', type:'num', q:P(R`<span class="qlabel">Competition question</span>`,R`In Miss Quaffley's class, the girls make up more than $45\%$ of the pupils, but less than $50\%$. What is the smallest possible number of girls in her class?`), ans:5,
+   sol:S([R`With $g$ girls and $N$ pupils we need $0.45<\dfrac gN<0.5$, so $2g\lt N<\dfrac g{0.45}=2.22g$.`,R`$g=1$: $2\lt N<2.22$, none. $g=2$: $4\lt N<4.44$, none. $g=3$: $6\lt N<6.67$, none. $g=4$: $8\lt N<8.89$, none.`,R`$g=5$: $10\lt N<11.1$, so $N=11$ works, since $\dfrac5{11}=45.45\%$. The smallest number of girls is $\mathbf5$.`]) },
+ { id:'t5c3', type:'num', q:P(R`<span class="qlabel">Competition question</span>`,R`After playing $500$ games, my success rate at Solitaire is $49\%$. Assuming I win every game from now on, how many extra games do I need to play to increase my success rate to $50\%$?`), ans:10,
+   sol:S([R`Wins so far: $0.49\times500=245$. Losses so far: $255$, and the losses never change.`,R`At $50\%$ the losses are the other half of all games, so $255$ is half the total: total $=510$.`,R`Extra games $=510-500=\mathbf{10}$. Check: $\dfrac{255}{510}=50\%$ wins.`]) },
+ { id:'t5c4', type:'num', q:P(R`<span class="qlabel">Competition question</span>`,R`Itchy the dog has a million fleas. His anti-flea shampoo claims to leave at most $1\%$ of the original number of fleas. What is the minimum number of fleas that the shampoo will remove?`), ans:990000,
+   sol:S([R`At most $1\%$ remain: $0.01\times1\,000\,000=10\,000$ fleas at most.`,R`So at least $1\,000\,000-10\,000=\mathbf{990\,000}$ are removed. (The complement: at least $99\%$ go.)`]) },
+ { id:'t5c5', type:'num', q:P(R`<span class="qlabel">Competition question</span>`,R`The mass of an empty coal truck is $2000$ kg. At the start of the day it is loaded with coal, and the coal makes up $80\%$ of the total mass. At the first delivery, the driver unloads a quarter of the coal. What percentage of the total mass is the coal left on the truck?`,R`Type the number only.`), ans:75,
+   sol:S([R`The truck is the other $20\%$ of the total: $2000=0.2\times\text{total}$, so the total is $10\,000$ kg and the coal is $8000$ kg.`,R`A quarter of the coal ($2000$ kg) is unloaded. Coal left $=6000$ kg. Total left $=8000$ kg.`,R`$\dfrac{6000}{8000}=\mathbf{75}\%$.`]) },
+ { id:'t5c6', type:'num', q:P(R`<span class="qlabel">Competition question</span>`,R`The Juice Drink company mixes $450$ litres of pineapple drink, which is $42\%$ juice, with $630$ litres of orange drink. The new drink is $35\%$ juice. What percentage of the orange drink was juice?`,R`Type the number only.`), ans:30,
+   sol:S([R`Juice in the pineapple drink: $0.42\times450=189$ L.`,R`Total mixture $=450+630=1080$ L, with $35\%$ juice: $0.35\times1080=378$ L of juice.`,R`Juice from the orange drink: $378-189=189$ L, which is $\dfrac{189}{630}=\mathbf{30}\%$ of it.`]) }
+];
+EX.t6=[
+ { level:'Level 1: Understanding', id:'h1', type:'num', q:P(R`Write $0.45$ as a percentage.`,R`Type the number only.`), ans:45,
+   sol:S([R`Move the point two places right: $\mathbf{45}\%$.`]) },
+ { id:'h2', type:'frac', q:R`Write $65\%$ as a fraction in simplest form.`, ans:'13/20',
+   sol:S([R`$\dfrac{65}{100}=\dfrac{13}{20}$ (divide by $5$).`]) },
+ { id:'h3', type:'num', q:R`Find $12\%$ of $350$.`, ans:42,
+   sol:S([R`$10\%=35$ and $2\%=7$. Total $\mathbf{42}$.`]) },
+ { id:'h4', type:'num', q:R`Increase $200$ by $15\%$.`, ans:230,
+   sol:S([R`$200\times1.15=\mathbf{230}$.`]) },
+ { id:'h5', type:'num', q:R`Decrease $80$ by $25\%$.`, ans:60,
+   sol:S([R`$80\times0.75=\mathbf{60}$.`]) },
+ { id:'h6', type:'num', q:P(R`Write $36$ as a percentage of $48$.`,R`Type the number only.`), ans:75,
+   sol:S([R`$\dfrac{36}{48}=\dfrac34=\mathbf{75}\%$.`]) },
+ { id:'h7', type:'set', q:P(R`Let $S=\{n\in\mathbb N:\ 1\le n\le12,\ n\%\text{ of }50\text{ is a whole number}\}$.`,R`List the elements of $S$, separated by commas.`), ans:'2,4,6,8,10,12',
+   sol:S([R`$n\%$ of $50=\dfrac n{100}\times50=\dfrac n2$.`,R`This is a whole number when $n$ is even: $S=\{2,4,6,8,10,12\}$.`]) },
+ { level:'Level 2: Fluency and application', id:'h8', type:'num', q:R`Find $7.5\%$ of $640$.`, ans:48,
+   sol:S([R`$10\%=64$, $5\%=32$, $2.5\%=16$.`,R`$7.5\%=32+16=\mathbf{48}$.`]) },
+ { id:'h9', type:'num', q:R`A laptop costs $\$1250$ before $15\%$ GST. What is the price including GST, in dollars?`, ans:1437.5,
+   sol:S([R`$1250\times1.15=\mathbf{1437.50}$ dollars.`]) },
+ { id:'h10', type:'num', q:R`A coat costs $\$126$ after a $30\%$ discount. What was its original price in dollars?`, ans:180,
+   sol:S([R`$126\div0.7=\mathbf{180}$.`]) },
+ { id:'h11', type:'num', q:P(R`A salary rises from $\$52\,000$ to $\$54\,600$. Find the percentage increase.`,R`Type the number only.`), ans:5,
+   sol:S([R`$\dfrac{2600}{52000}=0.05=\mathbf5\%$.`]) },
+ { id:'h12', type:'num', q:R`A town of $8000$ people shrinks by $5\%$ and then grows by $5\%$. What is the final population?`, ans:7980,
+   sol:S([R`$8000\times0.95\times1.05=8000\times0.9975=\mathbf{7980}$.`]) },
+ { id:'h13', type:'num', q:R`Write $36\%$ in lowest terms as $\dfrac ab$ where $a$ and $b$ are coprime. Find $a+b$.`, ans:34,
+   sol:S([R`$\dfrac{36}{100}=\dfrac9{25}$, since $\gcd(36,100)=4$.`,R`$9$ and $25$ are coprime, so $a+b=\mathbf{34}$.`]) },
+ { id:'h14', type:'set', q:P(R`Let $A=\{n\in\mathbb N:\ n\le40,\ 25\%\text{ of }n\text{ is a whole number}\}$ and $B=\{n\in\mathbb N:\ n\le40,\ 20\%\text{ of }n\text{ is a whole number}\}$.`,R`List the elements of $A\cap B$, separated by commas.`), ans:'20,40',
+   sol:S([R`$25\%$ of $n$ is $\dfrac n4$, whole when $4\mid n$. $20\%$ of $n$ is $\dfrac n5$, whole when $5\mid n$.`,R`Both: $\text{LCM}(4,5)=20\mid n$, so $A\cap B=\{20,40\}$.`]) },
+ { id:'h15', type:'num', q:R`A school has $600$ students. $55\%$ are girls and $30\%$ of the girls take music. How many girls take music?`, ans:99,
+   sol:S([R`$600\times0.55=330$ girls.`,R`$330\times0.3=\mathbf{99}$.`]) },
+ { id:'h16', type:'num', q:R`A price including $15\%$ GST is $\$69$. What was the price before GST, in dollars?`, ans:60,
+   sol:S([R`$69\div1.15=\mathbf{60}$.`]) },
+ { id:'h17', type:'num', q:P(R`An item costs $\$80$ and is sold for $\$100$. Find the percentage profit on the cost price.`,R`Type the number only.`), ans:25,
+   sol:S([R`Profit $=20$.`,R`$\dfrac{20}{80}\times100=\mathbf{25}\%$.`]) },
+ { level:'Level 3: Challenge and smart thinking', id:'h18', type:'num', q:P(R`A price rises by $20\%$ and then by $30\%$. Find the total percentage increase.`,R`Type the number only.`), ans:56,
+   sol:S([R`$1.2\times1.3=1.56$.`,R`Total increase $\mathbf{56}\%$ (not $50\%$).`]) },
+ { id:'h19', type:'num', q:P(R`A price falls by $20\%$ and then by $30\%$. Find the total percentage decrease.`,R`Type the number only.`), ans:44,
+   sol:S([R`$0.8\times0.7=0.56$.`,R`Total decrease $100-56=\mathbf{44}\%$.`]) },
+ { id:'h20', type:'num', q:R`After a $20\%$ discount and then a $10\%$ discount, a coat costs $\$216$. What was the original price in dollars?`, ans:300,
+   sol:S([R`$0.8\times0.9=0.72$.`,R`Original $=216\div0.72=\mathbf{300}$.`]) },
+ { id:'h21', type:'num', q:P(R`In a group, $55\%$ play football, $40\%$ play squash and $15\%$ play both. What percentage play neither?`,R`Type the number only.`), ans:20,
+   sol:S([R`$n(F\cup S)=55+40-15=80$.`,R`Neither $=100-80=\mathbf{20}\%$.`]) },
+ { id:'h22', type:'num', q:P(R`$30$ pupils in one group have a pass rate of $40\%$ and $70$ pupils in another have a pass rate of $80\%$. What is the combined pass rate?`,R`Type the number only.`), ans:68,
+   sol:S([R`Passes: $0.4\times30=12$ and $0.8\times70=56$.`,R`Combined $\dfrac{68}{100}=\mathbf{68}\%$.`]) },
+ { id:'h23', type:'num', q:P(R`A rectangle's length is increased by $20\%$ and its width decreased by $20\%$. Find the percentage change in its area.`,R`Type a negative number for a decrease.`), ans:-4,
+   sol:S([R`Area multiplier $=1.2\times0.8=0.96$.`,R`Change $\mathbf{-4}\%$.`]) },
+ { id:'h24', type:'num', q:P(R`$a$ is $20\%$ greater than $b$. By what percentage is $b$ less than $a$? Give your answer correct to $1$ decimal place.`,R`Type the number only.`), ans:16.7,
+   sol:S([R`$a=1.2b$, so $b=\dfrac a{1.2}$.`,R`$b$ is $\left(1-\dfrac1{1.2}\right)=\dfrac16=16.7\%$ less than $a$ (to $1$ d.p.).`]) },
+ { id:'h25', type:'num', q:P(R`Mia scores $80\%$ on a test out of $50$ marks and $60\%$ on a test out of $100$ marks. What is her overall percentage, correct to $1$ decimal place?`,R`Type the number only.`), ans:66.7,
+   sol:S([R`Marks: $40$ and $60$, so $100$ out of $150$.`,R`$\dfrac{100}{150}=66.\overline6\%\approx\mathbf{66.7}\%$.`]) }
+];
+const CONCEPTS={
+ pct:{label:'Percent, fraction and decimal',tab:'t1',where:'Tab 1, Theorem 1 and Techniques 1 and 2',
+   tips:['A percentage is a fraction over $100$: $p\\%=\\dfrac p{100}$. Convert by moving the decimal point two places.','To compare numbers in different forms, change them all to percentages (or all to decimals) first.','Check conversions: $\\dfrac12=50\\%$, $\\dfrac14=25\\%$, $\\dfrac18=12.5\\%$, $\\dfrac13=33.\\overline3\\%$.']},
+ poq:{label:'Percentage of a quantity',tab:'t2',where:'Tab 2, Theorem 2 and Techniques 3 and 4',
+   tips:['Multiply by the decimal: $p\\%$ of $Q$ is $\\dfrac p{100}\\times Q$. Build it from $10\\%$, $5\\%$ and $1\\%$ if you are working in your head.','Try the swap: $p\\%$ of $Q$ equals $Q\\%$ of $p$.','To find the whole from a part, find $1\\%$ first (divide by the percentage) and multiply by $100$.']},
+ mlt:{label:'Increase, decrease and multipliers',tab:'t3',where:'Tab 3, Theorem 3 and Techniques 5 and 6',
+   tips:['Use one multiplier: $1+\\dfrac p{100}$ for an increase and $1-\\dfrac p{100}$ for a decrease.','To get back to the original, <strong>divide</strong> by the multiplier. The percentage was taken from the original, not from the new value.','Check the size of your answer: it must be bigger after an increase and smaller after a decrease.']},
+ chg:{label:'Percentage of, percentage change and combined changes',tab:'t4',where:'Tab 4, Theorems 4 and 5, Techniques 7 and 8',
+   tips:['Divide by the <strong>base</strong>: the whole for &ldquo;percentage of&rdquo;, the old value for &ldquo;percentage change&rdquo;.','To combine changes, multiply the multipliers. Never add the percentages.','A change between two percentages is in <em>percentage points</em>.']},
+ sma:{label:'Smart thinking: chains, Venn diagrams and pooling',tab:'t5',where:'Tab 5, Theorems 6 to 9 and Techniques 9 to 13',
+   tips:['Turn every percentage into a decimal multiplier and multiply them. Draw a Venn diagram for overlaps, starting with the middle.','For competition problems, turn percentages into counts and track part and whole (Technique 12). For &ldquo;more than&rdquo; and &ldquo;less than&rdquo;, try small parts in order (Technique 13). To combine groups, turn percentages back into counts, add the counts and add the group sizes.','Use $\\dfrac{100p}{100+p}$ and $\\dfrac{100p}{100-p}$ for undoing changes, or just invert the multiplier.']}
+};
+const SKILLS={
+ U:{label:'Understand (definitions and properties)',tips:['Before choosing an answer, <strong>explain the idea in one full sentence</strong> in your own words, then match it to an option.']},
+ C:{label:'Compute (carry out a method)',tips:['Cover the worked example, redo it yourself, then compare line by line. <strong>Write every step</strong> rather than doing it in your head.']},
+ A:{label:'Apply (use it in a problem or context)',tips:['Underline what is <strong>given</strong> and what is <strong>asked</strong>, turn the story into a maths sentence, and only then calculate. Check that the answer makes sense in the story.']},
+ Rz:{label:'Reason (multi-step and challenge problems)',tips:['Break the problem into small steps. After each step ask &ldquo;what does this tell me?&rdquo; and test a small case before the big one.']}
+};
+const TAGS={
+ t1q1:['pct','C'],t1q2:['pct','C'],t1q3:['pct','C'],t1q4:['pct','C'],t1q5:['pct','C'],t1q6:['pct','C'],t1q7:['pct','C'],t1q8:['pct','U'],t1q9:['pct','C'],t1q10:['pct','C'],t1q11:['pct','A'],t1q12:['pct','Rz'],t1q13:['pct','Rz'],t1q14:['pct','A'],t1q15:['pct','A'],
+ t2q1:['poq','C'],t2q2:['poq','C'],t2q3:['poq','C'],t2q4:['poq','C'],t2q5:['poq','C'],t2q6:['poq','C'],t2q7:['poq','C'],t2q8:['poq','C'],t2q9:['poq','U'],t2q10:['poq','C'],t2q11:['poq','C'],t2q12:['poq','C'],t2q13:['poq','A'],t2q14:['poq','Rz'],t2q15:['poq','A'],
+ t3q1:['mlt','C'],t3q2:['mlt','C'],t3q3:['mlt','U'],t3q4:['mlt','U'],t3q5:['mlt','C'],t3q6:['mlt','C'],t3q7:['mlt','A'],t3q8:['mlt','A'],t3q9:['mlt','A'],t3q10:['mlt','A'],t3q11:['mlt','Rz'],t3q12:['mlt','A'],t3q13:['mlt','A'],t3q14:['mlt','U'],t3q15:['mlt','Rz'],
+ t4q1:['chg','C'],t4q2:['chg','C'],t4q3:['chg','C'],t4q4:['chg','C'],t4q5:['chg','C'],t4q6:['chg','C'],t4q7:['chg','A'],t4q8:['chg','A'],t4q9:['chg','A'],t4q10:['chg','U'],t4q11:['chg','C'],t4q12:['chg','C'],t4q13:['chg','C'],t4q14:['chg','Rz'],t4q15:['chg','Rz'],
+ t5q1:['sma','C'],t5q2:['sma','C'],t5q3:['sma','A'],t5q4:['sma','C'],t5q5:['sma','C'],t5q6:['sma','C'],t5q7:['sma','C'],t5q8:['sma','A'],t5q9:['sma','A'],t5q10:['sma','Rz'],t5q11:['sma','A'],t5q12:['sma','Rz'],t5q13:['sma','U'],t5q14:['sma','Rz'],t5q15:['sma','Rz'],
+ h1:['pct','C'],h2:['pct','C'],h3:['poq','C'],h4:['mlt','C'],h5:['mlt','C'],h6:['chg','C'],h7:['poq','U'],
+ h8:['poq','C'],h9:['mlt','A'],h10:['mlt','A'],h11:['chg','A'],h12:['mlt','A'],h13:['pct','A'],h14:['poq','U'],h15:['poq','A'],h16:['mlt','A'],h17:['chg','A'],
+ h18:['chg','Rz'],h19:['chg','Rz'],h20:['mlt','Rz'],h21:['sma','Rz'],h22:['sma','Rz'],h23:['chg','Rz'],h24:['sma','Rz'],h25:['sma','Rz'],
+ t4c1:['chg','A'],t5c1:['sma','Rz'],t5c2:['sma','Rz'],t5c3:['sma','Rz'],t5c4:['sma','A'],t5c5:['sma','Rz'],t5c6:['sma','Rz']
+};
+const TAB_NAMES={t1:'Tab 1 Percent as a Fraction',t2:'Tab 2 Percentage of a Quantity',t3:'Tab 3 Increase and Decrease',t4:'Tab 4 Percentage Change',t5:'Tab 5 Smart Thinking',t6:'Tab 6 Homework'};
+
+/* ============ EXERCISE ENGINE ============ */
+const EXMAP={}, ST={};
+const now=()=>Date.now()+(window.__skew||0);
+function normSet(s){
+  s=cleanNum(s).toLowerCase().trim();
+  if(/∅|empty|^\{\s*\}$/.test(s)) return '';
+  s=s.replace(/[{}\s]/g,''); const arr=s.split(',').filter(x=>x!==''); arr.sort(sorter); return arr.join(',');
+}
+function parseFact(s){
+  s=String(s).toLowerCase().replace(/[×x·\*]/g,'*').replace(/²/g,'^2').replace(/³/g,'^3').replace(/\s/g,'');
+  if(!s) return null; const m={};
+  for(const t of s.split('*')){ const mm=t.match(/^(\d+)(?:\^(\d+))?$/); if(!mm) return null; const p=+mm[1], k=mm[2]?+mm[2]:1; m[p]=(m[p]||0)+k; }
+  return m;
+}
+function sameFact(a,b){ const ka=Object.keys(a), kb=Object.keys(b); return ka.length===kb.length && ka.every(k=>a[k]===b[k]); }
+
+/* live LaTeX preview of a typed factorisation */
+function factToLatex(raw){
+  const s0=String(raw).trim(); if(!s0) return {state:'empty'};
+  let t=s0.toLowerCase().replace(/[×x·]/g,'*').replace(/²/g,'^2').replace(/³/g,'^3').replace(/\s/g,'');
+  const tm=t.match(/[*^]+$/); let dang='';
+  if(tm){ if(tm[0].length>1) return {state:'bad'}; dang=tm[0]; t=t.slice(0,-1); }
+  if(!t) return {state:'bad'};
+  const out=[], bases=[];
+  for(const p of t.split('*')){ const m=p.match(/^(\d+)(?:\^(\d+))?$/); if(!m) return {state:'bad'}; bases.push(+m[1]); out.push(m[2]!==undefined? m[1]+'^{'+m[2]+'}' : m[1]); }
+  if(dang==='^') out[out.length-1]+='^{\\square}';
+  let tex=out.join('\\times ');
+  if(dang==='*') tex+='\\times\\,\\square';
+  const notPrime=[...new Set(bases.filter(b=>!isPrime(b)))];
+  return {state:'ok',tex,notPrime};
+}
+const _pt={};
+function factPreview(id){
+  const el=document.getElementById('prev-'+id), inp=document.getElementById('inp-'+id); if(!el||!inp) return;
+  const r=factToLatex(inp.value); let h='<span class="lab">Preview</span>';
+  if(r.state==='empty') h+='<span class="msg">Your answer will appear here as you type, for example $2^3\\times3\\times5$.</span>';
+  else if(r.state==='bad') h+='<span class="msg">This cannot be read yet. Use numbers, <kbd class="k">^</kbd> and <kbd class="k">*</kbd> only.</span>';
+  else { h+='<span class="text-lg">$'+r.tex+'$</span>'; if(r.notPrime.length) h+='<span class="block text-xs text-amber-700 font-semibold mt-1">Not all factors are prime yet: '+r.notPrime.map(b=>'$'+b+'$').join(', ')+' can be split further.</span>'; }
+  el.innerHTML=h; clearTimeout(_pt[id]); _pt[id]=setTimeout(()=>typeset(el),120);
+}
+
+function exHTML(e,n){
+  let inp='';
+  const enter=`onkeydown="if(event.key==='Enter')checkEx('${e.id}')"`;
+  if(e.type==='num') inp=`<input type="text" inputmode="decimal" class="inp" id="inp-${e.id}" placeholder="Your answer" ${enter}>`;
+  else if(e.type==='set') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="e.g. 2, 3, 5" ${enter}><p class="text-xs text-slate-500 mt-1">Type the elements separated by commas.</p>`;
+  else if(e.type==='fact') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="Type your factorisation" oninput="factPreview('${e.id}')" ${enter}><p class="text-xs text-slate-500 mt-1">Use <kbd class="k">^</kbd> for a power and <kbd class="k">*</kbd> for $\\times$. Primes only.</p><div class="fprev" id="prev-${e.id}"></div>`;
+  else if(e.type==='text') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="Your answer" ${enter}>`;
+  else if(e.type==='frac') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="e.g. 3/4" oninput="fracPreview('${e.id}')" ${enter}><p class="text-xs text-slate-500 mt-1">Type a fraction as <kbd class="k">a/b</kbd> (or a whole number).${e.simp===false?'':' Give it in simplest form.'}</p><div class="fprev" id="prev-${e.id}"></div>`;
+  else if(e.type==='mc') inp=e.opts.map((o,i)=>`<button class="opt" id="opt-${e.id}-${i}" onclick="pickOpt('${e.id}',${i})">${o}</button>`).join('');
+  return `<div class="ex-card" id="card-${e.id}" onfocusin="markSeen('${e.id}')" onclick="markSeen('${e.id}')"><div class="flex items-start gap-3"><div class="qnum">${n}</div><div class="flex-1 min-w-0">
+    <div class="qtext text-slate-800 leading-relaxed">${e.q}</div>
+    <div class="mt-3">${inp}</div>
+    <div class="mt-3 flex items-center gap-3 flex-wrap"><button class="btn" id="btn-${e.id}" onclick="checkEx('${e.id}')">Check answer</button><span id="att-${e.id}" class="text-xs font-semibold text-slate-500">Attempts left: 3</span></div>
+    <div id="fb-${e.id}" class="mt-2 text-sm font-semibold"></div>
+    <div id="sol-${e.id}" class="hidden mt-3 sol-box"><h4 class="font-bold text-slate-800 mb-1" id="solh-${e.id}">Step-by-step solution</h4>${e.sol}</div>
+  </div></div></div>`;
+}
+function markSeen(id){ const st=ST[id]; if(st && !st.t0 && !st.done){ st.t0=st.last=now(); } }
+function mountEx(key){
+  const box=document.getElementById('ex-'+key); let h='', lv='', n=0;
+  EX[key].forEach(e=>{ if(e.level&&e.level!==lv){ lv=e.level; h+=`<div class="lvl">${lv}</div>`; } e.lv=lv; n++; e.no=n; h+=exHTML(e,n); });
+  box.innerHTML=h;
+  EX[key].forEach(e=>{ EXMAP[e.id]=e; ST[e.id]={tries:0,done:false,pick:null,tab:key,correct:false,t0:null,last:null,log:[]}; });
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting && (en.intersectionRatio>=0.15 || en.intersectionRect.height>=180)) markSeen(en.target.id.slice(5)); }),{threshold:[0.05,0.15,0.3,0.5]});
+    box.querySelectorAll('.ex-card').forEach(c=>io.observe(c));
+  }
+}
+function pickOpt(id,i){ const st=ST[id]; if(st.done) return; markSeen(id); st.pick=i; EXMAP[id].opts.forEach((_,k)=>document.getElementById(`opt-${id}-${k}`).classList.toggle('sel',k===i)); }
+function checkEx(id){
+  const e=EXMAP[id], st=ST[id]; if(st.done) return;
+  const fb=document.getElementById('fb-'+id); let correct=false, ansText=''; const warn=m=>{ fb.className='mt-2 text-sm font-semibold text-amber-700'; fb.textContent=m; };
+  if(e.type==='num'){
+    const raw=document.getElementById('inp-'+id).value; const v=cleanNum(raw).replace(/[, %$]/g,''); if(v===''||isNaN(Number(v))) return warn('Type a number first.');
+    ansText=raw.trim(); correct=Math.abs(Number(v)-e.ans)<1e-9;
+  } else if(e.type==='frac'){
+    const raw=document.getElementById('inp-'+id).value; const f=parseFrac(raw); if(!f) return warn('Type a fraction like 3/4, or a whole number.');
+    if(f.d===0) return warn('The denominator cannot be 0.');
+    if(f.d<0) return warn('Put any minus sign on the top. The bottom must be a positive number.');
+    const t=parseFrac(e.ans); ansText=raw.trim(); correct = f.n*t.d===f.d*t.n;
+    if(correct && e.simp!==false && gcd2(f.n,f.d)!==1) return warn('That fraction has the right value, but it is not in simplest form yet. Simplify it and try again (this does not use up an attempt).');
+  } else if(e.type==='set'){
+    const v=document.getElementById('inp-'+id).value; if(v.trim()==='') return warn('Type your answer first.'); ansText=v.trim(); correct=normSet(v)===normSet(e.ans);
+  } else if(e.type==='fact'){
+    const v=document.getElementById('inp-'+id).value; if(v.trim()==='') return warn('Type your answer first.');
+    const pf=parseFact(v); if(!pf) return warn('This cannot be read yet. Use numbers, ^ and * only (see the preview).');
+    ansText=v.trim(); correct = sameFact(pf, parseFact(e.ans)) && Object.keys(pf).every(k=>isPrime(+k));
+  } else if(e.type==='text'){
+    const v=document.getElementById('inp-'+id).value.toLowerCase().replace(/[^a-z0-9]/g,''); if(v==='') return warn('Type your answer first.'); ansText=v; correct=e.ans.includes(v);
+  } else if(e.type==='mc'){
+    if(st.pick===null) return warn('Choose an option first.'); ansText=String(e.opts[st.pick]); correct=st.pick===e.ans;
+  }
+  const t=now(); if(!st.t0){ st.t0=st.last=t; }
+  st.log.push({dt:t-st.last, ans:ansText, ok:correct}); st.last=t;
+  st.tries++; const left=3-st.tries; document.getElementById('att-'+id).textContent='Attempts left: '+Math.max(left,0);
+  if(correct) finishEx(id,true); else if(left<=0) finishEx(id,false);
+  else { fb.className='mt-2 text-sm font-semibold text-red-700'; fb.textContent='Not quite. Try again: '+left+' attempt'+(left===1?'':'s')+' left.'; const c=document.getElementById('card-'+id); c.classList.add('bad'); setTimeout(()=>{ if(!st.done) c.classList.remove('bad'); },900); }
+}
+function finishEx(id,ok){
+  const e=EXMAP[id], st=ST[id]; st.done=true; st.correct=ok;
+  const card=document.getElementById('card-'+id), fb=document.getElementById('fb-'+id), sol=document.getElementById('sol-'+id);
+  card.classList.remove('bad'); if(ok) card.classList.add('ok');
+  fb.className='mt-2 text-sm font-bold '+(ok?'text-emerald-700':'text-red-700');
+  { const pts=ok?4-st.tries:0; fb.textContent= ok?`Correct! You earned ${pts} point${pts>1?'s':''} (correct on attempt ${st.tries} of 3).`:'All 3 attempts used: 0 points. Study the full solution below.'; }
+  sol.classList.remove('hidden'); if(!ok) sol.classList.add('fail');
+  document.getElementById('solh-'+id).textContent= ok?'Full solution (compare with your method)':'Full step-by-step solution';
+  document.getElementById('btn-'+id).disabled=true;
+  if(e.type==='mc') e.opts.forEach((_,k)=>{ const b=document.getElementById(`opt-${id}-${k}`); b.disabled=true; b.classList.remove('sel'); if(k===e.ans) b.classList.add('right'); else if(k===st.pick) b.classList.add('wrong'); });
+  else document.getElementById('inp-'+id).disabled=true;
+  typeset(sol); refreshProgress();
+}
+let reportUnlocked=false;
+function allDone(){ return Object.keys(EX).every(k=>EX[k].every(e=>ST[e.id]&&ST[e.id].done)); }
+function refreshProgress(){
+  let done=0,total=0;
+  Object.keys(EX).forEach(k=>{ let d=0; EX[k].forEach(e=>{ total++; if(ST[e.id]&&ST[e.id].done){done++;d++;} }); const b=document.querySelector('.tab-link[data-tab="'+k+'"]'); if(b) b.classList.toggle('tab-done',d===EX[k].length); });
+  document.getElementById('prog-count').textContent=done; document.getElementById('prog-total').textContent=total;
+  let c=0,r=0; EX.t6.forEach(e=>{ if(ST[e.id].done){ ST[e.id].correct?c++:r++; } });
+  document.getElementById('hw-score').textContent=`Homework status: ${c} correct, ${r} revealed after 3 attempts, ${EX.t6.length-c-r} remaining`;
+  const ready=allDone(); const lab=document.getElementById('t7-label');
+  if(lab) lab.textContent='7. Learning Report';
+  if(ready && !reportUnlocked){ reportUnlocked=true; showToast(); }
+  if(document.getElementById('t7').classList.contains('active')) buildReport();
+}
+function showToast(){
+  const t=document.createElement('div'); t.className='toast no-print'; t.id='report-toast';
+  t.innerHTML='<strong>All questions finished.</strong> Your Learning Report is ready.<div class="mt-2"><button class="btn" style="background:#fff;color:#1c2230" onclick="document.getElementById(\'report-toast\').remove();openTab(null,\'t7\')">View my report</button></div>';
+  document.body.appendChild(t);
+}
+
+/* ============ LEARNING REPORT ============ */
+const EFFORT={
+ flu:{label:'Secure',long:'Correct first time',cls:'b-flu',score:1},
+ per:{label:'Persistent',long:'Corrected with real thought between attempts',cls:'b-per',score:0.8},
+ gue:{label:'Guess-and-check',long:'Quick retries, close to guessing',cls:'b-gue',score:0.45},
+ rus:{label:'Rushed',long:'Used the attempts quickly to reach the solution',cls:'b-rus',score:0},
+ str:{label:'Needs support',long:'Real effort, but the idea is not secure yet',cls:'b-str',score:0.2}
+};
+function thrFor(e){
+  const base={mc:4,num:7,set:9,fact:10,text:6,frac:8}[e.type]||7; const tg=TAGS[e.id]||[]; let f=1;
+  if(tg[1]==='Rz') f=1.5; else if(tg[1]==='A') f=1.25;
+  if(/Level 2/.test(e.lv||'')) f*=1.2; if(/Level 3/.test(e.lv||'')) f*=1.5;
+  return base*f*1000;
+}
+function analyzeQ(e){
+  const st=ST[e.id], thr=thrFor(e), L=st.log, n=L.length, quick=L.map(a=>a.dt<thr);
+  const norm=a=>String(a).toLowerCase().replace(/\s/g,'');
+  const wrong=L.filter(a=>!a.ok); const repeated=wrong.length>1 && new Set(wrong.map(a=>norm(a.ans))).size<wrong.length;
+  let key;
+  if(st.correct){ if(n===1) key='flu'; else { const qr=quick.slice(1).filter(Boolean).length; key= qr===0?'per':'gue'; } }
+  else { const q=quick.filter(Boolean).length; key= q===n?'rus' : q>=2?'gue':'str'; }
+  const tg=TAGS[e.id]||['smart','C'];
+  return {id:e.id, tab:st.tab, no:e.no, concept:tg[0], skill:tg[1], n, ok:st.correct, key, repeated, score:EFFORT[key].score, pts:(st.correct?4-n:0), log:L, thr};
+}
+function aggregate(rows){
+  const n=rows.length; if(!n) return null;
+  const sum=f=>rows.reduce((a,r)=>a+f(r),0);
+  const first=rows.filter(r=>r.ok&&r.n===1).length, rev=rows.filter(r=>!r.ok).length;
+  const rush=rows.filter(r=>r.key==='rus'||r.key==='gue').length;
+  const pts=sum(r=>r.pts), score=pts/(3*n);
+  const status= score>=0.8?'sec': score>=0.5?'dev':'need';
+  const by=[0,1,2,3].map(p=>rows.filter(r=>r.pts===p).length);
+  return {n, first, rev, rush, att:sum(r=>r.n)/n, score, pts, max:3*n, by, status, habit: rush/n>=0.34, str: rows.filter(r=>r.key==='str').length};
+}
+const STAT={sec:['Secure','b-sec'],dev:['Developing','b-dev'],need:['Needs support','b-need']};
+function pct(x){ return Math.round(x*100)+'%'; }
+function secs(ms){ return (ms/1000).toFixed(ms<10000?1:0)+'s'; }
+/* ============ KNOWLEDGE MAP  ============ */
+const KM_NODES={
+ pct:[90,175,'Percent, fraction and decimal'], poq:[290,70,'Percentage of a quantity'], mlt:[290,300,'Multipliers'],
+ chg:[510,175,'Percentage change'], sma:[720,175,'Smart thinking']
+};
+const KM_EDGES=[
+ ['pct','poq','A percentage is a fraction, so we can multiply by it'],
+ ['pct','mlt','The multiplier is built from the decimal form of the percentage'],
+ ['poq','mlt','Increasing by p% is adding p% of the quantity, which factorises to a multiplier'],
+ ['poq','chg','Finding the percentage of a quantity is the reverse of finding the part'],
+ ['mlt','chg','Percentage change comes from new divided by old, the multiplier minus one'],
+ ['mlt','sma','Chains of changes multiply their multipliers'],
+ ['chg','sma','Combined and repeated changes need the base to be right'],
+ ['pct','sma','Venn diagrams and pooling use percentages as parts of a whole']
+];
+function kmWrap(s,n){ const w=s.split(' '), L=[]; let cur=''; w.forEach(x=>{ if((cur+' '+x).trim().length>n && cur){ L.push(cur); cur=x; } else cur=(cur+' '+x).trim(); }); if(cur) L.push(cur); return L; }
+function kmDownstream(c){ const out=new Set(), q=[c]; while(q.length){ const x=q.pop(); KM_EDGES.forEach(([a,b])=>{ if(a===x && !out.has(b)){ out.add(b); q.push(b); } }); } return [...out]; }
+function kmSupports(c){ const d=kmDownstream(c); if(!d.length) return ''; return `<p class="text-sm text-slate-700 mt-2"><strong>Why fix this first:</strong> this idea feeds ${d.map(x=>'<em>'+KM_NODES[x][2]+'</em>').join(', ')} on the knowledge map.</p>`; }
+function kmapHTML(agg){
+  const W=160, H=62;
+  const edge=(a,b)=>{
+    const [x1,y1]=KM_NODES[a], [x2,y2]=KM_NODES[b]; const dx=x2-x1, dy=y2-y1;
+    const t=Math.min((W/2)/Math.abs(dx||1e-9),(H/2)/Math.abs(dy||1e-9));
+    const sx=x1+dx*t, sy=y1+dy*t, ex=x2-dx*t-Math.sign(dx)*2, ey=y2-dy*t-Math.sign(dy)*2;
+    const risk=agg[a]&&agg[a].status==='need';
+    return `<line x1="${sx.toFixed(1)}" y1="${sy.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="${risk?'#dc2626':'#64748b'}" stroke-width="${risk?2.6:2}" ${risk?'stroke-dasharray="7 5"':''} marker-end="url(#${risk?'kmr':'kmg'})"><title>${KM_NODES[a][2]} leads to ${KM_NODES[b][2]}</title></line>`;
+  };
+  let svg=`<svg viewBox="0 0 1010 390" style="min-width:780px;width:100%" role="img" aria-label="Knowledge map: how the ideas of this chapter connect, coloured by your score"><defs><marker id="kmg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker><marker id="kmr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>`;
+  svg+=KM_EDGES.map(([a,b])=>edge(a,b)).join('');
+  Object.keys(KM_NODES).forEach(c=>{
+    const [x,y,label]=KM_NODES[c], g=agg[c]; const f=g?g.score:0, hue=Math.round(f*120);
+    const lines=kmWrap(label,19), total=lines.length+1, y0=y-(total*14)/2+11;
+    const stroke=g&&g.status==='need'?'#dc2626':`hsl(${hue},55%,32%)`;
+    svg+=`<g style="cursor:pointer" onclick="openTab(null,'${CONCEPTS[c].tab}')"><title>${CONCEPTS[c].label}: ${g?g.pts+' of '+g.max+' points':'no questions'}. Click to revisit ${CONCEPTS[c].where}.</title>
+      <rect x="${x-W/2}" y="${y-H/2}" width="${W}" height="${H}" rx="12" fill="hsl(${hue},70%,86%)" stroke="${stroke}" stroke-width="${g&&g.status==='need'?3.5:2}"/>`+
+      lines.map((l,i)=>`<text x="${x}" y="${y0+i*14}" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(${hue},60%,16%)" font-family="Inter,Arial,sans-serif">${l}</text>`).join('')+
+      `<text x="${x}" y="${y0+lines.length*14}" text-anchor="middle" font-size="12" font-weight="800" fill="hsl(${hue},65%,22%)" font-family="Inter,Arial,sans-serif">${g?pct(f)+' ('+g.pts+'/'+g.max+')':'-'}</text></g>`;
+  });
+  svg+='</svg>';
+  const weak=Object.keys(KM_NODES).filter(c=>agg[c]&&agg[c].status==='need');
+  const mid=Object.keys(KM_NODES).filter(c=>agg[c]&&agg[c].status==='dev');
+  let note='';
+  if(weak.length){
+    note=`<div class="warn text-sm text-slate-800 mb-3"><p class="font-bold">Where to start</p><p class="mt-1">The red dashed arrows leave a concept with a low score. Ideas further along those arrows are built on it, so improve the <strong>earliest</strong> red concept first: ${weak.map(c=>'<em>'+KM_NODES[c][2]+'</em>').join(', ')}.</p></div>`;
+  } else if(mid.length){
+    note=`<div class="key text-sm text-slate-800 mb-3"><strong>No concept is in the red.</strong> The amber-looking ones (${mid.map(c=>'<em>'+KM_NODES[c][2]+'</em>').join(', ')}) are the best place to gain more points.</div>`;
+  } else {
+    note=`<div class="key text-sm text-slate-800 mb-3"><strong>The whole network is green.</strong> Every idea is secure, and the ideas that depend on each other support each other.</div>`;
+  }
+  const legend=`<div class="flex items-center gap-2 flex-wrap text-xs text-slate-600 mb-2"><span>Node colour = your score:</span><span class="kmswatch" style="background:hsl(0,70%,86%)">low</span><span class="kmswatch" style="background:hsl(60,70%,86%)">middle</span><span class="kmswatch" style="background:hsl(120,70%,86%)">high</span><span>Arrow A &rarr; B means &ldquo;B builds on A&rdquo;. Click a concept to revisit it.</span></div>`;
+  const how=`<details class="mt-2"><summary class="cursor-pointer font-bold text-slate-800 text-sm">How the ideas connect</summary><ul class="list-disc pl-6 text-sm text-slate-700 mt-2 grid md:grid-cols-2 gap-x-6 gap-y-1">${KM_EDGES.map(([a,b,r])=>`<li><strong>${KM_NODES[a][2]} &rarr; ${KM_NODES[b][2]}:</strong> ${r}.</li>`).join('')}</ul></details>`;
+  return `<h3 class="text-lg font-bold text-slate-800 mt-2 mb-2">Your knowledge map</h3><p class="text-sm text-slate-600 mb-2">The ideas of this chapter form a network. Each box is a concept, coloured by how many points you earned on its questions. Arrows show which idea builds on which.</p>${legend}<div class="card mb-3 overflow-x-auto">${svg}</div>${note}${how}`;
+}
+/* ============ SCORE  ============ */
+function scoreHTML(rows,A){
+  const tot=rows.length, max=3*tot, st=STAT[A.status];
+  const cols=['#dc2626','#d97706','#0891b2','#059669'], labs=['0 points: not solved in 3 attempts','1 point: correct on attempt 3','2 points: correct on attempt 2','3 points: correct on attempt 1'];
+  let h=`<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">Your score</h3><div class="card mb-3">
+   <p class="text-sm text-slate-700 mb-3"><strong>How points work.</strong> Each question is worth up to <strong>3 points</strong>: <strong>3</strong> if you are correct on the first attempt, <strong>2</strong> on the second, <strong>1</strong> on the third, and <strong>0</strong> if all three attempts fail. Points show how securely you knew the idea. The effort check below shows <em>how</em> you worked.</p>
+   <div class="flex items-center gap-4 flex-wrap mb-3"><div class="rp-tile" style="min-width:13rem"><div class="v">${A.pts} / ${max}</div><div class="l">total points (${pct(A.score)})</div></div><div><span class="badge ${st[1]}">${st[0]}</span><div class="text-xs text-slate-600 mt-1">Secure from 80%, Developing from 50%</div></div></div>
+   <div class="rp-bar mb-2">${[3,2,1,0].filter(p=>A.by[p]).map(p=>`<div style="width:${A.by[p]/tot*100}%;background:${cols[p]}" title="${labs[p]}">${A.by[p]}</div>`).join('')}</div>
+   <div class="grid md:grid-cols-2 gap-x-6 gap-y-1 text-sm mb-3">${[3,2,1,0].map(p=>`<div><span class="pts p${p}">${p}</span> <strong>${A.by[p]}</strong> &nbsp;${labs[p].split(': ')[1]}</div>`).join('')}</div>
+   <table class="rp"><tr><th>Tab</th><th>Questions</th><th>Points</th><th>Score</th></tr>`;
+  Object.keys(EX).forEach(k=>{ const rs=rows.filter(r=>r.tab===k), p=rs.reduce((a,r)=>a+r.pts,0), m=3*rs.length, f=p/m, s=STAT[f>=0.8?'sec':f>=0.5?'dev':'need'];
+    h+=`<tr><td class="font-semibold">${TAB_NAMES[k]}</td><td>${rs.length}</td><td>${p} / ${m}</td><td>${pct(f)}<div class="meter mt-1"><div style="width:${f*100}%"></div></div></td></tr>`; });
+  return h+'</table></div>';
+}
+
+function reportPart(rows,title,note){
+  if(!rows.length) return `<h2 class="text-xl font-bold text-slate-800 mt-8 mb-2">${title}</h2><div class="card mb-3 text-slate-600">No questions finished in this part yet. ${note}</div>`;
+  const A=aggregate(rows), tot=rows.length;
+  const cnt={flu:0,per:0,gue:0,rus:0,str:0}; rows.forEach(r=>cnt[r.key]++);
+  const firstDt=rows.map(r=>r.log[0]?r.log[0].dt:0), avgThink=firstDt.reduce((a,b)=>a+b,0)/tot;
+  const habitShare=(cnt.rus+cnt.gue)/tot;
+  let h='';
+  h+=`<p class="text-slate-600 mb-4">This report is built automatically from what you did on the ${tot} questions you have finished in this part. It looks at <strong>what you got right</strong> and also at <strong>how you got there</strong>: how many attempts you used and whether each attempt showed real thinking. Timing is only a guide, so read the advice as suggestions, not a verdict.</p>`;
+  const concAggAll={}; Object.keys(CONCEPTS).forEach(c=>{ const rs=rows.filter(r=>r.concept===c); if(rs.length) concAggAll[c]=aggregate(rs); });
+  h+=kmapHTML(concAggAll);
+  h+=scoreHTML(rows,A);
+  h+='<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">At a glance</h3>';
+  h+=`<div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-5">
+    <div class="rp-tile"><div class="v">${tot}</div><div class="l">questions finished</div></div>
+    <div class="rp-tile"><div class="v">${pct(A.first/tot)}</div><div class="l">correct on the first attempt</div></div>
+    <div class="rp-tile"><div class="v">${A.att.toFixed(1)}</div><div class="l">average attempts per question</div></div>
+    <div class="rp-tile"><div class="v">${A.rev}</div><div class="l">solutions revealed after 3 attempts</div></div>
+    <div class="rp-tile"><div class="v">${secs(avgThink)}</div><div class="l">average thinking time before the first answer</div></div></div>`;
+  // effort
+  const order=['flu','per','gue','rus','str'], colors={flu:'#059669',per:'#0891b2',gue:'#d97706',rus:'#dc2626',str:'#7c3aed'};
+  h+=`<h3 class="text-lg font-bold text-slate-800 mb-2">1. Effort check: how you got your answers</h3><div class="card mb-3"><div class="rp-bar mb-3">${order.filter(k=>cnt[k]).map(k=>`<div style="width:${cnt[k]/tot*100}%;background:${colors[k]}" title="${EFFORT[k].label}">${cnt[k]}</div>`).join('')}</div>
+   <div class="grid md:grid-cols-2 gap-x-6 gap-y-1 text-sm">${order.map(k=>`<div><span class="badge ${EFFORT[k].cls}">${EFFORT[k].label}</span> <strong>${cnt[k]}</strong> &nbsp;${EFFORT[k].long}</div>`).join('')}</div></div>`;
+  if(habitShare>=0.2){
+    h+=`<div class="warn mb-4 text-sm text-slate-800"><p class="font-bold">Work habit to fix: slow down on retries</p><p class="mt-1">On ${cnt.rus+cnt.gue} of ${tot} questions (${pct(habitShare)}) your attempts came very quickly, one after another. The three attempts are there for <em>thinking</em>, not for trying the next answer. After a wrong answer, do this before you click again:</p>
+    <ol class="list-decimal pl-6 mt-1"><li>Re-read the question and underline what is asked.</li><li>Look back at the worked example in the tab and find the step you skipped.</li><li>Change something in your method, then answer.</li></ol></div>`;
+  } else if(cnt.rus+cnt.gue===0){
+    h+=`<div class="key mb-4 text-sm text-slate-800"><strong>Good work habits.</strong> You did not rush to a solution on any question. Where an answer was wrong, you took time between attempts.</div>`;
+  } else {
+    h+=`<div class="key mb-4 text-sm text-slate-800"><strong>Mostly steady.</strong> A few questions (${cnt.rus+cnt.gue}) had very quick retries. They are marked in the table below. Slow down on those and compare with the worked solution.</div>`;
+  }
+  // concept table
+  const concRows=Object.keys(CONCEPTS).map(c=>({c, rows:rows.filter(r=>r.concept===c)})).filter(x=>x.rows.length);
+  h+=`<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">2. Results by concept</h3><div class="card mb-3 overflow-x-auto"><table class="rp"><tr><th>Concept</th><th>Questions</th><th>Score</th><th>First attempt</th><th>Avg attempts</th><th>Effort flags</th><th>Understanding</th></tr>`;
+  const concAgg={};
+  concRows.forEach(({c,rows:rs})=>{ const g=aggregate(rs); concAgg[c]=g; const st=STAT[g.status];
+    h+=`<tr><td class="font-semibold">${CONCEPTS[c].label}</td><td>${g.n}</td><td>${g.pts} / ${g.max}<div class="meter mt-1"><div style="width:${g.score*100}%"></div></div></td><td>${g.first} of ${g.n}<div class="meter mt-1"><div style="width:${g.first/g.n*100}%"></div></div></td><td>${g.att.toFixed(1)}</td><td>${g.rush?`<span class="badge b-rus">${g.rush} quick</span>`:'<span class="text-slate-400">none</span>'}${g.str?` <span class="badge b-str">${g.str} struggled</span>`:''}</td><td><span class="badge ${st[1]}">${st[0]}</span></td></tr>`; });
+  h+='</table></div>';
+  // skills
+  h+=`<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">3. Results by skill</h3><div class="card mb-3 overflow-x-auto"><table class="rp"><tr><th>Skill</th><th>Questions</th><th>Score</th><th>First attempt</th><th>Avg attempts</th><th>Effort flags</th><th>Level</th></tr>`;
+  const skAgg={};
+  Object.keys(SKILLS).forEach(k=>{ const rs=rows.filter(r=>r.skill===k); if(!rs.length) return; const g=aggregate(rs); skAgg[k]=g; const st=STAT[g.status];
+    h+=`<tr><td class="font-semibold">${SKILLS[k].label}</td><td>${g.n}</td><td>${g.pts} / ${g.max}<div class="meter mt-1"><div style="width:${g.score*100}%"></div></div></td><td>${g.first} of ${g.n}<div class="meter mt-1"><div style="width:${g.first/g.n*100}%"></div></div></td><td>${g.att.toFixed(1)}</td><td>${g.rush?`<span class="badge b-rus">${g.rush} quick</span>`:'<span class="text-slate-400">none</span>'}</td><td><span class="badge ${st[1]}">${st[0]}</span></td></tr>`; });
+  h+='</table></div>';
+  // heat map
+  h+=`<p class="text-sm font-bold text-slate-700 mt-4 mb-1">Concept by skill (each cell: average score, number of questions)</p><div class="card mb-3 overflow-x-auto"><table class="rp heat"><tr><th>Concept</th>${Object.keys(SKILLS).map(k=>`<th>${SKILLS[k].label.split(' (')[0]}</th>`).join('')}</tr>`;
+  concRows.forEach(({c,rows:rs})=>{ h+=`<tr><td class="font-semibold">${CONCEPTS[c].label}</td>`+Object.keys(SKILLS).map(k=>{ const cell=rs.filter(r=>r.skill===k); if(!cell.length) return '<td class="h text-slate-300">&ndash;</td>'; const sc=cell.reduce((a,r)=>a+r.pts/3,0)/cell.length; const hue=Math.round(sc*120); return `<td class="h" style="background:hsl(${hue},70%,88%);color:hsl(${hue},60%,22%)">${Math.round(sc*100)}%<div class="text-xs font-semibold">${cell.length} q</div></td>`; }).join('')+'</tr>'; });
+  h+='</table></div>';
+  // study plan
+  const weak=concRows.map(x=>({c:x.c,g:concAgg[x.c]})).filter(x=>x.g.status!=='sec').sort((a,b)=>a.g.score-b.g.score);
+  h+=`<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">4. How to understand better: your study plan</h3>`;
+  if(!weak.length){
+    h+=`<div class="key text-sm text-slate-800 mb-3"><strong>Every concept looks secure.</strong> Next step: choose the skill with the lowest result in the table above and explain one solved <em>Reason</em> question aloud to a friend, step by step. Then try writing out the printable homework by hand.</div>`;
+  } else {
+    weak.forEach(({c,g})=>{ const cc=CONCEPTS[c], st=STAT[g.status];
+      h+=`<div class="card mb-3"><div class="flex items-center gap-2 flex-wrap mb-1"><span class="font-bold text-slate-800">${cc.label}</span><span class="badge ${st[1]}">${st[0]}</span><span class="text-xs text-slate-500">${g.first} of ${g.n} correct first time</span></div>`;
+      if(g.habit) h+=`<p class="text-sm text-amber-800 bg-amber-50 border-l-4 border-amber-400 rounded px-3 py-1 mb-2"><strong>First, slow down.</strong> Many attempts here were very quick, so the result may show haste more than a gap in understanding. Redo these questions carefully, writing each step.</p>`;
+      h+=`<ul class="list-disc pl-6 text-sm text-slate-700 space-y-1">${cc.tips.map(t=>`<li>${t}</li>`).join('')}</ul>
+        ${kmSupports(c)}<div class="mt-2 flex items-center gap-2 flex-wrap"><button class="btn-ghost" onclick="openTab(null,'${cc.tab}')">Revisit: ${cc.where}</button></div></div>`; });
+  }
+  const weakSk=Object.keys(skAgg).filter(k=>skAgg[k].status!=='sec');
+  if(weakSk.length){
+    h+=`<div class="card mb-3"><p class="font-bold text-slate-800 mb-1">Skill advice</p><ul class="list-disc pl-6 text-sm text-slate-700 space-y-1">${weakSk.map(k=>`<li><strong>${SKILLS[k].label}.</strong> ${SKILLS[k].tips[0]}</li>`).join('')}</ul></div>`;
+  }
+  // question table
+  h+=`<details class="mt-4"><summary class="cursor-pointer font-bold text-slate-800 text-lg">5. Question by question</summary><div class="card mt-2 overflow-x-auto"><table class="rp"><tr><th>Question</th><th>Concept</th><th>Skill</th><th>Attempts</th><th>Result</th><th>Points</th><th>Effort</th><th>Time before each attempt</th></tr>`;
+  rows.forEach(r=>{ const dots=r.log.map(a=>a.ok?'<span class="ok-t">&#10003;</span>':'<span class="bad-t">&#10007;</span>').join(' ');
+    h+=`<tr><td>${TAB_NAMES[r.tab].split(' ').slice(0,2).join(' ')} Q${r.no}</td><td>${CONCEPTS[r.concept].label}</td><td>${SKILLS[r.skill].label.split(' (')[0]}</td><td>${dots}</td><td>${r.ok?'Correct on attempt '+r.n:'Not solved (solution revealed)'}</td><td><span class="pts p${r.pts}">${r.pts} / 3</span></td><td><span class="badge ${EFFORT[r.key].cls}">${EFFORT[r.key].label}</span>${r.repeated?' <span class="text-xs text-slate-500">repeated the same wrong answer</span>':''}</td><td class="text-xs text-slate-600">${r.log.map(a=>secs(a.dt)).join(', ')}</td></tr>`; });
+  h+='</table></div></details>';
+  h+=``;
+  return `<h2 class="text-xl font-bold text-slate-800 mt-8 mb-2">${title}</h2><p class="text-sm text-slate-500 mb-3">${note}</p>`+h;
+}
+
+
+function isComp(e){ return e.tab==='t5' || /^Level 3/.test(e.lv||''); }
+function buildReport(){
+  const root=document.getElementById('report-root');
+  const all=[]; Object.keys(EX).forEach(k=>EX[k].forEach(e=>{ if(ST[e.id]&&ST[e.id].done){ const r=analyzeQ(e); r.comp=isComp(Object.assign({tab:k},e)); all.push(r); } }));
+  const nCore=Object.keys(EX).reduce((n,k)=>n+EX[k].filter(e=>!isComp(Object.assign({tab:k},e))).length,0), nAll=Object.keys(EX).reduce((n,k)=>n+EX[k].length,0);
+  const core=all.filter(r=>!r.comp), comp=all.filter(r=>r.comp);
+  let h=`<div class="card mb-3"><p class="text-slate-700">Your report grows as you work. It is built from the questions you have <strong>finished</strong> (correct, or all 3 attempts used): how many attempts you used, whether you made a real effort on each try, and which ideas are secure. Finished so far: <strong>${all.length} of ${nAll}</strong>.</p>
+  <p class="text-slate-700 mt-2">It has two parts. <strong>Part A</strong> is the core knowledge of this section (Tabs 1 to 4 and homework Levels 1 and 2). <strong>Part B</strong> is the competition side (Tab 5 Smart Thinking and homework Level 3). Your core result is not lowered by the competition questions.</p></div>`;
+  if(!all.length){ root.innerHTML=h+'<div class="card text-slate-600">Finish a few questions and come back: your report will start here.</div>'; return; }
+  h+=reportPart(core,'Part A · Core knowledge',`Tabs 1 to 4 and homework Levels 1 and 2 (${core.length} of ${nCore} finished).`);
+  h+=reportPart(comp,'Part B · Competition thinking',`Tab 5 Smart Thinking and homework Level 3 (${comp.length} of ${nAll-nCore} finished). These questions go beyond the core: treat this part as a challenge.`);
+  h+=`<div class="mt-5 flex gap-2 flex-wrap no-print"><button class="btn" onclick="window.print()">Print or save this report</button><button class="btn-ghost" onclick="openTab(null,'t6')">Back to homework</button></div>`;
+  root.innerHTML=h; typeset(root);
+}
+
+window.addEventListener('DOMContentLoaded',()=>{
+  Object.keys(EX).forEach(mountEx);
+  Object.keys(EXMAP).forEach(id=>{ if(!TAGS[id]) console.error('missing tag for '+id); else if(!CONCEPTS[TAGS[id][0]]) console.error('bad concept '+id); });
+  Object.keys(TAGS).forEach(id=>{ if(!EXMAP[id]) console.error('tag without question '+id); });
+  pcUpdate(); bbUpdate(); mmUpdate(); pgUpdate(); udUpdate(); vnUpdate(); plUpdate(); rfUpdate();
+  refreshProgress(); buildReport(); typeset();
+});
+</script>
+<!-- table-scroll-fix --><style id="tblfix">.katex{position:relative}.tblwrap{position:relative;display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.tblwrap>table{display:table!important;overflow:visible!important;max-width:none!important}</style><script id="tblfix-js">(function(){function wrap(){document.querySelectorAll("table").forEach(function(t){var p=t.parentElement;if(!p||p.classList.contains("tblwrap"))return;var w=document.createElement("div");w.className="tblwrap";p.insertBefore(w,t);w.appendChild(t);});}function go(){wrap();new MutationObserver(wrap).observe(document.body,{childList:true,subtree:true});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();</script><!-- end table-scroll-fix -->
+<script id="hz-stepper-data">window.HZ_STEPPERS = {
+  t1: {
+    title: 'Write $\\dfrac{9}{40}$ as a decimal and as a percentage.',
+    steps: [
+      { q: 'Does $40$ divide $100$ exactly, so we can scale the denominator to $100$?',
+        opts: [
+          ['No: $100\\div40=2.5$, not a whole number', true],
+          ['Yes: $40\\times2=100$', false, '$40\\times2=80$, not $100$. Check the multiplication.']
+        ],
+        ok: 'So we use the other route of Technique 1: divide top by bottom.' },
+      { q: 'Divide top by bottom: what is $9\\div40$?',
+        opts: [
+          ['$0.225$', true],
+          ['$4.44\\ldots$', false, 'That is $40\\div9$. Divide the top ($9$) by the bottom ($40$).'],
+          ['$0.0225$', false, 'The point has slipped one place: $40\\times0.0225=0.9$, not $9$.']
+        ],
+        ok: '$\\dfrac{9}{40}=9\\div40=0.225$.' },
+      { q: 'Decimal to percent: what is $0.225$ as a percentage?',
+        opts: [
+          ['$22.5\\%$', true],
+          ['$2.25\\%$', false, 'That moves the point only one place. Multiply by $100$: two places right.'],
+          ['$0.225\\%$', false, 'A percentage is out of $100$, so multiply by $100$ first.']
+        ],
+        ok: '$0.225\\times100=22.5$, so $\\dfrac{9}{40}=22.5\\%$.' },
+      { q: 'Check the size: $\\dfrac{10}{40}=\\dfrac14=25\\%$. Where should $\\dfrac{9}{40}$ be?',
+        opts: [
+          ['A little less than $25\\%$', true],
+          ['A little more than $25\\%$', false, '$9$ is less than $10$, so $\\dfrac9{40}$ is less than $\\dfrac{10}{40}$.']
+        ],
+        ok: '$22.5\\%$ is a little less than $25\\%$, so the answer makes sense.' }
+    ],
+    end: 'Done! <b>Method (Technique 1):</b> to turn a fraction into a percentage, scale the denominator to $100$ if it divides $100$; otherwise divide top by bottom to get a decimal, then multiply by $100$ (move the point two places right).'
+  },
+  t2: {
+    title: 'Find $45\\%$ of $360$.',
+    steps: [
+      { q: 'In &ldquo;$45\\%$ of $360$&rdquo;, what does &ldquo;of&rdquo; tell us to do?',
+        opts: [
+          ['Multiply', true],
+          ['Add', false, '&ldquo;Of&rdquo; means a part of the quantity, so we multiply by the percentage.'],
+          ['Divide $360$ by $45$', false, 'That asks how many $45$s fit in $360$, a different question.']
+        ],
+        ok: '$45\\%$ of $360$ means $\\dfrac{45}{100}\\times360$.' },
+      { q: 'Write $45\\%$ as a decimal.',
+        opts: [
+          ['$0.45$', true],
+          ['$4.5$', false, 'Divide by $100$: move the point <em>two</em> places left, not one.'],
+          ['$0.045$', false, 'That is $4.5\\%$. Move the point only two places left.']
+        ],
+        ok: '$45\\%=0.45$.' },
+      { q: 'Calculate $0.45\\times360$.',
+        opts: [
+          ['$162$', true],
+          ['$16.2$', false, 'The point has slipped: $16.2$ is less than $10\\%$ of $360$.'],
+          ['$1620$', false, 'That is $4.5\\times360$. Check the decimal point.']
+        ],
+        ok: '$0.45\\times360=162$.' },
+      { q: 'Check by blocks: $10\\%$ of $360$ is $36$, so $5\\%$ is $18$. What is $4\\times36+18$?',
+        opts: [
+          ['$162$', true],
+          ['$144$', false, 'That is only $40\\%$: you forgot the extra $5\\%$.'],
+          ['$180$', false, 'That is $50\\%$, half of $360$.']
+        ],
+        ok: 'The blocks give $162$ too.' },
+      { q: 'Does $162$ make sense?',
+        opts: [
+          ['Yes: $45\\%$ is a bit less than half, and $162$ is a bit less than $180$', true],
+          ['No: $45\\%$ of a number must be about $45$', false, 'A percentage is a fraction of the quantity, not a number of things. $45\\%$ is close to half.']
+        ],
+        ok: '$45\\%$ of $360$ is $162$.' }
+    ],
+    end: 'Done! <b>Method (Technique 3):</b> &ldquo;of&rdquo; means multiply: $p\\%$ of $Q$ is $\\dfrac{p}{100}\\times Q$. Check with blocks of $10\\%$ and $1\\%$, or with an easy fraction such as a half.'
+  },
+  t3: {
+    title: 'A game costs $\\$75$. It is sold with $12\\%$ off. Find the sale price.',
+    steps: [
+      { q: 'Is this an increase or a decrease?',
+        opts: [
+          ['A decrease, so the multiplier is less than $1$', true],
+          ['An increase, so the multiplier is more than $1$', false, '&ldquo;Off&rdquo; means the price goes down.']
+        ],
+        ok: 'A discount is a decrease.' },
+      { q: 'What is the multiplier for a $12\\%$ decrease?',
+        opts: [
+          ['$0.88$', true],
+          ['$0.12$', false, '$0.12$ finds the discount itself. We keep $100\\%-12\\%=88\\%$ of the price.'],
+          ['$1.12$', false, 'That is the multiplier for a $12\\%$ <em>increase</em>.']
+        ],
+        ok: '$1-\\dfrac{12}{100}=0.88$.' },
+      { q: 'Multiply the original by the multiplier: $75\\times0.88=\\;?$',
+        opts: [
+          ['$66$', true],
+          ['$9$', false, 'That is the discount ($12\\%$ of $75$), not the price you pay.'],
+          ['$84$', false, 'That adds $12\\%$. A discount takes it away.']
+        ],
+        ok: 'The sale price is $\\$66$.' },
+      { q: 'Check the size: after a decrease the answer must be&hellip;',
+        opts: [
+          ['smaller than $\\$75$, and $\\$66$ is', true],
+          ['bigger than $\\$75$', false, 'A decrease makes the amount smaller.']
+        ],
+        ok: '$66\\lt75$, as it should be.' },
+      { q: 'Going back: the sale price is $\\$66$. How do we get the original price?',
+        opts: [
+          ['$66\\div0.88=75$', true],
+          ['$66\\times1.12=73.92$', false, 'The $12\\%$ is $12\\%$ of the <em>original</em>, not of $66$. Undo the multiplier by dividing.']
+        ],
+        ok: 'Dividing by $0.88$ undoes multiplying by $0.88$: $\\$75$.' }
+    ],
+    end: 'Done! <b>Method (Technique 5):</b> write the multiplier ($1+\\dfrac{p}{100}$ for an increase, $1-\\dfrac{p}{100}$ for a decrease) and multiply the original by it once; check the size. To find the original from the new value (Technique 6), divide by the multiplier.'
+  },
+  t4: {
+    title: 'A plant grows from $32$ cm to $40$ cm. Find the percentage increase.',
+    steps: [
+      { q: 'Which value is the base (it goes on the bottom)?',
+        opts: [
+          ['The old value, $32$ cm', true],
+          ['The new value, $40$ cm', false, 'A percentage change is always measured from the value <em>before</em> the change.']
+        ],
+        ok: 'The base is the old value, $32$.' },
+      { q: 'Find the change: new $-$ old.',
+        opts: [
+          ['$8$', true],
+          ['$72$', false, 'That adds the two heights. The change is the difference.'],
+          ['$-8$', false, 'Do new $-$ old: $40-32$. The plant grew, so the change is positive.']
+        ],
+        ok: '$40-32=8$ cm.' },
+      { q: 'Divide the change by the base: $8\\div32=\\;?$',
+        opts: [
+          ['$0.25$', true],
+          ['$0.2$', false, 'That is $8\\div40$: you divided by the new value.'],
+          ['$4$', false, 'That is $32\\div8$. Put the change on top and the base on the bottom.']
+        ],
+        ok: '$\\dfrac{8}{32}=0.25$.' },
+      { q: 'Write it as a percentage with its sign.',
+        opts: [
+          ['$+25\\%$', true],
+          ['$+0.25\\%$', false, 'Multiply by $100$ to turn the decimal into a percentage.'],
+          ['$-25\\%$', false, 'The plant got taller, so it is an increase: $+$.']
+        ],
+        ok: 'The height went up by $25\\%$.' },
+      { q: 'Check with the multiplier: $32\\times1.25=\\;?$',
+        opts: [
+          ['$40$', true],
+          ['$32.25$', false, 'That adds $0.25$. Multiply by the multiplier $1.25$ instead.']
+        ],
+        ok: '$32\\times1.25=40$, the new height. The answer is right.' }
+    ],
+    end: 'Done! <b>Method (Technique 7):</b> decide the base (the whole, or the old value) and put it on the bottom. Percentage change $=\\dfrac{\\text{new}-\\text{old}}{\\text{old}}\\times100\\%$, with $+$ for an increase and $-$ for a decrease.'
+  }
+};
+</script>
+<!-- hz-stepper engine --><style id="hz-stepper-css">
+.tutor{border:2px solid #3b4fa8;border-radius:18px;background:#fff;padding:1rem;margin:1.25rem 0}
+.tutor .who{font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#3b4fa8;margin-bottom:.15rem}
+.tutor .ttl{font-weight:700;color:#1c2230;margin-bottom:.4rem}
+.tutor .tq{font-size:1.05rem;margin:.5rem 0 .7rem;line-height:1.6}
+.tutor .tbtns{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.4rem}
+.tutor .tbtns button{background:#fff;color:#1c2230;border:2px solid #c9d0ef;border-radius:.5rem;padding:.4rem .9rem;font-weight:600;cursor:pointer}
+.tutor .tbtns button:hover{border-color:#3b4fa8;background:#eef0fa}
+.tutor .tbtns button:disabled{opacity:.45;color:#64748b;text-decoration:line-through;cursor:default}
+.tutor .tbtns button.primary{background:#3b4fa8;color:#fff;border-color:#3b4fa8}
+.tutor .tfb{border-radius:10px;padding:.5rem .8rem;margin:.4rem 0;font-size:.95rem}
+.tutor .tfb.ok{background:#e5f4ea;color:#24683b}.tutor .tfb.no{background:#fdecea;color:#9b2c2c}
+.tutor .dots{display:flex;gap:5px;margin:.3rem 0}.tutor .dots i{width:22px;height:6px;border-radius:3px;background:#dcd8e6}.tutor .dots i.on{background:#3b4fa8}
+</style><script id="hz-stepper-js">
+(function(){
+function tex(el){try{if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]);}catch(e){}}
+function run(box,S){var i=0,fb='',ok=true,solved=false;
+ function render(){var h='<div class="who">Let\'s do it together</div><div class="ttl">'+S.title+'</div>';
+  if(i>=S.steps.length){box.innerHTML=h+'<div class="tfb ok">'+S.end+'</div><div class="tbtns"><button type="button" data-again>Do it again</button></div>';
+   box.querySelector('[data-again]').onclick=function(){i=0;fb='';solved=false;render();};tex(box);return;}
+  var st=S.steps[i];h+='<div class="dots">'+S.steps.map(function(_,j){return '<i class="'+(j<=i?'on':'')+'"></i>';}).join('')+'</div>';
+  if(st.vis)h+='<div style="margin:.4rem 0">'+st.vis+'</div>';
+  h+='<div class="tq">'+st.q+'</div>';if(fb)h+='<div class="tfb '+(ok?'ok':'no')+'">'+fb+'</div>';
+  if(!solved){var n=st.opts.length,k=(i*2+1)%n;h+='<div class="tbtns">'+st.opts.map(function(_,j){return (j+k)%n;}).map(function(j){return '<button type="button" data-j="'+j+'"'+(st._off&&st._off[j]?' disabled':'')+'>'+st.opts[j][0]+'</button>';}).join('')+'</div>';}
+  else h+='<div class="tbtns"><button type="button" class="primary" data-next>'+(i<S.steps.length-1?'Next →':'Finish ✓')+'</button></div>';
+  box.innerHTML=h;
+  box.querySelectorAll('[data-j]').forEach(function(b){b.onclick=function(){var j=+b.dataset.j,o=st.opts[j];
+   if(o[1]){fb=st.ok;ok=true;solved=true;st._off=null;}else{fb=o[2]||'Not quite. Have another look.';ok=false;st._off=st._off||{};st._off[j]=1;}render();};});
+  var nx=box.querySelector('[data-next]');if(nx)nx.onclick=function(){i++;fb='';solved=false;render();};
+  tex(box);}
+ render();}
+function go(){var D=window.HZ_STEPPERS||{};document.querySelectorAll('.tutor[data-stepper]').forEach(function(box){var S=D[box.dataset.stepper];if(S)run(box,S);});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+</script><!-- end hz-stepper engine -->
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4572b9e5c4984cd3a0d53765770f398c"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
