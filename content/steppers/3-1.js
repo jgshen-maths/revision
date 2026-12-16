@@ -87,7 +87,7 @@ window.HZ_STEPPERS = {
           ['$1.12$', false, 'That is the multiplier for a $12\\%$ <em>increase</em>.']
         ],
         ok: '$1-\\dfrac{12}{100}=0.88$.' },
-      { q: 'Multiply the original by the multiplier: $75\\times0.88=\;?$',
+      { q: 'Multiply the original by the multiplier: $75\\times0.88=\\;?$',
         opts: [
           ['$66$', true],
           ['$9$', false, 'That is the discount ($12\\%$ of $75$), not the price you pay.'],
@@ -125,7 +125,7 @@ window.HZ_STEPPERS = {
           ['$-8$', false, 'Do new $-$ old: $40-32$. The plant grew, so the change is positive.']
         ],
         ok: '$40-32=8$ cm.' },
-      { q: 'Divide the change by the base: $8\\div32=\;?$',
+      { q: 'Divide the change by the base: $8\\div32=\\;?$',
         opts: [
           ['$0.25$', true],
           ['$0.2$', false, 'That is $8\\div40$: you divided by the new value.'],
@@ -139,7 +139,7 @@ window.HZ_STEPPERS = {
           ['$-25\\%$', false, 'The plant got taller, so it is an increase: $+$.']
         ],
         ok: 'The height went up by $25\\%$.' },
-      { q: 'Check with the multiplier: $32\\times1.25=\;?$',
+      { q: 'Check with the multiplier: $32\\times1.25=\\;?$',
         opts: [
           ['$40$', true],
           ['$32.25$', false, 'That adds $0.25$. Multiply by the multiplier $1.25$ instead.']
