@@ -32,6 +32,7 @@ Chapter 3 · Percentages and Proportion, in `horizon/` (being added section by s
 - `3-2-further-percentages.html`: 3.2 Further percentages
 - `3-3-ratio-scale.html`: 3.3 Ratio and scale
 - `3-4-proportion.html`: 3.4 Proportional reasoning
+- `3-5-money-time.html`: 3.5 Money, finance and time
 
 Horizon sections are listed in `HORIZON` in `index.html`, not in `RESOURCES`.
 
