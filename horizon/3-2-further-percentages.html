@@ -1,0 +1,2002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style id="tw">/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
+@layer properties;
+@layer theme, base, components, utilities;
+@layer theme {
+  :root, :host {
+    --font-sans: "Avenir Next","Segoe UI",system-ui,sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+    --color-red-700: oklch(50.5% 0.213 27.518);
+    --color-amber-50: oklch(98.7% 0.022 95.277);
+    --color-amber-400: oklch(82.8% 0.189 84.429);
+    --color-amber-700: oklch(55.5% 0.163 48.998);
+    --color-amber-800: oklch(47.3% 0.137 46.201);
+    --color-emerald-700: oklch(50.8% 0.118 165.612);
+    --color-teal-50: #f1f3fb;
+    --color-teal-200: #c9d0ef;
+    --color-teal-600: #3b4fa8;
+    --color-teal-700: #33449a;
+    --color-slate-100: oklch(96.8% 0.007 247.896);
+    --color-slate-300: oklch(86.9% 0.022 252.894);
+    --color-slate-400: oklch(70.4% 0.04 256.788);
+    --color-slate-500: oklch(55.4% 0.046 257.417);
+    --color-slate-600: oklch(44.6% 0.043 257.281);
+    --color-slate-700: oklch(37.2% 0.044 257.287);
+    --color-slate-800: oklch(27.9% 0.041 260.031);
+    --spacing: 0.25rem;
+    --text-xs: 0.75rem;
+    --text-xs--line-height: calc(1 / 0.75);
+    --text-sm: 0.875rem;
+    --text-sm--line-height: calc(1.25 / 0.875);
+    --text-lg: 1.125rem;
+    --text-lg--line-height: calc(1.75 / 1.125);
+    --text-xl: 1.25rem;
+    --text-xl--line-height: calc(1.75 / 1.25);
+    --text-2xl: 1.5rem;
+    --text-2xl--line-height: calc(2 / 1.5);
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --leading-relaxed: 1.625;
+    --radius-lg: 0.5rem;
+    --ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --default-font-family: var(--font-sans);
+    --default-mono-font-family: var(--font-mono);
+  }
+}
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+  html, :host {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    font-family: var(--default-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji');
+    font-feature-settings: var(--default-font-feature-settings, normal);
+    font-variation-settings: var(--default-font-variation-settings, normal);
+    -webkit-tap-highlight-color: transparent;
+  }
+  hr {
+    height: 0;
+    color: inherit;
+    border-top-width: 1px;
+  }
+  abbr:where([title]) {
+    -webkit-text-decoration: underline dotted;
+    text-decoration: underline dotted;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  a {
+    color: inherit;
+    -webkit-text-decoration: inherit;
+    text-decoration: inherit;
+  }
+  b, strong {
+    font-weight: bolder;
+  }
+  code, kbd, samp, pre {
+    font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace);
+    font-feature-settings: var(--default-mono-font-feature-settings, normal);
+    font-variation-settings: var(--default-mono-font-variation-settings, normal);
+    font-size: 1em;
+  }
+  small {
+    font-size: 80%;
+  }
+  sub, sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+  sub {
+    bottom: -0.25em;
+  }
+  sup {
+    top: -0.5em;
+  }
+  table {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+  :-moz-focusring:where(:not(iframe)) {
+    outline: auto;
+  }
+  progress {
+    vertical-align: baseline;
+  }
+  summary {
+    display: list-item;
+  }
+  ol, ul, menu {
+    list-style: none;
+  }
+  img, svg, video, canvas, audio, iframe, embed, object {
+    display: block;
+    vertical-align: middle;
+  }
+  img, video {
+    max-width: 100%;
+    height: auto;
+  }
+  button, input, select, optgroup, textarea, ::file-selector-button {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+  :where(select:is([multiple], [size])) optgroup {
+    font-weight: bolder;
+  }
+  :where(select:is([multiple], [size])) optgroup option {
+    padding-inline-start: 20px;
+  }
+  ::file-selector-button {
+    margin-inline-end: 4px;
+  }
+  ::placeholder {
+    opacity: 1;
+  }
+  @supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
+    ::placeholder {
+      color: currentcolor;
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, currentcolor 50%, transparent);
+      }
+    }
+  }
+  textarea {
+    resize: vertical;
+  }
+  ::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+  ::-webkit-date-and-time-value {
+    min-height: 1lh;
+    text-align: inherit;
+  }
+  ::-webkit-datetime-edit {
+    display: inline-flex;
+  }
+  ::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+  }
+  ::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field {
+    padding-block: 0;
+  }
+  ::-webkit-calendar-picker-indicator {
+    line-height: 1;
+  }
+  :-moz-ui-invalid {
+    box-shadow: none;
+  }
+  button, input:where([type='button'], [type='reset'], [type='submit']), ::file-selector-button {
+    appearance: button;
+  }
+  ::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
+    height: auto;
+  }
+  [hidden]:where(:not([hidden='until-found'])) {
+    display: none !important;
+  }
+}
+@layer utilities {
+  .mt-1 {
+    margin-top: var(--spacing);
+  }
+  .mt-2 {
+    margin-top: calc(var(--spacing) * 2);
+  }
+  .mt-3 {
+    margin-top: calc(var(--spacing) * 3);
+  }
+  .mt-4 {
+    margin-top: calc(var(--spacing) * 4);
+  }
+  .mt-5 {
+    margin-top: calc(var(--spacing) * 5);
+  }
+  .mt-6 {
+    margin-top: calc(var(--spacing) * 6);
+  }
+  .mt-8 {
+    margin-top: calc(var(--spacing) * 8);
+  }
+  .mb-1 {
+    margin-bottom: var(--spacing);
+  }
+  .mb-2 {
+    margin-bottom: calc(var(--spacing) * 2);
+  }
+  .mb-3 {
+    margin-bottom: calc(var(--spacing) * 3);
+  }
+  .mb-4 {
+    margin-bottom: calc(var(--spacing) * 4);
+  }
+  .mb-5 {
+    margin-bottom: calc(var(--spacing) * 5);
+  }
+  .block {
+    display: block;
+  }
+  .flex {
+    display: flex;
+  }
+  .grid {
+    display: grid;
+  }
+  .hidden {
+    display: none;
+  }
+  .inline-block {
+    display: inline-block;
+  }
+  .table {
+    display: table;
+  }
+  .min-w-0 {
+    min-width: 0px;
+  }
+  .flex-1 {
+    flex: 1;
+  }
+  .border-collapse {
+    border-collapse: collapse;
+  }
+  .cursor-pointer {
+    cursor: pointer;
+  }
+  .list-decimal {
+    list-style-type: decimal;
+  }
+  .list-disc {
+    list-style-type: disc;
+  }
+  .grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .flex-wrap {
+    flex-wrap: wrap;
+  }
+  .items-center {
+    align-items: center;
+  }
+  .items-start {
+    align-items: flex-start;
+  }
+  .gap-2 {
+    gap: calc(var(--spacing) * 2);
+  }
+  .gap-3 {
+    gap: calc(var(--spacing) * 3);
+  }
+  .gap-4 {
+    gap: calc(var(--spacing) * 4);
+  }
+  :where(.space-y-1 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(var(--spacing) * var(--tw-space-y-reverse));
+    margin-block-end: calc(var(--spacing) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  .gap-x-6 {
+    column-gap: calc(var(--spacing) * 6);
+  }
+  .gap-y-1 {
+    row-gap: var(--spacing);
+  }
+  .overflow-x-auto {
+    overflow-x: auto;
+  }
+  .rounded {
+    border-radius: 0.25rem;
+  }
+  .rounded-lg {
+    border-radius: var(--radius-lg);
+  }
+  .border {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
+  .border-b-4 {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 4px;
+  }
+  .border-l-4 {
+    border-left-style: var(--tw-border-style);
+    border-left-width: 4px;
+  }
+  .border-amber-400 {
+    border-color: var(--color-amber-400);
+  }
+  .border-teal-200 {
+    border-color: var(--color-teal-200);
+  }
+  .border-teal-600 {
+    border-color: var(--color-teal-600);
+  }
+  .bg-amber-50 {
+    background-color: var(--color-amber-50);
+  }
+  .bg-slate-100 {
+    background-color: var(--color-slate-100);
+  }
+  .bg-teal-50 {
+    background-color: var(--color-teal-50);
+  }
+  .p-3 {
+    padding: calc(var(--spacing) * 3);
+  }
+  .px-2 {
+    padding-inline: calc(var(--spacing) * 2);
+  }
+  .px-3 {
+    padding-inline: calc(var(--spacing) * 3);
+  }
+  .py-1 {
+    padding-block: var(--spacing);
+  }
+  .pl-5 {
+    padding-left: calc(var(--spacing) * 5);
+  }
+  .pl-6 {
+    padding-left: calc(var(--spacing) * 6);
+  }
+  .text-center {
+    text-align: center;
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+  .text-2xl {
+    font-size: var(--text-2xl);
+    line-height: var(--tw-leading, var(--text-2xl--line-height));
+  }
+  .text-lg {
+    font-size: var(--text-lg);
+    line-height: var(--tw-leading, var(--text-lg--line-height));
+  }
+  .text-sm {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+  .text-xl {
+    font-size: var(--text-xl);
+    line-height: var(--tw-leading, var(--text-xl--line-height));
+  }
+  .text-xs {
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+  }
+  .leading-relaxed {
+    --tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
+  }
+  .font-bold {
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+  }
+  .font-semibold {
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+  }
+  .text-amber-700 {
+    color: var(--color-amber-700);
+  }
+  .text-amber-800 {
+    color: var(--color-amber-800);
+  }
+  .text-emerald-700 {
+    color: var(--color-emerald-700);
+  }
+  .text-red-700 {
+    color: var(--color-red-700);
+  }
+  .text-slate-300 {
+    color: var(--color-slate-300);
+  }
+  .text-slate-400 {
+    color: var(--color-slate-400);
+  }
+  .text-slate-500 {
+    color: var(--color-slate-500);
+  }
+  .text-slate-600 {
+    color: var(--color-slate-600);
+  }
+  .text-slate-700 {
+    color: var(--color-slate-700);
+  }
+  .text-slate-800 {
+    color: var(--color-slate-800);
+  }
+  .text-teal-700 {
+    color: var(--color-teal-700);
+  }
+  .overline {
+    text-decoration-line: overline;
+  }
+  .underline {
+    text-decoration-line: underline;
+  }
+  .ease-out {
+    --tw-ease: var(--ease-out);
+    transition-timing-function: var(--ease-out);
+  }
+  @media (width >= 48rem) {
+    .md\:grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .md\:grid-cols-5 {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+}
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ease {
+  syntax: "*";
+  inherits: false;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-space-y-reverse: 0;
+      --tw-border-style: solid;
+      --tw-leading: initial;
+      --tw-font-weight: initial;
+      --tw-ease: initial;
+    }
+  }
+}
+</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Horizon · Section 3.2 · Further percentages</title>
+<style>
+  body { font-family: 'Inter', system-ui, sans-serif; background-color: #f1f5f9; color: #0f172a; overflow-x: hidden; }
+  .tab-content { display: none; animation: fadeIn 0.4s ease-out; }
+  .tab-content.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; background: transparent; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; height: 20px; width: 20px; border-radius: 50%; background: #1d4ed8; cursor: pointer; margin-top: -8px; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+  input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 6px; cursor: pointer; background: #cbd5e1; border-radius: 3px; }
+  .btn { background:#1d4ed8; color:#fff; font-weight:700; padding:.45rem 1rem; border-radius:.4rem; font-size:.875rem; transition:.15s; box-shadow:0 1px 2px rgba(0,0,0,.15); }
+  .btn:hover { background:#1e40af; } .btn:disabled { background:#94a3b8; cursor:not-allowed; }
+  .btn-ghost { background:#fff; color:#1e40af; border:2px solid #bfdbfe; font-weight:700; padding:.3rem .75rem; border-radius:.4rem; font-size:.8rem; transition:.15s; }
+  .btn-ghost:hover { background:#eff6ff; border-color:#1d4ed8; } .btn-ghost.on { background:#1d4ed8; color:#fff; border-color:#1d4ed8; }
+  .card { background:#fff; border:1px solid #e2e8f0; border-radius:.75rem; padding:1.25rem; }
+  .key { background:#eff6ff; border-left:5px solid #1d4ed8; border-radius:.5rem; padding:1rem 1.25rem; }
+  .warn { background:#fffbeb; border-left:5px solid #f59e0b; border-radius:.5rem; padding:1rem 1.25rem; }
+  .step-badge { display:inline-flex; align-items:center; justify-content:center; width:1.75rem; height:1.75rem; border-radius:9999px; background:#1d4ed8; color:#fff; font-weight:800; font-size:.85rem; flex-shrink:0; }
+  .ex-card { background:#fff; border:1px solid #cbd5e1; border-radius:.75rem; padding:1.1rem 1.25rem; margin-bottom:1rem; }
+  .ex-card.ok { border-color:#34d399; background:#f0fdf4; } .ex-card.bad { border-color:#fca5a5; background:#fef2f2; }
+  .qnum { width:2rem; height:2rem; border-radius:.5rem; background:#1e3a8a; color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .inp { border:2px solid #cbd5e1; border-radius:.4rem; padding:.45rem .7rem; font-family: ui-monospace, monospace; font-weight:700; width:100%; max-width:22rem; }
+  .inp:focus { outline:none; border-color:#1d4ed8; box-shadow:0 0 0 3px #bfdbfe; }
+  .opt { display:block; width:100%; text-align:left; border:2px solid #cbd5e1; background:#fff; border-radius:.5rem; padding:.5rem .8rem; margin-bottom:.4rem; font-size:.9rem; transition:.15s; }
+  .opt:hover { border-color:#1d4ed8; background:#eff6ff; } .opt.sel { border-color:#1d4ed8; background:#dbeafe; font-weight:700; }
+  .opt.right { border-color:#10b981; background:#d1fae5; } .opt.wrong { border-color:#ef4444; background:#fee2e2; }
+  .chip { display:inline-flex; align-items:center; justify-content:center; min-width:2.6rem; height:2.4rem; padding:0 .5rem; border:2px solid #cbd5e1; border-radius:.5rem; background:#fff; font-weight:700; cursor:pointer; transition:.15s; user-select:none; }
+  .chip:hover { border-color:#1d4ed8; background:#eff6ff; transform:translateY(-2px); }
+  .chip.selA { background:#bfdbfe; border-color:#1d4ed8; color:#1e3a8a; } .chip.selB { background:#fde68a; border-color:#d97706; color:#78350f; }
+  .chip.pos { background:#ecfeff; border-color:#22d3ee; color:#155e75; } .chip.neg { background:#fff1f2; border-color:#fb7185; color:#9f1239; }
+  .chip.pick { outline:4px solid #f59e0b; }
+  .chip.static { cursor:default; } .chip.static:hover { transform:none; }
+  .sol-box { background:#f0fdf4; border:1px solid #bbf7d0; border-radius:.6rem; padding:1rem 1.2rem; } .sol-box.fail { background:#fff7ed; border-color:#fed7aa; }
+  .lvl { background:#1e3a8a; color:#fff; border-radius:.6rem; padding:.6rem 1rem; font-weight:800; margin:1.5rem 0 .8rem; }
+  .tab-done::after { content:" ✓"; color:#10b981; }
+  .ok-t { color:#047857; font-weight:700; } .bad-t { color:#b91c1c; font-weight:700; }
+  table.tb { border-collapse:collapse; font-size:.85rem; } table.tb th, table.tb td { border:1px solid #cbd5e1; padding:.35rem .6rem; text-align:center; }
+  table.tb th { background:#eff6ff; }
+  .tech { background:#fff; border:1px solid #bfdbfe; border-left:6px solid #1d4ed8; border-radius:.6rem; padding:1rem 1.2rem; margin-bottom:1rem; }
+  .tech .tt { font-weight:800; color:#1e40af; margin-bottom:.35rem; }
+  .eg { background:#f8fafc; border:1px dashed #94a3b8; border-radius:.5rem; padding:.6rem .9rem; margin-top:.5rem; font-size:.9rem; }
+  .turn { display:inline-block; background:#fef3c7; color:#92400e; font-weight:800; font-size:.72rem; padding:.1rem .5rem; border-radius:9999px; margin-bottom:.4rem; }
+  .chip.sm { min-width:2.1rem; height:2rem; font-size:.8rem; padding:0 .3rem; }
+  .chip.prime { background:#bfdbfe; border-color:#1d4ed8; color:#1e3a8a; }
+  .chip.struck { background:#f1f5f9; color:#94a3b8; text-decoration:line-through; border-color:#e2e8f0; }
+  .chip.one { background:#fee2e2; border-color:#f87171; color:#991b1b; }
+  .chip.oddd { background:#fef3c7; border-color:#f59e0b; color:#78350f; }
+  .dot { width:1.15rem; height:1.15rem; border-radius:9999px; background:#3b82f6; display:inline-block; }
+  .dot.b { background:#f59e0b; }
+  sup { font-size:.7em; }
+
+  /* ---- additions ---- */
+  .qtext p { margin:.4rem 0; } .qtext p:first-child { margin-top:0; } .qtext p:last-child { margin-bottom:0; }
+  .qtext ul { list-style:disc; padding-left:1.4rem; margin:.4rem 0; } .qtext li { margin:.15rem 0; }
+  .qlabel { display:inline-block; background:#dbeafe; color:#1e3a8a; font-weight:800; font-size:.78rem; letter-spacing:.02em; padding:.1rem .65rem; border-radius:9999px; }
+  .hint { background:#fffbeb; border-left:4px solid #f59e0b; padding:.4rem .75rem; border-radius:.35rem; font-size:.88rem; color:#78350f; }
+  .codetab { margin:.2rem 0 .5rem; } .codetab td, .codetab th { min-width:2.1rem; padding:.2rem .35rem; }
+  .codetab th { background:#dbeafe; }
+  mjx-container[display="true"] { overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .fprev { margin-top:.55rem; border:2px dashed #93c5fd; background:#eff6ff; border-radius:.5rem; padding:.4rem .8rem; min-height:3rem; max-width:34rem; }
+  .fprev .lab { font-size:.68rem; font-weight:800; color:#1e40af; text-transform:uppercase; letter-spacing:.05em; display:block; }
+  .fprev .msg { font-size:.85rem; color:#475569; }
+  kbd.k { background:#f1f5f9; border:1px solid #94a3b8; border-bottom-width:3px; border-radius:.3rem; padding:0 .4rem; font-family:ui-monospace,monospace; font-weight:700; font-size:.85em; }
+  .proof { background:#fff; border:2px solid #1e40af; border-radius:.75rem; padding:1.1rem 1.3rem; margin-bottom:1.2rem; }
+  .proof .ph { font-weight:800; color:#1e40af; font-size:1.05rem; margin-bottom:.4rem; }
+  .proof .ps { margin:.7rem 0; padding-left:.9rem; border-left:4px solid #bfdbfe; font-size:.92rem; color:#1e293b; }
+  .proof .ps b.n { color:#1e40af; }
+  .rp-tile { background:#f8fafc; border:1px solid #cbd5e1; border-radius:.6rem; padding:.7rem .9rem; text-align:center; }
+  .rp-tile .v { font-size:1.6rem; font-weight:800; color:#1e3a8a; } .rp-tile .l { font-size:.72rem; color:#475569; font-weight:700; }
+  .badge { display:inline-block; font-size:.72rem; font-weight:800; padding:.1rem .55rem; border-radius:9999px; white-space:nowrap; }
+  .b-sec { background:#d1fae5; color:#065f46; } .b-dev { background:#fef3c7; color:#92400e; } .b-need { background:#fee2e2; color:#991b1b; }
+  .b-flu { background:#d1fae5; color:#065f46; } .b-per { background:#cffafe; color:#155e75; } .b-gue { background:#fef3c7; color:#92400e; } .b-rus { background:#fee2e2; color:#991b1b; } .b-str { background:#ede9fe; color:#5b21b6; }
+  .rp-bar { display:flex; height:1.6rem; border-radius:.4rem; overflow:hidden; border:1px solid #cbd5e1; }
+  .rp-bar div { display:flex; align-items:center; justify-content:center; font-size:.72rem; font-weight:800; color:#fff; }
+  .meter { height:.6rem; background:#e2e8f0; border-radius:9999px; overflow:hidden; min-width:6rem; } .meter > div { height:100%; background:#1d4ed8; }
+  table.rp { border-collapse:collapse; width:100%; font-size:.84rem; } table.rp th, table.rp td { border-bottom:1px solid #e2e8f0; padding:.45rem .5rem; text-align:left; vertical-align:top; }
+  table.rp th { background:#eff6ff; font-size:.75rem; text-transform:uppercase; letter-spacing:.03em; color:#1e40af; }
+  .heat td.h { text-align:center; font-weight:800; border-radius:.3rem; }
+  .toast { position:fixed; right:1rem; bottom:1rem; background:#1e3a8a; color:#fff; padding:.8rem 1.1rem; border-radius:.6rem; box-shadow:0 6px 18px rgba(0,0,0,.3); z-index:50; max-width:20rem; font-size:.9rem; }
+  @media print { body { background:#fff; } .toast, .tab-link, .no-print { display:none !important; } }
+
+  /* ---- 2.3 additions ---- */
+  .chip.struck-lite { opacity:.55; }
+  select.inp { background:#fff; }
+  /* ---- additions: examples, proof drawers, scenes, scoring, map ---- */
+  .seeit { background:#fffbeb; border:2px solid #fcd34d; border-radius:.6rem; padding:.7rem 1rem; margin:.7rem 0; }
+  .seeit .sh { font-weight:800; color:#92400e; font-size:.95rem; margin-bottom:.35rem; }
+  .seg { margin:.55rem 0; padding:.1rem 0 .1rem .8rem; border-left:4px solid #f59e0b; font-size:.9rem; color:#1e293b; }
+  .seg .et { font-weight:800; color:#78350f; margin-bottom:.15rem; } .seg p { margin:.25rem 0; }
+  details.pf { border:1px dashed #93c5fd; border-radius:.5rem; background:#f8fafc; padding:.45rem .8rem; margin:.6rem 0 .2rem; }
+  details.pf > summary { cursor:pointer; font-weight:800; color:#1e40af; font-size:.92rem; }
+  details.pf[open] > summary { margin-bottom:.4rem; }
+  .scene { border:2px solid #cbd5e1; border-radius:.75rem; padding:.9rem 1.15rem; margin-bottom:1rem; background:#fff; font-size:.92rem; color:#1e293b; }
+  .scene.bad { border-color:#fca5a5; background:#fef2f2; } .scene.good { border-color:#6ee7b7; background:#ecfdf5; }
+  .scene .sh { font-weight:800; color:#1e40af; font-size:.78rem; text-transform:uppercase; letter-spacing:.05em; margin-bottom:.4rem; }
+  .scene.bad .sh { color:#b91c1c; } .scene .ask { margin-top:.7rem; background:#fffbeb; border-left:4px solid #f59e0b; padding:.45rem .75rem; border-radius:.35rem; }
+  .machine { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.8rem; background:#0f172a; color:#a7f3d0; border-radius:.45rem; padding:.45rem .75rem; margin:.5rem 0; overflow-x:auto; }
+  .mono { font-family:ui-monospace,Menlo,Consolas,monospace; font-weight:700; background:#e2e8f0; padding:0 .3rem; border-radius:.25rem; }
+  .pts { display:inline-block; min-width:2.6rem; text-align:center; font-weight:800; font-size:.75rem; padding:.1rem .45rem; border-radius:9999px; color:#fff; }
+  .pts.p3 { background:#059669; } .pts.p2 { background:#0891b2; } .pts.p1 { background:#d97706; } .pts.p0 { background:#dc2626; }
+  .kmswatch { padding:.05rem .6rem; border-radius:9999px; border:1px solid #94a3b8; font-weight:700; }
+
+  /* ---- 3.1 additions ---- */
+  .qlabel { display:inline-block; background:#4f46e5; color:#fff; font-weight:800; font-size:.7rem; letter-spacing:.04em; text-transform:uppercase; border-radius:.35rem; padding:.1rem .5rem; margin-bottom:.35rem; }
+  .mono { font-family:ui-monospace,Menlo,Consolas,monospace; background:#f1f5f9; border-radius:.25rem; padding:0 .25rem; }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+/* MathJax-compatible shim: the lesson code calls MathJax.typesetPromise; we render with KaTeX */
+window.MathJax={typesetPromise:function(els){try{(els&&els.length?els:[document.body]).forEach(function(e){if(e&&window.renderMathInElement)renderMathInElement(e,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}],throwOnError:false,ignoredClasses:['nomath']})})}catch(err){}return Promise.resolve()}};
+</script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%20role%3D%22img%22%20aria-label%3D%22%E7%94%B3%20Shen%20Studio%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2212%22%20fill%3D%22%23B3261E%22/%3E%3Cpath%20d%3D%22M41.57%2027.7V42.46H27.58V27.7ZM15.1%2025.34V70.78H16.95C22.18%2070.78%2027.58%2067.91%2027.58%2066.65V62.18H41.57V90H44.01C48.82%2090%2054.3%2086.88%2054.3%2085.62V62.18H68.97V68.93H71.07C75.37%2068.93%2081.53%2066.65%2081.61%2065.89V29.64C83.38%2029.3%2084.39%2028.55%2084.9%2027.87L73.69%2019.19L68.12%2025.34H54.3V13.96C56.74%2013.62%2057.33%2012.7%2057.5%2011.52L41.57%2010V25.34H28.42L15.1%2020.2ZM54.3%2027.7H68.97V42.46H54.3ZM41.57%2059.82H27.58V44.82H41.57ZM54.3%2059.82V44.82H68.97V59.82Z%22%20fill%3D%22%23FFFFFF%22/%3E%3C/svg%3E">
+<style id="shen-brand">
+.shen-footer{display:flex;align-items:center;justify-content:center;gap:8px;padding:18px 12px 26px;font:500 13px/1.3 Inter,"Helvetica Neue",Arial,sans-serif;color:#6B6458;letter-spacing:.03em;text-align:center}
+.shen-footer svg{width:20px;height:20px;flex-shrink:0}
+.shen-footer b{font-weight:600;color:#1A1A1A}
+.shen-print-mark{display:none}
+@media print{.shen-footer{display:none!important}
+.shen-print-mark{display:flex!important;position:fixed;right:0;bottom:0;align-items:center;gap:1.5mm;font:500 7.5pt/1 Inter,Arial,sans-serif;color:#555;opacity:.75;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.shen-print-mark svg{width:4mm;height:4mm}}
+</style>
+<style id="home-link">
+.homebtn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--line,#ddd);border-radius:999px;background:#fff;color:var(--ink,#1c2230);text-decoration:none;font:600 .88rem/1 Inter,system-ui,sans-serif;white-space:nowrap;flex-shrink:0}
+.homebtn:hover{background:#f1eff6}
+.homebtn svg{width:16px;height:16px}
+@media print{.homebtn{display:none!important}}
+</style>
+<style id="hz">/* ===== Horizon lessons on the Maths Atlas theme ===== */
+:root{--ink:#1c2230;--muted:#5b6475;--paper:#f7f6fb;--line:#e2e0ea;--a:#3b4fa8;--a-soft:#e8ebf8;--b:#b5487a;--hz:#d4693a;--hz-soft:#fdf0e8}
+html,body{margin:0;padding:0}
+body{background:var(--paper)!important;color:var(--ink);font:17px/1.62 "Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif!important;overflow-x:hidden}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif}
+h2{color:var(--ink)}
+header.top{position:sticky;top:0;z-index:30;background:rgba(247,246,251,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.topin{max-width:980px;margin:0 auto;padding:.55rem 1rem .35rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.brand{font-family:Georgia,serif;font-weight:600;font-size:1.02rem;flex:1;min-width:180px;line-height:1.3}
+.brand .hzk{display:inline-block;font:700 .66rem/1 "Avenir Next",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:linear-gradient(90deg,#2b2350,var(--hz));border-radius:999px;padding:.28rem .6rem;margin-right:.4rem;vertical-align:2px}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:.84rem}
+.prog{font-size:.82rem;color:var(--muted);text-align:right;white-space:nowrap}
+nav.tabs{max-width:980px;margin:0 auto;display:flex;gap:.35rem;overflow-x:auto;padding:.1rem 1rem .6rem;scrollbar-width:thin}
+nav.tabs .tab-link{flex:0 0 auto;border:1px solid var(--line)!important;background:#fff!important;color:var(--ink)!important;border-radius:999px!important;padding:.32rem .8rem!important;font:400 .9rem/1.4 "Avenir Next",system-ui,sans-serif!important;cursor:pointer;white-space:nowrap}
+nav.tabs .tab-link.border-teal-600{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
+nav.tabs .tab-link.tab-done::after{color:#2f8a4c}
+nav.tabs .tab-link.border-teal-600.tab-done::after{color:#9be3b0}
+main.hzmain{max-width:980px;margin:0 auto;padding:1.4rem 1rem 3rem}
+main.hzmain h2{font-size:1.65rem!important}
+main.hzmain .card{border-color:var(--line)}
+.katex{font-size:1.06em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+input,select,button,textarea{font-family:inherit}
+@media print{header.top{position:static}}
+
+.hzr h3{font-size:1.15rem;margin:1.4rem 0 .4rem;font-weight:600}
+.hzr .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.8rem 1rem;margin:.5rem 0}
+.hzr-t{overflow-x:auto}.hzr-t table{width:100%;border-collapse:collapse}
+.hzr-t td{padding:.3rem .35rem;vertical-align:middle;font-size:.95rem}
+.hzr-t td:last-child{white-space:nowrap;font-size:.82rem}
+.hzr-ul{list-style:disc;padding-left:1.2rem;margin:.2rem 0}.hzr-ul li{margin:.25rem 0}
+@media(max-width:480px){.hzr-t td:nth-child(2){min-width:70px}.hzr-t td:nth-child(2) div{min-width:60px!important}}
+.codetab,table.tb,table.rp{display:block;overflow-x:auto;max-width:100%}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin"><a class="homebtn" href="../index.html#horizon" aria-label="Back to the Maths Atlas home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Home</a><div class="brand"><span class="hzk">Horizon</span>Chapter 3 · Percentages and Proportion<small>Section 3.2 · Further percentages: multipliers that work together</small></div><div class="prog"><span id="prog-count">0</span> / <span id="prog-total">0</span> done</div></div><nav class="tabs" id="tabs"><button type="button" class="tab-link text-teal-700 border-b-4 border-teal-600 font-bold" data-tab="t1" onclick="openTab(event,'t1')">1. Opposite Multipliers</button><button type="button" class="tab-link" data-tab="t2" onclick="openTab(event,'t2')">2. Two Prices Change</button><button type="button" class="tab-link" data-tab="t3" onclick="openTab(event,'t3')">3. Reverse, Profit &amp; Loss</button><button type="button" class="tab-link" data-tab="t4" onclick="openTab(event,'t4')">4. Repeated Change</button><button type="button" class="tab-link" data-tab="t5" onclick="openTab(event,'t5')">5. Interest &amp; Doubling</button><button type="button" class="tab-link" data-tab="t6" onclick="openTab(event,'t6')">6. Homework</button><button type="button" class="tab-link" data-tab="t7" onclick="openTab(event,'t7')"><span id="t7-label">7. Learning Report</span></button></nav></header>
+<main class="hzmain">
+
+  <div id="t1" class="tab-content active">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 1: When One Goes Up, the Other Must Come Down</h2>
+    <p class="text-slate-600 mb-5">In 3.1 you met the multiplier. Now two quantities change at the same time and something must stay the same. This tab teaches one idea that solves a whole family of competition problems: <strong>the opposite multiplier</strong>.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">A garden bed with a fixed area</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: the vegetable bed</div>
+      <p>Aroha has a rectangular vegetable bed $5$ m wide and $4$ m long, an area of $20$ m&sup2;. A new path means the length must be $25\%$ longer, but she wants to keep exactly the same growing area. Will the width shrink by $25\%$ as well? Test it: the length becomes $5$ m, so the width must be $20\div5=4$ m, which is a fall of only $\dfrac15=20\%$.</p>
+      <p class="mt-2">The same story happens on the road. If you drive $25\%$ faster, the journey does not take $25\%$ less time (it takes $20\%$ less). And in the shop, if the price rises $25\%$ and your budget stays the same, you buy $20\%$ fewer items, not $25\%$.</p>
+      <div class="ask">In all three stories two quantities are multiplied together to make a number that does not change. Area $=$ length $\times$ width, distance $=$ speed $\times$ time, budget $=$ price $\times$ number of items.</div>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 1: the opposite multiplier</div>
+      <p class="text-sm">Suppose $x\times y=k$ and $k$ is kept fixed. If $x$ is multiplied by $m$ (with $m>0$), then $y$ must be multiplied by $\dfrac1m$. In percentages, if $x$ <strong>increases</strong> by $p\%$ then $y$ <strong>decreases</strong> by $\dfrac{100p}{100+p}\%$. If $x$ <strong>decreases</strong> by $p\%$ then $y$ <strong>increases</strong> by $\dfrac{100p}{100-p}\%$ (for $0\lt p\lt 100$).</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: the bed</p><p>Length up $25\%$: width down $\dfrac{100\times25}{125}=20\%$.</p></div>
+        <div class="seg"><p class="et">Example 2: doubling</p><p>If the speed is doubled ($+100\%$), the time falls by $\dfrac{100\times100}{200}=50\%$. It is halved.</p></div>
+        <div class="seg"><p class="et">Example 3: a fall makes a bigger rise</p><p>A price falls $20\%$ and the budget is fixed. The number of items rises by $\dfrac{100\times20}{80}=25\%$.</p></div>
+        <div class="seg"><p class="et">Example 4: never the same percentage</p><p>The two percentages are equal only when $p=0$. For any real change the opposite change has a <em>different</em> size, because the two changes are measured from different starting values (the base idea from 3.1).</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">The multiplier.</b> Before the change $xy=k$. After the change the new $x$ is $mx$ and the product must still be $k$, so the new $y$ satisfies $(mx)\times y_{\text{new}}=k=xy$. Dividing both sides by $mx$ gives $y_{\text{new}}=\dfrac{xy}{mx}=\dfrac1m\,y$.</div>
+      <div class="ps"><b class="n">The percentage.</b> For an increase of $p\%$ we have $m=1+\dfrac p{100}=\dfrac{100+p}{100}$, so $\dfrac1m=\dfrac{100}{100+p}$. The change in $y$ is $\dfrac{100}{100+p}-1=\dfrac{-p}{100+p}$, which is a decrease of $\dfrac{100p}{100+p}\%$. For a decrease of $p\%$, $m=\dfrac{100-p}{100}$ and the change is $\dfrac{100}{100-p}-1=\dfrac p{100-p}$, an increase of $\dfrac{100p}{100-p}\%$. $\blacksquare$</div>
+      <div class="ps"><b class="n">Connection.</b> This is the same calculation as Theorem 7 of 3.1 (undoing a percentage change). Keeping a product fixed means that the second change <em>undoes</em> the first.</div>
+      </details>
+    </div>
+
+    <p class="text-sm font-bold text-slate-700 mb-2">Try it: the Fixed Product Machine</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-2 flex-wrap mb-2">
+        <label class="text-sm font-bold" for="fp-ctx">Story: </label>
+        <select id="fp-ctx" class="inp" style="max-width:15rem" onchange="fpUpdate()"><option value="rect">rectangle: base and width</option><option value="trip">journey: speed and time</option><option value="shop">shop: price and items</option></select>
+        <label class="text-sm font-bold" for="fp-p">First quantity changes by </label><input type="number" id="fp-p" class="inp" style="max-width:6rem" value="25" step="1" oninput="fpUpdate()"><span>%</span>
+      </div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="fpSet(25)">+25%</button><button class="btn-ghost" onclick="fpSet(100)">+100%</button><button class="btn-ghost" onclick="fpSet(-20)">&minus;20%</button><button class="btn-ghost" onclick="fpSet(10,'rect')">+10%</button><button class="btn-ghost" onclick="fpSet(300)">+300%</button></div>
+      <svg id="fp-svg" viewBox="0 0 520 145" class="w-full" role="img" aria-label="Two rectangles of equal area before and after the change" style="max-height:150px"></svg>
+      <div id="fp-out" class="text-sm space-y-1 mt-2"></div>
+    </div>
+
+    <div class="tech">
+      <div class="tt">Technique 1: keep the product fixed</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Find the two quantities whose <strong>product</strong> stays fixed (area, distance, budget, work). Name them $x$ and $y$.</li>
+        <li>Write the multiplier for the quantity that changes: $m=1+\dfrac p{100}$ for a rise, $1-\dfrac p{100}$ for a fall.</li>
+        <li>The other quantity has multiplier $\dfrac1m$. Convert it back to a percentage: $\left(\dfrac1m-1\right)\times100$.</li>
+        <li>If the question says &ldquo;<strong>exactly</strong>&rdquo;, keep it as a fraction. Do not round a recurring decimal.</li>
+        <li>If <em>both</em> quantities are changed by different multipliers, the product is multiplied by $m_x\times m_y$.</li>
+      </ol>
+      <div class="eg"><p><strong>Example 1:</strong> The base of a rectangle rises by $50\%$ and the area stays the same. $m=1.5$, so the width has multiplier $\dfrac1{1.5}=\dfrac23$. That is a fall of $\dfrac13=33\tfrac13\%$ (exactly), or $\dfrac{100}{3}\%$.</p>
+        <p class="mt-1"><strong>Example 2 (an exact answer):</strong> The base rises by $20\%$ and the area is unchanged. $m=\dfrac{120}{100}=\dfrac65$, so the width is multiplied by $\dfrac56$, which is a fall of $\dfrac16$ of the width. As a percentage that is $\dfrac{100}6=\dfrac{50}3=16\tfrac23\%$ (exactly).</p>
+        <p class="mt-1"><strong>Example 3 (both quantities change):</strong> Length $+20\%$ and width $+10\%$: the area is multiplied by $1.2\times1.1=1.32$, a rise of $32\%$ (not $30\%$).</p></div>
+    </div>
+
+    <div class="tutor" data-stepper="t1"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t1"></div>
+  </div>
+
+  <div id="t2" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 2: Two Prices Change at Once</h2>
+    <p class="text-slate-600 mb-5">&ldquo;How many sheep is a tractor worth?&rdquo; changes when the price of the tractor changes <em>and</em> the price of a sheep changes. This tab teaches how to track an exchange number through two percentage changes. It is the idea behind currency exchange rates.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">What is a &ldquo;price in terms of another price&rdquo;?</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: the farm sale</div>
+      <p>At a farm sale a tractor costs the same as $50$ sheep. We say that the exchange number is $n=50$. Overnight, the price of a tractor falls by $20\%$ and the price of a sheep rises by $25\%$. How many sheep is a tractor worth now? Let a sheep cost $s$ dollars. The tractor cost $50s$. Now the tractor costs $0.8\times50s=40s$ and a sheep costs $1.25s$. The number of new sheep is $\dfrac{40s}{1.25s}=32$. The tractor is now worth $32$ sheep.</p>
+      <p class="mt-2">Notice that the dollar price $s$ cancelled. Only the two multipliers mattered, $0.8$ for the tractor and $1.25$ for the sheep, in the form $50\times\dfrac{0.8}{1.25}$.</p>
+      <div class="ask">The exchange number is multiplied by <em>the multiplier of the thing you are counting</em> divided by <em>the multiplier of the unit you count with</em>.</div>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 2: the exchange number after two changes</div>
+      <p class="text-sm">Suppose one item $A$ costs the same as $n$ units $B$. The price of $A$ is multiplied by $a$ and the price of $B$ is multiplied by $b$ (both positive). Then one item $A$ now costs the same as $n\times\dfrac ab$ units of $B$.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: the tractor</p><p>$a=0.8$, $b=1.25$, so $n'=50\times\dfrac{0.8}{1.25}=32$.</p></div>
+        <div class="seg"><p class="et">Example 2: the same change for both</p><p>If $a=b$ the exchange number does not change. If both prices rise by $10\%$, $n'=n\times\dfrac{1.1}{1.1}=n$. This is why inflation that hits everything equally does not change what swaps for what.</p></div>
+        <div class="seg"><p class="et">Example 3: only one price moves</p><p>If only the item rises by $50\%$ ($a=1.5$, $b=1$), then $n'=1.5n$. It takes half as many again.</p></div>
+        <div class="seg"><p class="et">Example 4: opposite changes are not opposite</p><p>An item falls by $10\%$ and the unit rises by $10\%$. Then $n'=n\times\dfrac{0.9}{1.1}=\dfrac9{11}n$, a fall of $18\tfrac{2}{11}\%$, <em>not</em> $0\%$ and not $20\%$.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Set a price for the unit.</b> Let one unit $B$ cost $u$. Then one item $A$ costs $nu$.</div>
+      <div class="ps"><b class="n">After the changes.</b> One unit now costs $bu$ and one item costs $a\times nu=anu$. The number of units that cost the same as one item is $\dfrac{anu}{bu}=n\times\dfrac ab$, because $u$ cancels. $\blacksquare$</div>
+      <div class="ps"><b class="n">Connection to Theorem 1.</b> The number of units times the price of a unit equals the price of the item, so if the item price is fixed, a unit that is dearer means fewer units. The theorem is Theorem 1 with a moving product.</div>
+      </details>
+    </div>
+
+    <p class="text-sm font-bold text-slate-700 mb-2">Try it: the Exchange Machine</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-2 flex-wrap mb-2">
+        <label class="text-sm font-bold" for="xr-n">One item = </label><input type="number" id="xr-n" class="inp" style="max-width:5rem" value="50" min="1" oninput="xrUpdate()"><span>units. Item price changes by</span>
+        <input type="number" id="xr-a" class="inp" style="max-width:5rem" value="-20" oninput="xrUpdate()" aria-label="item change percent"><span>% and unit price changes by</span>
+        <input type="number" id="xr-b" class="inp" style="max-width:5rem" value="25" oninput="xrUpdate()" aria-label="unit change percent"><span>%</span>
+      </div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="xrSet(50,-20,25)">tractor and sheep</button><button class="btn-ghost" onclick="xrSet(100,-10,10)">&minus;10% and +10%</button><button class="btn-ghost" onclick="xrSet(40,10,10)">both +10%</button></div>
+      <div id="xr-out" class="text-sm space-y-1"></div>
+    </div>
+
+    <div class="tech">
+      <div class="tt">Technique 2: compare two prices after two changes</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Say what is being counted (the <strong>item</strong>, multiplier $a$) and what it is counted in (the <strong>unit</strong>, multiplier $b$).</li>
+        <li>Write both multipliers as decimals or fractions: $1+\dfrac p{100}$ for a rise and $1-\dfrac p{100}$ for a fall.</li>
+        <li>New number $=$ old number $\times\dfrac ab$. Keep it as a fraction until the end, for example $\dfrac{0.9}{1.1}=\dfrac9{11}$.</li>
+        <li><strong>Sense check.</strong> If the unit gets dearer (or the item cheaper) the number must go <em>down</em>. If it goes up, you have inverted the fraction.</li>
+        <li>Choose the old number so that it is divisible by the denominator. Whole numbers of sheep or geese are a hint that you have it right.</li>
+      </ol>
+      <div class="eg"><p><strong>Example 1:</strong> One yacht costs the same as $72$ bikes. The yacht falls by $25\%$ and a bike rises by $50\%$. $n'=72\times\dfrac{0.75}{1.5}=72\times\dfrac12=36$ bikes.</p>
+        <p class="mt-1"><strong>Example 2 (an exchange rate):</strong> One New Zealand dollar buys $0.60$ US dollars. The NZ dollar becomes $20\%$ more valuable against the US dollar, so the rate is multiplied by $1.2$: $0.60\times1.2=0.72$.</p>
+        <p class="mt-1"><strong>Example 3 (a fraction trap):</strong> One dragon costs the same as $60$ beans. The dragon rises by $20\%$ and a bean falls by $20\%$. $n'=60\times\dfrac{1.2}{0.8}=60\times\dfrac32=90$ beans. Not $60$, because the two percentages are of different prices.</p></div>
+    </div>
+
+    <div class="tutor" data-stepper="t2"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t2"></div>
+  </div>
+
+  <div id="t3" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 3: Working Backwards, Profit and Loss</h2>
+    <p class="text-slate-600 mb-5">In 3.1 you learned to undo one change by dividing. In shops, the question is often: &ldquo;What did the seller <em>pay</em>?&rdquo; This tab teaches reverse percentages in business language, and uncovers a surprising fact about buying and selling at the same price.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">Which price is the percentage of?</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: the second-hand bike</div>
+      <p>Tama sells a bike for $\$360$ and says &ldquo;I made a $20\%$ profit&rdquo;. Many people calculate $20\%$ of $360=72$ and say the bike cost $\$288$. That is wrong! In business, a profit or loss percentage is <strong>always taken on the cost price</strong> (what the seller paid), unless the question says otherwise. The selling price is $120\%$ of the cost: $360=1.2\times\text{cost}$, so the cost was $360\div1.2=\$300$. The profit was $\$60$, which is $20\%$ of $\$300$.</p>
+      <div class="ask">The cost price is the <em>original</em>. The selling price is the <em>new</em> value. Use the multiplier and divide, as in 3.1 Technique 6.</div>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 3: reverse percentages and profit</div>
+      <p class="text-sm">If new $=$ old $\times\,m$ then old $=$ new $\div\,m$. For a chain of changes with multipliers $m_1,m_2,\ldots$, old $=$ new $\div\,(m_1m_2\cdots)$. In business language, if the selling price is $S$ and the profit (or loss) is $p\%$ <em>of the cost</em> $C$, then $S=C\left(1\pm\dfrac p{100}\right)$ and so $C=\dfrac S{1\pm p/100}$, with $+$ for a profit and $-$ for a loss.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: a profit</p><p>$S=\$360$, profit $20\%$: $C=\dfrac{360}{1.2}=\$300$.</p></div>
+        <div class="seg"><p class="et">Example 2: a loss</p><p>$S=\$360$, loss $20\%$: $C=\dfrac{360}{0.8}=\$450$. The same selling price and the same percentage give a different cost.</p></div>
+        <div class="seg"><p class="et">Example 3: a chain</p><p>A price rose $10\%$ then fell $10\%$ and is now $\$198$. $C=\dfrac{198}{1.1\times0.9}=\dfrac{198}{0.99}=\$200$.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">One change.</b> If new $=m\times$ old and $m\neq0$, divide both sides by $m$: old $=\dfrac{\text{new}}m$.</div>
+      <div class="ps"><b class="n">A chain.</b> After the first change the value is $m_1\times$ old, and after the second it is $m_2m_1\times$ old, so the total multiplier is $m_1m_2$ and old $=\dfrac{\text{new}}{m_1m_2}$.</div>
+      <div class="ps"><b class="n">Business language.</b> A profit of $p\%$ on cost means $S=C+\dfrac p{100}C=C\left(1+\dfrac p{100}\right)$. A loss means $S=C\left(1-\dfrac p{100}\right)$. Divide to find $C$. $\blacksquare$</div>
+      </details>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 3: reverse percentages in business</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Identify the <strong>cost price</strong> $C$ (the original). The profit or loss percentage is on this.</li>
+        <li>Write $S=C\times m$ with $m=1.2$ for a $20\%$ profit or $m=0.8$ for a $20\%$ loss.</li>
+        <li>Divide: $C=\dfrac Sm$. <strong>Never</strong> take the percentage of $S$.</li>
+        <li>Check by going forward: $C\times m$ should give $S$.</li>
+      </ol>
+      <div class="eg"><p><strong>Example 1:</strong> A phone is sold for $\$462$ at a profit of $10\%$. $C=462\div1.1=\$420$. Check: $420\times1.1=462$.</p>
+        <p class="mt-1"><strong>Example 2:</strong> A coat is sold for $\$153$ at a loss of $15\%$. $C=153\div0.85=\$180$.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Two sales at the same price: a surprise</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 2: the antique dealer</div>
+      <p>An antique dealer sells two paintings, each for $\$99$. On one painting she makes a profit of $10\%$ and on the other a loss of $10\%$. &ldquo;The profit and the loss cancel,&rdquo; says her assistant. Check it. The profit painting cost $\dfrac{99}{1.1}=\$90$. The loss painting cost $\dfrac{99}{0.9}=\$110$. In total she paid $\$200$ and received $\$198$. She is <strong>$\$2$ worse off</strong>, a loss of $1\%$ of her costs.</p>
+      <p class="mt-2">The loss painting cost more, so $10\%$ of it is a bigger amount of money than $10\%$ of the cheaper one. The percentages are equal but they are percentages of different bases.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 4: equal selling prices, equal profit and loss</div>
+      <p class="text-sm">Two items are each sold for $S$. One is sold at a profit of $p\%$ and the other at a loss of $p\%$ (both on cost). Then the dealer makes an overall <strong>loss</strong> of $\dfrac{2Sp^2}{10\,000-p^2}$, which is exactly $\dfrac{p^2}{100}\%$ of the total cost.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: the paintings</p><p>$p=10$: loss $=\dfrac{2\times99\times100}{10\,000-100}=\dfrac{19\,800}{9900}=\$2$, and $\dfrac{100}{100}=1\%$ of the cost. &#10003;</p></div>
+        <div class="seg"><p class="et">Example 2: a bigger percentage</p><p>$p=30$, $S=\$91$: costs $\dfrac{91}{1.3}=70$ and $\dfrac{91}{0.7}=130$, total $\$200$, revenue $\$182$. Loss $\$18=\dfrac{900}{100}=9\%$ of the cost. &#10003;</p></div>
+        <div class="seg"><p class="et">Example 3: never a gain</p><p>Since $p^2>0$ for every real change, equal profit and loss on the same selling price is <em>always</em> a loss. It is never a profit and never break-even.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Costs.</b> Let $q=\dfrac p{100}$. The profit item cost $\dfrac S{1+q}$ and the loss item cost $\dfrac S{1-q}$.</div>
+      <div class="ps"><b class="n">Total cost.</b> $\dfrac S{1+q}+\dfrac S{1-q}=S\cdot\dfrac{(1-q)+(1+q)}{(1+q)(1-q)}=\dfrac{2S}{1-q^2}$, using the difference of two squares.</div>
+      <div class="ps"><b class="n">The loss.</b> Revenue is $2S$, so loss $=\dfrac{2S}{1-q^2}-2S=\dfrac{2S\,q^2}{1-q^2}$. Dividing by the total cost $\dfrac{2S}{1-q^2}$ gives $q^2$. As a percentage that is $q^2\times100=\dfrac{p^2}{100}\%$. Replacing $q=\dfrac p{100}$ in the loss gives $\dfrac{2Sp^2}{10\,000-p^2}$. $\blacksquare$</div>
+      </details>
+    </div>
+
+    <p class="text-sm font-bold text-slate-700 mb-2">Try it: the Profit-and-Loss Calculator</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-2 flex-wrap mb-2">
+        <label class="text-sm font-bold" for="lp-s">Each item sells for </label><input type="number" id="lp-s" class="inp" style="max-width:8rem" value="99" min="1" oninput="lpUpdate()"><span>with a profit and a loss of</span>
+        <input type="number" id="lp-p" class="inp" style="max-width:5rem" value="10" min="1" max="99" oninput="lpUpdate()" aria-label="percentage"><span>%</span>
+      </div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="lpSet(99,10)">paintings</button><button class="btn-ghost" onclick="lpSet(91,30)">30%</button><button class="btn-ghost" onclick="lpSet(300,25)">25%</button></div>
+      <div id="lp-out" class="text-sm space-y-1"></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 4: equal selling prices with a profit and a loss</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Find each cost price separately: $C_1=\dfrac S{1+q}$ and $C_2=\dfrac S{1-q}$.</li>
+        <li>Total cost $-$ total revenue is the loss. Revenue is $2S$.</li>
+        <li><strong>Shortcut:</strong> loss as a fraction of the total cost is $q^2$. Total cost is $\dfrac{2S}{1-q^2}$.</li>
+        <li>Say clearly: &ldquo;an overall <em>loss</em> of ...&rdquo; and give the amount with its unit.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> Two cars are each sold for $\$150\,000$ at $20\%$ profit and $20\%$ loss. Costs $\dfrac{150\,000}{1.2}=125\,000$ and $\dfrac{150\,000}{0.8}=187\,500$, total $312\,500$. Revenue $300\,000$. Overall loss of $\$12\,500$, which is $4\%$ of $312\,500$.</p></div>
+    </div>
+
+    <div class="tutor" data-stepper="t3"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t3"></div>
+  </div>
+
+  <div id="t4" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 4: Repeated Change and Compound Growth</h2>
+    <p class="text-slate-600 mb-5">When the same percentage change is applied again and again, the base changes every time. This tab shows how to handle ten changes, or a hundred, with one multiplier and one power.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">The town that grows by 10% a year</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: Kaipara Bay</div>
+      <p>The population of Kaipara Bay is $12\,000$ and it grows by $10\%$ every year. A councillor says: &ldquo;in two years it will have grown by $20\%$.&rdquo; Check it. After one year: $12\,000\times1.1=13\,200$. After two years: $13\,200\times1.1=14\,520$. The total growth is $2520$, which is $21\%$ of $12\,000$, not $20\%$. In the second year the $10\%$ is taken from the <em>bigger</em> number $13\,200$.</p>
+      <p class="mt-2">The same happens with a falling value. A car that loses $20\%$ of its value each year is worth $0.8\times0.8=0.64$ of the price after two years: a total loss of $36\%$, not $40\%$.</p>
+      <div class="ask">Each year multiplies by the same number $m$. Two years multiply by $m\times m=m^2$, and $n$ years by $m^n$. This is a <strong>power</strong>, as in 2.1.</div>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 5: repeated percentage change</div>
+      <p class="text-sm">If a quantity $Q$ is changed by $p\%$ again and again, $n$ times, then the final value is $Q\times m^n$, where $m=1+\dfrac p{100}$ for growth and $m=1-\dfrac p{100}$ for decay. The total percentage change is $(m^n-1)\times100\%$, which is <strong>not</strong> $n\times p\%$.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: growth</p><p>$10\%$ for $2$ years: $m^2=1.21$, so $+21\%$.</p></div>
+        <div class="seg"><p class="et">Example 2: decay</p><p>$20\%$ off each month for $3$ months: $0.8^3=0.512$, so the price has fallen by $48.8\%$ in total.</p></div>
+        <div class="seg"><p class="et">Example 3: a long time</p><p>$5\%$ for $10$ years: $1.05^{10}=1.6289$, so $+62.9\%$ (the naive answer is $50\%$).</p></div>
+        <div class="seg"><p class="et">Example 4: doubling</p><p>If a bacteria colony grows by $100\%$ every hour, $m=2$. After $5$ hours it is $2^5=32$ times the size, an increase of $3100\%$.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Induction on the number of changes.</b> After $0$ changes the value is $Q=Qm^0$. Suppose after $k$ changes it is $Qm^k$. The next change multiplies by $m$ (Theorem 3 of 3.1), so after $k+1$ changes it is $Qm^k\times m=Qm^{k+1}$. So the formula holds for every $n$.</div>
+      <div class="ps"><b class="n">The percentage.</b> The change is $Qm^n-Q=Q(m^n-1)$, which is $(m^n-1)\times100\%$ of $Q$. $\blacksquare$</div>
+      </details>
+    </div>
+
+    <p class="text-sm font-bold text-slate-700 mb-2">Try it: the Growth and Decay Table</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-2 flex-wrap mb-2">
+        <label class="text-sm font-bold" for="cg-p0">Start: </label><input type="number" id="cg-p0" class="inp" style="max-width:7rem" value="12000" min="1" oninput="cgUpdate()">
+        <label class="text-sm font-bold" for="cg-r">Rate: </label><input type="number" id="cg-r" class="inp" style="max-width:5rem" value="10" min="0.1" step="0.5" oninput="cgUpdate()"><span>%</span>
+        <label class="text-sm font-bold" for="cg-n">Steps: </label><input type="number" id="cg-n" class="inp" style="max-width:5rem" value="8" min="1" max="30" oninput="cgUpdate()">
+        <select id="cg-mode" class="inp" style="max-width:8rem" onchange="cgUpdate()"><option value="growth">growth</option><option value="decay">decay</option></select>
+      </div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="cgSet(12000,10,8,'growth')">Kaipara Bay</button><button class="btn-ghost" onclick="cgSet(20000,20,6,'decay')">car loses 20% a year</button><button class="btn-ghost" onclick="cgSet(1,100,10,'growth')">doubling</button></div>
+      <svg id="cg-svg" viewBox="0 0 530 195" class="w-full" role="img" aria-label="Bar chart of the value after each step" style="max-height:200px"></svg>
+      <div id="cg-out" class="text-sm space-y-1 mt-2"></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 5: repeated growth and decay</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Find the multiplier $m$ for <strong>one</strong> step ($1.1$ for $10\%$ growth, $0.8$ for $20\%$ decay).</li>
+        <li>Count the steps $n$. The final value is $Q\times m^n$. Use a calculator's power key and keep all the digits until the end.</li>
+        <li>For the total percentage change compute $m^n-1$ and multiply by $100$.</li>
+        <li>To find <strong>when</strong> a target is reached, list the values $Q\,m,\ Q\,m^2,\ Q\,m^3,\ldots$ until the target is passed, and answer with the first step that does.</li>
+      </ol>
+      <div class="eg"><p><strong>Example 1:</strong> $\$5000$ grows by $6\%$ a year for $3$ years. $5000\times1.06^3=5000\times1.191016=\$5955.08$ (nearest cent).</p>
+        <p class="mt-1"><strong>Example 2 (when):</strong> A value falls by $20\%$ a month. When is it first below one half? $0.8,\ 0.64,\ 0.512,\ 0.4096$: after month $4$ (not month $3$, where it is $0.512$).</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Working out the rate from the total</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 2: the shrinking glacier</div>
+      <p>A glacier lost $36\%$ of its volume in two years. If it lost the same percentage each year, what was it? Not $18\%$! If it keeps $0.64$ of its volume over two years, one year keeps $m$ with $m\times m=0.64$, so $m=\sqrt{0.64}=0.8$: a loss of $20\%$ each year. The reverse of a power is a root, as in 2.1.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 6: the equal rate</div>
+      <p class="text-sm">If the total multiplier over $n$ equal steps is $M$ (with $M>0$), then the multiplier for one step is $m=M^{1/n}=\sqrt[n]{M}$. The equal percentage rate is $(m-1)\times100\%$.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1</p><p>A $44\%$ rise over $2$ years: $M=1.44$, $m=\sqrt{1.44}=1.2$, so $20\%$ per year.</p></div>
+        <div class="seg"><p class="et">Example 2</p><p>A $33.1\%$ rise over $3$ years: $M=1.331=1.1^3$, so $m=1.1$ and $10\%$ per year.</p></div>
+        <div class="seg"><p class="et">Example 3: not an average</p><p>A $69\%$ rise over $2$ years is $M=1.69=1.3^2$: $30\%$ per year, not $34.5\%$.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Solve for $m$.</b> By Theorem 5 the total multiplier of $n$ equal steps is $m^n$. We need $m^n=M$. Since $m>0$ there is exactly one positive solution, $m=M^{1/n}$. $\blacksquare$</div>
+      </details>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 6: find the equal percentage rate</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Write the total multiplier $M$ ($1.21$ for a total rise of $21\%$, $0.64$ for a total fall of $36\%$).</li>
+        <li>Take the $n$th root. Recognise perfect squares and cubes: $1.21=1.1^2$, $1.44=1.2^2$, $1.331=1.1^3$, $0.512=0.8^3$.</li>
+        <li>Subtract $1$ and multiply by $100$ (a negative answer is a fall).</li>
+      </ol>
+      <div class="eg"><p><strong>Example 1:</strong> A $21\%$ total rise over $2$ years: $\sqrt{1.21}=1.1$, so $10\%$ a year.</p>
+        <p class="mt-1"><strong>Example 2:</strong> A total fall of $48.8\%$ over $3$ months: $M=0.512=0.8^3$, so $0.8$: $20\%$ a month.</p></div>
+    </div>
+
+    <div class="tutor" data-stepper="t4"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t4"></div>
+  </div>
+
+  <div id="t5" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 5: Interest, Doubling and Exponential Growth</h2>
+    <p class="text-slate-600 mb-5">Banks, populations, viruses and lily ponds all follow the same repeated-multiplier rule. This tab compares two kinds of interest, proves why one always wins, and then shows how to estimate a doubling time in your head.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">Two banks, one rate</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: Kōwhai Bank and Rimu Bank</div>
+      <p>Hana has $\$1000$ to save. Kōwhai Bank pays $5\%$ per year <strong>simple interest</strong>: each year she is paid $5\%$ of the <em>original</em> $\$1000$, which is $\$50$, and the $\$50$ is not invested again. After $10$ years she has $1000+10\times50=\$1500$. Rimu Bank pays $5\%$ per year <strong>compound interest</strong>: each year the interest is added to the account, and the next year's $5\%$ is taken from the bigger total. After $10$ years she has $1000\times1.05^{10}=\$1628.89$. Rimu gives her $\$128.89$ more, from interest earned on interest.</p>
+      <div class="ask">Simple interest adds the <em>same amount</em> each year, so it is linear: $P(1+nr)$. Compound interest multiplies by the <em>same number</em> each year, so it is exponential: $P(1+r)^n$.</div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">An inequality that explains everything</h3></div>
+    <div class="proof">
+      <div class="ph">Theorem 7: compound interest is never less than simple interest (Bernoulli's inequality)</div>
+      <p class="text-sm">For $r\ge0$ and every whole number $n\ge1$, $\ (1+r)^n\ \ge\ 1+nr$. If $n\ge2$ and $r>0$ the inequality is strict.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: the banks</p><p>$r=0.05$, $n=10$: $1.05^{10}=1.629\ge1+10\times0.05=1.5$.</p></div>
+        <div class="seg"><p class="et">Example 2: a quick lower bound</p><p>Is $1.01^{100}$ at least $2$? Bernoulli gives $1.01^{100}\ge1+100\times0.01=2$. So $1\%$ growth every day for $100$ days <em>more than doubles</em> the amount, and we did not need a calculator.</p></div>
+        <div class="seg"><p class="et">Example 3: an upper limit for doubling time</p><p>At $p\%$ per year, $n=\dfrac{100}p$ years gives $1+nr=2$, so the amount has at least doubled by then. At $8\%$ it doubles in at most $12.5$ years (the truth is $9$ years, so this is a safe but rough bound).</p></div>
+        <div class="seg"><p class="et">Example 4: the gap is tiny at first</p><p>$n=2$: $(1+r)^2=1+2r+r^2$, so the compound amount beats the simple amount by exactly $r^2$ (of the original). For $r=0.05$ that is $0.0025$, a quarter of a percent. Compounding only becomes dramatic after many years.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Start.</b> For $n=1$: $(1+r)^1=1+r=1+1\cdot r$. The inequality holds (with equality).</div>
+      <div class="ps"><b class="n">Step.</b> Suppose $(1+r)^k\ge1+kr$ for some $k\ge1$. Multiply both sides by $1+r>0$ (this keeps the inequality): $(1+r)^{k+1}\ge(1+kr)(1+r)=1+(k+1)r+kr^2$. Since $kr^2\ge0$, we get $(1+r)^{k+1}\ge1+(k+1)r$.</div>
+      <div class="ps"><b class="n">Conclusion and strictness.</b> By induction the inequality holds for all $n\ge1$. When $k\ge1$ and $r>0$, $kr^2>0$, so from $n=2$ on the inequality is strict. $\blacksquare$</div>
+      </details>
+    </div>
+
+    <p class="text-sm font-bold text-slate-700 mb-2">Try it: Simple versus Compound</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-2 flex-wrap mb-2">
+        <label class="text-sm font-bold" for="sc-p0">Deposit: </label><input type="number" id="sc-p0" class="inp" style="max-width:7rem" value="1000" min="1" oninput="scUpdate()">
+        <label class="text-sm font-bold" for="sc-r">Rate: </label><input type="number" id="sc-r" class="inp" style="max-width:5rem" value="5" min="0.1" step="0.5" oninput="scUpdate()"><span>%</span>
+        <label class="text-sm font-bold" for="sc-n">Years: </label><input type="number" id="sc-n" class="inp" style="max-width:5rem" value="20" min="1" max="60" oninput="scUpdate()">
+      </div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="scSet(1000,5,20)">5% for 20 years</button><button class="btn-ghost" onclick="scSet(1000,8,30)">8% for 30 years</button><button class="btn-ghost" onclick="scSet(1000,1,10)">1% for 10 years</button></div>
+      <svg id="sc-svg" viewBox="0 0 530 195" class="w-full" role="img" aria-label="Simple and compound interest lines" style="max-height:200px"></svg>
+      <div id="sc-out" class="text-sm space-y-1 mt-2"></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 7: compare simple and compound interest</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Simple: amount $=P\left(1+\dfrac{nR}{100}\right)$, that is, the interest $P\times\dfrac R{100}$ is the same every year.</li>
+        <li>Compound: amount $=P\left(1+\dfrac R{100}\right)^n$.</li>
+        <li>The extra from compounding is the difference of the two. Use Theorem 7 to check the order: compound should be at least simple.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $\$2000$ at $5\%$ for $3$ years. Simple: $2000\times(1+3\times0.05)=\$2300$. Compound: $2000\times1.05^3=2000\times1.157625=\$2315.25$. The extra from compounding is $\$15.25$.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">3</span><h3 class="text-lg font-bold text-slate-800">How long does it take to double?</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 3: the lily pond</div>
+      <p>A lily plant covers a pond. The patch of lilies doubles in area every day, and the pond is completely covered on day $30$. On which day was the pond <em>half</em> covered? It was day $29$, because one more doubling (day $30$) gives the whole pond. And on which day was it a quarter covered? Day $28$. Most people guess day $15$! Exponential growth feels slow for a long time and then suddenly fast. The multiplier is $2$ per day and the final step covers as much new area as everything before it.</p>
+      <p class="mt-2">For money, the idea is the <strong>doubling time</strong>: how many years does it take for $(1+r)^n$ to reach $2$? Bankers use the <strong>Rule of 72</strong>: at $p\%$ interest per year, the doubling time is about $\dfrac{72}p$ years. At $6\%$: $12$ years. At $9\%$: $8$ years. At $12\%$: $6$ years.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 8: the Rule of 72 (approximation)</div>
+      <p class="text-sm">The exact doubling time at $p\%$ compound growth is $n=\dfrac{\ln2}{\ln(1+p/100)}$ years, and for $p$ between about $4$ and $12$ this is within about $2\%$ of $\dfrac{72}p$. Compare with Theorem 7: $\dfrac{100}p$ years always suffices, but $\dfrac{72}p$ is much closer.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1</p><p>$p=6$: rule gives $12$; exact $11.90$ years.</p></div>
+        <div class="seg"><p class="et">Example 2</p><p>$p=8$: rule gives $9$; exact $9.01$ years.</p></div>
+        <div class="seg"><p class="et">Example 3</p><p>$p=12$: rule gives $6$; exact $6.12$ years.</p></div>
+        <div class="seg"><p class="et">Example 4: working backwards</p><p>To double money in $9$ years you need about $\dfrac{72}9=8\%$ per year.</p></div>
+      </div>
+      <details class="pf"><summary>Show where $72$ comes from (optional, for the curious)</summary>
+      <div class="ps"><b class="n">Set up.</b> We need $(1+r)^n=2$, so $n\ln(1+r)=\ln2$ and $n=\dfrac{\ln2}{\ln(1+r)}$, where $\ln2=0.6931\ldots$</div>
+      <div class="ps"><b class="n">Approximate.</b> For small $r$, $\ln(1+r)\approx r-\dfrac{r^2}2$. So $n\approx\dfrac{0.693}{r\left(1-\frac r2\right)}\approx\dfrac{0.693}r\left(1+\dfrac r2\right)=\dfrac{69.3+0.35\,p}{p}$ with $p=100r$. For $p$ near $8$ this is $\dfrac{72.1}p$. The number $72$ is chosen because it is close to this for common rates and because it has many factors ($2,3,4,6,8,9,12$), which makes mental division easy. $\blacksquare$</div>
+      </details>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 8: doubling by the Rule of 72, and checking</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Estimate the doubling time: $\dfrac{72}{p}$ years.</li>
+        <li>Check with the table of values $m,m^2,m^3,\ldots$ to find the first whole year when $m^n\ge2$.</li>
+        <li>For tripling, quadrupling and so on, doubling twice makes $4$ times, three times makes $8$ times, and so on.</li>
+      </ol>
+      <div class="eg"><p><strong>Example 1:</strong> Money at $9\%$ doubles in about $8$ years. In $24$ years it doubles three times: $2^3=8$ times as much.</p>
+        <p class="mt-1"><strong>Example 2:</strong> A quantity quadruples in $20$ years. Quadrupling is two doublings, so it doubles every $10$ years. It becomes $16$ times as big after $40$ years.</p></div>
+    </div>
+
+    <div class="tutor" data-stepper="t5"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t5"></div>
+  </div>
+
+  <div id="t6" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Homework: Further Percentages</h2>
+    <p class="text-slate-600 mb-3">Three levels, from understanding to challenge, ending with competition-style problems on fixed products, profit and loss, and compound growth. Each question gives you 3 attempts, then shows the full solution. When every question in the chapter is finished, your <strong>Learning Report</strong> unlocks in Tab 7.</p>
+    <div class="card mb-3 bg-blue-50 border-blue-200"><p class="text-sm text-slate-800" id="hw-score">Homework status: 0 correct, 0 revealed, 0 remaining</p></div>
+    <div id="ex-t6"></div>
+  </div>
+
+  <div id="t7" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Your Learning Report</h2>
+    <div id="report-root"></div>
+  </div>
+
+
+  </main>
+<footer class="shen-footer"><svg viewBox="0 0 100 100" role="img" aria-label="申 Shen Studio"><rect width="100" height="100" rx="12" fill="#B3261E"/><path d="M41.57 27.7V42.46H27.58V27.7ZM15.1 25.34V70.78H16.95C22.18 70.78 27.58 67.91 27.58 66.65V62.18H41.57V90H44.01C48.82 90 54.3 86.88 54.3 85.62V62.18H68.97V68.93H71.07C75.37 68.93 81.53 66.65 81.61 65.89V29.64C83.38 29.3 84.39 28.55 84.9 27.87L73.69 19.19L68.12 25.34H54.3V13.96C56.74 13.62 57.33 12.7 57.5 11.52L41.57 10V25.34H28.42L15.1 20.2ZM54.3 27.7H68.97V42.46H54.3ZM41.57 59.82H27.58V44.82H41.57ZM54.3 59.82V44.82H68.97V59.82Z" fill="#FFFFFF"/></svg><span><b>Shen Studio</b> · Designed by Mr. Shen</span></footer>
+<div class="shen-print-mark" aria-hidden="true"><svg viewBox="0 0 100 100" role="img" aria-label="申 Shen Studio"><rect width="100" height="100" rx="12" fill="#B3261E"/><path d="M41.57 27.7V42.46H27.58V27.7ZM15.1 25.34V70.78H16.95C22.18 70.78 27.58 67.91 27.58 66.65V62.18H41.57V90H44.01C48.82 90 54.3 86.88 54.3 85.62V62.18H68.97V68.93H71.07C75.37 68.93 81.53 66.65 81.61 65.89V29.64C83.38 29.3 84.39 28.55 84.9 27.87L73.69 19.19L68.12 25.34H54.3V13.96C56.74 13.62 57.33 12.7 57.5 11.52L41.57 10V25.34H28.42L15.1 20.2ZM54.3 27.7H68.97V42.46H54.3ZM41.57 59.82H27.58V44.82H41.57ZM54.3 59.82V44.82H68.97V59.82Z" fill="#FFFFFF"/></svg><span>Shen Studio</span></div>
+
+
+<script>
+
+/* ============ helpers ============ */
+const R = String.raw;
+function typeset(el){ try{ if(window.MathJax && MathJax.typesetPromise){ MathJax.typesetPromise(el?[el]:undefined).catch(()=>{}); } }catch(e){} }
+function sorter(a,b){ const na=Number(a), nb=Number(b); if(!isNaN(na)&&!isNaN(nb)) return na-nb; return String(a)<String(b)?-1:String(a)>String(b)?1:0; }
+function fm(n){ return n<0 ? '−'+(-n) : ''+n; }
+function fp(n){ return n<0 ? '(−'+(-n)+')' : ''+n; }
+function range(a,b){ const r=[]; for(let i=a;i<=b;i++) r.push(i); return r; }
+function fmtSet(arr){ return arr.length? '{ '+arr.join(', ')+' }' : '∅'; }
+function cleanNum(s){ return String(s).replace(/[−–—]/g,'-'); }
+function gcd(a,b){ while(b){ [a,b]=[b,a%b]; } return a; }
+function isPrime(n){ if(n<2) return false; for(let i=2;i*i<=n;i++) if(n%i===0) return false; return true; }
+function factorize(n){ const f={}; let d=2; while(d*d<=n){ while(n%d===0){ f[d]=(f[d]||0)+1; n/=d; } d++; } if(n>1) f[n]=(f[n]||0)+1; return f; }
+function indexForm(f){ const ks=Object.keys(f).map(Number).sort((a,b)=>a-b); return ks.map(p=>f[p]>1? p+'<sup>'+f[p]+'</sup>' : ''+p).join(' × ') || '1'; }
+function divisorsOf(n){ const r=[]; for(let d=1; d<=n; d++) if(n%d===0) r.push(d); return r; }
+function clampInt(v,lo,hi){ v=parseInt(v); if(isNaN(v)) return lo; return Math.max(lo,Math.min(hi,v)); }
+
+function openTab(evt, id){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-link').forEach(b=>{ b.classList.remove('text-teal-700','border-b-4','border-teal-600','font-bold'); b.classList.add('text-slate-500','font-semibold'); });
+  document.getElementById(id).classList.add('active');
+  const btn=document.querySelector('.tab-link[data-tab="'+id+'"]'); btn.classList.remove('text-slate-500','font-semibold'); btn.classList.add('text-teal-700','border-b-4','border-teal-600','font-bold');
+  if(id==='t7') buildReport();
+  typeset(document.getElementById(id)); window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ============ modular helpers ============ */
+
+function S(steps){ return '<ol class="list-decimal pl-5 space-y-1 text-sm text-slate-700">'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol>'; }
+const EX={};
+const P=(...ps)=>ps.map(p=>`<p>${p}</p>`).join('');
+
+function parseFrac(raw){ const v=cleanNum(raw).replace(/\s/g,''); const m=v.match(/^(-?\d+)(?:\/(-?\d+))?$/); if(!m) return null; return {n:parseInt(m[1],10), d:m[2]===undefined?1:parseInt(m[2],10)}; }
+var _pf={};
+function fracPreview(id){
+  const el=document.getElementById('prev-'+id), inp=document.getElementById('inp-'+id); if(!el||!inp) return;
+  const f=parseFrac(inp.value); let h='<span class="lab">Preview</span>';
+  if(inp.value.trim()==='') h+='<span class="msg">Your fraction will appear here as you type, for example $\\dfrac{3}{4}$ is typed as 3/4.</span>';
+  else if(!f) h+='<span class="msg">This cannot be read yet. Type a whole number, or two whole numbers with / between them.</span>';
+  else if(f.d===0) h+='<span class="msg">The denominator cannot be 0.</span>';
+  else if(f.d<0) h+='<span class="block text-xs text-amber-700 font-semibold">Put the minus sign on the top.</span>';
+  else h+='<span class="text-lg">$'+(f.d===1? String(f.n) : (f.n<0?'-':'')+'\\dfrac{'+Math.abs(f.n)+'}{'+f.d+'}')+'$</span>';
+  el.innerHTML=h; clearTimeout(_pf[id]); _pf[id]=setTimeout(()=>typeset(el),120);
+}
+/* ============ 3.2 widgets ============ */
+function gcd2(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ const t=a%b; a=b; b=t; } return a; }
+function gv(id){ return Number(document.getElementById(id).value); }
+function fmtN(x,dp){ dp=dp===undefined?4:dp; if(!isFinite(x)) return String(x); return (Math.round(x*Math.pow(10,dp))/Math.pow(10,dp)).toString(); }
+function fr(n,d){ return '\\dfrac{'+n+'}{'+d+'}'; }
+function money(x){ return (Math.round(x*100)/100).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,'\\,'); }
+function moneyT(x){ return (Math.round(x*100)/100).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,','); }
+function bad(out,msg){ out.innerHTML='<p class="text-amber-700 font-semibold">'+msg+'</p>'; }
+/* exact fraction n/d (integers) as TeX, with a mixed form when improper */
+function exactTex(n,d){ if(!Number.isInteger(n)||!Number.isInteger(d)||d===0) return null; const g=gcd2(n,d)||1; n/=g; d/=g; if(d<0){ n=-n; d=-d; }
+  const neg=n<0; const a=Math.abs(n); if(d===1) return (neg?'-':'')+a; const w=Math.floor(a/d), r=a%d;
+  return (neg?'-':'')+(w>0? w+'\\dfrac{'+r+'}{'+d+'}' : '\\dfrac{'+r+'}{'+d+'}'); }
+
+/* ---- Tab 1: Fixed Product Machine ---- */
+const FP_CTX={
+  rect:{x:'base',y:'width',k:'area',noun:'The area of the rectangle'},
+  trip:{x:'speed',y:'journey time',k:'distance',noun:'The distance of the journey'},
+  shop:{x:'price of one item',y:'number of items bought',k:'budget',noun:'The budget'}
+};
+function fpSet(p,c){ document.getElementById('fp-p').value=p; if(c) document.getElementById('fp-ctx').value=c; fpUpdate(); }
+function fpUpdate(){
+  const out=document.getElementById('fp-out'), svg=document.getElementById('fp-svg');
+  const p=gv('fp-p'), c=FP_CTX[document.getElementById('fp-ctx').value];
+  if(!Number.isFinite(p)||p<=-100||p>1000){ bad(out,'Type a percentage change greater than &minus;100 (and at most 1000).'); svg.innerHTML=''; return; }
+  const m=1+p/100, yc=(1/m-1)*100;
+  const ex=exactTex(-100*Math.round(p*100), Math.round((100+p)*100));
+  const dir1=p>=0?'increased':'decreased', dir2=yc<=0?'decreased':'increased';
+  let h=`<p>The ${c.x} is ${dir1} by $${fmtN(Math.abs(p),2)}\\%$, so its multiplier is $${fmtN(m,4)}$.</p>`;
+  h+=`<p>${c.noun} must stay the same, so the ${c.y} is multiplied by $\\dfrac1{${fmtN(m,4)}}=${fmtN(1/m,4)}$.</p>`;
+  h+=`<p>The ${c.y} is ${dir2} by $${fmtN(Math.abs(yc),4)}\\%$`+(ex&&ex.includes('dfrac')? `, exactly $${ex.replace(/^-/,'')}\\%$`:'')+`.</p>`;
+  h+=`<p class="text-xs text-slate-500">Check with Theorem 1: $\\dfrac{100\\times${fmtN(Math.abs(p),2)}}{100${p>=0?'+':'-'}${fmtN(Math.abs(p),2)}}=${fmtN(Math.abs(yc),4)}$.</p>`;
+  out.innerHTML=h;
+  // product rectangle: both rectangles have the same area
+  const W=100, H=60, s=Math.min(1,200/(W*m),110/(H/m)); const w2=W*m*s, h2=H/m*s, w1=W*s, h1=H*s;
+  svg.innerHTML=`<rect x="10" y="${125-h1}" width="${w1}" height="${h1}" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><text x="10" y="138" font-size="11" fill="#1e3a8a">before: ${c.x} 100, ${c.y} 60</text>`+
+   `<rect x="250" y="${125-h2}" width="${w2}" height="${h2}" fill="#fde68a" stroke="#b45309" stroke-width="2"/><text x="250" y="138" font-size="11" fill="#92400e">after: ${c.x} ${fmtN(100*m,1)}, ${c.y} ${fmtN(60/m,1)}</text>`+
+   `<text x="140" y="80" font-size="13" fill="#334155">same ${c.k}</text>`;
+  typeset(out);
+}
+/* ---- Tab 2: Exchange Machine ---- */
+function xrSet(n,a,b){ document.getElementById('xr-n').value=n; document.getElementById('xr-a').value=a; document.getElementById('xr-b').value=b; xrUpdate(); }
+function xrUpdate(){
+  const out=document.getElementById('xr-out'); const n=gv('xr-n'), a=gv('xr-a'), b=gv('xr-b');
+  if(![n,a,b].every(Number.isFinite)||n<=0||a<=-100||b<=-100){ bad(out,'Use a positive number of units and changes greater than &minus;100%.'); return; }
+  const ma=1+a/100, mb=1+b/100, n2=n*ma/mb;
+  const ex=(Number.isInteger(a)&&Number.isInteger(b)&&Number.isInteger(n))? exactTex(n*(100+a),(100+b)):null;
+  let h=`<p>Before: one item costs the same as $${n}$ units.</p><p>Item multiplier $a=${fmtN(ma,4)}$, unit multiplier $b=${fmtN(mb,4)}$.</p>`;
+  h+=`<p>Now: $n'=n\\times\\dfrac ab=${n}\\times\\dfrac{${fmtN(ma,4)}}{${fmtN(mb,4)}}=${fmtN(n2,4)}$`+(ex&&ex.includes('dfrac')?` $=${ex}$`:'')+`.</p>`;
+  h+=`<p>So one item now costs the same as <strong>${fmtN(n2,2)}</strong> units. The number has changed by $${fmtN((n2/n-1)*100,2)}\\%$.</p>`;
+  if(Math.abs(ma-mb)<1e-12) h+='<p class="text-xs text-slate-500">Both prices changed by the same percentage, so the exchange number does not change.</p>';
+  out.innerHTML=h; typeset(out);
+}
+/* ---- Tab 3: Profit-and-Loss Calculator ---- */
+function lpSet(s,p){ document.getElementById('lp-s').value=s; document.getElementById('lp-p').value=p; lpUpdate(); }
+function lpUpdate(){
+  const out=document.getElementById('lp-out'); const S=gv('lp-s'), p=gv('lp-p');
+  if(![S,p].every(Number.isFinite)||S<=0||p<=0||p>=100){ bad(out,'Use a positive selling price and a percentage between 0 and 100.'); return; }
+  const q=p/100, c1=S/(1+q), c2=S/(1-q), cost=c1+c2, rev=2*S, net=rev-cost;
+  let h=`<p>Item 1 sold at a profit of $${fmtN(p,2)}\\%$: cost $=\\dfrac{${money(S)}}{${fmtN(1+q,4)}}=${money(c1)}$.</p>`;
+  h+=`<p>Item 2 sold at a loss of $${fmtN(p,2)}\\%$: cost $=\\dfrac{${money(S)}}{${fmtN(1-q,4)}}=${money(c2)}$.</p>`;
+  h+=`<p>Total cost $=${money(cost)}$. Total revenue $=${money(rev)}$.</p>`;
+  h+=`<p><strong>Overall ${net<0?'loss':'profit'} of ${moneyT(Math.abs(net))}</strong>, which is $${fmtN(Math.abs(net)/cost*100,3)}\\%$ of the total cost.</p>`;
+  h+=`<p class="text-xs text-slate-500">Theorem 4 says the loss is $\\dfrac{2Sp^2}{10\\,000-p^2}=${money(2*S*p*p/(10000-p*p))}$ and $\\dfrac{p^2}{100}\\%=${fmtN(p*p/100,3)}\\%$ of the cost.</p>`;
+  out.innerHTML=h; typeset(out);
+}
+/* ---- Tab 4: Growth and Decay Table ---- */
+function cgSet(P,p,n,m){ document.getElementById('cg-p0').value=P; document.getElementById('cg-r').value=p; document.getElementById('cg-n').value=n; document.getElementById('cg-mode').value=m; cgUpdate(); }
+function cgUpdate(){
+  const out=document.getElementById('cg-out'), svg=document.getElementById('cg-svg');
+  const P0=gv('cg-p0'), r=gv('cg-r'), n=gv('cg-n'), mode=document.getElementById('cg-mode').value;
+  if(![P0,r,n].every(Number.isFinite)||P0<=0||r<=0||r>=1000||!Number.isInteger(n)||n<1||n>30||(mode==='decay'&&r>=100)){ bad(out,'Use a positive start, a rate (below 100 for decay) and a whole number of steps from 1 to 30.'); svg.innerHTML=''; return; }
+  const m=mode==='growth'?1+r/100:1-r/100; const vals=[]; for(let i=0;i<=n;i++) vals.push(P0*Math.pow(m,i));
+  const mx=Math.max(...vals); let bars=''; const bw=Math.min(40,480/(n+1));
+  vals.forEach((v,i)=>{ const hh=Math.max(1,150*v/mx); bars+=`<rect x="${20+i*(bw+2)}" y="${170-hh}" width="${bw}" height="${hh}" fill="${mode==='growth'?'#3b82f6':'#f97316'}"/>`; });
+  svg.innerHTML=bars+`<line x1="15" y1="170" x2="520" y2="170" stroke="#475569"/><text x="15" y="188" font-size="11" fill="#475569">step 0</text><text x="${Math.min(470,20+n*(bw+2)-10)}" y="188" font-size="11" fill="#475569">step ${n}</text>`;
+  let rows='<tr class="text-left"><th class="px-2">Step</th><th class="px-2">Value</th><th class="px-2">Total change</th></tr>';
+  const show=n<=12? vals.map((v,i)=>i): [0,1,2,3,Math.floor(n/2),n-1,n];
+  [...new Set(show)].forEach(i=>{ rows+=`<tr><td class="px-2">${i}</td><td class="px-2">$${money(vals[i])}$</td><td class="px-2">$${fmtN((vals[i]/P0-1)*100,2)}\\%$</td></tr>`; });
+  let half=null; for(let i=1;i<=n;i++){ if(mode==='growth'&&vals[i]>=2*P0){half=i;break;} if(mode==='decay'&&vals[i]<=P0/2){half=i;break;} }
+  out.innerHTML=`<p>Multiplier per step: $m=${fmtN(m,4)}$. After $${n}$ steps: $${money(P0)}\\times${fmtN(m,4)}^{${n}}=${money(vals[n])}$.</p><table class="text-sm border-collapse my-2">${rows}</table>`+
+   `<p>Total change after ${n} steps: <strong>${fmtN((vals[n]/P0-1)*100,2)}%</strong> (not ${n}&times;${fmtN(r,2)}% = ${fmtN(n*r,2)}%).</p>`+
+   (half?`<p>First step where the value is ${mode==='growth'?'at least double':'at most half'} the start: <strong>step ${half}</strong>.</p>`:`<p>It has not ${mode==='growth'?'doubled':'halved'} within ${n} steps.</p>`);
+  typeset(out);
+}
+/* ---- Tab 5: Simple versus Compound ---- */
+function scSet(P,r,n){ document.getElementById('sc-p0').value=P; document.getElementById('sc-r').value=r; document.getElementById('sc-n').value=n; scUpdate(); }
+function scUpdate(){
+  const out=document.getElementById('sc-out'), svg=document.getElementById('sc-svg');
+  const P0=gv('sc-p0'), r=gv('sc-r'), n=gv('sc-n');
+  if(![P0,r,n].every(Number.isFinite)||P0<=0||r<=0||r>100||!Number.isInteger(n)||n<1||n>60){ bad(out,'Use a positive amount, a rate from 0 to 100 and a whole number of years from 1 to 60.'); svg.innerHTML=''; return; }
+  const sv=i=>P0*(1+i*r/100), cv=i=>P0*Math.pow(1+r/100,i); const mx=Math.max(sv(n),cv(n));
+  const X=i=>30+i*(480/n), Y=v=>170-150*(v/mx);
+  let ps='',pc=''; for(let i=0;i<=n;i++){ ps+=X(i)+','+Y(sv(i))+' '; pc+=X(i)+','+Y(cv(i))+' '; }
+  svg.innerHTML=`<line x1="30" y1="170" x2="515" y2="170" stroke="#475569"/><polyline points="${ps}" fill="none" stroke="#64748b" stroke-width="2.5"/><polyline points="${pc}" fill="none" stroke="#2563eb" stroke-width="3"/>`+
+   `<text x="34" y="14" font-size="12" fill="#2563eb">compound (blue)</text><text x="34" y="30" font-size="12" fill="#475569">simple (grey)</text><text x="30" y="188" font-size="11" fill="#475569">year 0</text><text x="${470}" y="188" font-size="11" fill="#475569">year ${n}</text>`;
+  const yrs=[...new Set([1,2,5,10,n].filter(i=>i<=n))]; let rows='<tr class="text-left"><th class="px-2">Year</th><th class="px-2">Simple</th><th class="px-2">Compound</th><th class="px-2">Extra from compounding</th></tr>';
+  yrs.forEach(i=>{ rows+=`<tr><td class="px-2">${i}</td><td class="px-2">$${money(sv(i))}$</td><td class="px-2">$${money(cv(i))}$</td><td class="px-2">$${money(cv(i)-sv(i))}$</td></tr>`; });
+  const exact=Math.log(2)/Math.log(1+r/100); let dbl=0; while(cv(dbl)<2*P0&&dbl<500) dbl++;
+  out.innerHTML=`<table class="text-sm border-collapse my-2">${rows}</table><p>Bernoulli check: $(1+r)^n=${fmtN(Math.pow(1+r/100,n),4)}\\ \\ge\\ 1+nr=${fmtN(1+n*r/100,4)}$.</p><p>Doubling: the Rule of 72 says about $\\dfrac{72}{${fmtN(r,2)}}=${fmtN(72/r,2)}$ years. The exact doubling time is $${fmtN(exact,2)}$ years, so the first whole year with at least double is year <strong>${dbl}</strong>.</p>`;
+  typeset(out);
+}
+
+
+const CQ=R`<span class="qlabel">Competition question</span>`;
+EX.t1=[
+ { level:'A. The opposite multiplier', id:'t1q1', type:'num', q:R`A quantity is multiplied by $1.25$. By what number must a second quantity be multiplied so that the <strong>product</strong> of the two is unchanged?`, ans:0.8,
+   sol:S([R`The product stays fixed, so the second multiplier is the reciprocal.`,R`$\dfrac1{1.25}=\mathbf{0.8}$.`]) },
+ { id:'t1q2', type:'num', q:R`A quantity is multiplied by $1.6$. By what number must a second quantity be multiplied so that the product of the two is unchanged?`, ans:0.625,
+   sol:S([R`$\dfrac1{1.6}=\dfrac5 8=\mathbf{0.625}$.`]) },
+ { id:'t1q3', type:'num', q:P(R`The base of a rectangle is increased by $25\%$ and the area stays the same. By what percentage does the width decrease?`,R`Type the number only.`), ans:20,
+   sol:S([R`Multiplier for the base: $1.25$. The width multiplier is $\dfrac1{1.25}=0.8$.`,R`A decrease of $\mathbf{20}\%$. (Theorem 1: $\dfrac{100\times25}{125}=20$.)`]) },
+ { id:'t1q4', type:'num', q:P(R`The base of a rectangle is doubled (increased by $100\%$) and the area stays the same. By what percentage does the width decrease?`,R`Type the number only.`), ans:50,
+   sol:S([R`The base multiplier is $2$, so the width multiplier is $\dfrac12$.`,R`A decrease of $\mathbf{50}\%$.`]) },
+ { id:'t1q5', type:'num', q:P(R`The base of a rectangle is decreased by $20\%$ and the area stays the same. By what percentage does the width increase?`,R`Type the number only.`), ans:25,
+   sol:S([R`Base multiplier $0.8$, so the width multiplier is $\dfrac1{0.8}=1.25$.`,R`An increase of $\mathbf{25}\%$. (Theorem 1: $\dfrac{100\times20}{80}=25$.)`]) },
+ { level:'B. Speed, time and shopping', id:'t1q6', type:'num', q:P(R`A driver increases her speed by $25\%$ on the same journey. What is the percentage change in the journey time?`,R`Type a negative number for a decrease.`), ans:-20,
+   sol:S([R`Distance $=$ speed $\times$ time is fixed. The speed multiplier is $1.25$.`,R`The time multiplier is $\dfrac1{1.25}=0.8$, a change of $\mathbf{-20}\%$.`]) },
+ { id:'t1q7', type:'num', q:P(R`A cyclist increases her speed by $60\%$ on the same journey. What is the percentage change in the journey time?`,R`Type a negative number for a decrease.`), ans:-37.5,
+   sol:S([R`The speed multiplier is $1.6$, so the time multiplier is $\dfrac1{1.6}=0.625$.`,R`A change of $\mathbf{-37.5}\%$. (Theorem 1: $\dfrac{100\times60}{160}=37.5$.)`]) },
+ { id:'t1q8', type:'num', q:P(R`The price of oranges falls by $20\%$. With the same budget, by what percentage can you increase the number of oranges you buy?`,R`Type the number only.`), ans:25,
+   sol:S([R`Budget $=$ price $\times$ number. The price multiplier is $0.8$, so the number multiplier is $\dfrac1{0.8}=1.25$.`,R`You can buy $\mathbf{25}\%$ more.`]) },
+ { id:'t1q9', type:'mc', q:R`The base of a rectangle increases by $30\%$ and the area is unchanged. The width <strong>decreases</strong> by:`, opts:[R`exactly $30\%$`,R`less than $30\%$`,R`more than $30\%$`,R`it cannot be decided`], ans:1,
+   sol:S([R`Theorem 1: the width falls by $\dfrac{100\times30}{130}=23.08\%$.`,R`This is less than $30\%$, because the second change is measured from a base that is not the same as the first.`]) },
+ { id:'t1q10', type:'num', q:P(R`The base of a rectangle increases by $50\%$ and the width decreases by $50\%$. What is the percentage change in the area?`,R`Type a negative number for a decrease.`), ans:-25,
+   sol:S([R`$1.5\times0.5=0.75$.`,R`The area changes by $\mathbf{-25}\%$.`]) },
+ { id:'t1q11', type:'num', q:P(R`The length of a rectangle increases by $20\%$ and the width increases by $10\%$. What is the percentage increase in the area?`,R`Type the number only.`), ans:32,
+   sol:S([R`$1.2\times1.1=1.32$.`,R`The area increases by $\mathbf{32}\%$ (not $30\%$).`]) },
+ { id:'t1q12', type:'num', q:P(R`A rectangle is $20$ cm long and $8$ cm wide. The length is increased by $25\%$ and the area is kept the same. What is the new width in cm?`), ans:6.4,
+   sol:S([R`New length $=20\times1.25=25$ cm. The area is $20\times8=160$ cm&sup2;.`,R`New width $=\dfrac{160}{25}=\mathbf{6.4}$ cm. (Check: $8\times0.8=6.4$.)`]) },
+ { level:'C. Exact answers and competition', id:'t1q13', type:'frac', q:P(R`The base of a rectangle is increased by $40\%$ and the area is unchanged. By what percentage <strong>exactly</strong> is the width decreased?`,R`Type the answer as a fraction $a/b$, meaning $\dfrac ab\%$ (for example $50/3$ means $\dfrac{50}3\%$).`), ans:'200/7',
+   sol:S([R`The base multiplier is $\dfrac{140}{100}=\dfrac75$. The width multiplier is $\dfrac57$.`,R`The width falls by $1-\dfrac57=\dfrac27$ of itself.`,R`As a percentage: $\dfrac27\times100=\mathbf{\dfrac{200}7}\%$ (about $28.57\%$). (Theorem 1: $\dfrac{100\times40}{140}=\dfrac{200}7$.)`]) },
+ { id:'t1q14', type:'frac', q:P(CQ,R`If the base of a rectangle is increased by $10\%$ and the area is unchanged, by what percentage (exactly) is the width decreased?`,R`Type the answer as a fraction $a/b$, meaning $\dfrac ab\%$.`), ans:'100/11',
+   sol:S([R`The base multiplier is $1.1=\dfrac{11}{10}$. So the width multiplier is $\dfrac{10}{11}$.`,R`The width falls by $1-\dfrac{10}{11}=\dfrac1{11}$ of itself.`,R`As a percentage: $\dfrac1{11}\times100=\mathbf{\dfrac{100}{11}}\%=9\tfrac1{11}\%$. It is <em>not</em> $10\%$: the decimal $9.0909\ldots$ is recurring, which is why the question says &ldquo;exactly&rdquo;.`]) },
+ { id:'t1q15', type:'num', q:P(R`The base of a rectangle increases by $20\%$ and the area increases by $8\%$. What is the percentage change in the width?`,R`Type a negative number for a decrease.`), ans:-10,
+   sol:S([R`Area multiplier $1.08$ $=$ base multiplier $1.2$ $\times$ width multiplier $w$.`,R`$w=\dfrac{1.08}{1.2}=0.9$, so the width changes by $\mathbf{-10}\%$.`]) }
+];
+EX.t2=[
+ { level:'A. The ratio of multipliers', id:'t2q1', type:'num', q:R`One item costs the same as $n$ units. The item price is multiplied by $a=1.2$ and the unit price by $b=0.8$. By what number is $n$ multiplied?`, ans:1.5,
+   sol:S([R`The exchange number is multiplied by $\dfrac ab=\dfrac{1.2}{0.8}=\mathbf{1.5}$.`]) },
+ { id:'t2q2', type:'num', q:R`A bike costs the same as $40$ helmets. Then both prices rise by $10\%$. How many helmets is a bike worth now?`, ans:40,
+   sol:S([R`$a=b=1.1$, so $\dfrac ab=1$.`,R`The exchange number does not change: $\mathbf{40}$ helmets.`]) },
+ { id:'t2q3', type:'num', q:R`At a farm sale a tractor costs the same as $50$ sheep. The price of a tractor falls by $20\%$ and the price of a sheep rises by $25\%$. How many sheep is a tractor worth now?`, ans:32,
+   sol:S([R`$a=0.8$ for the tractor, $b=1.25$ for a sheep.`,R`$n'=50\times\dfrac{0.8}{1.25}=50\times0.64=\mathbf{32}$ sheep.`]) },
+ { id:'t2q4', type:'num', q:R`A pizza costs the same as $8$ coffees. The price of a pizza rises by $50\%$ and the price of a coffee does not change. How many coffees is a pizza worth now?`, ans:12,
+   sol:S([R`$a=1.5$, $b=1$.`,R`$8\times1.5=\mathbf{12}$ coffees.`]) },
+ { id:'t2q5', type:'num', q:R`A laptop costs the same as $24$ books. The laptop price falls by $10\%$ and a book rises by $20\%$. How many books is a laptop worth now?`, ans:18,
+   sol:S([R`$n'=24\times\dfrac{0.9}{1.2}=24\times\dfrac34=\mathbf{18}$ books.`]) },
+ { level:'B. Exchange rates and sense checks', id:'t2q6', type:'num', q:R`One New Zealand dollar buys $0.60$ US dollars. The New Zealand dollar becomes $20\%$ more valuable. How many US dollars does one New Zealand dollar buy now?`, ans:0.72,
+   sol:S([R`The rate is multiplied by $1.2$.`,R`$0.60\times1.2=\mathbf{0.72}$.`]) },
+ { id:'t2q7', type:'num', q:R`One NZ dollar buys $80$ yen. The dollar rises by $25\%$ against the yen. How many yen does one dollar buy now?`, ans:100,
+   sol:S([R`$80\times1.25=\mathbf{100}$.`]) },
+ { id:'t2q8', type:'num', q:R`A ticket costs the same as $12$ sausages. The ticket price rises by $25\%$ and the sausage price rises by $50\%$. How many sausages is a ticket worth now?`, ans:10,
+   sol:S([R`$12\times\dfrac{1.25}{1.5}=12\times\dfrac56=\mathbf{10}$.`]) },
+ { id:'t2q9', type:'mc', q:R`An item and the unit it is counted in both fall by $10\%$. The number of units that cost the same as one item will:`, opts:[R`increase`,R`decrease`,R`stay the same`,R`it depends on the numbers`], ans:2,
+   sol:S([R`$a=b=0.9$, so $\dfrac ab=1$. Equal percentage changes cancel in the exchange number.`]) },
+ { id:'t2q10', type:'num', q:R`A cart is worth $60$ baskets. The cart falls in price by $40\%$ and a basket rises by $20\%$. How many baskets is a cart worth now?`, ans:30,
+   sol:S([R`$60\times\dfrac{0.6}{1.2}=60\times\dfrac12=\mathbf{30}$.`]) },
+ { id:'t2q11', type:'num', q:P(R`A tractor was worth $50$ sheep, and is now worth $32$ sheep. What is the percentage change in the number of sheep?`,R`Type a negative number for a decrease.`), ans:-36,
+   sol:S([R`$\dfrac{32-50}{50}=-0.36$.`,R`A change of $\mathbf{-36}\%$. (Check: $0.8\div1.25=0.64$.)`]) },
+ { id:'t2q12', type:'num', q:R`A tractor costs the same as $100$ sheep. The tractor price does not change and a sheep rises by $25\%$. How many sheep is a tractor worth now?`, ans:80,
+   sol:S([R`$100\times\dfrac1{1.25}=\mathbf{80}$.`]) },
+ { level:'C. Competition and challenge', id:'t2q13', type:'num', q:R`One camel costs the same as $84$ goats. The price of a camel rises by $10\%$ and the price of a goat falls by $30\%$. How many goats is a camel worth now?`, ans:132,
+   sol:S([R`$a=1.1$, $b=0.7$.`,R`$n'=84\times\dfrac{1.1}{0.7}=\dfrac{84\times11}7=12\times11=\mathbf{132}$ goats. (The goats got cheaper, so more are needed.)`]) },
+ { id:'t2q14', type:'num', q:P(CQ,R`Yesterday, at Ulaanbaatar market, a white elephant cost the same amount as $99$ wild geese. Overnight, the price of a white elephant fell by $10\%$ and the price of a wild goose rose by $10\%$. How many wild geese cost the same amount as a white elephant today?`), ans:81,
+   sol:S([R`Item: the elephant, $a=0.9$. Unit: a goose, $b=1.1$.`,R`$n'=99\times\dfrac{0.9}{1.1}=99\times\dfrac9{11}=9\times9=\mathbf{81}$ geese.`,R`Sense check: the elephant is cheaper and the goose is dearer, so fewer geese are needed. $81<99$ &#10003;.`]) },
+ { id:'t2q15', type:'num', q:R`A diamond costs the same as $64$ opals. The price of a diamond rises by $25\%$ and the price of an opal falls by $20\%$. How many opals is a diamond worth now?`, ans:100,
+   sol:S([R`$n'=64\times\dfrac{1.25}{0.8}=64\times\dfrac{25}{16}=\mathbf{100}$ opals.`]) }
+];
+EX.t3=[
+ { level:'A. Reverse percentages', id:'t3q1', type:'num', q:R`After a $15\%$ increase, a price is $\$345$. What was the price before the increase?`, ans:300,
+   sol:S([R`$345=1.15\times\text{old}$.`,R`Old $=345\div1.15=\mathbf{300}$.`]) },
+ { id:'t3q2', type:'num', q:R`After a $20\%$ discount, a jacket costs $\$56$. What was the price before the discount?`, ans:70,
+   sol:S([R`$56=0.8\times\text{old}$, so old $=56\div0.8=\mathbf{70}$.`]) },
+ { id:'t3q3', type:'num', q:R`A trader sells a chair for $\$330$ and makes a profit of $10\%$ on the cost. What was the cost price in dollars?`, ans:300,
+   sol:S([R`$330=1.1\times C$.`,R`$C=330\div1.1=\mathbf{300}$.`]) },
+ { id:'t3q4', type:'num', q:R`A trader sells a lamp for $\$405$ at a loss of $10\%$ on the cost. What was the cost price in dollars?`, ans:450,
+   sol:S([R`$405=0.9\times C$.`,R`$C=405\div0.9=\mathbf{450}$. (Not $405\times1.1=445.50$: the $10\%$ is of the cost, not of the selling price.)`]) },
+ { id:'t3q5', type:'num', q:R`A price rises by $20\%$ and then falls by $10\%$, and is now $\$540$. What was the original price in dollars?`, ans:500,
+   sol:S([R`Total multiplier $1.2\times0.9=1.08$.`,R`Old $=540\div1.08=\mathbf{500}$.`]) },
+ { level:'B. Profit and loss', id:'t3q6', type:'num', q:R`A shop buys a coat for $\$80$ and sells it at a profit of $35\%$ on the cost. What is the selling price in dollars?`, ans:108,
+   sol:S([R`$80\times1.35=\mathbf{108}$.`]) },
+ { id:'t3q7', type:'num', q:P(R`A bike that cost $\$150$ is sold for $\$126$. What is the percentage loss on the cost?`,R`Type the number only.`), ans:16,
+   sol:S([R`Loss $=150-126=24$.`,R`$\dfrac{24}{150}=0.16=\mathbf{16}\%$.`]) },
+ { id:'t3q8', type:'num', q:R`A bag is sold for $\$180$ at a profit of $20\%$ on the cost. How many dollars of profit is that?`, ans:30,
+   sol:S([R`Cost $=180\div1.2=150$.`,R`Profit $=180-150=\mathbf{30}$ dollars.`]) },
+ { id:'t3q9', type:'mc', q:R`A dealer sells two paintings for the same price. On one she makes a profit of $10\%$ on cost, and on the other a loss of $10\%$ on cost. Overall she makes:`, opts:[R`a profit`,R`a loss`,R`neither a profit nor a loss`,R`it cannot be worked out`], ans:1,
+   sol:S([R`The losing item cost more than the profitable one, so the $10\%$ loss is a bigger amount than the $10\%$ profit.`,R`Theorem 4: the overall result is always a loss of $\dfrac{p^2}{100}\%$ of the cost.`]) },
+ { id:'t3q10', type:'num', q:R`Two paintings are each sold for $\$99$, one at a $10\%$ profit and one at a $10\%$ loss (on cost). What is the overall loss in dollars?`, ans:2,
+   sol:S([R`Costs: $\dfrac{99}{1.1}=90$ and $\dfrac{99}{0.9}=110$. Total cost $200$.`,R`Revenue $=198$. Loss $=\mathbf2$ dollars.`]) },
+ { level:'C. Competition-style problems', id:'t3q11', type:'num', q:R`Two cars are each sold for $\$150\,000$, one at a $20\%$ profit and one at a $20\%$ loss on the cost. What is the overall loss in dollars?`, ans:12500,
+   sol:S([R`Costs: $\dfrac{150\,000}{1.2}=125\,000$ and $\dfrac{150\,000}{0.8}=187\,500$.`,R`Total cost $=312\,500$. Revenue $=300\,000$.`,R`Loss $=\mathbf{12\,500}$ dollars. (Theorem 4: $\dfrac{2\times150\,000\times400}{9600}=12\,500$.)`]) },
+ { id:'t3q12', type:'mc', q:P(CQ,R`A property developer sells two houses, each for &pound;252,000. Based on the prices he paid, he made a loss of $20\%$ on one of the houses and a profit of $20\%$ on the other. Overall, did he make a profit or a loss?`), opts:[R`a profit`,R`a loss`,R`neither: he broke even`,R`it cannot be worked out`], ans:1,
+   sol:S([R`Equal selling prices with an equal percentage profit and loss always give an overall <strong>loss</strong> (Theorem 4).`,R`The house sold at a loss cost more, so its loss is a bigger amount of money than the profit on the cheaper house.`]) },
+ { id:'t3q13', type:'num', q:P(CQ,R`(Continued) For the same two houses, each sold for &pound;252,000, with a $20\%$ loss on one and a $20\%$ profit on the other, how many pounds is the overall loss?`,R`Type the number only.`), ans:21000,
+   sol:S([R`The house sold at a loss: $\text{cost}=\dfrac{252\,000}{0.8}=315\,000$.`,R`The house sold at a profit: $\text{cost}=\dfrac{252\,000}{1.2}=210\,000$.`,R`Total cost $=525\,000$. Total revenue $=504\,000$.`,R`Overall loss $=525\,000-504\,000=\mathbf{21\,000}$ pounds. (Theorem 4: $\dfrac{2\times252\,000\times400}{9600}=21\,000$.)`]) },
+ { id:'t3q14', type:'num', q:P(R`For the same two houses, the overall loss is what percentage of the total cost?`,R`Type the number only.`), ans:4,
+   sol:S([R`$\dfrac{21\,000}{525\,000}=0.04=\mathbf4\%$.`,R`Theorem 4 predicts $\dfrac{p^2}{100}=\dfrac{400}{100}=4\%$. &#10003;`]) },
+ { id:'t3q15', type:'num', q:R`Two stamps are each sold for $\$300$, one at a $25\%$ profit and one at a $25\%$ loss on the cost. What is the overall loss in dollars?`, ans:40,
+   sol:S([R`Costs: $\dfrac{300}{1.25}=240$ and $\dfrac{300}{0.75}=400$. Total cost $640$.`,R`Revenue $=600$, so the loss is $\mathbf{40}$ dollars. (Check: $\dfrac{25^2}{100}\%=6.25\%$ of $640=40$.)`]) }
+];
+EX.t4=[
+ { level:'A. Repeated change', id:'t4q1', type:'num', q:R`The population of a town is $12\,000$ and grows by $10\%$ each year. What is the population after $2$ years?`, ans:14520,
+   sol:S([R`$12\,000\times1.1^2=12\,000\times1.21=\mathbf{14\,520}$.`]) },
+ { id:'t4q2', type:'num', q:R`A car worth $\$20\,000$ loses $15\%$ of its value each year. What is it worth after $2$ years, in dollars?`, ans:14450,
+   sol:S([R`$20\,000\times0.85^2=20\,000\times0.7225=\mathbf{14\,450}$.`]) },
+ { id:'t4q3', type:'num', q:P(R`What is the multiplier for $3$ years of $4\%$ growth per year?`,R`Give your answer to $4$ decimal places.`), ans:1.1249,
+   sol:S([R`$1.04^3=1.124864$.`,R`To $4$ d.p.: $\mathbf{1.1249}$.`]) },
+ { id:'t4q4', type:'num', q:P(R`A price rises by $10\%$ each year for $2$ years. What is the total percentage increase?`,R`Type the number only.`), ans:21,
+   sol:S([R`$1.1^2=1.21$, so $\mathbf{21}\%$.`]) },
+ { id:'t4q5', type:'num', q:P(R`A price falls by $20\%$ each month for $3$ months. What is the total percentage decrease?`,R`Type the number only.`), ans:48.8,
+   sol:S([R`$0.8^3=0.512$.`,R`The decrease is $100-51.2=\mathbf{48.8}\%$.`]) },
+ { level:'B. Compound growth and finding the rate', id:'t4q6', type:'num', q:P(R`$\$5000$ is invested at $6\%$ compound interest per year. How many dollars are in the account after $3$ years?`,R`Give your answer to the nearest cent, for example 1234.56.`), ans:5955.08,
+   sol:S([R`$5000\times1.06^3=5000\times1.191016=5955.08$.`,R`The account holds $\mathbf{5955.08}$ dollars.`]) },
+ { id:'t4q7', type:'num', q:R`A colony of $200$ bacteria doubles every hour. How many bacteria are there after $5$ hours?`, ans:6400,
+   sol:S([R`$200\times2^5=200\times32=\mathbf{6400}$.`]) },
+ { id:'t4q8', type:'num', q:R`A machine worth $\$50\,000$ loses $10\%$ of its value each year. What is it worth after $3$ years, in dollars?`, ans:36450,
+   sol:S([R`$50\,000\times0.9^3=50\,000\times0.729=\mathbf{36\,450}$.`]) },
+ { id:'t4q9', type:'num', q:P(R`A price rose by a total of $21\%$ over $2$ years, by the same percentage each year. What was the yearly percentage?`,R`Type the number only.`), ans:10,
+   sol:S([R`$M=1.21$ and $m=\sqrt{1.21}=1.1$.`,R`The yearly rate is $\mathbf{10}\%$.`]) },
+ { id:'t4q10', type:'num', q:P(R`A price rose by a total of $44\%$ over $2$ years, by the same percentage each year. What was the yearly percentage?`,R`Type the number only.`), ans:20,
+   sol:S([R`$M=1.44$ and $m=\sqrt{1.44}=1.2$.`,R`The yearly rate is $\mathbf{20}\%$.`]) },
+ { level:'C. Harder repeated change', id:'t4q11', type:'num', q:P(R`A value rose by a total of $33.1\%$ over $3$ years, by the same percentage each year. What was the yearly percentage?`,R`Type the number only.`), ans:10,
+   sol:S([R`$M=1.331=1.1^3$, so $m=1.1$.`,R`The yearly rate is $\mathbf{10}\%$.`]) },
+ { id:'t4q12', type:'mc', q:R`A price rises by $10\%$ each year for $2$ years and then falls by $10\%$ each year for $2$ years. Compared with the original price, the final price is:`, opts:[R`the same`,R`lower`,R`higher`,R`it depends on the original price`], ans:1,
+   sol:S([R`$1.1^2\times0.9^2=(1.1\times0.9)^2=0.99^2=0.9801$.`,R`So it ends $1.99\%$ lower: the final price is lower. (Theorem 5 of 3.1 again: up then down by the same percentage never returns.)`]) },
+ { id:'t4q13', type:'num', q:R`Money grows by $5\%$ per year, compounded. What is the smallest whole number of years after which it has more than doubled?`, ans:15,
+   sol:S([R`$1.05^{14}=1.980\ldots<2$.`,R`$1.05^{15}=2.079\ldots>2$.`,R`So the answer is $\mathbf{15}$ years.`]) },
+ { id:'t4q14', type:'num', q:R`A price falls by $20\%$ each month. After how many whole months is it first below one half of the original price?`, ans:4,
+   sol:S([R`$0.8^3=0.512$ (still above $0.5$) and $0.8^4=0.4096$.`,R`So the answer is $\mathbf4$ months.`]) },
+ { id:'t4q15', type:'num', q:P(R`A quantity grows by $100\%$ at each of $5$ steps. What is the total percentage increase?`,R`Type the number only.`), ans:3100,
+   sol:S([R`Each step multiplies by $2$, so the total multiplier is $2^5=32$.`,R`The increase is $(32-1)\times100=\mathbf{3100}\%$.`]) }
+];
+EX.t5=[
+ { level:'A. Simple and compound interest', id:'t5q1', type:'num', q:R`$\$2000$ is invested at $5\%$ per year <strong>simple</strong> interest for $4$ years. How many dollars are in the account at the end?`, ans:2400,
+   sol:S([R`Interest per year $=0.05\times2000=100$.`,R`After $4$ years: $2000+4\times100=\mathbf{2400}$.`]) },
+ { id:'t5q2', type:'num', q:R`$\$2000$ is invested at $5\%$ per year <strong>compound</strong> interest for $2$ years. How many dollars are in the account?`, ans:2205,
+   sol:S([R`$2000\times1.05^2=2000\times1.1025=\mathbf{2205}$.`]) },
+ { id:'t5q3', type:'num', q:R`$\$1000$ is invested for $2$ years at $10\%$ per year. How many dollars more does <strong>compound</strong> interest give than simple interest?`, ans:10,
+   sol:S([R`Compound: $1000\times1.21=1210$. Simple: $1000+2\times100=1200$.`,R`The difference is $\mathbf{10}$ dollars. (Theorem 7: $r^2P=0.01\times1000=10$.)`]) },
+ { id:'t5q4', type:'num', q:R`How many dollars of simple interest does $\$800$ earn in one year at $3.5\%$?`, ans:28,
+   sol:S([R`$0.035\times800=\mathbf{28}$.`]) },
+ { id:'t5q5', type:'mc', q:R`$\$1000$ is invested at $5\%$ for $30$ years. Compared with simple interest, compound interest gives:`, opts:[R`the same amount`,R`a smaller amount`,R`a larger amount`,R`it depends on the deposit`], ans:2,
+   sol:S([R`Theorem 7: $(1+r)^n\ge1+nr$, and the inequality is strict for $n\ge2$.`,R`So compound is larger. (The simple total is $1000\times2.5=2500$; the compound total is $1000\times1.05^{30}=4322$.)`]) },
+ { level:'B. Doubling and exponential growth', id:'t5q6', type:'num', q:R`Use the Rule of 72 to estimate how many years it takes money to double at $6\%$ compound interest.`, ans:12,
+   sol:S([R`$\dfrac{72}6=\mathbf{12}$ years.`]) },
+ { id:'t5q7', type:'num', q:R`Money grows by $8\%$ per year, compounded. What is the smallest whole number of years after which it has more than doubled?`, ans:10,
+   sol:S([R`The Rule of 72 gives about $9$ years.`,R`$1.08^9=1.999\ldots<2$ (just short!), $1.08^{10}=2.159\ldots>2$.`,R`So the answer is $\mathbf{10}$ years.`]) },
+ { id:'t5q8', type:'num', q:R`The area of a lily patch on a pond doubles every day. The whole pond is covered on day $30$. On which day was the pond exactly half covered?`, ans:29,
+   sol:S([R`One more doubling gives the whole pond.`,R`So half was covered on day $\mathbf{29}$.`]) },
+ { id:'t5q9', type:'num', q:R`The area of a lily patch on a pond doubles every day. The whole pond is covered on day $30$. On which day was it exactly a quarter covered?`, ans:28,
+   sol:S([R`A quarter doubles to a half, and a half doubles to the whole: two doublings before day $30$.`,R`Day $\mathbf{28}$.`]) },
+ { id:'t5q10', type:'num', q:P(R`Use the Rule of 72: what yearly percentage rate makes money double in about $9$ years?`,R`Type the number only.`), ans:8,
+   sol:S([R`$\dfrac{72}p=9$, so $p=\dfrac{72}9=\mathbf8$.`]) },
+ { level:'C. Smart thinking', id:'t5q11', type:'num', q:P(R`Find $(1.05)^3-(1+3\times0.05)$, the amount by which compounding beats the Bernoulli lower bound.`,R`Give your answer to $4$ decimal places.`), ans:0.0076,
+   sol:S([R`$1.05^3=1.157625$ and $1+3\times0.05=1.15$.`,R`The difference is $0.007625$, which is $\mathbf{0.0076}$ to $4$ d.p. (It is positive, as Theorem 7 says.)`]) },
+ { id:'t5q12', type:'num', q:R`A sum of money grows by $10\%$ per year for $3$ years and becomes $\$1331$. How many dollars was the original sum?`, ans:1000,
+   sol:S([R`Total multiplier $1.1^3=1.331$.`,R`Original $=1331\div1.331=\mathbf{1000}$.`]) },
+ { id:'t5q13', type:'num', q:R`A population triples every decade. By what number is it multiplied after $3$ decades?`, ans:27,
+   sol:S([R`$3^3=\mathbf{27}$.`]) },
+ { id:'t5q14', type:'num', q:R`A sum grows with compound interest and becomes $4$ times as large in $20$ years. In how many years from the start will it be $16$ times as large?`, ans:40,
+   sol:S([R`Quadrupling takes $20$ years, and $16=4\times4$, so it quadruples twice.`,R`Total time $=\mathbf{40}$ years. (Equivalently, the doubling time is $10$ years and $16=2^4$.)`]) },
+ { id:'t5q15', type:'num', q:P(R`Bernoulli's inequality gives $1.02^{50}\ge1+50\times0.02$. What whole number is this lower bound?`), ans:2,
+   sol:S([R`$1+50\times0.02=1+1=\mathbf2$.`,R`So $1.02^{50}\ge2$: a daily rise of $2\%$ more than doubles in $50$ days, with no calculator.`]) }
+];
+EX.t6=[
+ { level:'Level 1: Understanding', id:'h1', type:'num', q:R`A quantity is multiplied by $0.8$. By what number must a second quantity be multiplied so that their product stays the same?`, ans:1.25,
+   sol:S([R`$\dfrac1{0.8}=\mathbf{1.25}$.`]) },
+ { id:'h2', type:'num', q:P(R`The base of a rectangle is increased by $300\%$ and the area is unchanged. By what percentage does the width decrease?`,R`Type the number only.`), ans:75,
+   sol:S([R`Base multiplier $4$, width multiplier $\dfrac14$.`,R`A decrease of $\mathbf{75}\%$.`]) },
+ { id:'h3', type:'mc', q:R`An aircraft and a bicycle both rise in price by the same percentage. The number of bicycles that cost the same as one aircraft:`, opts:[R`increases`,R`decreases`,R`is unchanged`,R`cannot be found`], ans:2,
+   sol:S([R`The exchange number is multiplied by $\dfrac ab=1$ when $a=b$.`]) },
+ { id:'h4', type:'num', q:R`A car costs the same as $25$ bikes. Both prices rise by $10\%$. How many bikes is a car worth now?`, ans:25,
+   sol:S([R`$25\times\dfrac{1.1}{1.1}=\mathbf{25}$.`]) },
+ { id:'h5', type:'num', q:R`A shop sells a radio for $\$450$ and makes a profit of $25\%$ on the cost. What was the cost price in dollars?`, ans:360,
+   sol:S([R`$450=1.25\times C$, so $C=450\div1.25=\mathbf{360}$.`]) },
+ { id:'h6', type:'num', q:P(R`What is the multiplier for $3$ years of $5\%$ growth per year?`,R`Give your answer to $4$ decimal places.`), ans:1.1576,
+   sol:S([R`$1.05^3=1.157625$, which is $\mathbf{1.1576}$ to $4$ d.p.`]) },
+ { id:'h7', type:'mc', q:R`$5\%$ interest per year is paid for $10$ years. Compared with simple interest, compound interest is:`, opts:[R`smaller`,R`the same`,R`greater`,R`impossible to compare`], ans:2,
+   sol:S([R`By Theorem 7, $(1.05)^{10}>1+10\times0.05$.`]) },
+ { level:'Level 2: Fluency and application', id:'h8', type:'num', q:P(R`The length of a rectangle increases by $25\%$ and the width increases by $10\%$. What is the percentage increase in the area?`,R`Type the number only.`), ans:37.5,
+   sol:S([R`$1.25\times1.1=1.375$.`,R`The area increases by $\mathbf{37.5}\%$.`]) },
+ { id:'h9', type:'num', q:P(R`A bus increases its speed by $60\%$ on a fixed route. What is the percentage change in the journey time?`,R`Type a negative number for a decrease.`), ans:-37.5,
+   sol:S([R`Time multiplier $\dfrac1{1.6}=0.625$.`,R`A change of $\mathbf{-37.5}\%$.`]) },
+ { id:'h10', type:'num', q:R`One football costs the same as $30$ marbles. The price of a football falls by $25\%$ and the price of a marble rises by $50\%$. How many marbles is a football worth now?`, ans:15,
+   sol:S([R`$30\times\dfrac{0.75}{1.5}=30\times0.5=\mathbf{15}$.`]) },
+ { id:'h11', type:'num', q:R`One New Zealand dollar buys $0.90$ Australian dollars. The New Zealand dollar becomes $10\%$ more valuable against the Australian dollar. How many Australian dollars does one New Zealand dollar buy now?`, ans:0.99,
+   sol:S([R`$0.90\times1.1=\mathbf{0.99}$.`]) },
+ { id:'h12', type:'num', q:R`A dress is sold for $\$340$ at a loss of $15\%$ on the cost. What was the cost price in dollars?`, ans:400,
+   sol:S([R`$340=0.85\times C$, so $C=340\div0.85=\mathbf{400}$.`]) },
+ { id:'h13', type:'num', q:R`A trader sells a sofa for $\$620$ at a profit of $24\%$ on the cost. How many dollars of profit is that?`, ans:120,
+   sol:S([R`Cost $=620\div1.24=500$.`,R`Profit $=620-500=\mathbf{120}$.`]) },
+ { id:'h14', type:'num', q:P(R`$\$8000$ is invested at $4\%$ compound interest per year for $3$ years. How many dollars are in the account?`,R`Give your answer to the nearest cent.`), ans:8998.91,
+   sol:S([R`$8000\times1.04^3=8000\times1.124864=8998.912$.`,R`To the nearest cent: $\mathbf{8998.91}$.`]) },
+ { id:'h15', type:'num', q:R`A car worth $\$30\,000$ loses $20\%$ of its value each year. What is it worth after $3$ years, in dollars?`, ans:15360,
+   sol:S([R`$30\,000\times0.8^3=30\,000\times0.512=\mathbf{15\,360}$.`]) },
+ { id:'h16', type:'num', q:P(R`A price rose by a total of $69\%$ over $2$ years, by the same percentage each year. What was the yearly percentage?`,R`Type the number only.`), ans:30,
+   sol:S([R`$M=1.69=1.3^2$, so $m=1.3$.`,R`The yearly rate is $\mathbf{30}\%$.`]) },
+ { id:'h17', type:'num', q:R`How many dollars of simple interest does $\$3500$ earn in $5$ years at $4\%$ per year?`, ans:700,
+   sol:S([R`Interest per year $=0.04\times3500=140$.`,R`Over $5$ years: $\mathbf{700}$.`]) },
+ { level:'Level 3: Challenge and smart thinking', id:'h18', type:'num', q:P(R`Two paintings are each sold for $\$90\,000$, one at a $25\%$ profit and one at a $25\%$ loss on the cost. What is the overall loss in dollars?`), ans:12000,
+   sol:S([R`Costs: $\dfrac{90\,000}{1.25}=72\,000$ and $\dfrac{90\,000}{0.75}=120\,000$. Total cost $192\,000$.`,R`Revenue $=180\,000$. Loss $=\mathbf{12\,000}$ dollars.`]) },
+ { id:'h19', type:'frac', q:P(R`The base of a rectangle is increased by $70\%$ and the area is unchanged. By what percentage <strong>exactly</strong> is the width decreased?`,R`Type the answer as a fraction $a/b$, meaning $\dfrac ab\%$.`), ans:'700/17',
+   sol:S([R`Base multiplier $\dfrac{170}{100}=\dfrac{17}{10}$. Width multiplier $\dfrac{10}{17}$.`,R`The width falls by $\dfrac7{17}$ of itself.`,R`$\dfrac7{17}\times100=\mathbf{\dfrac{700}{17}}\%$ ($\approx41.18\%$).`]) },
+ { id:'h20', type:'num', q:R`One yacht costs the same as $72$ bikes. The yacht price falls by $25\%$ and a bike price rises by $50\%$. How many bikes is a yacht worth now?`, ans:36,
+   sol:S([R`$72\times\dfrac{0.75}{1.5}=72\times\dfrac12=\mathbf{36}$.`]) },
+ { id:'h21', type:'num', q:P(R`Two houses are each sold for the same price, one at a $30\%$ profit and the other at a $30\%$ loss on the cost. The overall loss is what percentage of the total cost?`,R`Type the number only.`), ans:9,
+   sol:S([R`Theorem 4: $\dfrac{p^2}{100}=\dfrac{900}{100}=\mathbf9\%$.`]) },
+ { id:'h22', type:'num', q:R`A town's population grows by $20\%$ each year for $2$ years and then falls by $20\%$ each year for $2$ years, ending at $11\,520$. What was the population at the start?`, ans:12500,
+   sol:S([R`Total multiplier $1.2^2\times0.8^2=(0.96)^2=0.9216$.`,R`Start $=11\,520\div0.9216=\mathbf{12\,500}$.`]) },
+ { id:'h23', type:'num', q:R`$\$2000$ grows at $6\%$ compound interest per year. After how many whole years is it first worth more than $\$3000$?`, ans:7,
+   sol:S([R`Need $1.06^n>1.5$. $1.06^6=1.4185$ (not enough) and $1.06^7=1.5036$.`,R`So $\mathbf7$ years.`]) },
+ { id:'h24', type:'num', q:R`Use $(1+r)^n\ge1+nr$ to find the largest whole number that is certainly a lower bound of $1.02^{50}$ when you use only the right-hand side. (It is the value $1+50\times0.02$.)`, ans:2,
+   sol:S([R`$1+50\times0.02=2$.`,R`So $1.02^{50}\ge\mathbf2$.`]) },
+ { id:'h25', type:'num', q:R`A population doubles every $15$ years. After how many years is it $8$ times as large as it was at the start?`, ans:45,
+   sol:S([R`$8=2^3$, so three doublings.`,R`$3\times15=\mathbf{45}$ years.`]) }
+];
+
+
+const CONCEPTS={
+ fpd:{label:'Fixed product and opposite multipliers',tab:'t1',where:'Tab 1, Theorem 1 and Technique 1',
+   tips:['When a product ($\\text{area}$, $\\text{distance}$, $\\text{budget}$) stays fixed, the second quantity is multiplied by the <strong>reciprocal</strong> of the first multiplier.','To get the percentage back, compute $\\left(\\dfrac1m-1\\right)\\times100$. Equal percentages do <strong>not</strong> cancel.','Use a fraction for &ldquo;exactly&rdquo;: $\\dfrac1{11}\\times100=\\dfrac{100}{11}\\%$.']},
+ rat:{label:'Two prices changing at once',tab:'t2',where:'Tab 2, Theorem 2 and Technique 2',
+   tips:['Write the item multiplier $a$ and the unit multiplier $b$. The exchange number is multiplied by $\\dfrac ab$.','Always do a sense check: if the unit gets dearer, the number must fall.','Equal percentage changes to both prices cancel completely.']},
+ rev:{label:'Reverse percentages, profit and loss',tab:'t3',where:'Tab 3, Theorems 3 and 4, Techniques 3 and 4',
+   tips:['The profit or loss is a percentage of the <strong>cost</strong>. Write selling price $=$ cost $\\times m$ and <strong>divide</strong> by $m$.','Equal selling prices with an equal profit and loss percentage always give an overall <strong>loss</strong>: find both costs separately.','Check every answer by going forward again.']},
+ cmp:{label:'Repeated change and compound growth',tab:'t4',where:'Tab 4, Theorems 5 and 6, Techniques 5 and 6',
+   tips:['Use one multiplier and a power: $Q\\times m^n$. The total percentage change is $(m^n-1)\\times100$, not $n\\times p$.','To find the rate from a total, take a root: $m=M^{1/n}$. Recognise $1.21=1.1^2$ and $0.512=0.8^3$.','To find when a target is reached, list the values step by step.']},
+ smt:{label:'Simple and compound interest, doubling',tab:'t5',where:'Tab 5, Theorems 7 and 8, Techniques 7 and 8',
+   tips:['Simple interest adds the same amount each year: $P(1+nr)$. Compound multiplies: $P(1+r)^n$. Compound is never smaller (Bernoulli).','The Rule of 72: doubling time $\\approx\\dfrac{72}p$ years. Doubling twice quadruples, three times makes $8$ times.','Exponential growth: the last step alone adds as much as all the earlier steps together.']}
+};
+const SKILLS={
+ U:{label:'Understand (definitions and properties)',tips:['Before choosing an answer, <strong>explain the idea in one full sentence</strong> in your own words, then match it to an option.']},
+ C:{label:'Compute (carry out a method)',tips:['Cover the worked example, redo it yourself, then compare line by line. <strong>Write every step</strong> rather than doing it in your head.']},
+ A:{label:'Apply (use it in a problem or context)',tips:['Underline what is <strong>given</strong> and what is <strong>asked</strong>, turn the story into a maths sentence, and only then calculate. Check that the answer makes sense in the story.']},
+ Rz:{label:'Reason (multi-step and challenge problems)',tips:['Break the problem into small steps. After each step ask &ldquo;what does this tell me?&rdquo; and test a small case before the big one.']}
+};
+
+const TAGS={
+ t1q1:['fpd','C'],t1q2:['fpd','C'],t1q3:['fpd','C'],t1q4:['fpd','C'],t1q5:['fpd','C'],t1q6:['fpd','A'],t1q7:['fpd','A'],t1q8:['fpd','A'],t1q9:['fpd','U'],t1q10:['fpd','C'],t1q11:['fpd','C'],t1q12:['fpd','A'],t1q13:['fpd','Rz'],t1q14:['fpd','Rz'],t1q15:['fpd','Rz'],
+ t2q1:['rat','C'],t2q2:['rat','U'],t2q3:['rat','C'],t2q4:['rat','C'],t2q5:['rat','C'],t2q6:['rat','A'],t2q7:['rat','A'],t2q8:['rat','C'],t2q9:['rat','U'],t2q10:['rat','C'],t2q11:['rat','A'],t2q12:['rat','C'],t2q13:['rat','Rz'],t2q14:['rat','Rz'],t2q15:['rat','Rz'],
+ t3q1:['rev','C'],t3q2:['rev','C'],t3q3:['rev','A'],t3q4:['rev','A'],t3q5:['rev','C'],t3q6:['rev','C'],t3q7:['rev','C'],t3q8:['rev','A'],t3q9:['rev','U'],t3q10:['rev','A'],t3q11:['rev','Rz'],t3q12:['rev','Rz'],t3q13:['rev','Rz'],t3q14:['rev','Rz'],t3q15:['rev','Rz'],
+ t4q1:['cmp','C'],t4q2:['cmp','C'],t4q3:['cmp','C'],t4q4:['cmp','C'],t4q5:['cmp','C'],t4q6:['cmp','A'],t4q7:['cmp','A'],t4q8:['cmp','A'],t4q9:['cmp','C'],t4q10:['cmp','C'],t4q11:['cmp','C'],t4q12:['cmp','U'],t4q13:['cmp','Rz'],t4q14:['cmp','Rz'],t4q15:['cmp','C'],
+ t5q1:['smt','C'],t5q2:['smt','C'],t5q3:['smt','A'],t5q4:['smt','C'],t5q5:['smt','U'],t5q6:['smt','C'],t5q7:['smt','Rz'],t5q8:['smt','A'],t5q9:['smt','A'],t5q10:['smt','C'],t5q11:['smt','Rz'],t5q12:['smt','A'],t5q13:['smt','C'],t5q14:['smt','Rz'],t5q15:['smt','Rz'],
+ h1:['fpd','C'],h2:['fpd','C'],h3:['rat','U'],h4:['rat','C'],h5:['rev','C'],h6:['cmp','C'],h7:['smt','U'],
+ h8:['fpd','C'],h9:['fpd','A'],h10:['rat','A'],h11:['rat','A'],h12:['rev','A'],h13:['rev','A'],h14:['cmp','A'],h15:['cmp','A'],h16:['cmp','C'],h17:['smt','C'],
+ h18:['rev','Rz'],h19:['fpd','Rz'],h20:['rat','Rz'],h21:['rev','Rz'],h22:['cmp','Rz'],h23:['cmp','Rz'],h24:['smt','Rz'],h25:['smt','A']
+};
+const TAB_NAMES={t1:'Tab 1 Opposite Multipliers',t2:'Tab 2 Two Prices Change',t3:'Tab 3 Reverse, Profit and Loss',t4:'Tab 4 Repeated Change',t5:'Tab 5 Interest and Doubling',t6:'Tab 6 Homework'};
+
+/* ============ EXERCISE ENGINE ============ */
+const EXMAP={}, ST={};
+const now=()=>Date.now()+(window.__skew||0);
+function normSet(s){
+  s=cleanNum(s).toLowerCase().trim();
+  if(/∅|empty|^\{\s*\}$/.test(s)) return '';
+  s=s.replace(/[{}\s]/g,''); const arr=s.split(',').filter(x=>x!==''); arr.sort(sorter); return arr.join(',');
+}
+function parseFact(s){
+  s=String(s).toLowerCase().replace(/[×x·\*]/g,'*').replace(/²/g,'^2').replace(/³/g,'^3').replace(/\s/g,'');
+  if(!s) return null; const m={};
+  for(const t of s.split('*')){ const mm=t.match(/^(\d+)(?:\^(\d+))?$/); if(!mm) return null; const p=+mm[1], k=mm[2]?+mm[2]:1; m[p]=(m[p]||0)+k; }
+  return m;
+}
+function sameFact(a,b){ const ka=Object.keys(a), kb=Object.keys(b); return ka.length===kb.length && ka.every(k=>a[k]===b[k]); }
+
+/* live LaTeX preview of a typed factorisation */
+function factToLatex(raw){
+  const s0=String(raw).trim(); if(!s0) return {state:'empty'};
+  let t=s0.toLowerCase().replace(/[×x·]/g,'*').replace(/²/g,'^2').replace(/³/g,'^3').replace(/\s/g,'');
+  const tm=t.match(/[*^]+$/); let dang='';
+  if(tm){ if(tm[0].length>1) return {state:'bad'}; dang=tm[0]; t=t.slice(0,-1); }
+  if(!t) return {state:'bad'};
+  const out=[], bases=[];
+  for(const p of t.split('*')){ const m=p.match(/^(\d+)(?:\^(\d+))?$/); if(!m) return {state:'bad'}; bases.push(+m[1]); out.push(m[2]!==undefined? m[1]+'^{'+m[2]+'}' : m[1]); }
+  if(dang==='^') out[out.length-1]+='^{\\square}';
+  let tex=out.join('\\times ');
+  if(dang==='*') tex+='\\times\\,\\square';
+  const notPrime=[...new Set(bases.filter(b=>!isPrime(b)))];
+  return {state:'ok',tex,notPrime};
+}
+const _pt={};
+function factPreview(id){
+  const el=document.getElementById('prev-'+id), inp=document.getElementById('inp-'+id); if(!el||!inp) return;
+  const r=factToLatex(inp.value); let h='<span class="lab">Preview</span>';
+  if(r.state==='empty') h+='<span class="msg">Your answer will appear here as you type, for example $2^3\\times3\\times5$.</span>';
+  else if(r.state==='bad') h+='<span class="msg">This cannot be read yet. Use numbers, <kbd class="k">^</kbd> and <kbd class="k">*</kbd> only.</span>';
+  else { h+='<span class="text-lg">$'+r.tex+'$</span>'; if(r.notPrime.length) h+='<span class="block text-xs text-amber-700 font-semibold mt-1">Not all factors are prime yet: '+r.notPrime.map(b=>'$'+b+'$').join(', ')+' can be split further.</span>'; }
+  el.innerHTML=h; clearTimeout(_pt[id]); _pt[id]=setTimeout(()=>typeset(el),120);
+}
+
+function exHTML(e,n){
+  let inp='';
+  const enter=`onkeydown="if(event.key==='Enter')checkEx('${e.id}')"`;
+  if(e.type==='num') inp=`<input type="text" inputmode="decimal" class="inp" id="inp-${e.id}" placeholder="Your answer" ${enter}>`;
+  else if(e.type==='set') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="e.g. 2, 3, 5" ${enter}><p class="text-xs text-slate-500 mt-1">Type the elements separated by commas.</p>`;
+  else if(e.type==='fact') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="Type your factorisation" oninput="factPreview('${e.id}')" ${enter}><p class="text-xs text-slate-500 mt-1">Use <kbd class="k">^</kbd> for a power and <kbd class="k">*</kbd> for $\\times$. Primes only.</p><div class="fprev" id="prev-${e.id}"></div>`;
+  else if(e.type==='text') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="Your answer" ${enter}>`;
+  else if(e.type==='frac') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="e.g. 3/4" oninput="fracPreview('${e.id}')" ${enter}><p class="text-xs text-slate-500 mt-1">Type a fraction as <kbd class="k">a/b</kbd> (or a whole number).${e.simp===false?'':' Give it in simplest form.'}</p><div class="fprev" id="prev-${e.id}"></div>`;
+  else if(e.type==='mc') inp=e.opts.map((o,i)=>`<button class="opt" id="opt-${e.id}-${i}" onclick="pickOpt('${e.id}',${i})">${o}</button>`).join('');
+  return `<div class="ex-card" id="card-${e.id}" onfocusin="markSeen('${e.id}')" onclick="markSeen('${e.id}')"><div class="flex items-start gap-3"><div class="qnum">${n}</div><div class="flex-1 min-w-0">
+    <div class="qtext text-slate-800 leading-relaxed">${e.q}</div>
+    <div class="mt-3">${inp}</div>
+    <div class="mt-3 flex items-center gap-3 flex-wrap"><button class="btn" id="btn-${e.id}" onclick="checkEx('${e.id}')">Check answer</button><span id="att-${e.id}" class="text-xs font-semibold text-slate-500">Attempts left: 3</span></div>
+    <div id="fb-${e.id}" class="mt-2 text-sm font-semibold"></div>
+    <div id="sol-${e.id}" class="hidden mt-3 sol-box"><h4 class="font-bold text-slate-800 mb-1" id="solh-${e.id}">Step-by-step solution</h4>${e.sol}</div>
+  </div></div></div>`;
+}
+function markSeen(id){ const st=ST[id]; if(st && !st.t0 && !st.done){ st.t0=st.last=now(); } }
+function mountEx(key){
+  const box=document.getElementById('ex-'+key); let h='', lv='', n=0;
+  EX[key].forEach(e=>{ if(e.level&&e.level!==lv){ lv=e.level; h+=`<div class="lvl">${lv}</div>`; } e.lv=lv; n++; e.no=n; h+=exHTML(e,n); });
+  box.innerHTML=h;
+  EX[key].forEach(e=>{ EXMAP[e.id]=e; ST[e.id]={tries:0,done:false,pick:null,tab:key,correct:false,t0:null,last:null,log:[]}; });
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting && (en.intersectionRatio>=0.15 || en.intersectionRect.height>=180)) markSeen(en.target.id.slice(5)); }),{threshold:[0.05,0.15,0.3,0.5]});
+    box.querySelectorAll('.ex-card').forEach(c=>io.observe(c));
+  }
+}
+function pickOpt(id,i){ const st=ST[id]; if(st.done) return; markSeen(id); st.pick=i; EXMAP[id].opts.forEach((_,k)=>document.getElementById(`opt-${id}-${k}`).classList.toggle('sel',k===i)); }
+function checkEx(id){
+  const e=EXMAP[id], st=ST[id]; if(st.done) return;
+  const fb=document.getElementById('fb-'+id); let correct=false, ansText=''; const warn=m=>{ fb.className='mt-2 text-sm font-semibold text-amber-700'; fb.textContent=m; };
+  if(e.type==='num'){
+    const raw=document.getElementById('inp-'+id).value; const v=cleanNum(raw).replace(/[, %$]/g,''); if(v===''||isNaN(Number(v))) return warn('Type a number first.');
+    ansText=raw.trim(); correct=Math.abs(Number(v)-e.ans)<1e-9;
+  } else if(e.type==='frac'){
+    const raw=document.getElementById('inp-'+id).value; const f=parseFrac(raw); if(!f) return warn('Type a fraction like 3/4, or a whole number.');
+    if(f.d===0) return warn('The denominator cannot be 0.');
+    if(f.d<0) return warn('Put any minus sign on the top. The bottom must be a positive number.');
+    const t=parseFrac(e.ans); ansText=raw.trim(); correct = f.n*t.d===f.d*t.n;
+    if(correct && e.simp!==false && gcd2(f.n,f.d)!==1) return warn('That fraction has the right value, but it is not in simplest form yet. Simplify it and try again (this does not use up an attempt).');
+  } else if(e.type==='set'){
+    const v=document.getElementById('inp-'+id).value; if(v.trim()==='') return warn('Type your answer first.'); ansText=v.trim(); correct=normSet(v)===normSet(e.ans);
+  } else if(e.type==='fact'){
+    const v=document.getElementById('inp-'+id).value; if(v.trim()==='') return warn('Type your answer first.');
+    const pf=parseFact(v); if(!pf) return warn('This cannot be read yet. Use numbers, ^ and * only (see the preview).');
+    ansText=v.trim(); correct = sameFact(pf, parseFact(e.ans)) && Object.keys(pf).every(k=>isPrime(+k));
+  } else if(e.type==='text'){
+    const v=document.getElementById('inp-'+id).value.toLowerCase().replace(/[^a-z0-9]/g,''); if(v==='') return warn('Type your answer first.'); ansText=v; correct=e.ans.includes(v);
+  } else if(e.type==='mc'){
+    if(st.pick===null) return warn('Choose an option first.'); ansText=String(e.opts[st.pick]); correct=st.pick===e.ans;
+  }
+  const t=now(); if(!st.t0){ st.t0=st.last=t; }
+  st.log.push({dt:t-st.last, ans:ansText, ok:correct}); st.last=t;
+  st.tries++; const left=3-st.tries; document.getElementById('att-'+id).textContent='Attempts left: '+Math.max(left,0);
+  if(correct) finishEx(id,true); else if(left<=0) finishEx(id,false);
+  else { fb.className='mt-2 text-sm font-semibold text-red-700'; fb.textContent='Not quite. Try again: '+left+' attempt'+(left===1?'':'s')+' left.'; const c=document.getElementById('card-'+id); c.classList.add('bad'); setTimeout(()=>{ if(!st.done) c.classList.remove('bad'); },900); }
+}
+function finishEx(id,ok){
+  const e=EXMAP[id], st=ST[id]; st.done=true; st.correct=ok;
+  const card=document.getElementById('card-'+id), fb=document.getElementById('fb-'+id), sol=document.getElementById('sol-'+id);
+  card.classList.remove('bad'); if(ok) card.classList.add('ok');
+  fb.className='mt-2 text-sm font-bold '+(ok?'text-emerald-700':'text-red-700');
+  { const pts=ok?4-st.tries:0; fb.textContent= ok?`Correct! You earned ${pts} point${pts>1?'s':''} (correct on attempt ${st.tries} of 3).`:'All 3 attempts used: 0 points. Study the full solution below.'; }
+  sol.classList.remove('hidden'); if(!ok) sol.classList.add('fail');
+  document.getElementById('solh-'+id).textContent= ok?'Full solution (compare with your method)':'Full step-by-step solution';
+  document.getElementById('btn-'+id).disabled=true;
+  if(e.type==='mc') e.opts.forEach((_,k)=>{ const b=document.getElementById(`opt-${id}-${k}`); b.disabled=true; b.classList.remove('sel'); if(k===e.ans) b.classList.add('right'); else if(k===st.pick) b.classList.add('wrong'); });
+  else document.getElementById('inp-'+id).disabled=true;
+  typeset(sol); refreshProgress();
+}
+let reportUnlocked=false;
+function allDone(){ return Object.keys(EX).every(k=>EX[k].every(e=>ST[e.id]&&ST[e.id].done)); }
+function refreshProgress(){
+  let done=0,total=0;
+  Object.keys(EX).forEach(k=>{ let d=0; EX[k].forEach(e=>{ total++; if(ST[e.id]&&ST[e.id].done){done++;d++;} }); const b=document.querySelector('.tab-link[data-tab="'+k+'"]'); if(b) b.classList.toggle('tab-done',d===EX[k].length); });
+  document.getElementById('prog-count').textContent=done; document.getElementById('prog-total').textContent=total;
+  let c=0,r=0; EX.t6.forEach(e=>{ if(ST[e.id].done){ ST[e.id].correct?c++:r++; } });
+  document.getElementById('hw-score').textContent=`Homework status: ${c} correct, ${r} revealed after 3 attempts, ${EX.t6.length-c-r} remaining`;
+  const ready=allDone(); const lab=document.getElementById('t7-label');
+  if(lab) lab.textContent='7. Learning Report';
+  if(ready && !reportUnlocked){ reportUnlocked=true; showToast(); }
+  if(document.getElementById('t7').classList.contains('active')) buildReport();
+}
+function showToast(){
+  const t=document.createElement('div'); t.className='toast no-print'; t.id='report-toast';
+  t.innerHTML='<strong>All questions finished.</strong> Your Learning Report is ready.<div class="mt-2"><button class="btn" style="background:#fff;color:#1c2230" onclick="document.getElementById(\'report-toast\').remove();openTab(null,\'t7\')">View my report</button></div>';
+  document.body.appendChild(t);
+}
+
+/* ============ LEARNING REPORT ============ */
+const EFFORT={
+ flu:{label:'Secure',long:'Correct first time',cls:'b-flu',score:1},
+ per:{label:'Persistent',long:'Corrected with real thought between attempts',cls:'b-per',score:0.8},
+ gue:{label:'Guess-and-check',long:'Quick retries, close to guessing',cls:'b-gue',score:0.45},
+ rus:{label:'Rushed',long:'Used the attempts quickly to reach the solution',cls:'b-rus',score:0},
+ str:{label:'Needs support',long:'Real effort, but the idea is not secure yet',cls:'b-str',score:0.2}
+};
+function thrFor(e){
+  const base={mc:4,num:7,set:9,fact:10,text:6,frac:8}[e.type]||7; const tg=TAGS[e.id]||[]; let f=1;
+  if(tg[1]==='Rz') f=1.5; else if(tg[1]==='A') f=1.25;
+  if(/Level 2/.test(e.lv||'')) f*=1.2; if(/Level 3/.test(e.lv||'')) f*=1.5;
+  return base*f*1000;
+}
+function analyzeQ(e){
+  const st=ST[e.id], thr=thrFor(e), L=st.log, n=L.length, quick=L.map(a=>a.dt<thr);
+  const norm=a=>String(a).toLowerCase().replace(/\s/g,'');
+  const wrong=L.filter(a=>!a.ok); const repeated=wrong.length>1 && new Set(wrong.map(a=>norm(a.ans))).size<wrong.length;
+  let key;
+  if(st.correct){ if(n===1) key='flu'; else { const qr=quick.slice(1).filter(Boolean).length; key= qr===0?'per':'gue'; } }
+  else { const q=quick.filter(Boolean).length; key= q===n?'rus' : q>=2?'gue':'str'; }
+  const tg=TAGS[e.id]||['smart','C'];
+  return {id:e.id, tab:st.tab, no:e.no, concept:tg[0], skill:tg[1], n, ok:st.correct, key, repeated, score:EFFORT[key].score, pts:(st.correct?4-n:0), log:L, thr};
+}
+function aggregate(rows){
+  const n=rows.length; if(!n) return null;
+  const sum=f=>rows.reduce((a,r)=>a+f(r),0);
+  const first=rows.filter(r=>r.ok&&r.n===1).length, rev=rows.filter(r=>!r.ok).length;
+  const rush=rows.filter(r=>r.key==='rus'||r.key==='gue').length;
+  const pts=sum(r=>r.pts), score=pts/(3*n);
+  const status= score>=0.8?'sec': score>=0.5?'dev':'need';
+  const by=[0,1,2,3].map(p=>rows.filter(r=>r.pts===p).length);
+  return {n, first, rev, rush, att:sum(r=>r.n)/n, score, pts, max:3*n, by, status, habit: rush/n>=0.34, str: rows.filter(r=>r.key==='str').length};
+}
+const STAT={sec:['Secure','b-sec'],dev:['Developing','b-dev'],need:['Needs support','b-need']};
+function pct(x){ return Math.round(x*100)+'%'; }
+function secs(ms){ return (ms/1000).toFixed(ms<10000?1:0)+'s'; }
+/* ============ KNOWLEDGE MAP  ============ */
+const KM_NODES={
+ fpd:[90,175,'Fixed product'], rat:[290,70,'Two prices change'], rev:[290,300,'Reverse and profit/loss'],
+ cmp:[510,175,'Repeated change'], smt:[720,175,'Interest and doubling']
+};
+const KM_EDGES=[
+ ['fpd','rat','An exchange number is a ratio of multipliers, built on the opposite multiplier'],
+ ['fpd','rev','Undoing a change is dividing by the multiplier, the same step as keeping a product fixed'],
+ ['rat','rev','Prices change by percentages of different bases'],
+ ['rev','cmp','Reverse and chain multipliers become powers of one multiplier'],
+ ['rat','cmp','Ratios of multipliers repeat in each step'],
+ ['cmp','smt','Compound interest is repeated growth, doubling is a power equal to 2'],
+ ['rev','smt','Equal percentages of different bases do not cancel, like compound versus simple'],
+ ['fpd','smt','Reciprocal multipliers describe growth and its undoing']
+];
+function kmWrap(s,n){ const w=s.split(' '), L=[]; let cur=''; w.forEach(x=>{ if((cur+' '+x).trim().length>n && cur){ L.push(cur); cur=x; } else cur=(cur+' '+x).trim(); }); if(cur) L.push(cur); return L; }
+function kmDownstream(c){ const out=new Set(), q=[c]; while(q.length){ const x=q.pop(); KM_EDGES.forEach(([a,b])=>{ if(a===x && !out.has(b)){ out.add(b); q.push(b); } }); } return [...out]; }
+function kmSupports(c){ const d=kmDownstream(c); if(!d.length) return ''; return `<p class="text-sm text-slate-700 mt-2"><strong>Why fix this first:</strong> this idea feeds ${d.map(x=>'<em>'+KM_NODES[x][2]+'</em>').join(', ')} on the knowledge map.</p>`; }
+function kmapHTML(agg){
+  const W=160, H=62;
+  const edge=(a,b)=>{
+    const [x1,y1]=KM_NODES[a], [x2,y2]=KM_NODES[b]; const dx=x2-x1, dy=y2-y1;
+    const t=Math.min((W/2)/Math.abs(dx||1e-9),(H/2)/Math.abs(dy||1e-9));
+    const sx=x1+dx*t, sy=y1+dy*t, ex=x2-dx*t-Math.sign(dx)*2, ey=y2-dy*t-Math.sign(dy)*2;
+    const risk=agg[a]&&agg[a].status==='need';
+    return `<line x1="${sx.toFixed(1)}" y1="${sy.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="${risk?'#dc2626':'#64748b'}" stroke-width="${risk?2.6:2}" ${risk?'stroke-dasharray="7 5"':''} marker-end="url(#${risk?'kmr':'kmg'})"><title>${KM_NODES[a][2]} leads to ${KM_NODES[b][2]}</title></line>`;
+  };
+  let svg=`<svg viewBox="0 0 1010 390" style="min-width:780px;width:100%" role="img" aria-label="Knowledge map: how the ideas of this chapter connect, coloured by your score"><defs><marker id="kmg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker><marker id="kmr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>`;
+  svg+=KM_EDGES.map(([a,b])=>edge(a,b)).join('');
+  Object.keys(KM_NODES).forEach(c=>{
+    const [x,y,label]=KM_NODES[c], g=agg[c]; const f=g?g.score:0, hue=Math.round(f*120);
+    const lines=kmWrap(label,19), total=lines.length+1, y0=y-(total*14)/2+11;
+    const stroke=g&&g.status==='need'?'#dc2626':`hsl(${hue},55%,32%)`;
+    svg+=`<g style="cursor:pointer" onclick="openTab(null,'${CONCEPTS[c].tab}')"><title>${CONCEPTS[c].label}: ${g?g.pts+' of '+g.max+' points':'no questions'}. Click to revisit ${CONCEPTS[c].where}.</title>
+      <rect x="${x-W/2}" y="${y-H/2}" width="${W}" height="${H}" rx="12" fill="hsl(${hue},70%,86%)" stroke="${stroke}" stroke-width="${g&&g.status==='need'?3.5:2}"/>`+
+      lines.map((l,i)=>`<text x="${x}" y="${y0+i*14}" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(${hue},60%,16%)" font-family="Inter,Arial,sans-serif">${l}</text>`).join('')+
+      `<text x="${x}" y="${y0+lines.length*14}" text-anchor="middle" font-size="12" font-weight="800" fill="hsl(${hue},65%,22%)" font-family="Inter,Arial,sans-serif">${g?pct(f)+' ('+g.pts+'/'+g.max+')':'-'}</text></g>`;
+  });
+  svg+='</svg>';
+  const weak=Object.keys(KM_NODES).filter(c=>agg[c]&&agg[c].status==='need');
+  const mid=Object.keys(KM_NODES).filter(c=>agg[c]&&agg[c].status==='dev');
+  let note='';
+  if(weak.length){
+    note=`<div class="warn text-sm text-slate-800 mb-3"><p class="font-bold">Where to start</p><p class="mt-1">The red dashed arrows leave a concept with a low score. Ideas further along those arrows are built on it, so improve the <strong>earliest</strong> red concept first: ${weak.map(c=>'<em>'+KM_NODES[c][2]+'</em>').join(', ')}.</p></div>`;
+  } else if(mid.length){
+    note=`<div class="key text-sm text-slate-800 mb-3"><strong>No concept is in the red.</strong> The amber-looking ones (${mid.map(c=>'<em>'+KM_NODES[c][2]+'</em>').join(', ')}) are the best place to gain more points.</div>`;
+  } else {
+    note=`<div class="key text-sm text-slate-800 mb-3"><strong>The whole network is green.</strong> Every idea is secure, and the ideas that depend on each other support each other.</div>`;
+  }
+  const legend=`<div class="flex items-center gap-2 flex-wrap text-xs text-slate-600 mb-2"><span>Node colour = your score:</span><span class="kmswatch" style="background:hsl(0,70%,86%)">low</span><span class="kmswatch" style="background:hsl(60,70%,86%)">middle</span><span class="kmswatch" style="background:hsl(120,70%,86%)">high</span><span>Arrow A &rarr; B means &ldquo;B builds on A&rdquo;. Click a concept to revisit it.</span></div>`;
+  const how=`<details class="mt-2"><summary class="cursor-pointer font-bold text-slate-800 text-sm">How the ideas connect</summary><ul class="list-disc pl-6 text-sm text-slate-700 mt-2 grid md:grid-cols-2 gap-x-6 gap-y-1">${KM_EDGES.map(([a,b,r])=>`<li><strong>${KM_NODES[a][2]} &rarr; ${KM_NODES[b][2]}:</strong> ${r}.</li>`).join('')}</ul></details>`;
+  return `<h3 class="text-lg font-bold text-slate-800 mt-2 mb-2">Your knowledge map</h3><p class="text-sm text-slate-600 mb-2">The ideas of this chapter form a network. Each box is a concept, coloured by how many points you earned on its questions. Arrows show which idea builds on which.</p>${legend}<div class="card mb-3 overflow-x-auto">${svg}</div>${note}${how}`;
+}
+/* ============ SCORE  ============ */
+function scoreHTML(rows,A){
+  const tot=rows.length, max=3*tot, st=STAT[A.status];
+  const cols=['#dc2626','#d97706','#0891b2','#059669'], labs=['0 points: not solved in 3 attempts','1 point: correct on attempt 3','2 points: correct on attempt 2','3 points: correct on attempt 1'];
+  let h=`<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">Your score</h3><div class="card mb-3">
+   <p class="text-sm text-slate-700 mb-3"><strong>How points work.</strong> Each question is worth up to <strong>3 points</strong>: <strong>3</strong> if you are correct on the first attempt, <strong>2</strong> on the second, <strong>1</strong> on the third, and <strong>0</strong> if all three attempts fail. Points show how securely you knew the idea. The effort check below shows <em>how</em> you worked.</p>
+   <div class="flex items-center gap-4 flex-wrap mb-3"><div class="rp-tile" style="min-width:13rem"><div class="v">${A.pts} / ${max}</div><div class="l">total points (${pct(A.score)})</div></div><div><span class="badge ${st[1]}">${st[0]}</span><div class="text-xs text-slate-600 mt-1">Secure from 80%, Developing from 50%</div></div></div>
+   <div class="rp-bar mb-2">${[3,2,1,0].filter(p=>A.by[p]).map(p=>`<div style="width:${A.by[p]/tot*100}%;background:${cols[p]}" title="${labs[p]}">${A.by[p]}</div>`).join('')}</div>
+   <div class="grid md:grid-cols-2 gap-x-6 gap-y-1 text-sm mb-3">${[3,2,1,0].map(p=>`<div><span class="pts p${p}">${p}</span> <strong>${A.by[p]}</strong> &nbsp;${labs[p].split(': ')[1]}</div>`).join('')}</div>
+   <table class="rp"><tr><th>Tab</th><th>Questions</th><th>Points</th><th>Score</th></tr>`;
+  Object.keys(EX).forEach(k=>{ const rs=rows.filter(r=>r.tab===k), p=rs.reduce((a,r)=>a+r.pts,0), m=3*rs.length, f=p/m, s=STAT[f>=0.8?'sec':f>=0.5?'dev':'need'];
+    h+=`<tr><td class="font-semibold">${TAB_NAMES[k]}</td><td>${rs.length}</td><td>${p} / ${m}</td><td>${pct(f)}<div class="meter mt-1"><div style="width:${f*100}%"></div></div></td></tr>`; });
+  return h+'</table></div>';
+}
+
+function reportPart(rows,title,note){
+  if(!rows.length) return `<h2 class="text-xl font-bold text-slate-800 mt-8 mb-2">${title}</h2><div class="card mb-3 text-slate-600">No questions finished in this part yet. ${note}</div>`;
+  const A=aggregate(rows), tot=rows.length;
+  const cnt={flu:0,per:0,gue:0,rus:0,str:0}; rows.forEach(r=>cnt[r.key]++);
+  const firstDt=rows.map(r=>r.log[0]?r.log[0].dt:0), avgThink=firstDt.reduce((a,b)=>a+b,0)/tot;
+  const habitShare=(cnt.rus+cnt.gue)/tot;
+  let h='';
+  h+=`<p class="text-slate-600 mb-4">This report is built automatically from what you did on the ${tot} questions you have finished in this part. It looks at <strong>what you got right</strong> and also at <strong>how you got there</strong>: how many attempts you used and whether each attempt showed real thinking. Timing is only a guide, so read the advice as suggestions, not a verdict.</p>`;
+  const concAggAll={}; Object.keys(CONCEPTS).forEach(c=>{ const rs=rows.filter(r=>r.concept===c); if(rs.length) concAggAll[c]=aggregate(rs); });
+  h+=kmapHTML(concAggAll);
+  h+=scoreHTML(rows,A);
+  h+='<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">At a glance</h3>';
+  h+=`<div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-5">
+    <div class="rp-tile"><div class="v">${tot}</div><div class="l">questions finished</div></div>
+    <div class="rp-tile"><div class="v">${pct(A.first/tot)}</div><div class="l">correct on the first attempt</div></div>
+    <div class="rp-tile"><div class="v">${A.att.toFixed(1)}</div><div class="l">average attempts per question</div></div>
+    <div class="rp-tile"><div class="v">${A.rev}</div><div class="l">solutions revealed after 3 attempts</div></div>
+    <div class="rp-tile"><div class="v">${secs(avgThink)}</div><div class="l">average thinking time before the first answer</div></div></div>`;
+  // effort
+  const order=['flu','per','gue','rus','str'], colors={flu:'#059669',per:'#0891b2',gue:'#d97706',rus:'#dc2626',str:'#7c3aed'};
+  h+=`<h3 class="text-lg font-bold text-slate-800 mb-2">1. Effort check: how you got your answers</h3><div class="card mb-3"><div class="rp-bar mb-3">${order.filter(k=>cnt[k]).map(k=>`<div style="width:${cnt[k]/tot*100}%;background:${colors[k]}" title="${EFFORT[k].label}">${cnt[k]}</div>`).join('')}</div>
+   <div class="grid md:grid-cols-2 gap-x-6 gap-y-1 text-sm">${order.map(k=>`<div><span class="badge ${EFFORT[k].cls}">${EFFORT[k].label}</span> <strong>${cnt[k]}</strong> &nbsp;${EFFORT[k].long}</div>`).join('')}</div></div>`;
+  if(habitShare>=0.2){
+    h+=`<div class="warn mb-4 text-sm text-slate-800"><p class="font-bold">Work habit to fix: slow down on retries</p><p class="mt-1">On ${cnt.rus+cnt.gue} of ${tot} questions (${pct(habitShare)}) your attempts came very quickly, one after another. The three attempts are there for <em>thinking</em>, not for trying the next answer. After a wrong answer, do this before you click again:</p>
+    <ol class="list-decimal pl-6 mt-1"><li>Re-read the question and underline what is asked.</li><li>Look back at the worked example in the tab and find the step you skipped.</li><li>Change something in your method, then answer.</li></ol></div>`;
+  } else if(cnt.rus+cnt.gue===0){
+    h+=`<div class="key mb-4 text-sm text-slate-800"><strong>Good work habits.</strong> You did not rush to a solution on any question. Where an answer was wrong, you took time between attempts.</div>`;
+  } else {
+    h+=`<div class="key mb-4 text-sm text-slate-800"><strong>Mostly steady.</strong> A few questions (${cnt.rus+cnt.gue}) had very quick retries. They are marked in the table below. Slow down on those and compare with the worked solution.</div>`;
+  }
+  // concept table
+  const concRows=Object.keys(CONCEPTS).map(c=>({c, rows:rows.filter(r=>r.concept===c)})).filter(x=>x.rows.length);
+  h+=`<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">2. Results by concept</h3><div class="card mb-3 overflow-x-auto"><table class="rp"><tr><th>Concept</th><th>Questions</th><th>Score</th><th>First attempt</th><th>Avg attempts</th><th>Effort flags</th><th>Understanding</th></tr>`;
+  const concAgg={};
+  concRows.forEach(({c,rows:rs})=>{ const g=aggregate(rs); concAgg[c]=g; const st=STAT[g.status];
+    h+=`<tr><td class="font-semibold">${CONCEPTS[c].label}</td><td>${g.n}</td><td>${g.pts} / ${g.max}<div class="meter mt-1"><div style="width:${g.score*100}%"></div></div></td><td>${g.first} of ${g.n}<div class="meter mt-1"><div style="width:${g.first/g.n*100}%"></div></div></td><td>${g.att.toFixed(1)}</td><td>${g.rush?`<span class="badge b-rus">${g.rush} quick</span>`:'<span class="text-slate-400">none</span>'}${g.str?` <span class="badge b-str">${g.str} struggled</span>`:''}</td><td><span class="badge ${st[1]}">${st[0]}</span></td></tr>`; });
+  h+='</table></div>';
+  // skills
+  h+=`<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">3. Results by skill</h3><div class="card mb-3 overflow-x-auto"><table class="rp"><tr><th>Skill</th><th>Questions</th><th>Score</th><th>First attempt</th><th>Avg attempts</th><th>Effort flags</th><th>Level</th></tr>`;
+  const skAgg={};
+  Object.keys(SKILLS).forEach(k=>{ const rs=rows.filter(r=>r.skill===k); if(!rs.length) return; const g=aggregate(rs); skAgg[k]=g; const st=STAT[g.status];
+    h+=`<tr><td class="font-semibold">${SKILLS[k].label}</td><td>${g.n}</td><td>${g.pts} / ${g.max}<div class="meter mt-1"><div style="width:${g.score*100}%"></div></div></td><td>${g.first} of ${g.n}<div class="meter mt-1"><div style="width:${g.first/g.n*100}%"></div></div></td><td>${g.att.toFixed(1)}</td><td>${g.rush?`<span class="badge b-rus">${g.rush} quick</span>`:'<span class="text-slate-400">none</span>'}</td><td><span class="badge ${st[1]}">${st[0]}</span></td></tr>`; });
+  h+='</table></div>';
+  // heat map
+  h+=`<p class="text-sm font-bold text-slate-700 mt-4 mb-1">Concept by skill (each cell: average score, number of questions)</p><div class="card mb-3 overflow-x-auto"><table class="rp heat"><tr><th>Concept</th>${Object.keys(SKILLS).map(k=>`<th>${SKILLS[k].label.split(' (')[0]}</th>`).join('')}</tr>`;
+  concRows.forEach(({c,rows:rs})=>{ h+=`<tr><td class="font-semibold">${CONCEPTS[c].label}</td>`+Object.keys(SKILLS).map(k=>{ const cell=rs.filter(r=>r.skill===k); if(!cell.length) return '<td class="h text-slate-300">&ndash;</td>'; const sc=cell.reduce((a,r)=>a+r.pts/3,0)/cell.length; const hue=Math.round(sc*120); return `<td class="h" style="background:hsl(${hue},70%,88%);color:hsl(${hue},60%,22%)">${Math.round(sc*100)}%<div class="text-xs font-semibold">${cell.length} q</div></td>`; }).join('')+'</tr>'; });
+  h+='</table></div>';
+  // study plan
+  const weak=concRows.map(x=>({c:x.c,g:concAgg[x.c]})).filter(x=>x.g.status!=='sec').sort((a,b)=>a.g.score-b.g.score);
+  h+=`<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">4. How to understand better: your study plan</h3>`;
+  if(!weak.length){
+    h+=`<div class="key text-sm text-slate-800 mb-3"><strong>Every concept looks secure.</strong> Next step: choose the skill with the lowest result in the table above and explain one solved <em>Reason</em> question aloud to a friend, step by step. Then try writing out the printable homework by hand.</div>`;
+  } else {
+    weak.forEach(({c,g})=>{ const cc=CONCEPTS[c], st=STAT[g.status];
+      h+=`<div class="card mb-3"><div class="flex items-center gap-2 flex-wrap mb-1"><span class="font-bold text-slate-800">${cc.label}</span><span class="badge ${st[1]}">${st[0]}</span><span class="text-xs text-slate-500">${g.first} of ${g.n} correct first time</span></div>`;
+      if(g.habit) h+=`<p class="text-sm text-amber-800 bg-amber-50 border-l-4 border-amber-400 rounded px-3 py-1 mb-2"><strong>First, slow down.</strong> Many attempts here were very quick, so the result may show haste more than a gap in understanding. Redo these questions carefully, writing each step.</p>`;
+      h+=`<ul class="list-disc pl-6 text-sm text-slate-700 space-y-1">${cc.tips.map(t=>`<li>${t}</li>`).join('')}</ul>
+        ${kmSupports(c)}<div class="mt-2 flex items-center gap-2 flex-wrap"><button class="btn-ghost" onclick="openTab(null,'${cc.tab}')">Revisit: ${cc.where}</button></div></div>`; });
+  }
+  const weakSk=Object.keys(skAgg).filter(k=>skAgg[k].status!=='sec');
+  if(weakSk.length){
+    h+=`<div class="card mb-3"><p class="font-bold text-slate-800 mb-1">Skill advice</p><ul class="list-disc pl-6 text-sm text-slate-700 space-y-1">${weakSk.map(k=>`<li><strong>${SKILLS[k].label}.</strong> ${SKILLS[k].tips[0]}</li>`).join('')}</ul></div>`;
+  }
+  // question table
+  h+=`<details class="mt-4"><summary class="cursor-pointer font-bold text-slate-800 text-lg">5. Question by question</summary><div class="card mt-2 overflow-x-auto"><table class="rp"><tr><th>Question</th><th>Concept</th><th>Skill</th><th>Attempts</th><th>Result</th><th>Points</th><th>Effort</th><th>Time before each attempt</th></tr>`;
+  rows.forEach(r=>{ const dots=r.log.map(a=>a.ok?'<span class="ok-t">&#10003;</span>':'<span class="bad-t">&#10007;</span>').join(' ');
+    h+=`<tr><td>${TAB_NAMES[r.tab].split(' ').slice(0,2).join(' ')} Q${r.no}</td><td>${CONCEPTS[r.concept].label}</td><td>${SKILLS[r.skill].label.split(' (')[0]}</td><td>${dots}</td><td>${r.ok?'Correct on attempt '+r.n:'Not solved (solution revealed)'}</td><td><span class="pts p${r.pts}">${r.pts} / 3</span></td><td><span class="badge ${EFFORT[r.key].cls}">${EFFORT[r.key].label}</span>${r.repeated?' <span class="text-xs text-slate-500">repeated the same wrong answer</span>':''}</td><td class="text-xs text-slate-600">${r.log.map(a=>secs(a.dt)).join(', ')}</td></tr>`; });
+  h+='</table></div></details>';
+  h+=``;
+  return `<h2 class="text-xl font-bold text-slate-800 mt-8 mb-2">${title}</h2><p class="text-sm text-slate-500 mb-3">${note}</p>`+h;
+}
+
+
+function isComp(e){ return /^C\. /.test(e.lv||'') || /^Level 3/.test(e.lv||''); }
+function buildReport(){
+  const root=document.getElementById('report-root');
+  const all=[]; Object.keys(EX).forEach(k=>EX[k].forEach(e=>{ if(ST[e.id]&&ST[e.id].done){ const r=analyzeQ(e); r.comp=isComp(Object.assign({tab:k},e)); all.push(r); } }));
+  const nCore=Object.keys(EX).reduce((n,k)=>n+EX[k].filter(e=>!isComp(Object.assign({tab:k},e))).length,0), nAll=Object.keys(EX).reduce((n,k)=>n+EX[k].length,0);
+  const core=all.filter(r=>!r.comp), comp=all.filter(r=>r.comp);
+  let h=`<div class="card mb-3"><p class="text-slate-700">Your report grows as you work. It is built from the questions you have <strong>finished</strong> (correct, or all 3 attempts used): how many attempts you used, whether you made a real effort on each try, and which ideas are secure. Finished so far: <strong>${all.length} of ${nAll}</strong>.</p>
+  <p class="text-slate-700 mt-2">It has two parts. <strong>Part A</strong> is the core knowledge of this section (levels A and B of Tabs 1 to 5, and homework Levels 1 and 2). <strong>Part B</strong> is the competition side (level C of each tab, and homework Level 3). Your core result is not lowered by the competition questions.</p></div>`;
+  if(!all.length){ root.innerHTML=h+'<div class="card text-slate-600">Finish a few questions and come back: your report will start here.</div>'; return; }
+  h+=reportPart(core,'Part A · Core knowledge',`Levels A and B of Tabs 1 to 5, and homework Levels 1 and 2 (${core.length} of ${nCore} finished).`);
+  h+=reportPart(comp,'Part B · Competition thinking',`Level C of each tab, and homework Level 3 (${comp.length} of ${nAll-nCore} finished). These questions go beyond the core: treat this part as a challenge.`);
+  h+=`<div class="mt-5 flex gap-2 flex-wrap no-print"><button class="btn" onclick="window.print()">Print or save this report</button><button class="btn-ghost" onclick="openTab(null,'t6')">Back to homework</button></div>`;
+  root.innerHTML=h; typeset(root);
+}
+
+window.addEventListener('DOMContentLoaded',()=>{
+  Object.keys(EX).forEach(mountEx);
+  Object.keys(EXMAP).forEach(id=>{ if(!TAGS[id]) console.error('missing tag for '+id); else if(!CONCEPTS[TAGS[id][0]]) console.error('bad concept '+id); });
+  Object.keys(TAGS).forEach(id=>{ if(!EXMAP[id]) console.error('tag without question '+id); });
+  fpUpdate(); xrUpdate(); lpUpdate(); cgUpdate(); scUpdate();
+  refreshProgress(); buildReport(); typeset();
+});
+</script>
+<!-- table-scroll-fix --><style id="tblfix">.katex{position:relative}.tblwrap{position:relative;display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.tblwrap>table{display:table!important;overflow:visible!important;max-width:none!important}</style><script id="tblfix-js">(function(){function wrap(){document.querySelectorAll("table").forEach(function(t){var p=t.parentElement;if(!p||p.classList.contains("tblwrap"))return;var w=document.createElement("div");w.className="tblwrap";p.insertBefore(w,t);w.appendChild(t);});}function go(){wrap();new MutationObserver(wrap).observe(document.body,{childList:true,subtree:true});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();</script><!-- end table-scroll-fix -->
+<script id="hz-stepper-data">window.HZ_STEPPERS = {
+  t1: {
+    title: 'The base of a rectangle is increased by $150\\%$ and the area stays the same. By what percentage does the width change?',
+    steps: [
+      { q: 'Which quantity stays fixed?',
+        opts: [
+          ['The area', true],
+          ['The base', false, 'The base is the one that changes. Look for the product that the question keeps the same.'],
+          ['The width', false, 'The width is what we want to find, so it must change.']
+        ],
+        ok: 'The area is base $\\times$ width, and it stays fixed.' },
+      { q: 'What is the multiplier $m$ for the base?',
+        opts: [
+          ['$m=2.5$', true],
+          ['$m=1.5$', false, 'That is only the increase. The multiplier is $1+\\dfrac{150}{100}=2.5$: keep the original $1$.'],
+          ['$m=0.4$', false, 'A rise makes the multiplier bigger than $1$.']
+        ],
+        ok: '$m=1+\\dfrac{150}{100}=2.5$.' },
+      { q: 'The product is fixed, so what is the multiplier for the width?',
+        opts: [
+          ['$\\dfrac1{2.5}=0.4$', true],
+          ['$1-1.5=-0.5$', false, 'Subtracting the percentage does not keep the product fixed. Use the opposite multiplier $\\dfrac1m$.'],
+          ['$2.5$', false, 'That is the base multiplier. The width must shrink so the area stays the same.']
+        ],
+        ok: 'The width is multiplied by $\\dfrac1{2.5}=0.4$.' },
+      { q: 'Write the width multiplier $0.4$ as a percentage change.',
+        opts: [
+          ['A decrease of $60\\%$', true],
+          ['A decrease of $40\\%$', false, '$0.4$ is the part that is <em>kept</em>. The part lost is $1-0.4=0.6$.'],
+          ['A decrease of $150\\%$', false, 'Nothing can fall by more than $100\\%$. Use $(0.4-1)\\times100$.']
+        ],
+        ok: '$(0.4-1)\\times100=-60$: a decrease of $60\\%$.' },
+      { q: 'Check: what is $2.5\\times0.4$?',
+        opts: [
+          ['$1$, so the area is unchanged', true],
+          ['$2.9$', false, 'That is $2.5+0.4$. Multipliers are multiplied, not added.']
+        ],
+        ok: 'The area is multiplied by $1$, so it stays the same.' }
+    ],
+    end: 'Done! <b>Method (Technique 1):</b> when a product stays fixed and one quantity is multiplied by $m$, the other is multiplied by $\\dfrac1m$. Turn it back into a percentage with $\\left(\\dfrac1m-1\\right)\\times100$.'
+  },
+  t2: {
+    title: 'A guitar costs the same as $45$ music lessons. The guitar price rises by $20\\%$ and the lesson price rises by $50\\%$. How many lessons is a guitar worth now?',
+    steps: [
+      { q: 'What are the multipliers $a$ (guitar, the item) and $b$ (lesson, the unit)?',
+        opts: [
+          ['$a=1.2$, $b=1.5$', true],
+          ['$a=0.2$, $b=0.5$', false, 'Those are only the increases. A rise of $p\\%$ has multiplier $1+\\dfrac p{100}$.'],
+          ['$a=1.5$, $b=1.2$', false, 'These are swapped: the guitar rises by $20\\%$, the lesson by $50\\%$.']
+        ],
+        ok: '$a=1.2$ and $b=1.5$.' },
+      { q: 'The new number of lessons is the old number times what?',
+        opts: [
+          ['$\\dfrac ab$', true],
+          ['$\\dfrac ba$', false, 'This is upside down. A dearer guitar means <em>more</em> lessons, so $a$ goes on top.'],
+          ['$a\\times b$', false, 'If both prices rise by the same amount the number cannot change, but $a\\times b$ would change it.']
+        ],
+        ok: 'New number $=45\\times\\dfrac ab$.' },
+      { q: 'What is $\\dfrac{1.2}{1.5}$ as a fraction?',
+        opts: [
+          ['$\\dfrac45$', true],
+          ['$\\dfrac54$', false, 'That is $\\dfrac{1.5}{1.2}$, the fraction turned upside down.'],
+          ['$\\dfrac7{10}$', false, 'Percentages of different prices cannot be subtracted. Divide: $\\dfrac{12}{15}=\\dfrac45$.']
+        ],
+        ok: '$\\dfrac{1.2}{1.5}=\\dfrac{12}{15}=\\dfrac45$.' },
+      { q: 'How many lessons is a guitar worth now?',
+        opts: [
+          ['$36$', true],
+          ['$56.25$', false, 'That uses $\\dfrac54$. Multiply by $\\dfrac45$.'],
+          ['$45$', false, 'The two prices rise by different percentages, so the number changes.']
+        ],
+        ok: '$45\\times\\dfrac45=36$ lessons.' },
+      { q: 'Sense check: the lesson price rose more than the guitar price. So the number of lessons should:',
+        opts: [
+          ['go down', true],
+          ['go up', false, 'Each lesson is now dearer compared with the guitar, so fewer lessons make one guitar.']
+        ],
+        ok: 'It went down from $45$ to $36$, so the answer makes sense.' }
+    ],
+    end: 'Done! <b>Method (Technique 2):</b> new number $=$ old number $\\times\\dfrac ab$, where $a$ is the multiplier of the item and $b$ the multiplier of the unit it is counted in. Check that the number moves the right way.'
+  },
+  t3: {
+    title: 'A trader sells a table for $\\$378$ and makes a profit of $8\\%$ on the cost. What was the cost price?',
+    steps: [
+      { q: 'The $8\\%$ profit is a percentage of which price?',
+        opts: [
+          ['The cost price', true],
+          ['The selling price', false, 'Profit and loss percentages are on the cost, the price the trader paid.']
+        ],
+        ok: 'The cost price $C$ is the $100\\%$.' },
+      { q: 'What is the multiplier $m$ with $S=C\\times m$?',
+        opts: [
+          ['$m=1.08$', true],
+          ['$m=0.92$', false, 'That is for a loss of $8\\%$. A profit makes the selling price bigger.'],
+          ['$m=1.8$', false, '$8\\%=0.08$, not $0.8$.']
+        ],
+        ok: '$378=C\\times1.08$.' },
+      { q: 'How do we find $C$?',
+        opts: [
+          ['$C=378\\div1.08$', true],
+          ['$C=378\\times0.92$', false, 'This takes $8\\%$ of the selling price. Never take the percentage of $S$: divide by $m$.'],
+          ['$C=378\\times1.08$', false, 'That goes forward again. To undo &ldquo;multiply by $1.08$&rdquo;, divide by $1.08$.']
+        ],
+        ok: 'Undo the multiplier: $C=\\dfrac{378}{1.08}$.' },
+      { q: 'What is $378\\div1.08$?',
+        opts: [
+          ['$350$', true],
+          ['$347.76$', false, 'That is $378\\times0.92$, which is not the same as dividing by $1.08$.'],
+          ['$408.24$', false, 'That is $378\\times1.08$. The cost must be less than the selling price.']
+        ],
+        ok: 'The cost price was $\\$350$.' },
+      { q: 'Check by going forward. Which line is right?',
+        opts: [
+          ['$350\\times1.08=378$', true],
+          ['$350+8=358$', false, 'The profit is $8\\%$ of $350$, not $\\$8$.']
+        ],
+        ok: '$350\\times1.08=378$, the selling price. Correct.' }
+    ],
+    end: 'Done! <b>Method (Technique 3):</b> the profit or loss percentage is on the cost price $C$. Write $S=C\\times m$, then divide: $C=S\\div m$. Check by going forward.'
+  },
+  t4: {
+    title: 'A tablet worth $\\$800$ loses $25\\%$ of its value each year. What is it worth after $3$ years?',
+    steps: [
+      { q: 'What is the multiplier $m$ for one year?',
+        opts: [
+          ['$m=0.75$', true],
+          ['$m=0.25$', false, 'That is the part lost. Each year the tablet keeps $100\\%-25\\%=75\\%$.'],
+          ['$m=1.25$', false, 'The value goes down, so the multiplier is less than $1$.']
+        ],
+        ok: 'Each year the value is multiplied by $0.75$.' },
+      { q: 'Which calculation gives the value after $3$ years?',
+        opts: [
+          ['$800\\times0.75^3$', true],
+          ['$800-3\\times200$', false, 'Each year loses $25\\%$ of a <em>smaller</em> value, not $25\\%$ of $\\$800$ again.'],
+          ['$800\\times0.75\\times3$', false, 'Three years means multiplying by $0.75$ three times: a power, not times $3$.']
+        ],
+        ok: 'After $n$ years the value is $800\\times0.75^n$.' },
+      { q: 'What is $0.75^3$?',
+        opts: [
+          ['$0.421875$', true],
+          ['$2.25$', false, 'That is $0.75\\times3$. Work out $0.75\\times0.75\\times0.75$.'],
+          ['$0.25$', false, 'That is $1-0.75$. Multiply $0.75$ by itself three times.']
+        ],
+        ok: '$0.75^3=0.421875$.' },
+      { q: 'What is the tablet worth after $3$ years?',
+        opts: [
+          ['$\\$337.50$', true],
+          ['$\\$200$', false, 'That takes $25\\%$ of $\\$800$ three times. The loss is on the new value each year.'],
+          ['$\\$600$', false, 'That is after $1$ year only.']
+        ],
+        ok: '$800\\times0.421875=337.5$, so $\\$337.50$.' },
+      { q: 'Sense check: why is the answer more than $\\$200$?',
+        opts: [
+          ['Each year loses $25\\%$ of a smaller value', true],
+          ['The tablet gains value', false, 'It loses value every year, from $\\$800$ down to $\\$337.50$.']
+        ],
+        ok: 'The yearly losses get smaller: $\\$200$, then $\\$150$, then $\\$112.50$.' }
+    ],
+    end: 'Done! <b>Method (Technique 5):</b> find the multiplier $m$ for one step and count the steps $n$. The final value is $Q\\times m^n$, and the total percentage change is $(m^n-1)\\times100$.'
+  },
+  t5: {
+    title: '$\\$5000$ is invested at $10\\%$ per year for $3$ years. How much more does compound interest give than simple interest?',
+    steps: [
+      { q: 'With simple interest, how much interest is paid each year?',
+        opts: [
+          ['$\\$500$', true],
+          ['$\\$50$', false, '$10\\%=0.1$, and $0.1\\times5000=500$.'],
+          ['$10\\%$ of the amount at the end of last year', false, 'That is compound interest. Simple interest is always $10\\%$ of the first $\\$5000$.']
+        ],
+        ok: '$5000\\times0.1=500$ every year.' },
+      { q: 'What is the simple-interest amount after $3$ years?',
+        opts: [
+          ['$\\$6500$', true],
+          ['$\\$5500$', false, 'That is after $1$ year. Add $\\$500$ for each of the $3$ years.'],
+          ['$\\$6655$', false, 'That is the compound amount. Simple interest adds the same $\\$500$ each year.']
+        ],
+        ok: '$5000+3\\times500=6500$.' },
+      { q: 'What is the compound multiplier for $3$ years?',
+        opts: [
+          ['$1.1^3=1.331$', true],
+          ['$1.3$', false, 'That is $1+3\\times0.1$, which is simple interest. Compound multiplies by $1.1$ three times.'],
+          ['$1.1\\times3=3.3$', false, 'Three years is a power: $1.1\\times1.1\\times1.1$.']
+        ],
+        ok: '$1.1^3=1.331$.' },
+      { q: 'What is the compound-interest amount after $3$ years?',
+        opts: [
+          ['$\\$6655$', true],
+          ['$\\$6650$', false, 'Keep all the digits: $1.1^3=1.331$, not $1.33$.'],
+          ['$\\$6500$', false, 'That is the simple-interest amount.']
+        ],
+        ok: '$5000\\times1.331=6655$.' },
+      { q: 'How many dollars more does compound interest give?',
+        opts: [
+          ['$\\$155$', true],
+          ['$\\$1655$', false, 'That is all the compound interest. Subtract the simple amount, $\\$6500$.'],
+          ['$-\\$155$', false, 'Compound interest is never less than simple interest (Theorem 7).']
+        ],
+        ok: '$6655-6500=155$: compound gives $\\$155$ more.' }
+    ],
+    end: 'Done! <b>Method (Technique 7):</b> simple amount $=P\\left(1+\\dfrac{nR}{100}\\right)$, compound amount $=P\\left(1+\\dfrac R{100}\\right)^n$. The difference is the extra from compounding, and it is never negative (Theorem 7).'
+  }
+};
+</script>
+<!-- hz-stepper engine --><style id="hz-stepper-css">
+.tutor{border:2px solid #3b4fa8;border-radius:18px;background:#fff;padding:1rem;margin:1.25rem 0}
+.tutor .who{font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#3b4fa8;margin-bottom:.15rem}
+.tutor .ttl{font-weight:700;color:#1c2230;margin-bottom:.4rem}
+.tutor .tq{font-size:1.05rem;margin:.5rem 0 .7rem;line-height:1.6}
+.tutor .tbtns{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.4rem}
+.tutor .tbtns button{background:#fff;color:#1c2230;border:2px solid #c9d0ef;border-radius:.5rem;padding:.4rem .9rem;font-weight:600;cursor:pointer}
+.tutor .tbtns button:hover{border-color:#3b4fa8;background:#eef0fa}
+.tutor .tbtns button:disabled{opacity:.45;color:#64748b;text-decoration:line-through;cursor:default}
+.tutor .tbtns button.primary{background:#3b4fa8;color:#fff;border-color:#3b4fa8}
+.tutor .tfb{border-radius:10px;padding:.5rem .8rem;margin:.4rem 0;font-size:.95rem}
+.tutor .tfb.ok{background:#e5f4ea;color:#24683b}.tutor .tfb.no{background:#fdecea;color:#9b2c2c}
+.tutor .dots{display:flex;gap:5px;margin:.3rem 0}.tutor .dots i{width:22px;height:6px;border-radius:3px;background:#dcd8e6}.tutor .dots i.on{background:#3b4fa8}
+</style><script id="hz-stepper-js">
+(function(){
+function tex(el){try{if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]);}catch(e){}}
+function run(box,S){var i=0,fb='',ok=true,solved=false;
+ function render(){var h='<div class="who">Let\'s do it together</div><div class="ttl">'+S.title+'</div>';
+  if(i>=S.steps.length){box.innerHTML=h+'<div class="tfb ok">'+S.end+'</div><div class="tbtns"><button type="button" data-again>Do it again</button></div>';
+   box.querySelector('[data-again]').onclick=function(){i=0;fb='';solved=false;render();};tex(box);return;}
+  var st=S.steps[i];h+='<div class="dots">'+S.steps.map(function(_,j){return '<i class="'+(j<=i?'on':'')+'"></i>';}).join('')+'</div>';
+  if(st.vis)h+='<div style="margin:.4rem 0">'+st.vis+'</div>';
+  h+='<div class="tq">'+st.q+'</div>';if(fb)h+='<div class="tfb '+(ok?'ok':'no')+'">'+fb+'</div>';
+  if(!solved){var n=st.opts.length,k=(i*2+1)%n;h+='<div class="tbtns">'+st.opts.map(function(_,j){return (j+k)%n;}).map(function(j){return '<button type="button" data-j="'+j+'"'+(st._off&&st._off[j]?' disabled':'')+'>'+st.opts[j][0]+'</button>';}).join('')+'</div>';}
+  else h+='<div class="tbtns"><button type="button" class="primary" data-next>'+(i<S.steps.length-1?'Next →':'Finish ✓')+'</button></div>';
+  box.innerHTML=h;
+  box.querySelectorAll('[data-j]').forEach(function(b){b.onclick=function(){var j=+b.dataset.j,o=st.opts[j];
+   if(o[1]){fb=st.ok;ok=true;solved=true;st._off=null;}else{fb=o[2]||'Not quite. Have another look.';ok=false;st._off=st._off||{};st._off[j]=1;}render();};});
+  var nx=box.querySelector('[data-next]');if(nx)nx.onclick=function(){i++;fb='';solved=false;render();};
+  tex(box);}
+ render();}
+function go(){var D=window.HZ_STEPPERS||{};document.querySelectorAll('.tutor[data-stepper]').forEach(function(box){var S=D[box.dataset.stepper];if(S)run(box,S);});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+</script><!-- end hz-stepper engine -->
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4572b9e5c4984cd3a0d53765770f398c"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

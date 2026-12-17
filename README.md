@@ -29,6 +29,7 @@ Chapter 2 · Rational Numbers, in `horizon/`:
 
 Chapter 3 · Percentages and Proportion, in `horizon/` (being added section by section):
 - `3-1-percentages.html`: 3.1 Percentages
+- `3-2-further-percentages.html`: 3.2 Further percentages
 
 Horizon sections are listed in `HORIZON` in `index.html`, not in `RESOURCES`.
 
