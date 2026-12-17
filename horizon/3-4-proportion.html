@@ -1,0 +1,2139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style id="tw">/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
+@layer properties;
+@layer theme, base, components, utilities;
+@layer theme {
+  :root, :host {
+    --font-sans: "Avenir Next","Segoe UI",system-ui,sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+    --color-red-700: oklch(50.5% 0.213 27.518);
+    --color-amber-50: oklch(98.7% 0.022 95.277);
+    --color-amber-400: oklch(82.8% 0.189 84.429);
+    --color-amber-700: oklch(55.5% 0.163 48.998);
+    --color-amber-800: oklch(47.3% 0.137 46.201);
+    --color-emerald-700: oklch(50.8% 0.118 165.612);
+    --color-teal-50: #f1f3fb;
+    --color-teal-200: #c9d0ef;
+    --color-teal-600: #3b4fa8;
+    --color-teal-700: #33449a;
+    --color-slate-100: oklch(96.8% 0.007 247.896);
+    --color-slate-300: oklch(86.9% 0.022 252.894);
+    --color-slate-400: oklch(70.4% 0.04 256.788);
+    --color-slate-500: oklch(55.4% 0.046 257.417);
+    --color-slate-600: oklch(44.6% 0.043 257.281);
+    --color-slate-700: oklch(37.2% 0.044 257.287);
+    --color-slate-800: oklch(27.9% 0.041 260.031);
+    --spacing: 0.25rem;
+    --text-xs: 0.75rem;
+    --text-xs--line-height: calc(1 / 0.75);
+    --text-sm: 0.875rem;
+    --text-sm--line-height: calc(1.25 / 0.875);
+    --text-lg: 1.125rem;
+    --text-lg--line-height: calc(1.75 / 1.125);
+    --text-xl: 1.25rem;
+    --text-xl--line-height: calc(1.75 / 1.25);
+    --text-2xl: 1.5rem;
+    --text-2xl--line-height: calc(2 / 1.5);
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --leading-relaxed: 1.625;
+    --radius-lg: 0.5rem;
+    --ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --default-font-family: var(--font-sans);
+    --default-mono-font-family: var(--font-mono);
+  }
+}
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+  html, :host {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    font-family: var(--default-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji');
+    font-feature-settings: var(--default-font-feature-settings, normal);
+    font-variation-settings: var(--default-font-variation-settings, normal);
+    -webkit-tap-highlight-color: transparent;
+  }
+  hr {
+    height: 0;
+    color: inherit;
+    border-top-width: 1px;
+  }
+  abbr:where([title]) {
+    -webkit-text-decoration: underline dotted;
+    text-decoration: underline dotted;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  a {
+    color: inherit;
+    -webkit-text-decoration: inherit;
+    text-decoration: inherit;
+  }
+  b, strong {
+    font-weight: bolder;
+  }
+  code, kbd, samp, pre {
+    font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace);
+    font-feature-settings: var(--default-mono-font-feature-settings, normal);
+    font-variation-settings: var(--default-mono-font-variation-settings, normal);
+    font-size: 1em;
+  }
+  small {
+    font-size: 80%;
+  }
+  sub, sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+  sub {
+    bottom: -0.25em;
+  }
+  sup {
+    top: -0.5em;
+  }
+  table {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+  :-moz-focusring:where(:not(iframe)) {
+    outline: auto;
+  }
+  progress {
+    vertical-align: baseline;
+  }
+  summary {
+    display: list-item;
+  }
+  ol, ul, menu {
+    list-style: none;
+  }
+  img, svg, video, canvas, audio, iframe, embed, object {
+    display: block;
+    vertical-align: middle;
+  }
+  img, video {
+    max-width: 100%;
+    height: auto;
+  }
+  button, input, select, optgroup, textarea, ::file-selector-button {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+  :where(select:is([multiple], [size])) optgroup {
+    font-weight: bolder;
+  }
+  :where(select:is([multiple], [size])) optgroup option {
+    padding-inline-start: 20px;
+  }
+  ::file-selector-button {
+    margin-inline-end: 4px;
+  }
+  ::placeholder {
+    opacity: 1;
+  }
+  @supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
+    ::placeholder {
+      color: currentcolor;
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, currentcolor 50%, transparent);
+      }
+    }
+  }
+  textarea {
+    resize: vertical;
+  }
+  ::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+  ::-webkit-date-and-time-value {
+    min-height: 1lh;
+    text-align: inherit;
+  }
+  ::-webkit-datetime-edit {
+    display: inline-flex;
+  }
+  ::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+  }
+  ::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field {
+    padding-block: 0;
+  }
+  ::-webkit-calendar-picker-indicator {
+    line-height: 1;
+  }
+  :-moz-ui-invalid {
+    box-shadow: none;
+  }
+  button, input:where([type='button'], [type='reset'], [type='submit']), ::file-selector-button {
+    appearance: button;
+  }
+  ::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
+    height: auto;
+  }
+  [hidden]:where(:not([hidden='until-found'])) {
+    display: none !important;
+  }
+}
+@layer utilities {
+  .mt-1 {
+    margin-top: var(--spacing);
+  }
+  .mt-2 {
+    margin-top: calc(var(--spacing) * 2);
+  }
+  .mt-3 {
+    margin-top: calc(var(--spacing) * 3);
+  }
+  .mt-4 {
+    margin-top: calc(var(--spacing) * 4);
+  }
+  .mt-5 {
+    margin-top: calc(var(--spacing) * 5);
+  }
+  .mt-6 {
+    margin-top: calc(var(--spacing) * 6);
+  }
+  .mt-8 {
+    margin-top: calc(var(--spacing) * 8);
+  }
+  .mb-1 {
+    margin-bottom: var(--spacing);
+  }
+  .mb-2 {
+    margin-bottom: calc(var(--spacing) * 2);
+  }
+  .mb-3 {
+    margin-bottom: calc(var(--spacing) * 3);
+  }
+  .mb-4 {
+    margin-bottom: calc(var(--spacing) * 4);
+  }
+  .mb-5 {
+    margin-bottom: calc(var(--spacing) * 5);
+  }
+  .block {
+    display: block;
+  }
+  .flex {
+    display: flex;
+  }
+  .grid {
+    display: grid;
+  }
+  .hidden {
+    display: none;
+  }
+  .inline-block {
+    display: inline-block;
+  }
+  .table {
+    display: table;
+  }
+  .min-w-0 {
+    min-width: 0px;
+  }
+  .flex-1 {
+    flex: 1;
+  }
+  .border-collapse {
+    border-collapse: collapse;
+  }
+  .cursor-pointer {
+    cursor: pointer;
+  }
+  .list-decimal {
+    list-style-type: decimal;
+  }
+  .list-disc {
+    list-style-type: disc;
+  }
+  .grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .flex-wrap {
+    flex-wrap: wrap;
+  }
+  .items-center {
+    align-items: center;
+  }
+  .items-start {
+    align-items: flex-start;
+  }
+  .gap-2 {
+    gap: calc(var(--spacing) * 2);
+  }
+  .gap-3 {
+    gap: calc(var(--spacing) * 3);
+  }
+  .gap-4 {
+    gap: calc(var(--spacing) * 4);
+  }
+  :where(.space-y-1 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(var(--spacing) * var(--tw-space-y-reverse));
+    margin-block-end: calc(var(--spacing) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  .gap-x-6 {
+    column-gap: calc(var(--spacing) * 6);
+  }
+  .gap-y-1 {
+    row-gap: var(--spacing);
+  }
+  .overflow-x-auto {
+    overflow-x: auto;
+  }
+  .rounded {
+    border-radius: 0.25rem;
+  }
+  .rounded-lg {
+    border-radius: var(--radius-lg);
+  }
+  .border {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
+  .border-b-4 {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 4px;
+  }
+  .border-l-4 {
+    border-left-style: var(--tw-border-style);
+    border-left-width: 4px;
+  }
+  .border-amber-400 {
+    border-color: var(--color-amber-400);
+  }
+  .border-teal-200 {
+    border-color: var(--color-teal-200);
+  }
+  .border-teal-600 {
+    border-color: var(--color-teal-600);
+  }
+  .bg-amber-50 {
+    background-color: var(--color-amber-50);
+  }
+  .bg-slate-100 {
+    background-color: var(--color-slate-100);
+  }
+  .bg-teal-50 {
+    background-color: var(--color-teal-50);
+  }
+  .p-3 {
+    padding: calc(var(--spacing) * 3);
+  }
+  .px-2 {
+    padding-inline: calc(var(--spacing) * 2);
+  }
+  .px-3 {
+    padding-inline: calc(var(--spacing) * 3);
+  }
+  .py-1 {
+    padding-block: var(--spacing);
+  }
+  .pl-5 {
+    padding-left: calc(var(--spacing) * 5);
+  }
+  .pl-6 {
+    padding-left: calc(var(--spacing) * 6);
+  }
+  .text-center {
+    text-align: center;
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+  .text-2xl {
+    font-size: var(--text-2xl);
+    line-height: var(--tw-leading, var(--text-2xl--line-height));
+  }
+  .text-lg {
+    font-size: var(--text-lg);
+    line-height: var(--tw-leading, var(--text-lg--line-height));
+  }
+  .text-sm {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+  .text-xl {
+    font-size: var(--text-xl);
+    line-height: var(--tw-leading, var(--text-xl--line-height));
+  }
+  .text-xs {
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+  }
+  .leading-relaxed {
+    --tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
+  }
+  .font-bold {
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+  }
+  .font-semibold {
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+  }
+  .text-amber-700 {
+    color: var(--color-amber-700);
+  }
+  .text-amber-800 {
+    color: var(--color-amber-800);
+  }
+  .text-emerald-700 {
+    color: var(--color-emerald-700);
+  }
+  .text-red-700 {
+    color: var(--color-red-700);
+  }
+  .text-slate-300 {
+    color: var(--color-slate-300);
+  }
+  .text-slate-400 {
+    color: var(--color-slate-400);
+  }
+  .text-slate-500 {
+    color: var(--color-slate-500);
+  }
+  .text-slate-600 {
+    color: var(--color-slate-600);
+  }
+  .text-slate-700 {
+    color: var(--color-slate-700);
+  }
+  .text-slate-800 {
+    color: var(--color-slate-800);
+  }
+  .text-teal-700 {
+    color: var(--color-teal-700);
+  }
+  .overline {
+    text-decoration-line: overline;
+  }
+  .underline {
+    text-decoration-line: underline;
+  }
+  .ease-out {
+    --tw-ease: var(--ease-out);
+    transition-timing-function: var(--ease-out);
+  }
+  @media (width >= 48rem) {
+    .md\:grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .md\:grid-cols-5 {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+}
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ease {
+  syntax: "*";
+  inherits: false;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-space-y-reverse: 0;
+      --tw-border-style: solid;
+      --tw-leading: initial;
+      --tw-font-weight: initial;
+      --tw-ease: initial;
+    }
+  }
+}
+</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Horizon · Section 3.4 · Proportional reasoning</title>
+<style>
+  body { font-family: 'Inter', system-ui, sans-serif; background-color: #f1f5f9; color: #0f172a; overflow-x: hidden; }
+  .tab-content { display: none; animation: fadeIn 0.4s ease-out; }
+  .tab-content.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; background: transparent; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; height: 20px; width: 20px; border-radius: 50%; background: #1d4ed8; cursor: pointer; margin-top: -8px; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+  input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 6px; cursor: pointer; background: #cbd5e1; border-radius: 3px; }
+  .btn { background:#1d4ed8; color:#fff; font-weight:700; padding:.45rem 1rem; border-radius:.4rem; font-size:.875rem; transition:.15s; box-shadow:0 1px 2px rgba(0,0,0,.15); }
+  .btn:hover { background:#1e40af; } .btn:disabled { background:#94a3b8; cursor:not-allowed; }
+  .btn-ghost { background:#fff; color:#1e40af; border:2px solid #bfdbfe; font-weight:700; padding:.3rem .75rem; border-radius:.4rem; font-size:.8rem; transition:.15s; }
+  .btn-ghost:hover { background:#eff6ff; border-color:#1d4ed8; } .btn-ghost.on { background:#1d4ed8; color:#fff; border-color:#1d4ed8; }
+  .card { background:#fff; border:1px solid #e2e8f0; border-radius:.75rem; padding:1.25rem; }
+  .key { background:#eff6ff; border-left:5px solid #1d4ed8; border-radius:.5rem; padding:1rem 1.25rem; }
+  .warn { background:#fffbeb; border-left:5px solid #f59e0b; border-radius:.5rem; padding:1rem 1.25rem; }
+  .step-badge { display:inline-flex; align-items:center; justify-content:center; width:1.75rem; height:1.75rem; border-radius:9999px; background:#1d4ed8; color:#fff; font-weight:800; font-size:.85rem; flex-shrink:0; }
+  .ex-card { background:#fff; border:1px solid #cbd5e1; border-radius:.75rem; padding:1.1rem 1.25rem; margin-bottom:1rem; }
+  .ex-card.ok { border-color:#34d399; background:#f0fdf4; } .ex-card.bad { border-color:#fca5a5; background:#fef2f2; }
+  .qnum { width:2rem; height:2rem; border-radius:.5rem; background:#1e3a8a; color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .inp { border:2px solid #cbd5e1; border-radius:.4rem; padding:.45rem .7rem; font-family: ui-monospace, monospace; font-weight:700; width:100%; max-width:22rem; }
+  .inp:focus { outline:none; border-color:#1d4ed8; box-shadow:0 0 0 3px #bfdbfe; }
+  .opt { display:block; width:100%; text-align:left; border:2px solid #cbd5e1; background:#fff; border-radius:.5rem; padding:.5rem .8rem; margin-bottom:.4rem; font-size:.9rem; transition:.15s; }
+  .opt:hover { border-color:#1d4ed8; background:#eff6ff; } .opt.sel { border-color:#1d4ed8; background:#dbeafe; font-weight:700; }
+  .opt.right { border-color:#10b981; background:#d1fae5; } .opt.wrong { border-color:#ef4444; background:#fee2e2; }
+  .chip { display:inline-flex; align-items:center; justify-content:center; min-width:2.6rem; height:2.4rem; padding:0 .5rem; border:2px solid #cbd5e1; border-radius:.5rem; background:#fff; font-weight:700; cursor:pointer; transition:.15s; user-select:none; }
+  .chip:hover { border-color:#1d4ed8; background:#eff6ff; transform:translateY(-2px); }
+  .chip.selA { background:#bfdbfe; border-color:#1d4ed8; color:#1e3a8a; } .chip.selB { background:#fde68a; border-color:#d97706; color:#78350f; }
+  .chip.pos { background:#ecfeff; border-color:#22d3ee; color:#155e75; } .chip.neg { background:#fff1f2; border-color:#fb7185; color:#9f1239; }
+  .chip.pick { outline:4px solid #f59e0b; }
+  .chip.static { cursor:default; } .chip.static:hover { transform:none; }
+  .sol-box { background:#f0fdf4; border:1px solid #bbf7d0; border-radius:.6rem; padding:1rem 1.2rem; } .sol-box.fail { background:#fff7ed; border-color:#fed7aa; }
+  .lvl { background:#1e3a8a; color:#fff; border-radius:.6rem; padding:.6rem 1rem; font-weight:800; margin:1.5rem 0 .8rem; }
+  .tab-done::after { content:" ✓"; color:#10b981; }
+  .ok-t { color:#047857; font-weight:700; } .bad-t { color:#b91c1c; font-weight:700; }
+  table.tb { border-collapse:collapse; font-size:.85rem; } table.tb th, table.tb td { border:1px solid #cbd5e1; padding:.35rem .6rem; text-align:center; }
+  table.tb th { background:#eff6ff; }
+  .tech { background:#fff; border:1px solid #bfdbfe; border-left:6px solid #1d4ed8; border-radius:.6rem; padding:1rem 1.2rem; margin-bottom:1rem; }
+  .tech .tt { font-weight:800; color:#1e40af; margin-bottom:.35rem; }
+  .eg { background:#f8fafc; border:1px dashed #94a3b8; border-radius:.5rem; padding:.6rem .9rem; margin-top:.5rem; font-size:.9rem; }
+  .turn { display:inline-block; background:#fef3c7; color:#92400e; font-weight:800; font-size:.72rem; padding:.1rem .5rem; border-radius:9999px; margin-bottom:.4rem; }
+  .chip.sm { min-width:2.1rem; height:2rem; font-size:.8rem; padding:0 .3rem; }
+  .chip.prime { background:#bfdbfe; border-color:#1d4ed8; color:#1e3a8a; }
+  .chip.struck { background:#f1f5f9; color:#94a3b8; text-decoration:line-through; border-color:#e2e8f0; }
+  .chip.one { background:#fee2e2; border-color:#f87171; color:#991b1b; }
+  .chip.oddd { background:#fef3c7; border-color:#f59e0b; color:#78350f; }
+  .dot { width:1.15rem; height:1.15rem; border-radius:9999px; background:#3b82f6; display:inline-block; }
+  .dot.b { background:#f59e0b; }
+  sup { font-size:.7em; }
+
+  /* ---- additions ---- */
+  .qtext p { margin:.4rem 0; } .qtext p:first-child { margin-top:0; } .qtext p:last-child { margin-bottom:0; }
+  .qtext ul { list-style:disc; padding-left:1.4rem; margin:.4rem 0; } .qtext li { margin:.15rem 0; }
+  .qlabel { display:inline-block; background:#dbeafe; color:#1e3a8a; font-weight:800; font-size:.78rem; letter-spacing:.02em; padding:.1rem .65rem; border-radius:9999px; }
+  .hint { background:#fffbeb; border-left:4px solid #f59e0b; padding:.4rem .75rem; border-radius:.35rem; font-size:.88rem; color:#78350f; }
+  .codetab { margin:.2rem 0 .5rem; } .codetab td, .codetab th { min-width:2.1rem; padding:.2rem .35rem; }
+  .codetab th { background:#dbeafe; }
+  mjx-container[display="true"] { overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .fprev { margin-top:.55rem; border:2px dashed #93c5fd; background:#eff6ff; border-radius:.5rem; padding:.4rem .8rem; min-height:3rem; max-width:34rem; }
+  .fprev .lab { font-size:.68rem; font-weight:800; color:#1e40af; text-transform:uppercase; letter-spacing:.05em; display:block; }
+  .fprev .msg { font-size:.85rem; color:#475569; }
+  kbd.k { background:#f1f5f9; border:1px solid #94a3b8; border-bottom-width:3px; border-radius:.3rem; padding:0 .4rem; font-family:ui-monospace,monospace; font-weight:700; font-size:.85em; }
+  .proof { background:#fff; border:2px solid #1e40af; border-radius:.75rem; padding:1.1rem 1.3rem; margin-bottom:1.2rem; }
+  .proof .ph { font-weight:800; color:#1e40af; font-size:1.05rem; margin-bottom:.4rem; }
+  .proof .ps { margin:.7rem 0; padding-left:.9rem; border-left:4px solid #bfdbfe; font-size:.92rem; color:#1e293b; }
+  .proof .ps b.n { color:#1e40af; }
+  .rp-tile { background:#f8fafc; border:1px solid #cbd5e1; border-radius:.6rem; padding:.7rem .9rem; text-align:center; }
+  .rp-tile .v { font-size:1.6rem; font-weight:800; color:#1e3a8a; } .rp-tile .l { font-size:.72rem; color:#475569; font-weight:700; }
+  .badge { display:inline-block; font-size:.72rem; font-weight:800; padding:.1rem .55rem; border-radius:9999px; white-space:nowrap; }
+  .b-sec { background:#d1fae5; color:#065f46; } .b-dev { background:#fef3c7; color:#92400e; } .b-need { background:#fee2e2; color:#991b1b; }
+  .b-flu { background:#d1fae5; color:#065f46; } .b-per { background:#cffafe; color:#155e75; } .b-gue { background:#fef3c7; color:#92400e; } .b-rus { background:#fee2e2; color:#991b1b; } .b-str { background:#ede9fe; color:#5b21b6; }
+  .rp-bar { display:flex; height:1.6rem; border-radius:.4rem; overflow:hidden; border:1px solid #cbd5e1; }
+  .rp-bar div { display:flex; align-items:center; justify-content:center; font-size:.72rem; font-weight:800; color:#fff; }
+  .meter { height:.6rem; background:#e2e8f0; border-radius:9999px; overflow:hidden; min-width:6rem; } .meter > div { height:100%; background:#1d4ed8; }
+  table.rp { border-collapse:collapse; width:100%; font-size:.84rem; } table.rp th, table.rp td { border-bottom:1px solid #e2e8f0; padding:.45rem .5rem; text-align:left; vertical-align:top; }
+  table.rp th { background:#eff6ff; font-size:.75rem; text-transform:uppercase; letter-spacing:.03em; color:#1e40af; }
+  .heat td.h { text-align:center; font-weight:800; border-radius:.3rem; }
+  .toast { position:fixed; right:1rem; bottom:1rem; background:#1e3a8a; color:#fff; padding:.8rem 1.1rem; border-radius:.6rem; box-shadow:0 6px 18px rgba(0,0,0,.3); z-index:50; max-width:20rem; font-size:.9rem; }
+  @media print { body { background:#fff; } .toast, .tab-link, .no-print { display:none !important; } }
+
+  /* ---- additions ---- */
+  .chip.struck-lite { opacity:.55; }
+  select.inp { background:#fff; }
+  /* ---- additions: examples, proof drawers, scenes, scoring, map ---- */
+  .seeit { background:#fffbeb; border:2px solid #fcd34d; border-radius:.6rem; padding:.7rem 1rem; margin:.7rem 0; }
+  .seeit .sh { font-weight:800; color:#92400e; font-size:.95rem; margin-bottom:.35rem; }
+  .seg { margin:.55rem 0; padding:.1rem 0 .1rem .8rem; border-left:4px solid #f59e0b; font-size:.9rem; color:#1e293b; }
+  .seg .et { font-weight:800; color:#78350f; margin-bottom:.15rem; } .seg p { margin:.25rem 0; }
+  details.pf { border:1px dashed #93c5fd; border-radius:.5rem; background:#f8fafc; padding:.45rem .8rem; margin:.6rem 0 .2rem; }
+  details.pf > summary { cursor:pointer; font-weight:800; color:#1e40af; font-size:.92rem; }
+  details.pf[open] > summary { margin-bottom:.4rem; }
+  .scene { border:2px solid #cbd5e1; border-radius:.75rem; padding:.9rem 1.15rem; margin-bottom:1rem; background:#fff; font-size:.92rem; color:#1e293b; }
+  .scene.bad { border-color:#fca5a5; background:#fef2f2; } .scene.good { border-color:#6ee7b7; background:#ecfdf5; }
+  .scene .sh { font-weight:800; color:#1e40af; font-size:.78rem; text-transform:uppercase; letter-spacing:.05em; margin-bottom:.4rem; }
+  .scene.bad .sh { color:#b91c1c; } .scene .ask { margin-top:.7rem; background:#fffbeb; border-left:4px solid #f59e0b; padding:.45rem .75rem; border-radius:.35rem; }
+  .machine { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.8rem; background:#0f172a; color:#a7f3d0; border-radius:.45rem; padding:.45rem .75rem; margin:.5rem 0; overflow-x:auto; }
+  .mono { font-family:ui-monospace,Menlo,Consolas,monospace; font-weight:700; background:#e2e8f0; padding:0 .3rem; border-radius:.25rem; }
+  .pts { display:inline-block; min-width:2.6rem; text-align:center; font-weight:800; font-size:.75rem; padding:.1rem .45rem; border-radius:9999px; color:#fff; }
+  .pts.p3 { background:#059669; } .pts.p2 { background:#0891b2; } .pts.p1 { background:#d97706; } .pts.p0 { background:#dc2626; }
+  .kmswatch { padding:.05rem .6rem; border-radius:9999px; border:1px solid #94a3b8; font-weight:700; }
+
+  /* ---- 3.1 additions ---- */
+  .qlabel { display:inline-block; background:#4f46e5; color:#fff; font-weight:800; font-size:.7rem; letter-spacing:.04em; text-transform:uppercase; border-radius:.35rem; padding:.1rem .5rem; margin-bottom:.35rem; }
+  .mono { font-family:ui-monospace,Menlo,Consolas,monospace; background:#f1f5f9; border-radius:.25rem; padding:0 .25rem; }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+/* MathJax-compatible shim: the lesson code calls MathJax.typesetPromise; we render with KaTeX */
+window.MathJax={typesetPromise:function(els){try{(els&&els.length?els:[document.body]).forEach(function(e){if(e&&window.renderMathInElement)renderMathInElement(e,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}],throwOnError:false,ignoredClasses:['nomath']})})}catch(err){}return Promise.resolve()}};
+</script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%20role%3D%22img%22%20aria-label%3D%22%E7%94%B3%20Shen%20Studio%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2212%22%20fill%3D%22%23B3261E%22/%3E%3Cpath%20d%3D%22M41.57%2027.7V42.46H27.58V27.7ZM15.1%2025.34V70.78H16.95C22.18%2070.78%2027.58%2067.91%2027.58%2066.65V62.18H41.57V90H44.01C48.82%2090%2054.3%2086.88%2054.3%2085.62V62.18H68.97V68.93H71.07C75.37%2068.93%2081.53%2066.65%2081.61%2065.89V29.64C83.38%2029.3%2084.39%2028.55%2084.9%2027.87L73.69%2019.19L68.12%2025.34H54.3V13.96C56.74%2013.62%2057.33%2012.7%2057.5%2011.52L41.57%2010V25.34H28.42L15.1%2020.2ZM54.3%2027.7H68.97V42.46H54.3ZM41.57%2059.82H27.58V44.82H41.57ZM54.3%2059.82V44.82H68.97V59.82Z%22%20fill%3D%22%23FFFFFF%22/%3E%3C/svg%3E">
+<style id="shen-brand">
+.shen-footer{display:flex;align-items:center;justify-content:center;gap:8px;padding:18px 12px 26px;font:500 13px/1.3 Inter,"Helvetica Neue",Arial,sans-serif;color:#6B6458;letter-spacing:.03em;text-align:center}
+.shen-footer svg{width:20px;height:20px;flex-shrink:0}
+.shen-footer b{font-weight:600;color:#1A1A1A}
+.shen-print-mark{display:none}
+@media print{.shen-footer{display:none!important}
+.shen-print-mark{display:flex!important;position:fixed;right:0;bottom:0;align-items:center;gap:1.5mm;font:500 7.5pt/1 Inter,Arial,sans-serif;color:#555;opacity:.75;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.shen-print-mark svg{width:4mm;height:4mm}}
+</style>
+<style id="home-link">
+.homebtn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--line,#ddd);border-radius:999px;background:#fff;color:var(--ink,#1c2230);text-decoration:none;font:600 .88rem/1 Inter,system-ui,sans-serif;white-space:nowrap;flex-shrink:0}
+.homebtn:hover{background:#f1eff6}
+.homebtn svg{width:16px;height:16px}
+@media print{.homebtn{display:none!important}}
+</style>
+<style id="hz">/* ===== Horizon lessons on the Maths Atlas theme ===== */
+:root{--ink:#1c2230;--muted:#5b6475;--paper:#f7f6fb;--line:#e2e0ea;--a:#3b4fa8;--a-soft:#e8ebf8;--b:#b5487a;--hz:#d4693a;--hz-soft:#fdf0e8}
+html,body{margin:0;padding:0}
+body{background:var(--paper)!important;color:var(--ink);font:17px/1.62 "Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif!important;overflow-x:hidden}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif}
+h2{color:var(--ink)}
+header.top{position:sticky;top:0;z-index:30;background:rgba(247,246,251,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.topin{max-width:980px;margin:0 auto;padding:.55rem 1rem .35rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.brand{font-family:Georgia,serif;font-weight:600;font-size:1.02rem;flex:1;min-width:180px;line-height:1.3}
+.brand .hzk{display:inline-block;font:700 .66rem/1 "Avenir Next",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:linear-gradient(90deg,#2b2350,var(--hz));border-radius:999px;padding:.28rem .6rem;margin-right:.4rem;vertical-align:2px}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:.84rem}
+.prog{font-size:.82rem;color:var(--muted);text-align:right;white-space:nowrap}
+nav.tabs{max-width:980px;margin:0 auto;display:flex;gap:.35rem;overflow-x:auto;padding:.1rem 1rem .6rem;scrollbar-width:thin}
+nav.tabs .tab-link{flex:0 0 auto;border:1px solid var(--line)!important;background:#fff!important;color:var(--ink)!important;border-radius:999px!important;padding:.32rem .8rem!important;font:400 .9rem/1.4 "Avenir Next",system-ui,sans-serif!important;cursor:pointer;white-space:nowrap}
+nav.tabs .tab-link.border-teal-600{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
+nav.tabs .tab-link.tab-done::after{color:#2f8a4c}
+nav.tabs .tab-link.border-teal-600.tab-done::after{color:#9be3b0}
+main.hzmain{max-width:980px;margin:0 auto;padding:1.4rem 1rem 3rem}
+main.hzmain h2{font-size:1.65rem!important}
+main.hzmain .card{border-color:var(--line)}
+.katex{font-size:1.06em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+input,select,button,textarea{font-family:inherit}
+@media print{header.top{position:static}}
+
+.hzr h3{font-size:1.15rem;margin:1.4rem 0 .4rem;font-weight:600}
+.hzr .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.8rem 1rem;margin:.5rem 0}
+.hzr-t{overflow-x:auto}.hzr-t table{width:100%;border-collapse:collapse}
+.hzr-t td{padding:.3rem .35rem;vertical-align:middle;font-size:.95rem}
+.hzr-t td:last-child{white-space:nowrap;font-size:.82rem}
+.hzr-ul{list-style:disc;padding-left:1.2rem;margin:.2rem 0}.hzr-ul li{margin:.25rem 0}
+@media(max-width:480px){.hzr-t td:nth-child(2){min-width:70px}.hzr-t td:nth-child(2) div{min-width:60px!important}}
+.codetab,table.tb,table.rp{display:block;overflow-x:auto;max-width:100%}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin"><a class="homebtn" href="../index.html#horizon" aria-label="Back to the Maths Atlas home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Home</a><div class="brand"><span class="hzk">Horizon</span>Chapter 3 · Percentages and Proportion<small>Section 3.4 · Proportional reasoning: when one quantity fixes another</small></div><div class="prog"><span id="prog-count">0</span> / <span id="prog-total">0</span> done</div></div><nav class="tabs" id="tabs"><button type="button" class="tab-link text-teal-700 border-b-4 border-teal-600 font-bold" data-tab="t1" onclick="openTab(event,'t1')">1. Direct Proportion</button><button type="button" class="tab-link" data-tab="t2" onclick="openTab(event,'t2')">2. Units &amp; Constants</button><button type="button" class="tab-link" data-tab="t3" onclick="openTab(event,'t3')">3. Inverse Proportion</button><button type="button" class="tab-link" data-tab="t4" onclick="openTab(event,'t4')">4. Rates &amp; Speeds</button><button type="button" class="tab-link" data-tab="t5" onclick="openTab(event,'t5')">5. Several Things at Once</button><button type="button" class="tab-link" data-tab="t6" onclick="openTab(event,'t6')">6. Homework</button><button type="button" class="tab-link" data-tab="t7" onclick="openTab(event,'t7')"><span id="t7-label">7. Learning Report</span></button></nav></header>
+<main class="hzmain">
+
+  <div id="t1" class="tab-content active">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 1: Direct Proportion, Double the Input and Double the Output</h2>
+    <p class="text-slate-600 mb-5">Ratio compares two quantities at one moment. <strong>Proportion</strong> asks what happens when one of the quantities <em>changes</em>: if you buy twice as much, do you pay twice as much? If you stay twice as long, do you walk twice as far? This tab shows how to recognise a direct proportion, how to calculate with it in two ways, and how rates and percentages hide proportions inside them.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">The market stall</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: apples by the kilogram</div>
+      <p>At a market stall, apples cost $\$2.50$ per kilogram. Look at what you pay.</p>
+      <table class="text-sm border-collapse my-2"><tr><th class="px-3 text-left">Mass $x$ (kg)</th><td class="px-3">1</td><td class="px-3">2</td><td class="px-3">3</td><td class="px-3">4</td><td class="px-3">10</td></tr><tr><th class="px-3 text-left">Cost $y$ (dollars)</th><td class="px-3">2.50</td><td class="px-3">5.00</td><td class="px-3">7.50</td><td class="px-3">10.00</td><td class="px-3">25.00</td></tr><tr><th class="px-3 text-left">$y\div x$</th><td class="px-3">2.5</td><td class="px-3">2.5</td><td class="px-3">2.5</td><td class="px-3">2.5</td><td class="px-3">2.5</td></tr></table>
+      <p>Twice the apples cost twice as much. Ten times the apples cost ten times as much. The last row never changes: the cost <strong>divided by</strong> the mass is always $2.5$. When two quantities behave like this we say that the cost is <strong>directly proportional</strong> to the mass, and the fixed number $2.5$ is the <strong>constant of proportionality</strong> $k$. It is the price of <em>one</em> unit, the <strong>unit rate</strong>.</p>
+      <div class="ask">A shop that charges $\$3$ for the first kilogram and $\$2$ for each kilogram after that is <em>not</em> proportional: $1$ kg costs $\$3$ but $2$ kg cost $\$5$, not $\$6$. Proportion needs the line to start at zero: zero apples cost nothing.</div>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 1: direct proportion</div>
+      <p class="text-sm">The following statements mean the same thing for positive quantities $x$ and $y$: (a) $y$ is directly proportional to $x$, (b) the quotient $\dfrac yx$ is always the same number $k$, that is $y=kx$, (c) if $x$ is multiplied by any number $m$ then $y$ is multiplied by the same $m$, (d) for two pairs of values, $\dfrac{y_1}{y_2}=\dfrac{x_1}{x_2}$, that is, the two $y$-values are in the same ratio as the two $x$-values.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: the apples</p><p>$y=2.5x$. So $6$ kg cost $2.5\times6=\$15$. Also $\dfrac{y_1}{y_2}=\dfrac{x_1}{x_2}$: $\dfrac{15}{5}=\dfrac62$ is $3=3$.</p></div>
+        <div class="seg"><p class="et">Example 2: what the graph looks like</p><p>If you plot the points $(x,y)$ they lie on a straight line that passes through the origin $(0,0)$, and the steepness of the line is $k$. Try the Proportion Checker below.</p></div>
+        <div class="seg"><p class="et">Example 3: a test that fails</p><p>The table $x=1,2,3$ and $y=5,7,9$ has $y\div x=5,\ 3.5,\ 3$. The quotient changes, so it is <strong>not</strong> a direct proportion (the line misses the origin: it is $y=2x+3$).</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">(a) to (b).</b> This is the definition: $y$ is proportional to $x$ when $\dfrac yx$ always equals the same number $k$. Multiply by $x$ to get $y=kx$.</div>
+      <div class="ps"><b class="n">(b) to (c).</b> If $y=kx$ and $x$ becomes $mx$, then the new $y$ is $k(mx)=m(kx)=my$.</div>
+      <div class="ps"><b class="n">(b) to (d).</b> $\dfrac{y_1}{y_2}=\dfrac{kx_1}{kx_2}=\dfrac{x_1}{x_2}$ because $k$ cancels. $\blacksquare$</div>
+      </details>
+    </div>
+    <p class="text-sm font-bold text-slate-700 mb-2">Try it: the Proportion Checker</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-2 flex-wrap mb-2">
+        <span>$x$ values</span><input type="text" id="pc-x" class="inp" style="max-width:12rem" value="1,2,3,4" oninput="pcUpdate()" aria-label="x values">
+        <span>$y$ values</span><input type="text" id="pc-y" class="inp" style="max-width:12rem" value="2.5,5,7.5,10" oninput="pcUpdate()" aria-label="y values">
+      </div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="pcSet('1,2,3,4','2.5,5,7.5,10')">apples</button><button class="btn-ghost" onclick="pcSet('1,2,3','5,7,9')">not proportional</button><button class="btn-ghost" onclick="pcSet('2,3,4,6','12,8,6,4')">workers and days</button></div>
+      <div class="flex flex-wrap gap-4 items-start"><div id="pc-out" class="text-sm"></div><svg id="pc-svg" viewBox="0 0 300 170" width="300" height="170" role="img" aria-label="scatter plot of the values"></svg></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 1: test for direct proportion</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Divide each $y$ by its $x$.</li>
+        <li>If every quotient is the <strong>same</strong>, the quantities are directly proportional and that number is $k$. Write $y=kx$.</li>
+        <li>If one quotient is different, there is no direct proportion. A quick check: does doubling $x$ double $y$?</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> A taxi charges $\$8$ for $2$ km, $\$20$ for $5$ km, $\$32$ for $8$ km. The quotients are $\dfrac82=4$, $\dfrac{20}5=4$, $\dfrac{32}8=4$. Proportional with $k=4$ dollars per km.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Two ways to calculate</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 2: baking for the whole class</div>
+      <p>A recipe for $6$ people uses $450$ g of flour. How much flour is needed for $10$ people? There are two natural routes. <strong>Route 1 (the unit):</strong> flour for one person is $450\div6=75$ g, so $10$ people need $75\times10=750$ g. <strong>Route 2 (the scale factor):</strong> $10$ people is $\dfrac{10}6=\dfrac53$ times as many as $6$, so the flour is multiplied by $\dfrac53$ as well: $450\times\dfrac53=750$ g. Both give $750$ g because both are Theorem 1 in disguise: route 1 finds $k$, route 2 uses part (c).</p>
+      <div class="ask">Route 1 is safest when the numbers are awkward. Route 2 is faster when the scale factor is a whole number or a nice fraction, for example $6$ people to $12$ people: just double.</div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 2: the unitary method (find the unit rate)</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Divide to find the value for <strong>one</strong> unit.</li>
+        <li>Multiply by the number of units you want.</li>
+        <li>Check that the answer is in sensible proportion: more units should give a bigger answer.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $7$ pens cost $\$10.50$. One pen costs $10.50\div7=\$1.50$, so $12$ pens cost $1.50\times12=\$18$.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 3: the scale-factor method</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Find the multiplier from the old $x$ to the new $x$: $m=\dfrac{x_{new}}{x_{old}}$.</li>
+        <li>Multiply the old $y$ by the <strong>same</strong> $m$.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> A machine fills $48$ bottles in $6$ minutes. In $15$ minutes the time is multiplied by $\dfrac{15}6=2.5$, so it fills $48\times2.5=120$ bottles.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">3</span><h3 class="text-lg font-bold text-slate-800">Rates and percentages hide proportions</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 3: what you pay per unit</div>
+      <p>Which is the better buy: $3$ litres of milk for $\$7.20$ or $5$ litres for $\$11.50$? Do not compare the totals. Compare the <strong>unit rates</strong>: $7.20\div3=\$2.40$ per litre and $11.50\div5=\$2.30$ per litre. The second is cheaper. A unit rate is the constant of proportionality, so it lets different amounts be compared fairly.</p>
+      <p class="mt-2">Percentages are proportions too. If the price per litre rises from $\$2.40$ to $\$3.00$, the unit rate is multiplied by $\dfrac{3.00}{2.40}=1.25$. That is a $25\%$ increase. And a statement such as &ldquo;there are $20\%$ more cats than dogs&rdquo; says <em>cats $=1.20\times$ dogs</em>, a direct proportion with $k=1.2$, so the ratio of dogs to cats is $1:1.2=5:6$.</p>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 4: compare, and change, unit rates</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Divide to get the unit rate for each situation (price per litre, kilometres per hour, and so on).</li>
+        <li>To compare, look at the unit rates, not the totals.</li>
+        <li>To find a percentage change in the rate, divide <strong>new rate by old rate</strong>, then subtract $1$ and multiply by $100$.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $20$ kg of rice cost $\$30$ last month and $16$ kg cost $\$28$ this month. Unit rates: $\$1.50$ and $\$1.75$ per kg. Multiplier $\dfrac{1.75}{1.5}=1.1666\ldots$, an increase of about $16.7\%$.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 5: from a multiplier statement to a ratio or an equation</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Write &ldquo;$p\%$ more than $B$&rdquo; as $A=\left(1+\dfrac p{100}\right)B$, a direct proportion with $k=1+\dfrac p{100}$.</li>
+        <li>Then $B:A=1:k$. Multiply by $100$ to clear decimals, and simplify.</li>
+        <li>A statement such as &ldquo;in one day A eats what B eats in $n$ days&rdquo; means A $=n\times$ (B's daily amount). Write the equation, then use the total.</li>
+      </ol>
+      <div class="eg"><p><strong>Example 1:</strong> There are $30\%$ more girls than boys. Girls $=1.3\times$ boys, so boys : girls $=1:1.3=10:13$.</p></div>
+      <div class="eg"><p><strong>Example 2:</strong> A giant tortoise eats in one day what a mouse eats in $100$ days. Together they eat $202$ g a day. If the mouse eats $m$ g a day, the tortoise eats $100m$ g, so $101m=202$ and $m=2$ g. The tortoise eats $200$ g.</p></div>
+    </div>
+
+    <div class="tutor" data-stepper="t1"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t1"></div>
+  </div>
+
+  <div id="t2" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 2: Units, Conversion Chains and Constants with a Meaning</h2>
+    <p class="text-slate-600 mb-5">Changing units is the most common direct proportion of all: every conversion is a multiplication by a constant. When several conversions are joined, the constants multiply. In this tab you meet that idea in a chain of units, in <strong>density</strong> (a constant that has a physical meaning), and in a chain of percentages.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">The conversion ladder</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: how many centimetres in a mile?</div>
+      <p>An old road sign says the next town is $2$ miles away, and your ruler is in centimetres. You know three facts: $1$ mile $=1760$ yards, $1$ yard $=36$ inches, $1$ inch $=2.54$ cm. Each fact is a direct proportion (length in yards is proportional to length in miles, and so on). Climb the ladder one rung at a time: $1$ mile $=1760$ yards $=1760\times36=63\,360$ inches $=63\,360\times2.54=160\,934.4$ cm. So $2$ miles are $321\,868.8$ cm.</p>
+      <div class="ask">Each rung multiplies by a constant, so the whole ladder multiplies by <strong>all the constants together</strong>: $1760\times36\times2.54$. Going down the ladder is the reverse: divide.</div>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 2: chains of proportions</div>
+      <p class="text-sm">If $y=ax$ and $z=by$, then $z=(ab)\,x$: the constants <strong>multiply</strong>. Also, if $y=ax$ then $x=\dfrac1a\,y$: the reverse conversion uses the reciprocal constant.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: pounds and ounces</p><p>$1$ stone $=14$ pounds and $1$ pound $=16$ ounces, so $1$ stone $=14\times16=224$ ounces.</p></div>
+        <div class="seg"><p class="et">Example 2: going back</p><p>$1$ ounce $=\dfrac1{16}$ pound $=\dfrac1{224}$ stone. The reciprocal of the chain constant $224$ takes you home.</p></div>
+        <div class="seg"><p class="et">Example 3: percentages are constants too</p><p>If $A$ is $50\%$ of $B$ ($A=0.5B$) and $B$ is $20\%$ of $C$ ($B=0.2C$), then $A=0.5\times0.2\,C=0.1\,C$, which is $10\%$ of $C$.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Multiply.</b> Substitute $y=ax$ into $z=by$ to get $z=b(ax)=(ab)x$.</div>
+      <div class="ps"><b class="n">Reverse.</b> Divide both sides of $y=ax$ by $a$ (with $a\ne0$) to get $x=\dfrac1a y$. $\blacksquare$</div>
+      </details>
+    </div>
+    <p class="text-sm font-bold text-slate-700 mb-2">Try it: the Conversion Ladder</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-2 flex-wrap mb-2">
+        <span>Amount</span><input type="number" id="cc-v" class="inp" style="max-width:5.5rem" value="2" min="0" step="any" oninput="ccUpdate()" aria-label="amount">
+        <span>1st = </span><input type="number" id="cc-f1" class="inp" style="max-width:6rem" value="1760" step="any" oninput="ccUpdate()" aria-label="factor 1">
+        <span>2nd, 1 of 2nd =</span><input type="number" id="cc-f2" class="inp" style="max-width:6rem" value="36" step="any" oninput="ccUpdate()" aria-label="factor 2">
+        <span>3rd, 1 of 3rd =</span><input type="number" id="cc-f3" class="inp" style="max-width:6rem" value="2.54" step="any" oninput="ccUpdate()" aria-label="factor 3">
+        <span>units</span><input type="text" id="cc-u" class="inp" style="max-width:17rem" value="mile,yard,inch,cm" oninput="ccUpdate()" aria-label="unit names">
+      </div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="ccSet(2,1760,36,2.54,'mile,yard,inch,cm')">miles to cm</button><button class="btn-ghost" onclick="ccSet(1,14,16,28.35,'stone,pound,ounce,gram')">stone to grams</button><button class="btn-ghost" onclick="ccSet(3,24,60,60,'day,hour,minute,second')">days to seconds</button></div>
+      <div id="cc-out" class="text-sm space-y-1"></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 6: multiply along the chain, and bridge a gap</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Write each fact as &ldquo;$1$ big unit $=k$ small units&rdquo;.</li>
+        <li>To go from the first unit to the last, <strong>multiply the constants</strong>. To go the other way, divide by the product.</li>
+        <li>If a link is missing, look for a <strong>second route</strong> between two units you know. Both routes give the same total, so you can solve for the missing link.</li>
+      </ol>
+      <div class="eg"><p><strong>Example 1:</strong> $1$ foot $=12$ inches, $1$ yard $=3$ feet, $1$ chain $=22$ yards. $1$ chain $=22\times3\times12=792$ inches.</p></div>
+      <div class="eg"><p><strong>Example 2 (bridging):</strong> $1$ mile $=8$ furlongs and $1$ furlong $=10$ chains. Also $1$ mile $=1760$ yards. Route 1: $1$ mile $=8\times10=80$ chains. Route 2: $1$ mile $=1760$ yards. So $80$ chains $=1760$ yards and $1$ chain $=1760\div80=22$ yards.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 7: areas and volumes need the factor squared and cubed</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>If lengths are multiplied by $k$, then <strong>areas</strong> are multiplied by $k^2$ and <strong>volumes</strong> by $k^3$ (Theorem 7 of section 3.3).</li>
+        <li>So $1$ m $=100$ cm gives $1$ m&sup2; $=100^2=10\,000$ cm&sup2; and $1$ m&sup3; $=100^3=1\,000\,000$ cm&sup3;.</li>
+        <li>A useful bridge: $1$ litre $=1000$ cm&sup3;.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $1$ m&sup3; in litres: $1$ m&sup3; $=1\,000\,000$ cm&sup3; $=\dfrac{1\,000\,000}{1000}=1000$ litres.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">A constant with a meaning: density</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 2: why gold feels heavy</div>
+      <p>Hold a gold ring and an aluminium ring of the same size. The gold one feels heavier. Mass is directly proportional to volume for a given material, and the constant of proportionality is the <strong>density</strong> $\rho$ (the Greek letter rho): $m=\rho V$. Water is $1$ g per cm&sup3;. Aluminium is about $2.7$ g per cm&sup3;. Gold is $19.3$ g per cm&sup3;, so every cm&sup3; of gold has $19.3$ times the mass of a cm&sup3; of water.</p>
+      <p class="mt-2">This lets you answer questions that look impossible. Platinum has density $21.5$ g per cm&sup3;. What volume is $5500$ tonnes of it? $5500$ tonnes is $5.5\times10^9$ g, so $V=\dfrac m\rho=\dfrac{5.5\times10^9}{21.5}\approx2.56\times10^8$ cm&sup3;. Divide by $10^6$ to change cm&sup3; into m&sup3;: about $256$ m&sup3;. That is about the volume of a small house, much more than a cupboard and far less than a palace.</p>
+      <div class="ask">The recipe is always the same three steps: write the proportion with its constant, convert the units, and compare the answer with something you can picture.</div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 8: using the constant of proportionality (density)</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Write $m=\rho V$. Then $\rho=\dfrac mV$ and $V=\dfrac m\rho$.</li>
+        <li>Make sure the units match: g with cm&sup3;, kg with m&sup3;. Convert before you divide.</li>
+        <li>Check the size of the answer against a real object.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> A block has mass $540$ g and volume $200$ cm&sup3;. Density $=540\div200=2.7$ g per cm&sup3; (aluminium). A similar block of volume $50$ cm&sup3; has mass $2.7\times50=135$ g.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">3</span><h3 class="text-lg font-bold text-slate-800">A chain of percentages</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 3: a share of a share</div>
+      <p>A city has a population $Y$. A district has $40\%$ of the city, and a neighbourhood in it has $30\%$ of the district. What fraction of the city is in the neighbourhood? Each fact is a direct proportion: $X=0.4\,Y$ and $W=0.3\,X$. By Theorem 2 the constants multiply: $W=0.3\times0.4\,Y=0.12\,Y$. The neighbourhood holds $12\%$ of the city, which is the fraction $\dfrac{3}{25}$.</p>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 9: multiply a chain of percentages, then compare</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Write each percentage as a decimal or fraction multiplier: &ldquo;$A$ is $40\%$ of $B$&rdquo; means $A=\dfrac25B$.</li>
+        <li>Express everything in terms of <strong>one base quantity</strong> by multiplying the constants.</li>
+        <li>To compare two quantities, divide their multipliers.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $P$ is $20\%$ of $Q$, and $R$ is $50\%$ of $Q$. $P=0.2Q$ and $R=0.5Q$, so $P$ as a fraction of $R$ is $\dfrac{0.2}{0.5}=\dfrac25$.</p></div>
+    </div>
+
+    <div class="tutor" data-stepper="t2"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t2"></div>
+  </div>
+
+  <div id="t3" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 3: Inverse Proportion, When More Means Less</h2>
+    <p class="text-slate-600 mb-5">Sometimes doubling one quantity <em>halves</em> the other: twice as many workers finish in half the time; a car twice as fast takes half as long. This is <strong>inverse proportion</strong>. The secret is that a product stays fixed. In this tab you learn the product method, the link with percentages, and how a fixed &ldquo;budget&rdquo; shows up in a coin game and in a very long line.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">More workers, less time</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: digging the school garden</div>
+      <p>Six students dig the garden in $10$ days. How long would $15$ students take (working at the same pace)? Think about the total effort: $6$ students for $10$ days is $6\times10=60$ <strong>student-days</strong> of work. That total never changes, whoever does the digging. With $15$ students: $15\times\text{days}=60$, so days $=4$. The product $\text{students}\times\text{days}$ stayed at $60$.</p>
+      <div class="ask">Compare with direct proportion, where the <em>quotient</em> $y\div x$ stays fixed. In inverse proportion the <em>product</em> $x\times y$ stays fixed. Ten times as many students means one tenth of the time.</div>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 3: inverse proportion</div>
+      <p class="text-sm">The following statements mean the same thing for positive $x$ and $y$: (a) $y$ is inversely proportional to $x$, (b) the product $xy$ is always the same number $k$, that is $y=\dfrac kx$, (c) if $x$ is multiplied by $m$ then $y$ is multiplied by $\dfrac1m$, (d) for two pairs, $x_1y_1=x_2y_2$, so $y_1:y_2=x_2:x_1$: the ratio of the $y$-values is the <strong>reverse</strong> of the ratio of the $x$-values.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: the garden</p><p>$6\times10=15\times4=60$. The students go $6:15=2:5$ and the days go $10:4=5:2$, the reverse.</p></div>
+        <div class="seg"><p class="et">Example 2: driving</p><p>A $180$ km trip takes $3$ hours at $60$ km/h. At $90$ km/h (multiplier $\dfrac32$) the time is multiplied by $\dfrac23$: $2$ hours.</p></div>
+        <div class="seg"><p class="et">Example 3: the link with section 3.3</p><p>This is Theorem 6 of section 3.3 in a new coat: equal products give the reverse ratio. If $xp=yq$ then $x:y=q:p$.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">(a) to (b).</b> This is the definition: $y$ is proportional to $\dfrac1x$, that is $y=\dfrac kx$. Multiply by $x$ to get $xy=k$.</div>
+      <div class="ps"><b class="n">(b) to (c).</b> If $x$ becomes $mx$ then the new $y$ must satisfy $(mx)\,y_{new}=xy$, so $y_{new}=\dfrac1m\,y$.</div>
+      <div class="ps"><b class="n">(b) to (d).</b> $x_1y_1=k=x_2y_2$. Divide both sides by $x_1y_2$ to get $\dfrac{y_1}{y_2}=\dfrac{x_2}{x_1}$. $\blacksquare$</div>
+      </details>
+    </div>
+    <p class="text-sm font-bold text-slate-700 mb-2">Try it: the Product Keeper and the Percentage Swap</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-2 flex-wrap mb-2">
+        <span>$x_1=$</span><input type="number" id="iv-x1" class="inp" style="max-width:5rem" value="6" min="0" step="any" oninput="ivUpdate()" aria-label="x1">
+        <span>$y_1=$</span><input type="number" id="iv-y1" class="inp" style="max-width:5rem" value="10" min="0" step="any" oninput="ivUpdate()" aria-label="y1">
+        <span>new $x_2=$</span><input type="number" id="iv-x2" class="inp" style="max-width:5rem" value="15" min="0" step="any" oninput="ivUpdate()" aria-label="x2">
+        <span>$x$ changes by (percent)</span><input type="number" id="iv-p" class="inp" style="max-width:5rem" value="25" step="any" oninput="ivUpdate()" aria-label="percent change">
+      </div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="ivSet(6,10,15,25)">the garden, +25%</button><button class="btn-ghost" onclick="ivSet(60,3,90,60)">driving, +60%</button><button class="btn-ghost" onclick="ivSet(8,12,6,-20)">a drop of 20%</button></div>
+      <div id="iv-out" class="text-sm space-y-1"></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 10: the product method</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Check the story: does more of one mean less of the other, with a fixed total job or journey?</li>
+        <li>Multiply to get the constant: $k=x_1y_1$ (student-days, speed times time, and so on).</li>
+        <li>Divide: $y_2=\dfrac k{x_2}$.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> A tank is filled in $8$ hours by $3$ pumps. The pump-hours are $3\times8=24$. With $2$ pumps: $24\div2=12$ hours.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 11: the reverse-ratio method</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Write the change in $x$ as a ratio, old : new.</li>
+        <li>The ratio for $y$ (old : new) is the <strong>reverse</strong> of the ratio for $x$ (old : new).</li>
+        <li>Apply the ratio as a multiplier to the known $y$.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $12$ taps fill a pool in $15$ minutes. With $9$ taps the taps go (old : new) $12:9=4:3$, so the times go (old : new) $3:4$, the reverse. The new time is $\dfrac43$ of the old: $15\times\dfrac43=20$ minutes.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Speed up, and the time falls by less than you think</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 2: training for the fun run</div>
+      <p>After a summer of training, Hana increases her average speed over the same $10$ km course by $50\%$. Does her time fall by $50\%$? No. Take the distance as fixed. Her speed is multiplied by $1.5$, so her time is multiplied by $\dfrac1{1.5}=\dfrac23$. Her time falls to two thirds of the old time, a fall of only $\dfrac13\approx33.3\%$.</p>
+      <div class="ask">Percentages are multipliers. A $50\%$ increase multiplies by $\dfrac32$, and the inverse proportion multiplies the other quantity by $\dfrac23$. The two percentages are <strong>not</strong> equal, because percentages of different bases are not the same size.</div>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 4: the percentage swap</div>
+      <p class="text-sm">If $x$ and $y$ are inversely proportional and $x$ <strong>increases</strong> by $p\%$, then $y$ <strong>decreases</strong> by $\dfrac{100p}{100+p}\%$. If $x$ <strong>decreases</strong> by $q\%$, then $y$ <strong>increases</strong> by $\dfrac{100q}{100-q}\%$.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: speed up $25\%$</p><p>The time falls by $\dfrac{100\times25}{125}=20\%$.</p></div>
+        <div class="seg"><p class="et">Example 2: speed up $60\%$</p><p>The time falls by $\dfrac{100\times60}{160}=37.5\%$.</p></div>
+        <div class="seg"><p class="et">Example 3: the other way</p><p>A journey time falls by $20\%$. The speed rises by $\dfrac{100\times20}{80}=25\%$. A fall of $50\%$ in time doubles the speed, an increase of $\dfrac{100\times50}{50}=100\%$.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Increase.</b> The multiplier for $x$ is $m=1+\dfrac p{100}=\dfrac{100+p}{100}$. By Theorem 3(c), $y$ is multiplied by $\dfrac1m=\dfrac{100}{100+p}$.</div>
+      <div class="ps"><b class="n">The decrease.</b> The fall is $1-\dfrac{100}{100+p}=\dfrac p{100+p}$. As a percentage: $\dfrac{100p}{100+p}\%$.</div>
+      <div class="ps"><b class="n">Decrease case.</b> If $x$ falls by $q\%$ the multiplier is $\dfrac{100-q}{100}$, so $y$ is multiplied by $\dfrac{100}{100-q}$ and the rise is $\dfrac{100}{100-q}-1=\dfrac q{100-q}$, that is $\dfrac{100q}{100-q}\%$. $\blacksquare$ (This is Theorem 1 of section 3.2, applied to a fixed product.)</div>
+      </details>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 12: percentage change with a fixed product</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Turn the percentage into a multiplier for the first quantity: $+25\%$ is $\times1.25=\times\dfrac54$.</li>
+        <li>Take the <strong>reciprocal</strong> for the other quantity: $\times\dfrac45=\times0.8$.</li>
+        <li>Turn that multiplier back into a percentage change: $0.8$ is a fall of $20\%$.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> A bus route is changed so the journey takes $20\%$ longer. Time $\times\dfrac65$, so average speed $\times\dfrac56$, a fall of $\dfrac16\approx16.7\%$.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">3</span><h3 class="text-lg font-bold text-slate-800">A fixed budget: area and fair exchange</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 3: painting a wall with a thin brush</div>
+      <p>A painter has a brush that makes a stripe $2$ cm wide. To cover a wall of area $12\,000$ cm&sup2; the stripe must be $\dfrac{12\,000}{2}=6000$ cm long. A finer brush with a $1$ cm stripe must go twice as far: $12\,000$ cm. The area $=\text{length}\times\text{width}$ is the fixed &ldquo;budget&rdquo;, so length and width are inversely proportional. Make the stripe $0.2$ mm thin and the length becomes enormous.</p>
+      <p class="mt-2">A second kind of fixed budget is a <strong>fair exchange</strong>. In a game, every time Ana wins she gets $4$ points from Ben, and every time Ben wins he gets $6$ points from Ana. After $25$ games they are both back where they started. Let Ana win $w$ times and Ben win $l$ times. Points won must equal points lost: $4w=6l$. By Theorem 3 (or Theorem 6 of section 3.3), $w:l=6:4=3:2$. Out of $25$ games that is $15$ wins for Ana and $10$ for Ben.</p>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 13: fixed area and balance equations</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>For a thin line or strip: $\text{area}=\text{length}\times\text{width}$. Put everything in the <strong>same unit</strong> (metres, say) before dividing.</li>
+        <li>For an exchange: write &ldquo;what one side gives $=$ what the other side gives&rdquo;, for example $4w=6l$.</li>
+        <li>The counts are in the <strong>reverse</strong> ratio of the amounts: $w:l=6:4$. Then use the total to find each count.</li>
+      </ol>
+      <div class="eg"><p><strong>Example 1:</strong> A line $0.5$ mm thick must cover $2$ m&sup2;. Width $=0.0005$ m, so length $=\dfrac{2}{0.0005}=4000$ m.</p></div>
+      <div class="eg"><p><strong>Example 2:</strong> Swapping cards: each blue card is worth $3$ points and each red card is worth $5$ points. A player has $16$ cards and the blue and red points are equal. $3b=5r$, so $b:r=5:3$. Of $16$ cards, $10$ are blue and $6$ are red. Check: $30=30$.</p></div>
+    </div>
+
+    <div class="tutor" data-stepper="t3"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t3"></div>
+  </div>
+
+  <div id="t4" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 4: Rates, Speeds and Working Together</h2>
+    <p class="text-slate-600 mb-5">A <strong>rate</strong> says how much happens in one unit of time: kilometres per hour, jobs per hour, floors per minute. Rates are where direct and inverse proportion meet. At a fixed speed, distance is directly proportional to time. For a fixed distance, speed and time are inversely proportional. This tab shows how to <strong>add rates</strong>, how to use two speeds to find a distance, and how to make a race fair.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">Rates add, times do not</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: filling the bath</div>
+      <p>The hot tap fills a bath in $10$ minutes and the cold tap fills it in $15$ minutes. How long do the two taps take together? Do <strong>not</strong> average the times. Think of the rate: in one minute the hot tap fills $\dfrac1{10}$ of the bath and the cold tap fills $\dfrac1{15}$. Together they fill $\dfrac1{10}+\dfrac1{15}=\dfrac3{30}+\dfrac2{30}=\dfrac5{30}=\dfrac16$ of the bath each minute. So the whole bath takes $6$ minutes.</p>
+      <div class="ask">The time together is always <em>shorter</em> than the quicker tap alone. Adding rates, not times, is the key.</div>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 5: working together</div>
+      <p class="text-sm">If A alone does a job in $p$ hours and B alone does it in $q$ hours, then together they take $T=\dfrac{pq}{p+q}$ hours, because their rates add: $\dfrac1T=\dfrac1p+\dfrac1q$. If a third worker undoes the job (a drain that empties in $r$ hours) its rate is <strong>subtracted</strong>: $\dfrac1T=\dfrac1p+\dfrac1q-\dfrac1r$.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: the taps</p><p>$T=\dfrac{10\times15}{10+15}=\dfrac{150}{25}=6$ minutes.</p></div>
+        <div class="seg"><p class="et">Example 2: equal workers</p><p>Two people who each take $8$ hours need $\dfrac{64}{16}=4$ hours together, half the time, as common sense says.</p></div>
+        <div class="seg"><p class="et">Example 3: an escalator</p><p>Aimee rides an escalator alone in $60$ s. If it were broken she would walk it in $90$ s. Walking up the moving escalator, her rates add: $\dfrac1{60}+\dfrac1{90}=\dfrac3{180}+\dfrac2{180}=\dfrac5{180}=\dfrac1{36}$, so $36$ s.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Rates.</b> In one hour A does $\dfrac1p$ of the job and B does $\dfrac1q$. Working together for one hour they do $\dfrac1p+\dfrac1q=\dfrac{q+p}{pq}$ of the job.</div>
+      <div class="ps"><b class="n">Time.</b> If $\dfrac{p+q}{pq}$ of the job is done per hour, the whole job takes the reciprocal, $T=\dfrac{pq}{p+q}$ hours. A drain does the opposite of filling, so its rate $\dfrac1r$ is subtracted. $\blacksquare$</div>
+      </details>
+    </div>
+    <p class="text-sm font-bold text-slate-700 mb-2">Try it: the Rate Combiner</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-2 flex-wrap mb-2">
+        <span>A alone takes</span><input type="number" id="rt-p" class="inp" style="max-width:5rem" value="60" min="1" step="any" oninput="rtUpdate()" aria-label="time A">
+        <span>B alone takes</span><input type="number" id="rt-q" class="inp" style="max-width:5rem" value="90" min="1" step="any" oninput="rtUpdate()" aria-label="time B">
+        <span>drain empties in (0 for none)</span><input type="number" id="rt-r" class="inp" style="max-width:5rem" value="0" min="0" step="any" oninput="rtUpdate()" aria-label="drain time">
+      </div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="rtSet(60,90,0)">escalator</button><button class="btn-ghost" onclick="rtSet(10,15,0)">two taps</button><button class="btn-ghost" onclick="rtSet(12,18,36)">two taps and a drain</button></div>
+      <div id="rt-out" class="text-sm space-y-1"></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 14: add the rates</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Turn every &ldquo;time for the whole job&rdquo; into a rate: job per unit time $=\dfrac1{\text{time}}$.</li>
+        <li><strong>Add</strong> the rates that help, and <strong>subtract</strong> the rates that hinder.</li>
+        <li>Take the reciprocal of the total rate to get the time.</li>
+        <li>To find one worker's time from the team's: subtract that worker's partner's rate.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> Together A and B paint a fence in $12$ hours and A alone takes $20$. B's rate is $\dfrac1{12}-\dfrac1{20}=\dfrac{5-3}{60}=\dfrac1{30}$, so B alone takes $30$ hours.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Two speeds, two arrival times</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 2: Zoe's cycle to school</div>
+      <p>Zoe cycles to school every morning. At $12$ km/h she arrives $5$ minutes late. At $18$ km/h she arrives $5$ minutes early. How far is school, and what speed gets her there exactly on time? The distance is the same, so the times are in the <strong>reverse</strong> ratio of the speeds: the speeds go $12:18=2:3$, so the times go $3:2$. The two journeys differ by $5+5=10$ minutes, and that is $3-2=1$ part. So one part is $10$ minutes, and the slow journey takes $3\times10=30$ minutes and the fast journey $2\times10=20$ minutes. On time means $30-5=25$ minutes. The distance is $12\times\dfrac{30}{60}=6$ km, and the speed to arrive on time is $6\div\dfrac{25}{60}=14.4$ km/h.</p>
+      <div class="ask">The reverse ratio gives the time proportions. The <em>difference</em> between the times fixes the size of one part. This is exactly the technique of &ldquo;a fixed difference determines the parts&rdquo; from section 3.3.</div>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 6: the speed-time seesaw</div>
+      <p class="text-sm">A journey of fixed length is made at speed $v_1$ and again at a faster speed $v_2$. The slow journey takes $t_1$ and the fast journey takes $t_2$. Then $t_1:t_2=v_2:v_1$. If the difference in times is $\Delta=t_1-t_2$, then $t_1=\dfrac{\Delta\,v_2}{v_2-v_1}$ and $t_2=\dfrac{\Delta\,v_1}{v_2-v_1}$, and the distance is $D=\dfrac{\Delta\,v_1v_2}{v_2-v_1}$.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: Zoe</p><p>$v_1=12,\ v_2=18,\ \Delta=\dfrac{10}{60}=\dfrac16$ h. $D=\dfrac{\frac16\times12\times18}{6}=6$ km.</p></div>
+        <div class="seg"><p class="et">Example 2: a bus</p><p>At $40$ km/h a bus takes $15$ minutes longer than at $60$ km/h. $\Delta=\dfrac14$ h, so $D=\dfrac{\frac14\times40\times60}{20}=30$ km. Check: $30\div40=45$ min, $30\div60=30$ min, difference $15$ min.</p></div>
+        <div class="seg"><p class="et">Example 3: speeds as the unknown</p><p>If you know $D$ and $\Delta$ you can solve for a speed. A $24$ km trip is done at $v$ km/h and again at $(v+2)$ km/h, and the second is $1$ hour shorter. Then $D=\dfrac{\Delta v(v+2)}{2}$ gives $v(v+2)=48$, so $v=6$ (since $6\times8=48$).</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Times in reverse ratio.</b> $D=v_1t_1=v_2t_2$, a fixed product, so $t_1:t_2=v_2:v_1$ by Theorem 3.</div>
+      <div class="ps"><b class="n">The difference gives one part.</b> Write $t_1=v_2c$ and $t_2=v_1c$ for some number $c$. Then $\Delta=t_1-t_2=(v_2-v_1)c$, so $c=\dfrac\Delta{v_2-v_1}$ and $t_1=\dfrac{\Delta v_2}{v_2-v_1}$, $t_2=\dfrac{\Delta v_1}{v_2-v_1}$.</div>
+      <div class="ps"><b class="n">Distance.</b> $D=v_1t_1=\dfrac{\Delta v_1v_2}{v_2-v_1}$. $\blacksquare$</div>
+      </details>
+    </div>
+    <p class="text-sm font-bold text-slate-700 mb-2">Try it: the Seesaw Solver</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-2 flex-wrap mb-2">
+        <span>Slow speed</span><input type="number" id="ss-v1" class="inp" style="max-width:5rem" value="12" min="1" step="any" oninput="ssUpdate()" aria-label="slow speed">
+        <span>fast speed</span><input type="number" id="ss-v2" class="inp" style="max-width:5rem" value="18" min="1" step="any" oninput="ssUpdate()" aria-label="fast speed">
+        <span>late by (min)</span><input type="number" id="ss-a" class="inp" style="max-width:5rem" value="5" min="0" step="any" oninput="ssUpdate()" aria-label="late by">
+        <span>early by (min)</span><input type="number" id="ss-b" class="inp" style="max-width:5rem" value="5" min="0" step="any" oninput="ssUpdate()" aria-label="early by">
+      </div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="ssSet(12,18,5,5)">Zoe</button><button class="btn-ghost" onclick="ssSet(40,60,15,0)">the bus</button><button class="btn-ghost" onclick="ssSet(30,45,6,2)">another journey</button></div>
+      <div id="ss-out" class="text-sm space-y-1"></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 15: two arrival times give the distance</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Write the speed ratio $v_1:v_2$ in simplest form. The times are in the <strong>reverse</strong> ratio.</li>
+        <li>Find the total time difference $\Delta$ (late $+$ early, in the same units). It equals the difference of the two time-parts.</li>
+        <li>One part $=\Delta\div(\text{difference of parts})$. Read off both times.</li>
+        <li>On-time journey $=$ slow journey $-$ late amount. Distance $=$ speed $\times$ time. On-time speed $=$ distance $\div$ on-time journey.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> A courier at $30$ km/h is $4$ minutes late, and at $40$ km/h is $2$ minutes early. Speeds $30:40=3:4$, times $4:3$. $\Delta=6$ min is $1$ part. Slow $=24$ min, fast $=18$ min, on time $=20$ min. Distance $=30\times\dfrac{24}{60}=12$ km. Speed needed $=12\div\dfrac{20}{60}=36$ km/h.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 16: speeds that differ by a fixed amount (use factor pairs)</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Write the planned speed as $v$ and the new speed as $v+d$. With a time difference $\Delta$ and distance $D$, Theorem 6 gives $v(v+d)=\dfrac{D\,d}{\Delta}$.</li>
+        <li>Find the product $P=\dfrac{Dd}{\Delta}$.</li>
+        <li>Look for two factors of $P$ that differ by $d$. Use the prime factorisation of $P$ to list the factor pairs (Chapter 1).</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> A $60$ km ride is made $2$ km/h faster than planned and takes $1$ hour less. $P=\dfrac{Dd}{\Delta}=\dfrac{60\times2}{1}=120=2^3\times3\times5$. The factor pairs of $120$ are $(1,120)$, $(2,60)$, $(3,40)$, $(4,30)$, $(5,24)$, $(6,20)$, $(8,15)$, $(10,12)$. Only $(10,12)$ differ by $2$, so the planned speed was $v=10$ km/h and the actual speed $12$ km/h. Check: $60\div10=6$ h and $60\div12=5$ h. &#10003;</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">3</span><h3 class="text-lg font-bold text-slate-800">Fair races: same time, different distance</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 3: handicap racing</div>
+      <p>Dan runs $100$ m in $10$ s and Eli runs $100$ m in $16$ s. They want a <em>fair</em> race, where each would finish at the same time if they ran at their average speeds. In equal time, distance is directly proportional to speed. Dan's speed is $10$ m/s and Eli's is $6.25$ m/s. The speeds are in the ratio $10:6.25=8:5$. If Dan starts $100$ m from the finish, Eli should run $\dfrac58\times100=62.5$ m, so Eli starts $37.5$ m <em>ahead</em> of Dan. If Eli starts $100$ m from the finish, Dan has to run $\dfrac85\times100=160$ m, so Dan starts $60$ m <em>behind</em> Eli.</p>
+      <div class="ask">Same time means distance $\propto$ speed (direct). Same distance means time $\propto\dfrac1{\text{speed}}$ (inverse). Always ask which of the three quantities is being held fixed.</div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 17: fair starts and races</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Find each runner's speed (distance $\div$ time) and their speed ratio.</li>
+        <li>For equal times, the distances run are in the <strong>same ratio</strong> as the speeds.</li>
+        <li>To find who finishes first in a mixed race, use <strong>time $=$ distance left $\div$ speed</strong> for each person and compare the times.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> Ava climbs $3$ steps per second, Ben $2$ steps per second and Cy $1$ step per second up a flight of $60$ steps. Ava starts at the bottom, Ben starts $15$ steps up and Cy starts $36$ steps up. Times to finish: Ava $\dfrac{60}3=20$ s, Ben $\dfrac{45}2=22.5$ s, Cy $\dfrac{24}1=24$ s. Order: Ava, Ben, Cy.</p></div>
+    </div>
+
+    <div class="tutor" data-stepper="t4"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t4"></div>
+  </div>
+
+  <div id="t5" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 5: When Several Things Change at Once</h2>
+    <p class="text-slate-600 mb-5">Real problems rarely change one quantity at a time. More workers <em>and</em> bigger jobs; a mixture where only one part changes; a set of items that always come in bundles. This tab gives you three tools: <strong>worker-hours</strong> (joint proportion), the <strong>equal sharing</strong> of a total, and the <strong>bundle and fixed-part</strong> methods.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">Worker-hours</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: painting the school fence</div>
+      <p>Three painters take $2$ days to paint $36$ m of fence. How much fence can five painters paint in four days? The more painters, the more fence (direct). The more days, the more fence (direct). Both change, so the multipliers <strong>multiply</strong>: painters go $\times\dfrac53$ and days go $\times2$, so the length goes $\times\dfrac53\times2=\dfrac{10}3$. The new length is $36\times\dfrac{10}3=120$ m. The unit method says the same: $3\times2=6$ <strong>painter-days</strong> paint $36$ m, so one painter-day paints $6$ m, and $5\times4=20$ painter-days paint $120$ m.</p>
+      <div class="ask">A &ldquo;painter-day&rdquo; or a &ldquo;worker-hour&rdquo; is a single unit that measures the effort. Work done is proportional to worker-hours.</div>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 7: joint proportion</div>
+      <p class="text-sm">Suppose $Q$ is directly proportional to $A$ when $B$ is fixed, and directly proportional to $B$ when $A$ is fixed. Then $Q=kAB$ for a single constant $k$: if $A$ is multiplied by $a$ and $B$ by $b$, then $Q$ is multiplied by $ab$. If $Q$ is inversely proportional to $A$, the multiplier for $A$ is simply inverted ($\dfrac1a$) when you multiply the multipliers.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: carpet</p><p>The cost of a carpet is proportional to its length and to its width. A $4$ m by $3$ m carpet costs $\$360$. A $6$ m by $5$ m carpet is $\dfrac64\times\dfrac53=\dfrac52$ times as large, so it costs $360\times2.5=\$900$.</p></div>
+        <div class="seg"><p class="et">Example 2: a time with more workers</p><p>8 men build a wall in $12$ days working $6$ hours a day. That is $8\times12\times6=576$ man-hours. With $6$ men working $8$ hours a day, the days are $\dfrac{576}{6\times8}=12$.</p></div>
+        <div class="seg"><p class="et">Example 3: size counts too</p><p>Digging a circular bed takes time proportional to its <strong>area</strong>, and area is proportional to the diameter squared (section 3.3). A bed of diameter $6$ m is $\left(\dfrac64\right)^2=2.25$ times the work of a bed of diameter $4$ m.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Change one at a time.</b> Start with $(A,B,Q)$. First change $A$ to $aA$ with $B$ fixed: $Q$ becomes $aQ$. Now change $B$ to $bB$ with $A$ fixed at $aA$: the new $Q$ becomes $b(aQ)=abQ$.</div>
+      <div class="ps"><b class="n">One constant.</b> So $Q$ at $(aA,bB)$ is $abQ$ for all $a$ and $b$. Setting $A=B=1$ gives $Q(a,b)=ab\,Q(1,1)$, which is $Q=kAB$ with $k=Q(1,1)$. $\blacksquare$</div>
+      </details>
+    </div>
+    <p class="text-sm font-bold text-slate-700 mb-2">Try it: the Worker-Hours Calculator</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-2 flex-wrap mb-2">
+        <span>First job: workers</span><input type="number" id="jp-g1" class="inp" style="max-width:4.5rem" value="3" min="1" step="any" oninput="jpUpdate()" aria-label="workers 1">
+        <span>hours</span><input type="number" id="jp-h1" class="inp" style="max-width:4.5rem" value="2" min="1" step="any" oninput="jpUpdate()" aria-label="hours 1">
+        <span>number of jobs</span><input type="number" id="jp-n1" class="inp" style="max-width:4.5rem" value="1" min="1" step="any" oninput="jpUpdate()" aria-label="jobs 1">
+        <span>size</span><input type="number" id="jp-d1" class="inp" style="max-width:4.5rem" value="1" min="1" step="any" oninput="jpUpdate()" aria-label="size 1">
+      </div>
+      <div class="flex items-center gap-2 flex-wrap mb-2">
+        <span>Second job: workers</span><input type="number" id="jp-g2" class="inp" style="max-width:4.5rem" value="5" min="1" step="any" oninput="jpUpdate()" aria-label="workers 2">
+        <span>number of jobs</span><input type="number" id="jp-n2" class="inp" style="max-width:4.5rem" value="2" min="1" step="any" oninput="jpUpdate()" aria-label="jobs 2">
+        <span>size</span><input type="number" id="jp-d2" class="inp" style="max-width:4.5rem" value="1" min="1" step="any" oninput="jpUpdate()" aria-label="size 2">
+        <span>size counts as (0 none, 1 length, 2 area)</span><input type="number" id="jp-e" class="inp" style="max-width:4rem" value="0" min="0" max="2" oninput="jpUpdate()" aria-label="size exponent">
+      </div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="jpSet(3,2,1,1,5,2,1,0)">the machines</button><button class="btn-ghost" onclick="jpSet(2,5,2,3,4,3,5,2)">circular beds</button><button class="btn-ghost" onclick="jpSet(4,6,1,1,3,2,1,0)">a double job</button></div>
+      <div id="jp-out" class="text-sm space-y-1"></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 18: the worker-hours method</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Count the effort in the first situation: workers $\times$ hours (or days).</li>
+        <li>Count the <strong>work units</strong>: the number of jobs, and for jobs that vary in size use the area (diameter squared) or length.</li>
+        <li>Effort per work unit $=$ worker-hours $\div$ work units.</li>
+        <li>New worker-hours $=$ effort per unit $\times$ new work units. Divide by the new number of workers to get the time.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $2$ workers take $5$ hours to dig $2$ circular ponds of diameter $3$ m. How long do $4$ workers take to dig $3$ ponds of diameter $5$ m? First: $10$ worker-hours for $2\times3^2=18$ units, so $\dfrac{10}{18}$ per unit. Second: $3\times5^2=75$ units, which need $\dfrac{10}{18}\times75=\dfrac{125}3$ worker-hours. With $4$ workers: $\dfrac{125}{12}\approx10.4$ hours.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Sharing a total equally</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 2: the substitute player</div>
+      <p>A hockey team has $11$ players on the pitch at any time, and $4$ substitutes who all take turns so that every one of the $15$ players plays the same total time. The match lasts $60$ minutes. How long does each player play? The pitch needs $11$ players for $60$ minutes, a total of $11\times60=660$ player-minutes. Shared equally among $15$ players that is $660\div15=44$ minutes each. The total is fixed, so more players means less each (inverse proportion), and we only need the <em>total</em>.</p>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 19: equal sharing of a fixed total</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Work out the <strong>total use</strong>: the number in use at one time $\times$ the length (time, distance).</li>
+        <li>Divide by the number of items that share the use.</li>
+        <li>Check: the answer must be <em>smaller</em> than the total length, since each item rests some of the time.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> A truck has $6$ road wheels and $1$ spare, and all $7$ are rotated so they wear equally. After $42\,000$ km each wheel has done $\dfrac{6\times42\,000}{7}=36\,000$ km.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">3</span><h3 class="text-lg font-bold text-slate-800">Bundles and the part that does not change</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 3: the pizza night</div>
+      <p>At a pizza night every table has $3$ legs and is surrounded by $6$ chairs with $4$ legs each, and each table is used by $5$ guests with $2$ legs each. Two helpers (4 legs between them) are standing. If there are $226$ legs altogether, how many tables are there? Everything comes in a <strong>bundle</strong>: one table with its chairs and guests has $3+6\times4+5\times2=37$ legs. With $t$ tables there are $37t$ legs from bundles, plus $4$ from the helpers: $37t+4=226$, so $t=6$. The bundle turns a messy count into one equation.</p>
+      <p class="mt-2">A different pattern is a mixture where only one part changes. A 20 L bottle of cordial is $40\%$ concentrate, so there are $8$ L of concentrate. If we add only water, the concentrate stays $8$ L. For it to be $25\%$ of the mixture, the total must be $8\div0.25=32$ L, so we add $12$ L of water. The part that does not change fixes everything (this is Theorem 1 of section 3.2: fixed part, opposite multiplier).</p>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 20: the bundle method</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Find what always goes together: one table with its chairs and guests.</li>
+        <li>Count the items in one bundle, and add the extras that are not in any bundle.</li>
+        <li>Write &ldquo;bundles $\times$ items per bundle $+$ extras $=$ total&rdquo;, and solve.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> Each box holds $3$ pens and $2$ rulers, and there are also $5$ loose pens. The count of pens and rulers is $95$ in all. $5b+5=95$, so $b=18$ boxes.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 21: add or remove only one part (the fixed part)</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Decide which part <strong>stays the same</strong> (the concentrate when water is added; the water when concentrate is added).</li>
+        <li>Write the new percentage of the whole in terms of that fixed part: fixed part $=$ new percentage $\times$ new total.</li>
+        <li>Find the new total, then subtract the old total to see what was added.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> A $30$ L mixture is $40\%$ juice. How much water must be added to make it $30\%$ juice? Juice: $12$ L, fixed. New total $=12\div0.3=40$ L. Water added $=40-30=10$ L.</p></div>
+    </div>
+
+    <div class="tutor" data-stepper="t5"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t5"></div>
+  </div>
+
+  <div id="t6" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Homework: Proportion</h2>
+    <p class="text-slate-600 mb-3">Three levels, from understanding to challenge, ending with competition-style problems on direct and inverse proportion, units, rates and worker-hours. Each question gives you 3 attempts, then shows the full solution. When every question in the chapter is finished, your <strong>Learning Report</strong> unlocks in Tab 7.</p>
+    <div class="card mb-3 bg-blue-50 border-blue-200"><p class="text-sm text-slate-800" id="hw-score">Homework status: 0 correct, 0 revealed, 0 remaining</p></div>
+    <div id="ex-t6"></div>
+  </div>
+
+  <div id="t7" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Your Learning Report</h2>
+    <div id="report-root"></div>
+  </div>
+
+
+  </main>
+<footer class="shen-footer"><svg viewBox="0 0 100 100" role="img" aria-label="申 Shen Studio"><rect width="100" height="100" rx="12" fill="#B3261E"/><path d="M41.57 27.7V42.46H27.58V27.7ZM15.1 25.34V70.78H16.95C22.18 70.78 27.58 67.91 27.58 66.65V62.18H41.57V90H44.01C48.82 90 54.3 86.88 54.3 85.62V62.18H68.97V68.93H71.07C75.37 68.93 81.53 66.65 81.61 65.89V29.64C83.38 29.3 84.39 28.55 84.9 27.87L73.69 19.19L68.12 25.34H54.3V13.96C56.74 13.62 57.33 12.7 57.5 11.52L41.57 10V25.34H28.42L15.1 20.2ZM54.3 27.7H68.97V42.46H54.3ZM41.57 59.82H27.58V44.82H41.57ZM54.3 59.82V44.82H68.97V59.82Z" fill="#FFFFFF"/></svg><span><b>Shen Studio</b> · Designed by Mr. Shen</span></footer>
+<div class="shen-print-mark" aria-hidden="true"><svg viewBox="0 0 100 100" role="img" aria-label="申 Shen Studio"><rect width="100" height="100" rx="12" fill="#B3261E"/><path d="M41.57 27.7V42.46H27.58V27.7ZM15.1 25.34V70.78H16.95C22.18 70.78 27.58 67.91 27.58 66.65V62.18H41.57V90H44.01C48.82 90 54.3 86.88 54.3 85.62V62.18H68.97V68.93H71.07C75.37 68.93 81.53 66.65 81.61 65.89V29.64C83.38 29.3 84.39 28.55 84.9 27.87L73.69 19.19L68.12 25.34H54.3V13.96C56.74 13.62 57.33 12.7 57.5 11.52L41.57 10V25.34H28.42L15.1 20.2ZM54.3 27.7H68.97V42.46H54.3ZM41.57 59.82H27.58V44.82H41.57ZM54.3 59.82V44.82H68.97V59.82Z" fill="#FFFFFF"/></svg><span>Shen Studio</span></div>
+
+
+<script>
+
+/* ============ helpers ============ */
+const R = String.raw;
+function typeset(el){ try{ if(window.MathJax && MathJax.typesetPromise){ MathJax.typesetPromise(el?[el]:undefined).catch(()=>{}); } }catch(e){} }
+function sorter(a,b){ const na=Number(a), nb=Number(b); if(!isNaN(na)&&!isNaN(nb)) return na-nb; return String(a)<String(b)?-1:String(a)>String(b)?1:0; }
+function fm(n){ return n<0 ? '−'+(-n) : ''+n; }
+function fp(n){ return n<0 ? '(−'+(-n)+')' : ''+n; }
+function range(a,b){ const r=[]; for(let i=a;i<=b;i++) r.push(i); return r; }
+function fmtSet(arr){ return arr.length? '{ '+arr.join(', ')+' }' : '∅'; }
+function cleanNum(s){ return String(s).replace(/[−–—]/g,'-'); }
+function gcd(a,b){ while(b){ [a,b]=[b,a%b]; } return a; }
+function isPrime(n){ if(n<2) return false; for(let i=2;i*i<=n;i++) if(n%i===0) return false; return true; }
+function factorize(n){ const f={}; let d=2; while(d*d<=n){ while(n%d===0){ f[d]=(f[d]||0)+1; n/=d; } d++; } if(n>1) f[n]=(f[n]||0)+1; return f; }
+function indexForm(f){ const ks=Object.keys(f).map(Number).sort((a,b)=>a-b); return ks.map(p=>f[p]>1? p+'<sup>'+f[p]+'</sup>' : ''+p).join(' × ') || '1'; }
+function divisorsOf(n){ const r=[]; for(let d=1; d<=n; d++) if(n%d===0) r.push(d); return r; }
+function clampInt(v,lo,hi){ v=parseInt(v); if(isNaN(v)) return lo; return Math.max(lo,Math.min(hi,v)); }
+
+function openTab(evt, id){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-link').forEach(b=>{ b.classList.remove('text-teal-700','border-b-4','border-teal-600','font-bold'); b.classList.add('text-slate-500','font-semibold'); });
+  document.getElementById(id).classList.add('active');
+  const btn=document.querySelector('.tab-link[data-tab="'+id+'"]'); btn.classList.remove('text-slate-500','font-semibold'); btn.classList.add('text-teal-700','border-b-4','border-teal-600','font-bold');
+  if(id==='t7') buildReport();
+  typeset(document.getElementById(id)); window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ============ modular helpers ============ */
+
+function S(steps){ return '<ol class="list-decimal pl-5 space-y-1 text-sm text-slate-700">'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol>'; }
+const EX={};
+const P=(...ps)=>ps.map(p=>`<p>${p}</p>`).join('');
+
+function parseFrac(raw){ const v=cleanNum(raw).replace(/\s/g,''); const m=v.match(/^(-?\d+)(?:\/(-?\d+))?$/); if(!m) return null; return {n:parseInt(m[1],10), d:m[2]===undefined?1:parseInt(m[2],10)}; }
+var _pf={};
+function fracPreview(id){
+  const el=document.getElementById('prev-'+id), inp=document.getElementById('inp-'+id); if(!el||!inp) return;
+  const f=parseFrac(inp.value); let h='<span class="lab">Preview</span>';
+  if(inp.value.trim()==='') h+='<span class="msg">Your fraction will appear here as you type, for example $\\dfrac{3}{4}$ is typed as 3/4.</span>';
+  else if(!f) h+='<span class="msg">This cannot be read yet. Type a whole number, or two whole numbers with / between them.</span>';
+  else if(f.d===0) h+='<span class="msg">The denominator cannot be 0.</span>';
+  else if(f.d<0) h+='<span class="block text-xs text-amber-700 font-semibold">Put the minus sign on the top.</span>';
+  else h+='<span class="text-lg">$'+(f.d===1? String(f.n) : (f.n<0?'-':'')+'\\dfrac{'+Math.abs(f.n)+'}{'+f.d+'}')+'$</span>';
+  el.innerHTML=h; clearTimeout(_pf[id]); _pf[id]=setTimeout(()=>typeset(el),120);
+}
+
+function parseRatio(raw){ const v=cleanNum(raw).replace(/\s/g,''); if(!/^\d+(:\d+){1,3}$/.test(v)) return null; return v.split(':').map(x=>parseInt(x,10)); }
+function ratioPreview(id){
+  const el=document.getElementById('prev-'+id), inp=document.getElementById('inp-'+id); if(!el||!inp) return;
+  const r=parseRatio(inp.value); let h='<span class="lab">Preview</span>';
+  if(inp.value.trim()==='') h+='<span class="msg">Your ratio will appear here as you type, for example $3:2$ is typed as 3:2.</span>';
+  else if(!r) h+='<span class="msg">This cannot be read yet. Type whole numbers with a colon between each pair.</span>';
+  else h+='<span class="text-lg">$'+r.join(':')+'$</span>';
+  el.innerHTML=h; clearTimeout(_pf['r'+id]); _pf['r'+id]=setTimeout(()=>typeset(el),120);
+}
+/* ============ 3.4 widgets ============ */
+function gcd2(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ const t=a%b; a=b; b=t; } return a; }
+function lcm2(a,b){ return a/gcd2(a,b)*b; }
+function gv(id){ return Number(document.getElementById(id).value); }
+function sv(id){ return document.getElementById(id).value.trim(); }
+function fmtN(x,dp){ dp=dp===undefined?4:dp; if(!isFinite(x)) return String(x); return (Math.round(x*Math.pow(10,dp))/Math.pow(10,dp)).toString(); }
+function bad(out,msg){ out.innerHTML='<p class="text-amber-700 font-semibold">'+msg+'</p>'; }
+function nums(s){ return s.split(/[,;\s]+/).filter(t=>t!=='').map(Number); }
+
+/* ---- Tab 1: Proportion Checker ---- */
+function pcSet(x,y){ document.getElementById('pc-x').value=x; document.getElementById('pc-y').value=y; pcUpdate(); }
+function pcUpdate(){
+  const out=document.getElementById('pc-out'), svg=document.getElementById('pc-svg');
+  const X=nums(sv('pc-x')), Y=nums(sv('pc-y'));
+  if(X.length<2||X.length!==Y.length||X.concat(Y).some(v=>!isFinite(v)||v<=0)||X.length>8){ bad(out,'Type the same number of positive values in each box (2 to 8), separated by commas.'); svg.innerHTML=''; return; }
+  const q=X.map((x,i)=>Y[i]/x), p=X.map((x,i)=>Y[i]*x);
+  const same=a=>a.every(v=>Math.abs(v-a[0])<1e-9*Math.max(1,Math.abs(a[0])));
+  let h='<table class="text-sm border-collapse"><tr><th class="px-2 text-left">$x$</th>'+X.map(v=>'<td class="px-2">'+fmtN(v)+'</td>').join('')+'</tr>';
+  h+='<tr><th class="px-2 text-left">$y$</th>'+Y.map(v=>'<td class="px-2">'+fmtN(v)+'</td>').join('')+'</tr>';
+  h+='<tr><th class="px-2 text-left">$y\\div x$</th>'+q.map(v=>'<td class="px-2">'+fmtN(v)+'</td>').join('')+'</tr>';
+  h+='<tr><th class="px-2 text-left">$x\\times y$</th>'+p.map(v=>'<td class="px-2">'+fmtN(v)+'</td>').join('')+'</tr></table>';
+  if(same(q)) h+='<p class="mt-2"><strong>Direct proportion.</strong> The row $y\\div x$ is constant, so $y=kx$ with $k='+fmtN(q[0])+'$. Equation: $y='+fmtN(q[0])+'x$. The points lie on a straight line through the origin.</p>';
+  else if(same(p)) h+='<p class="mt-2"><strong>Inverse proportion.</strong> The row $x\\times y$ is constant, so $xy=k$ with $k='+fmtN(p[0])+'$. Equation: $y=\\dfrac{'+fmtN(p[0])+'}{x}$. The points lie on a curve that falls as $x$ grows.</p>';
+  else h+='<p class="mt-2 text-amber-700 font-semibold">Neither $y\\div x$ nor $x\\times y$ is constant, so this is not a direct or an inverse proportion.</p>';
+  out.innerHTML=h; typeset(out);
+  const W=300,H=170,mx=Math.max(...X)*1.1,my=Math.max(...Y)*1.1; const sx=v=>34+v/mx*(W-44), sy=v=>H-24-v/my*(H-40);
+  let s='<line x1="34" y1="'+(H-24)+'" x2="'+(W-6)+'" y2="'+(H-24)+'" stroke="#94a3b8"/><line x1="34" y1="10" x2="34" y2="'+(H-24)+'" stroke="#94a3b8"/>';
+  s+='<text x="'+(W-12)+'" y="'+(H-8)+'" font-size="11" fill="#475569">x</text><text x="12" y="18" font-size="11" fill="#475569">y</text><text x="24" y="'+(H-10)+'" font-size="10" fill="#475569">0</text>';
+  if(same(q)) s+='<line x1="'+sx(0)+'" y1="'+sy(0)+'" x2="'+sx(mx)+'" y2="'+sy(q[0]*mx)+'" stroke="#93c5fd" stroke-width="2" stroke-dasharray="4 3"/>';
+  X.forEach((x,i)=>{ s+='<circle cx="'+sx(x)+'" cy="'+sy(Y[i])+'" r="4.5" fill="#1d4ed8"/>'; });
+  svg.innerHTML=s;
+}
+
+/* ---- Tab 2: Conversion chain ---- */
+function ccSet(v,f1,f2,f3,u){ document.getElementById('cc-v').value=v; document.getElementById('cc-f1').value=f1; document.getElementById('cc-f2').value=f2; document.getElementById('cc-f3').value=f3; document.getElementById('cc-u').value=u; ccUpdate(); }
+function ccUpdate(){
+  const out=document.getElementById('cc-out'); const v=gv('cc-v'), f1=gv('cc-f1'), f2=gv('cc-f2'), f3=gv('cc-f3'); const u=sv('cc-u').split(',').map(s=>s.trim());
+  if(![v,f1,f2,f3].every(x=>isFinite(x)&&x>0)||u.length!==4||u.some(s=>!s)){ bad(out,'Use positive numbers and four unit names separated by commas.'); return; }
+  const k=f1*f2*f3;
+  let h='<p>$1$ '+u[0]+' $='+fmtN(f1)+'$ '+u[1]+', $1$ '+u[1]+' $='+fmtN(f2)+'$ '+u[2]+', $1$ '+u[2]+' $='+fmtN(f3)+'$ '+u[3]+'.</p>';
+  h+='<p>The constants multiply: $1$ '+u[0]+' $='+fmtN(f1)+'\\times'+fmtN(f2)+'\\times'+fmtN(f3)+'='+fmtN(k,6)+'$ '+u[3]+'.</p>';
+  h+='<p>Going back, divide: $1$ '+u[3]+' $=\\dfrac1{'+fmtN(k,6)+'}='+fmtN(1/k,8)+'$ '+u[0]+'.</p>';
+  h+='<p><strong>$'+fmtN(v)+'$ '+u[0]+' $='+fmtN(v*k,6)+'$ '+u[3]+'.</strong></p>';
+  out.innerHTML=h; typeset(out);
+}
+
+/* ---- Tab 3: Inverse keeper and percentage swap ---- */
+function ivSet(x1,y1,x2,p){ ['x1','y1','x2','p'].forEach((k,i)=>document.getElementById('iv-'+k).value=[x1,y1,x2,p][i]); ivUpdate(); }
+function ivUpdate(){
+  const out=document.getElementById('iv-out'); const x1=gv('iv-x1'), y1=gv('iv-y1'), x2=gv('iv-x2'), p=gv('iv-p');
+  if(![x1,y1,x2].every(v=>isFinite(v)&&v>0)||!isFinite(p)||p<=-100||p>1000){ bad(out,'Use positive numbers, and a percentage change above $-100$.'); typeset(out); return; }
+  const k=x1*y1, y2=k/x2; const m=1+p/100; const dec=(1-1/m)*100;
+  let h='<p>Product kept: $x\\times y='+fmtN(x1)+'\\times'+fmtN(y1)+'='+fmtN(k,6)+'$.</p>';
+  h+='<p>New value: $y='+fmtN(k,6)+'\\div'+fmtN(x2)+'=$ <strong>$'+fmtN(y2,6)+'$</strong>. Ratio check: $x$ goes $'+fmtN(x1)+':'+fmtN(x2)+'$ and $y$ goes $'+fmtN(y1)+':'+fmtN(y2,4)+'$, the reverse.</p>';
+  h+='<p class="mt-2">If $x$ changes by <strong>'+(p>=0?'+':'')+fmtN(p)+'%</strong> then $x$ is multiplied by $'+fmtN(m,4)+'$, so $y$ is multiplied by $\\dfrac1{'+fmtN(m,4)+'}='+fmtN(1/m,6)+'$. That is <strong>'+(dec>=0?'a decrease of '+fmtN(dec,4):'an increase of '+fmtN(-dec,4))+'%</strong>.</p>';
+  out.innerHTML=h; typeset(out);
+}
+
+/* ---- Tab 4: Rates add, and the speed-time seesaw ---- */
+function rtSet(p,q,r){ ['p','q','r'].forEach((k,i)=>document.getElementById('rt-'+k).value=[p,q,r][i]); rtUpdate(); }
+function rtUpdate(){
+  const out=document.getElementById('rt-out'); const p=gv('rt-p'), q=gv('rt-q'), r=gv('rt-r');
+  if(![p,q].every(v=>isFinite(v)&&v>0)||!isFinite(r)||r<0){ bad(out,'Use positive times (and $0$ if there is no drain).'); typeset(out); return; }
+  const rate=1/p+1/q-(r>0?1/r:0);
+  if(rate<=0){ bad(out,'The drain empties faster than the taps fill, so the tank never fills.'); typeset(out); return; }
+  let h='<p>Rates per unit of time: $\\dfrac1{'+fmtN(p)+'}+\\dfrac1{'+fmtN(q)+'}'+(r>0?'-\\dfrac1{'+fmtN(r)+'}':'')+'='+fmtN(rate,6)+'$ of the job.</p>';
+  h+='<p>Time together $=1\\div'+fmtN(rate,6)+'=$ <strong>$'+fmtN(1/rate,4)+'$ time units</strong>'+(r===0?'. Check with the formula: $\\dfrac{pq}{p+q}=\\dfrac{'+fmtN(p*q)+'}{'+fmtN(p+q)+'}='+fmtN(p*q/(p+q),4)+'$.':'.')+'</p>';
+  out.innerHTML=h; typeset(out);
+}
+function ssSet(v1,v2,a,b){ ['v1','v2','a','b'].forEach((k,i)=>document.getElementById('ss-'+k).value=[v1,v2,a,b][i]); ssUpdate(); }
+function ssUpdate(){
+  const out=document.getElementById('ss-out'); const v1=gv('ss-v1'), v2=gv('ss-v2'), a=gv('ss-a'), b=gv('ss-b');
+  if(![v1,v2].every(v=>isFinite(v)&&v>0)||v2<=v1||![a,b].every(v=>isFinite(v)&&v>=0)||a+b===0){ bad(out,'Use two speeds with the second faster, and times in minutes (not both $0$).'); typeset(out); return; }
+  const d=a+b, t1=d*v2/(v2-v1), t2=d*v1/(v2-v1), ontime=t1-a, dist=v1*t1/60, vv=dist/(ontime/60);
+  const ints=Number.isInteger(v1)&&Number.isInteger(v2); const g=ints?gcd2(v1,v2):1, s1=v1/g, s2=v2/g;
+  let h='<p>The speeds are in the ratio $'+fmtN(v1)+':'+fmtN(v2)+'='+fmtN(s1,4)+':'+fmtN(s2,4)+'$, so the times (slow : fast) are in the reverse ratio $'+fmtN(s2,4)+':'+fmtN(s1,4)+'$.</p>';
+  h+='<p>The two journeys differ by $'+fmtN(a)+'+'+fmtN(b)+'='+fmtN(d)+'$ minutes. That is $'+fmtN(s2,4)+'-'+fmtN(s1,4)+'='+fmtN(s2-s1,4)+'$ part'+(s2-s1===1?'':'s')+', so one part is $'+fmtN(d/(s2-s1),4)+'$ minutes.</p>';
+  h+='<p>Slow journey $'+fmtN(t1,4)+'$ min, fast journey $'+fmtN(t2,4)+'$ min, on-time journey $'+fmtN(t1,4)+'-'+fmtN(a)+'='+fmtN(ontime,4)+'$ min.</p>';
+  h+='<p>Distance $='+fmtN(v1)+'\\times\\dfrac{'+fmtN(t1,4)+'}{60}='+fmtN(dist,4)+'$ (speed units times hours). Speed to be exactly on time: <strong>$'+fmtN(vv,4)+'$</strong>.</p>';
+  out.innerHTML=h; typeset(out);
+}
+
+/* ---- Tab 5: Worker-hours ---- */
+function jpSet(g1,h1,n1,d1,g2,n2,d2,e){ ['g1','h1','n1','d1','g2','n2','d2','e'].forEach((k,i)=>document.getElementById('jp-'+k).value=[g1,h1,n1,d1,g2,n2,d2,e][i]); jpUpdate(); }
+function jpUpdate(){
+  const out=document.getElementById('jp-out'); const g1=gv('jp-g1'), h1=gv('jp-h1'), n1=gv('jp-n1'), d1=gv('jp-d1'), g2=gv('jp-g2'), n2=gv('jp-n2'), d2=gv('jp-d2'), e=gv('jp-e');
+  if(![g1,h1,n1,d1,g2,n2,d2].every(v=>isFinite(v)&&v>0)||![0,1,2].includes(e)){ bad(out,'Use positive numbers, and an exponent of 0, 1 or 2.'); typeset(out); return; }
+  const w1=n1*Math.pow(d1,e), w2=n2*Math.pow(d2,e), gh=g1*h1, per=gh/w1, gh2=per*w2, h2=gh2/g2;
+  const ws=e===0?'number of jobs':e===1?'jobs $\\times$ size':'jobs $\\times$ size$^2$ (area)';
+  let h='<p>Work units ('+ws+'): first job $'+fmtN(w1,4)+'$, second job $'+fmtN(w2,4)+'$.</p>';
+  h+='<p>Worker-hours used first: $'+fmtN(g1)+'\\times'+fmtN(h1)+'='+fmtN(gh,4)+'$, so $'+fmtN(per,6)+'$ worker-hours per work unit.</p>';
+  h+='<p>Second job needs $'+fmtN(per,6)+'\\times'+fmtN(w2,4)+'='+fmtN(gh2,4)+'$ worker-hours. With $'+fmtN(g2)+'$ workers: <strong>$'+fmtN(h2,4)+'$ hours</strong>.</p>';
+  out.innerHTML=h; typeset(out);
+}
+
+const CQ=R`<span class="qlabel">Competition question</span>`;
+const RI=R`Type the ratio in simplest form, for example <kbd class="k">3:2</kbd>.`;
+const FI=R`Type a fraction in simplest form, for example <kbd class="k">3/8</kbd>.`;
+EX.t1=[
+ { level:'A. Recognising and using direct proportion', id:'t1q1', type:'mc', q:R`Which table shows $y$ directly proportional to $x$?`, opts:[R`$x=1,2,3,4$ and $y=4,8,12,16$`,R`$x=1,2,3,4$ and $y=3,5,7,9$`,R`$x=1,2,3,4$ and $y=2,3,5,8$`,R`$x=1,2,3,4$ and $y=12,6,4,3$`], ans:0,
+   sol:S([R`Divide each $y$ by its $x$. In the first table the quotients are $4,4,4,4$: constant, so it is a direct proportion with $k=4$.`,R`The second gives $3,\ 2.5,\ 2.33,\ldots$; the third $2,\ 1.5,\ldots$; the fourth $12,\ 3,\ldots$ (the products $xy=12$ are constant there, an <em>inverse</em> proportion).`]) },
+ { id:'t1q2', type:'num', q:R`Apples cost $\$12.50$ for $5$ kg. How many dollars do $8$ kg cost?`, ans:20,
+   sol:S([R`Unit rate: $12.50\div5=2.50$ dollars per kg.`,R`$8\times2.50=\mathbf{20}$ dollars.`]) },
+ { id:'t1q3', type:'num', q:R`A machine fills $48$ bottles in $6$ minutes. How many bottles does it fill in $15$ minutes at the same rate?`, ans:120,
+   sol:S([R`The time is multiplied by $\dfrac{15}6=2.5$, so the number of bottles is too.`,R`$48\times2.5=\mathbf{120}$.`]) },
+ { id:'t1q4', type:'num', q:R`$y$ is directly proportional to $x$, and $y=36$ when $x=9$. Find $y$ when $x=14$.`, ans:56,
+   sol:S([R`$k=\dfrac{36}9=4$, so $y=4x$.`,R`$y=4\times14=\mathbf{56}$.`]) },
+ { id:'t1q5', type:'num', q:R`A recipe for $6$ people uses $450$ g of flour. How many grams of flour are needed for $10$ people?`, ans:750,
+   sol:S([R`One person: $450\div6=75$ g.`,R`$10$ people: $75\times10=\mathbf{750}$ g.`]) },
+ { level:'B. Rates and unit prices', id:'t1q6', type:'num', q:R`$7$ pens cost $\$10.50$. How many dollars do $12$ pens cost?`, ans:18,
+   sol:S([R`One pen: $10.50\div7=1.50$.`,R`$12\times1.50=\mathbf{18}$ dollars.`]) },
+ { id:'t1q7', type:'mc', q:R`$y$ is directly proportional to $x$. When $x$ is multiplied by $3$, what happens to $y$?`, opts:[R`$y$ is multiplied by $3$`,R`$y$ increases by $3$`,R`$y$ is divided by $3$`,R`$y$ stays the same`], ans:0,
+   sol:S([R`By Theorem 1(c), whatever multiplier is applied to $x$ is applied to $y$ as well: $y=kx$ becomes $k(3x)=3(kx)$.`]) },
+ { id:'t1q8', type:'num', q:R`A walker covers $5$ km in $1$ hour $15$ minutes at a steady pace. How many kilometres does she cover in $3$ hours?`, ans:12,
+   sol:S([R`$1$ h $15$ min $=1.25$ h, so her speed is $5\div1.25=4$ km/h.`,R`In $3$ hours: $4\times3=\mathbf{12}$ km.`]) },
+ { id:'t1q9', type:'num', q:R`A tutor is paid $\$13.50$ per hour. For how many hours of work will she be paid $\$337.50$?`, ans:25,
+   sol:S([R`Hours $=337.50\div13.50=\mathbf{25}$. (The pay is directly proportional to the hours worked.)`]) },
+ { id:'t1q10', type:'mc', q:R`Which of these is <strong>not</strong> directly proportional?`, opts:[R`the cost of tickets and the number of tickets`,R`the perimeter of a square and its side length`,R`the area of a square and its side length`,R`the distance travelled at a steady speed and the time`], ans:2,
+   sol:S([R`Perimeter $=4s$ is proportional to $s$ with $k=4$.`,R`Area $=s^2$: doubling the side makes the area <em>four</em> times as big, so it is not a direct proportion.`]) },
+ { level:'C. Smart thinking', id:'t1q11', type:'num', q:R`Milk costs $\$7.20$ for $3$ litres in one pack and $\$11.50$ for $5$ litres in another. What is the price per litre of the cheaper pack, in <strong>cents</strong>?`, ans:230,
+   sol:S([R`$7.20\div3=2.40$ and $11.50\div5=2.30$ dollars per litre.`,R`The cheaper pack costs $2.30$ dollars $=\mathbf{230}$ cents per litre.`]) },
+ { id:'t1q12', type:'num', q:P(CQ,R`When Louise had her first car, $50$ litres of petrol cost &pound;40. When she filled up the other day, she noticed that $40$ litres of petrol cost &pound;50. By what percentage has the cost of petrol increased over this time?`,R`Type the number of percent, for example <kbd class="k">12.5</kbd>.`), ans:56.25,
+   sol:S([R`Compare unit rates. Then: $40\div50=0.80$ pounds per litre. Now: $50\div40=1.25$ pounds per litre.`,R`The multiplier is $\dfrac{1.25}{0.80}=1.5625$.`,R`The increase is $\mathbf{56.25\%}$.`]) },
+ { id:'t1q13', type:'ratio', q:P(CQ,R`Joseph&rsquo;s flock has $55\%$ more sheep than goats. What is the ratio of goats to sheep in the flock?`,RI), ans:'20:31',
+   sol:S([R`Sheep $=1.55\times$ goats: a direct proportion with $k=1.55$.`,R`Goats : sheep $=1:1.55=100:155$.`,R`Divide by $5$: $\mathbf{20:31}$.`]) },
+ { id:'t1q14', type:'frac', q:P(CQ,R`One of the elephants in the zoo is on a special diet. Every day, the elephant eats the same amount of carrots that the rabbit eats in $1$ year ($365$ days). The rabbit eats the same amount of carrots every day. Together, in one day, the elephant and rabbit eat $122$ kilograms of carrots. How many kilograms of carrots does the rabbit eat in one day?`,R`Type a fraction, for example <kbd class="k">3/8</kbd>.`), ans:'1/3',
+   sol:S([R`Let the rabbit eat $r$ kg per day. The elephant eats $365r$ kg per day.`,R`Together: $365r+r=366r=122$.`,R`$r=\dfrac{122}{366}=\mathbf{\dfrac13}$ kg.`]) },
+ { id:'t1q15', type:'num', q:R`$y$ is directly proportional to $x$. When $x=6$, $y=21$. Find the value of $x$ when $y=56$.`, ans:16,
+   sol:S([R`$k=\dfrac{21}6=3.5$, so $y=3.5x$.`,R`$56=3.5x$ gives $x=56\div3.5=\mathbf{16}$.`,R`Check by scale factor: $y$ is multiplied by $\dfrac{56}{21}=\dfrac83$ and $6\times\dfrac83=16$ &#10003;.`]) }
+];
+EX.t2=[
+ { level:'A. Converting units', id:'t2q1', type:'num', q:R`Convert $2.4$ km into centimetres.`, ans:240000,
+   sol:S([R`$1$ km $=1000$ m and $1$ m $=100$ cm, so $1$ km $=100\,000$ cm.`,R`$2.4\times100\,000=\mathbf{240\,000}$ cm.`]) },
+ { id:'t2q2', type:'num', q:R`A cyclist travels at $72$ km/h. What is her speed in metres per second?`, ans:20,
+   sol:S([R`$72$ km/h $=72\times1000$ m in $3600$ s.`,R`$\dfrac{72\,000}{3600}=\mathbf{20}$ m/s.`]) },
+ { id:'t2q3', type:'num', q:R`$1$ mile is about $1.6$ km. How many kilometres is a road of $35$ miles?`, ans:56,
+   sol:S([R`$35\times1.6=\mathbf{56}$ km.`]) },
+ { id:'t2q4', type:'num', q:R`$1$ stone $=14$ pounds and $1$ pound $=16$ ounces. How many ounces are there in $3$ stone?`, ans:672,
+   sol:S([R`$1$ stone $=14\times16=224$ ounces (the constants multiply).`,R`$3\times224=\mathbf{672}$ ounces.`]) },
+ { id:'t2q5', type:'mc', q:R`To change an area from m&sup2; to cm&sup2;, you multiply by:`, opts:[R`$100$`,R`$10\,000$`,R`$1000$`,R`$200$`], ans:1,
+   sol:S([R`Lengths are multiplied by $100$, so areas are multiplied by $100^2=\mathbf{10\,000}$.`]) },
+ { level:'B. Density and volumes', id:'t2q6', type:'num', q:R`A block has mass $540$ g and volume $200$ cm&sup3;. What is its density in g per cm&sup3;?`, ans:2.7,
+   sol:S([R`$\rho=\dfrac mV=\dfrac{540}{200}=\mathbf{2.7}$ g per cm&sup3;.`]) },
+ { id:'t2q7', type:'num', q:R`Iron has density $7.8$ g per cm&sup3;. What is the mass in grams of $50$ cm&sup3; of iron?`, ans:390,
+   sol:S([R`$m=\rho V=7.8\times50=\mathbf{390}$ g.`]) },
+ { id:'t2q8', type:'num', q:R`A metal of density $8$ g per cm&sup3; has mass $2.4$ kg. What is its volume in cm&sup3;?`, ans:300,
+   sol:S([R`$2.4$ kg $=2400$ g.`,R`$V=\dfrac m\rho=\dfrac{2400}8=\mathbf{300}$ cm&sup3;.`]) },
+ { id:'t2q9', type:'num', q:R`How many litres are there in $1$ m&sup3;? (Use $1$ litre $=1000$ cm&sup3;.)`, ans:1000,
+   sol:S([R`$1$ m&sup3; $=100^3=1\,000\,000$ cm&sup3;.`,R`$1\,000\,000\div1000=\mathbf{1000}$ litres.`]) },
+ { id:'t2q10', type:'num', q:R`A tap delivers $12$ litres per minute. How many m&sup3; does it deliver in one hour?`, ans:0.72,
+   sol:S([R`In one hour: $12\times60=720$ litres.`,R`$720\div1000=\mathbf{0.72}$ m&sup3;.`]) },
+ { level:'C. Smart thinking', id:'t2q11', type:'num', q:R`Platinum has density $21.5$ g per cm&sup3;. The world has produced about $110$ tonnes a year for $50$ years. What is the total volume in m&sup3;, to the nearest whole number? (Use $1$ tonne $=10^6$ g.)`, ans:256,
+   sol:S([R`Total mass $=110\times50=5500$ tonnes $=5.5\times10^9$ g.`,R`$V=\dfrac{5.5\times10^9}{21.5}\approx2.558\times10^8$ cm&sup3;.`,R`Divide by $10^6$: about $255.8$, so $\mathbf{256}$ m&sup3;.`]) },
+ { id:'t2q12', type:'num', q:P(CQ,R`Yards, furlongs, inches, cubits, chains and barleycorns are all imperial measures of length. There are $220$ yards in a furlong and $36$ inches in a yard. There are $44$ cubits in a chain and $54$ barleycorns in a cubit. $1$ furlong is the same as $10$ chains. How many barleycorns are the same length as $1$ inch?`), ans:3,
+   sol:S([R`$1$ furlong $=220\times36=7920$ inches.`,R`$1$ furlong is $10$ chains, so $1$ chain $=792$ inches.`,R`$1$ chain is $44$ cubits, so $1$ cubit $=792\div44=18$ inches.`,R`$54$ barleycorns $=1$ cubit $=18$ inches, so $1$ inch $=54\div18=\mathbf{3}$ barleycorns.`]) },
+ { id:'t2q13', type:'mc', q:P(CQ,R`Platinum is a very rare metal, even rarer than gold. Its density is $21.5$ g/cm&sup3;. Assuming that the world production has been about $110$ tonnes for each of the past $50$ years, and negligible before that, which of the following has a comparable volume to that of the total amount of platinum ever produced?`), opts:[R`A: a shoe box`,R`B: a cupboard`,R`C: a house`,R`D: Buckingham Palace`,R`E: the Grand Canyon`], ans:2,
+   sol:S([R`From the last question the volume is about $256$ m&sup3;.`,R`A shoe box is about $0.01$ m&sup3; and a cupboard about $1$ to $2$ m&sup3;. A house is a few hundred m&sup3;. A palace is tens of thousands of m&sup3;, and the Grand Canyon is vast.`,R`The answer is <strong>C: a house</strong>.`]) },
+ { id:'t2q14', type:'frac', q:P(CQ,R`The value of $W$ is $25\%$ of $X$. The value of $X$ is $45\%$ of $Y$. The value of $Z$ is $60\%$ of $Y$. What is $W$ as a fraction of $Z$?`,FI), ans:'3/16',
+   sol:S([R`$W=0.25X=0.25\times0.45\,Y=0.1125\,Y$.`,R`$Z=0.6\,Y$.`,R`$\dfrac WZ=\dfrac{0.1125}{0.6}=0.1875=\mathbf{\dfrac3{16}}$.`]) },
+ { id:'t2q15', type:'ratio', q:P(R`$A$ is $\dfrac35$ of $B$, and $B$ is $\dfrac59$ of $C$. Find the ratio $A:C$.`,RI), ans:'1:3',
+   sol:S([R`The constants multiply: $A=\dfrac35\times\dfrac59\,C=\dfrac13\,C$.`,R`So $A:C=\mathbf{1:3}$.`]) }
+];
+EX.t3=[
+ { level:'A. Recognising and using inverse proportion', id:'t3q1', type:'num', q:R`$6$ students dig a garden in $10$ days. How many days would $15$ students take, working at the same pace?`, ans:4,
+   sol:S([R`Total effort: $6\times10=60$ student-days.`,R`$60\div15=\mathbf{4}$ days.`]) },
+ { id:'t3q2', type:'mc', q:R`$y$ is inversely proportional to $x$. When $x$ is doubled, $y$ is:`, opts:[R`doubled`,R`halved`,R`unchanged`,R`increased by $2$`], ans:1,
+   sol:S([R`By Theorem 3(c), if $x$ is multiplied by $2$ then $y$ is multiplied by $\dfrac12$: it is halved.`]) },
+ { id:'t3q3', type:'num', q:R`$y$ is inversely proportional to $x$. When $x=4$, $y=15$. Find $y$ when $x=10$.`, ans:6,
+   sol:S([R`$xy=4\times15=60$.`,R`$y=60\div10=\mathbf{6}$.`]) },
+ { id:'t3q4', type:'num', q:R`A car travelling at $60$ km/h takes $3$ hours for a journey. How many hours would the same journey take at $90$ km/h?`, ans:2,
+   sol:S([R`Distance $=60\times3=180$ km.`,R`Time $=180\div90=\mathbf{2}$ hours.`]) },
+ { id:'t3q5', type:'num', q:R`Three pumps fill a tank in $8$ hours. How many hours do two pumps (of the same type) take?`, ans:12,
+   sol:S([R`Pump-hours: $3\times8=24$.`,R`$24\div2=\mathbf{12}$ hours.`]) },
+ { id:'t3q6', type:'mc', q:R`Which pair of quantities is in inverse proportion?`, opts:[R`the cost and the number of pens bought`,R`the speed and the time taken for a fixed distance`,R`the radius and the circumference of a circle`,R`the side of a square and its perimeter`], ans:1,
+   sol:S([R`For a fixed distance, speed $\times$ time $=$ distance is a fixed product, so when one goes up the other comes down.`,R`The other three are direct proportions.`]) },
+ { id:'t3q7', type:'num', q:R`A pizza is cut into slices and shared equally. Among $8$ people each gets $3$ slices. How many slices does each person get if it is shared among $6$ people?`, ans:4,
+   sol:S([R`Total slices: $8\times3=24$.`,R`$24\div6=\mathbf{4}$ slices each.`]) },
+ { id:'t3q8', type:'num', q:R`A rectangle has area $48$ cm&sup2;. When its width is $6$ cm its length is $8$ cm. What is the length when the width is $16$ cm?`, ans:3,
+   sol:S([R`The area is fixed, so length $\times$ width $=48$.`,R`Length $=48\div16=\mathbf{3}$ cm.`]) },
+ { level:'B. Percentages and inverse proportion', id:'t3q9', type:'num', q:R`A runner increases her average speed over a fixed course by $60\%$. By what percentage does her time fall?`, ans:37.5,
+   sol:S([R`Speed multiplier $1.6$, so time multiplier $\dfrac1{1.6}=0.625$.`,R`The time falls by $1-0.625=0.375$, that is $\mathbf{37.5\%}$. (Theorem 4: $\dfrac{100\times60}{160}=37.5$.)`]) },
+ { id:'t3q10', type:'num', q:R`A journey time falls by $20\%$. By what percentage does the average speed rise?`, ans:25,
+   sol:S([R`Time multiplier $0.8$, so speed multiplier $\dfrac1{0.8}=1.25$.`,R`A rise of $\mathbf{25\%}$.`]) },
+ { id:'t3q11', type:'num', q:P(CQ,R`After a year&rsquo;s training, Minnie increased her average speed in the London Marathon by $25\%$. By what percentage did her time decrease?`,R`Type the number of percent.`), ans:20,
+   sol:S([R`The distance is fixed, so speed and time are inversely proportional.`,R`Speed multiplier $1.25$, so time multiplier $\dfrac1{1.25}=0.8$.`,R`The time decreased by $\mathbf{20\%}$.`]) },
+ { id:'t3q12', type:'num', q:P(CQ,R`Yesterday evening, Emily&rsquo;s journey home took $25\%$ longer than usual, as she was stuck in a traffic jam. By what percentage was her average speed reduced compared to normal?`,R`Type the number of percent.`), ans:20,
+   sol:S([R`Time multiplier $1.25$, so speed multiplier $\dfrac1{1.25}=0.8$.`,R`The speed was reduced by $\mathbf{20\%}$. (Same numbers as the marathon: it works both ways.)`]) },
+ { level:'C. A fixed budget', id:'t3q13', type:'num', q:P(CQ,R`If a line were $0.2$ mm thick, how long (in metres) would it need to be to cover an area of one square metre?`), ans:5000,
+   sol:S([R`Convert to one unit: $0.2$ mm $=0.0002$ m.`,R`Area $=$ length $\times$ width, so length $=\dfrac{1}{0.0002}=\mathbf{5000}$ m.`]) },
+ { id:'t3q14', type:'num', q:P(CQ,R`Maria and Lucy spun a coin $30$ times. Whenever the coin showed heads, Maria gave $2$ sweets to Lucy. Whenever the coin showed tails, Lucy gave $3$ sweets to Maria. After all $30$ spins, both Maria and Lucy had the same number of sweets that they started with. How many times was tails spun?`), ans:12,
+   sol:S([R`Let heads be $h$ and tails $t$. Sweets given by Maria $=2h$, sweets given by Lucy $=3t$. Nobody gained, so $2h=3t$.`,R`By the fixed-product rule $h:t=3:2$. In $30$ spins that is $18$ heads and $12$ tails.`,R`Tails: $\mathbf{12}$. (Check: $2\times18=36=3\times12$ &#10003;.)`]) },
+ { id:'t3q15', type:'num', q:R`Six workers can finish a job in $10$ days. After $4$ days, two of them leave. How many days in total does the job take?`, ans:13,
+   sol:S([R`Total effort: $6\times10=60$ worker-days.`,R`After $4$ days $6\times4=24$ have been done, so $36$ worker-days remain.`,R`With $4$ workers that takes $36\div4=9$ more days.`,R`Total: $4+9=\mathbf{13}$ days.`]) }
+];
+EX.t4=[
+ { level:'A. Working together', id:'t4q1', type:'num', q:R`One tap fills a bath in $10$ minutes and another fills it in $15$ minutes. How many minutes do the two taps take together?`, ans:6,
+   sol:S([R`Rates: $\dfrac1{10}+\dfrac1{15}=\dfrac5{30}=\dfrac16$ of the bath per minute.`,R`Time $=\mathbf{6}$ minutes.`]) },
+ { id:'t4q2', type:'num', q:R`Pump A empties a pool in $6$ hours and pump B empties it in $3$ hours. How many hours do they take together?`, ans:2,
+   sol:S([R`$\dfrac16+\dfrac13=\dfrac12$ of the pool per hour.`,R`Time $=\mathbf{2}$ hours.`]) },
+ { id:'t4q3', type:'num', q:R`Ben mows a lawn in $40$ minutes and Cara mows it in $60$ minutes. How many minutes do they take together?`, ans:24,
+   sol:S([R`$T=\dfrac{40\times60}{40+60}=\dfrac{2400}{100}=\mathbf{24}$ minutes.`]) },
+ { id:'t4q4', type:'mc', q:R`A takes $p$ hours and B takes $q$ hours to do a job alone. Working together they take:`, opts:[R`$\dfrac{p+q}2$ hours`,R`$\dfrac{pq}{p+q}$ hours`,R`$p+q$ hours`,R`$\dfrac1p+\dfrac1q$ hours`], ans:1,
+   sol:S([R`Rates add: $\dfrac1p+\dfrac1q=\dfrac{p+q}{pq}$ of the job per hour, so the time is the reciprocal, $\dfrac{pq}{p+q}$.`]) },
+ { id:'t4q5', type:'num', q:R`Together, A and B paint a fence in $12$ hours. A alone would take $20$ hours. How many hours would B alone take?`, ans:30,
+   sol:S([R`B&rsquo;s rate $=\dfrac1{12}-\dfrac1{20}=\dfrac{5-3}{60}=\dfrac1{30}$.`,R`B alone takes $\mathbf{30}$ hours.`]) },
+ { id:'t4q6', type:'num', q:P(CQ,R`Every day, Aimee goes up an escalator on her journey to work. If she stands still, it takes her $60$ seconds to travel from the bottom to the top. One day the escalator was broken so she had to walk up it. This took her $90$ seconds. How many seconds would it take her to travel up the escalator if she walked up at the same speed as before while it was working?`), ans:36,
+   sol:S([R`Rates (fractions of the escalator per second): the escalator $\dfrac1{60}$, her walking $\dfrac1{90}$.`,R`Together: $\dfrac1{60}+\dfrac1{90}=\dfrac3{180}+\dfrac2{180}=\dfrac5{180}=\dfrac1{36}$.`,R`Time $=\mathbf{36}$ seconds.`]) },
+ { level:'B. Two speeds, two arrival times', id:'t4q7', type:'num', q:R`The same trip is made at $40$ km/h and at $60$ km/h. The slower trip takes $90$ minutes. How many minutes does the faster trip take?`, ans:60,
+   sol:S([R`Speeds $40:60=2:3$, so times are in the reverse ratio $3:2$.`,R`$3$ parts $=90$ min, so $2$ parts $=\mathbf{60}$ min.`]) },
+ { id:'t4q8', type:'num', q:R`Raj runs to the station at $8$ km/h and arrives $6$ minutes late. At $12$ km/h he would arrive $4$ minutes early. At what speed in km/h should he run to arrive exactly on time?`, ans:10,
+   sol:S([R`Speeds $8:12=2:3$, so times $3:2$. The difference of the two journeys is $6+4=10$ minutes, which is $1$ part.`,R`Slow journey $30$ min, fast journey $20$ min, on time $30-6=24$ min.`,R`Distance $=8\times\dfrac{30}{60}=4$ km. Speed $=4\div\dfrac{24}{60}=\mathbf{10}$ km/h.`]) },
+ { id:'t4q9', type:'num', q:P(CQ,R`Every day, Ms Fanthorpe leaves home at 8:30 and drives to work. If she drives at an average speed of $20$ miles per hour, she arrives $3$ minutes late. If she drives at an average speed of $30$ miles per hour, she arrives $3$ minutes early. What average speed, in miles per hour, should she drive at to arrive on time?`), ans:24,
+   sol:S([R`Speeds $20:30=2:3$, so times $3:2$. The difference is $3+3=6$ minutes $=1$ part.`,R`Slow journey $18$ min, fast journey $12$ min, so on time takes $18-3=15$ min.`,R`Distance $=20\times\dfrac{18}{60}=6$ miles.`,R`Speed $=6\div\dfrac{15}{60}=\mathbf{24}$ mph.`]) },
+ { id:'t4q10', type:'num', q:R`Two speeds differ by $5$ km/h and their product is $1050$. What is the smaller speed in km/h? (Hint: $1050=2\times3\times5^2\times7$.)`, ans:30,
+   sol:S([R`Look for two factors of $1050$ that differ by $5$.`,R`$1050=30\times35$, and $35-30=5$.`,R`The smaller speed is $\mathbf{30}$ km/h.`]) },
+ { id:'t4q11', type:'num', q:P(CQ,R`Chris planned a $210$ km bike ride. He rode $5$ km/h faster than he planned and finished his ride $1$ hour earlier than he planned. His average speed for the ride was $x$ km/h. What is the value of $x$?`), ans:35,
+   sol:S([R`Planned speed $v$, actual speed $v+5$. The time difference is $1$ hour and the distance is $210$ km.`,R`Theorem 6: $D=\dfrac{\Delta\,v(v+5)}{5}$, so $v(v+5)=\dfrac{210\times5}{1}=1050$.`,R`$1050=30\times35$, so $v=30$ and the actual speed is $x=\mathbf{35}$. (Check: $210\div30=7$ h and $210\div35=6$ h &#10003;.)`]) },
+ { level:'C. Races and challenges', id:'t4q12', type:'num', q:P(CQ,R`Amina and Bhavi are both training for a $100$ metre race. Amina&rsquo;s average time to run $100$ metres is $12$ seconds, and Bhavi&rsquo;s is $15$ seconds. They want to run &lsquo;fair&rsquo; races against each other, so that if they ran at their average speeds, they would finish at the same time. (a) If Amina starts $100$ metres from the finish line, how many metres in front of her should Bhavi start to make the race &lsquo;fair&rsquo;?`), ans:20,
+   sol:S([R`In equal time, distances are in the ratio of speeds. Amina&rsquo;s speed : Bhavi&rsquo;s speed $=\dfrac{100}{12}:\dfrac{100}{15}=15:12=5:4$.`,R`Amina runs $100$ m, so Bhavi runs $\dfrac45\times100=80$ m.`,R`Bhavi starts $80$ m from the finish, which is $100-80=\mathbf{20}$ m in front of Amina.`]) },
+ { id:'t4q13', type:'num', q:P(CQ,R`Same runners as before. (b) If Bhavi starts $100$ metres from the finish line, how many metres behind her should Amina start to make the race &lsquo;fair&rsquo;?`), ans:25,
+   sol:S([R`Bhavi runs $100$ m, so Amina must run $\dfrac54\times100=125$ m.`,R`She starts $125-100=\mathbf{25}$ m behind Bhavi.`]) },
+ { id:'t4q14', type:'mc', q:P(CQ,R`Boris, Spike and Percival are going to race up the $99$ steps that lead from the beach to the car park at the top of the cliff. Boris can run up five steps in the same time as Spike can run up four steps, which is the same time as Percival can run up three steps. It is agreed that Boris starts from the bottom, Spike starts $21$ steps up and Percival $38$ steps up. If they all start at the same time, in what order will they reach the top?`), opts:[R`Boris, Spike, Percival`,R`Spike, Boris, Percival`,R`Percival, Spike, Boris`,R`Spike, Percival, Boris`], ans:1,
+   sol:S([R`Take speeds $5,4,3$ steps per unit time.`,R`Steps left: Boris $99$, Spike $99-21=78$, Percival $99-38=61$.`,R`Times: Boris $\dfrac{99}5=19.8$, Spike $\dfrac{78}4=19.5$, Percival $\dfrac{61}3\approx20.33$.`,R`Order: <strong>Spike, Boris, Percival</strong>.`]) },
+ { id:'t4q15', type:'num', q:R`Pump A fills a tank in $12$ hours and pump B fills it in $18$ hours. A drain empties a full tank in $36$ hours. All three are working on an empty tank. How many hours does the tank take to fill?`, ans:9,
+   sol:S([R`Rate $=\dfrac1{12}+\dfrac1{18}-\dfrac1{36}=\dfrac3{36}+\dfrac2{36}-\dfrac1{36}=\dfrac4{36}=\dfrac19$.`,R`Time $=\mathbf{9}$ hours.`]) }
+];
+EX.t5=[
+ { level:'A. Worker-hours and joint proportion', id:'t5q1', type:'num', q:R`Three machines make $3$ widgets in $3$ minutes. At the same rate, how many minutes would $100$ machines take to make $100$ widgets?`, ans:3,
+   sol:S([R`One machine makes $1$ widget in $3$ minutes.`,R`So $100$ machines each make $1$ widget in the same $3$ minutes: $\mathbf{3}$ minutes. (Machine-minutes per widget stays $3$.)`]) },
+ { id:'t5q2', type:'num', q:R`Six workers dig $3$ identical trenches in $8$ hours. How many hours do $4$ workers take to dig $5$ identical trenches?`, ans:20,
+   sol:S([R`Worker-hours for $3$ trenches: $6\times8=48$, so $16$ per trench.`,R`$5$ trenches: $5\times16=80$ worker-hours.`,R`With $4$ workers: $80\div4=\mathbf{20}$ hours.`]) },
+ { id:'t5q3', type:'num', q:R`The cost of a carpet is proportional to its area. A $4$ m by $3$ m carpet costs $\$360$. How many dollars does a $6$ m by $5$ m carpet cost?`, ans:900,
+   sol:S([R`Cost per m&sup2;: $360\div12=30$ dollars.`,R`Area $30$ m&sup2;, so the cost is $30\times30=\mathbf{900}$ dollars.`]) },
+ { id:'t5q4', type:'num', q:R`Four painters working for $3$ days paint $60$ m of fence. How many metres of fence do six painters paint in $5$ days?`, ans:150,
+   sol:S([R`Painter-days: $4\times3=12$ for $60$ m, so $5$ m per painter-day.`,R`$6\times5=30$ painter-days: $30\times5=\mathbf{150}$ m.`]) },
+ { id:'t5q5', type:'mc', q:R`Digging a circular flower bed takes time proportional to its area. If the diameter is doubled, the digging takes:`, opts:[R`twice as long`,R`four times as long`,R`eight times as long`,R`sixteen times as long`], ans:1,
+   sol:S([R`Area is proportional to diameter squared. Diameter $\times2$ means area $\times2^2=\mathbf4$.`]) },
+ { id:'t5q6', type:'num', q:R`Four gardeners take four hours to dig four circular beds, each of diameter $4$ m. How many gardener-hours does it take to dig <strong>one</strong> bed of diameter $4$ m?`, ans:4,
+   sol:S([R`Total: $4\times4=16$ gardener-hours for $4$ beds.`,R`One bed: $16\div4=\mathbf{4}$ gardener-hours.`]) },
+ { id:'t5q7', type:'num', q:R`Using the last question, how many gardener-hours does it take to dig one bed of diameter $6$ m?`, ans:9,
+   sol:S([R`Area is multiplied by $\left(\dfrac64\right)^2=2.25$.`,R`$4\times2.25=\mathbf{9}$ gardener-hours.`]) },
+ { id:'t5q8', type:'num', q:P(CQ,R`It takes four gardeners four hours to dig four circular flower beds, each of diameter four metres. How long (in hours) will it take six gardeners to dig six circular flower beds, each of diameter six metres?`), ans:9,
+   sol:S([R`One bed of diameter $4$ m takes $4$ gardener-hours (from $16$ gardener-hours for $4$ beds).`,R`A bed of diameter $6$ m has $\left(\dfrac64\right)^2=\dfrac94$ times the area, so it takes $9$ gardener-hours.`,R`Six such beds: $6\times9=54$ gardener-hours.`,R`With $6$ gardeners: $54\div6=\mathbf{9}$ hours.`]) },
+ { level:'B. Sharing a total equally', id:'t5q9', type:'num', q:R`A truck has $6$ road wheels and $1$ spare, and all $7$ wheels are rotated so that they wear equally. After $42\,000$ km, how many kilometres of wear has each wheel had?`, ans:36000,
+   sol:S([R`Total wheel-kilometres: $6\times42\,000=252\,000$.`,R`Shared among $7$ wheels: $252\,000\div7=\mathbf{36\,000}$ km.`]) },
+ { id:'t5q10', type:'num', q:P(CQ,R`A car with $5$ tyres (four road tyres and a spare) travelled $30\,000$ km. All $5$ tyres were used equally. How many kilometres&rsquo; wear did each tyre receive?`), ans:24000,
+   sol:S([R`Only $4$ tyres are on the road at a time, so the total wear is $4\times30\,000=120\,000$ tyre-km.`,R`Shared equally among $5$ tyres: $120\,000\div5=\mathbf{24\,000}$ km.`]) },
+ { level:'C. Bundles and the part that does not change', id:'t5q11', type:'num', q:R`A $30$ litre mixture is $40\%$ juice and the rest is water. How many litres of water must be added to make it $30\%$ juice?`, ans:10,
+   sol:S([R`Juice: $0.4\times30=12$ L, and it stays $12$ L.`,R`New total: $12\div0.3=40$ L.`,R`Water added: $40-30=\mathbf{10}$ L.`]) },
+ { id:'t5q12', type:'num', q:P(CQ,R`A large container holds $14$ litres of a solution that is $25\%$ antifreeze, the remainder being water. How many litres of antifreeze must be added to the container to make a solution that is $30\%$ antifreeze?`), ans:1,
+   sol:S([R`Water: $75\%$ of $14=10.5$ L. Adding only antifreeze leaves the water unchanged.`,R`The new solution is $30\%$ antifreeze, so $70\%$ water: new total $=10.5\div0.7=15$ L.`,R`Antifreeze added: $15-14=\mathbf{1}$ litre.`]) },
+ { id:'t5q13', type:'num', q:P(CQ,R`In the Soft Boulder Cafe each table has $3$ legs, each chair has $4$ legs and all the customers and the three members of staff have two legs each. There are four chairs at each table. At a certain time, three-quarters of the chairs are occupied by customers and there are $206$ legs altogether in the cafe. How many chairs does the cafe have?`), ans:32,
+   sol:S([R`Let there be $t$ tables, so $4t$ chairs and $\dfrac34\times4t=3t$ customers.`,R`Bundle per table: table $3$ + chairs $4\times4=16$ + customers $3\times2=6$ = $25$ legs.`,R`Staff: $3\times2=6$ legs. So $25t+6=206$ and $t=8$.`,R`Chairs: $4\times8=\mathbf{32}$.`]) },
+ { id:'t5q14', type:'num', q:R`A zoo has birds (2 legs) and rabbits (4 legs). For every bird there are exactly $2$ rabbits. There are $100$ legs in all. How many birds are there?`, ans:10,
+   sol:S([R`Bundle: $1$ bird and $2$ rabbits have $2+2\times4=10$ legs.`,R`$100\div10=10$ bundles, so there are $\mathbf{10}$ birds (and $20$ rabbits).`]) },
+ { id:'t5q15', type:'num', q:R`Nine men build a wall in $10$ days working $6$ hours a day. How many days would $5$ men take working $9$ hours a day?`, ans:12,
+   sol:S([R`Man-hours: $9\times10\times6=540$.`,R`Per day: $5\times9=45$ man-hours.`,R`Days $=540\div45=\mathbf{12}$.`]) }
+];
+EX.t6=[
+ { level:'Level 1: Understanding', id:'h1', type:'num', q:R`Nine notebooks cost $\$21.60$. How many dollars do $15$ notebooks cost?`, ans:36,
+   sol:S([R`One notebook: $21.60\div9=2.40$.`,R`$15\times2.40=\mathbf{36}$ dollars.`]) },
+ { id:'h2', type:'num', q:R`A tap delivers $42$ litres in $6$ minutes at a steady rate. How many minutes does it take to deliver $63$ litres?`, ans:9,
+   sol:S([R`Rate: $7$ litres per minute.`,R`$63\div7=\mathbf{9}$ minutes.`]) },
+ { id:'h3', type:'num', q:R`Convert $3.5$ km into metres.`, ans:3500,
+   sol:S([R`$3.5\times1000=\mathbf{3500}$ m.`]) },
+ { id:'h4', type:'num', q:R`Gold has density $19.3$ g per cm&sup3;. What is the mass of $20$ cm&sup3; of gold, in grams?`, ans:386,
+   sol:S([R`$m=\rho V=19.3\times20=\mathbf{386}$ g.`]) },
+ { id:'h5', type:'num', q:R`Eight painters paint a school in $6$ days. How many days do $12$ painters take?`, ans:4,
+   sol:S([R`Painter-days: $8\times6=48$.`,R`$48\div12=\mathbf{4}$ days.`]) },
+ { id:'h6', type:'num', q:R`One pipe fills a pool in $12$ minutes and another fills it in $6$ minutes. How many minutes do they take together?`, ans:4,
+   sol:S([R`$\dfrac1{12}+\dfrac16=\dfrac3{12}=\dfrac14$ of the pool per minute.`,R`Time $=\mathbf{4}$ minutes.`]) },
+ { id:'h7', type:'num', q:R`A job takes $6$ workers $4$ days. How many worker-days of effort is that?`, ans:24,
+   sol:S([R`$6\times4=\mathbf{24}$ worker-days.`]) },
+ { level:'Level 2: Applying', id:'h8', type:'ratio', q:P(R`There are $40\%$ more boys than girls in a club. Find the ratio of girls to boys.`,RI), ans:'5:7',
+   sol:S([R`Boys $=1.4\times$ girls.`,R`Girls : boys $=1:1.4=10:14=\mathbf{5:7}$.`]) },
+ { id:'h9', type:'num', q:R`The price of petrol rises from $\$1.60$ to $\$2.00$ per litre. By what percentage has it risen?`, ans:25,
+   sol:S([R`Multiplier $\dfrac{2.00}{1.60}=1.25$.`,R`A rise of $\mathbf{25\%}$.`]) },
+ { id:'h10', type:'num', q:R`A train travels at $90$ km/h. What is its speed in metres per second?`, ans:25,
+   sol:S([R`$\dfrac{90\times1000}{3600}=\mathbf{25}$ m/s.`]) },
+ { id:'h11', type:'num', q:R`A room is $4.5$ m by $3$ m. It is tiled with square tiles of side $30$ cm. How many tiles are needed (no gaps, no waste)?`, ans:150,
+   sol:S([R`Room: $450\text{ cm}\times300\text{ cm}=135\,000$ cm&sup2;.`,R`Tile: $30\times30=900$ cm&sup2;.`,R`$135\,000\div900=\mathbf{150}$ tiles.`]) },
+ { id:'h12', type:'frac', q:P(R`$P$ is $30\%$ of $Q$ and $R$ is $80\%$ of $Q$. What is $P$ as a fraction of $R$?`,FI), ans:'3/8',
+   sol:S([R`$P=0.3Q$ and $R=0.8Q$, so $\dfrac PR=\dfrac{0.3}{0.8}=\mathbf{\dfrac38}$.`]) },
+ { id:'h13', type:'num', q:R`A cyclist increases her average speed over a fixed route by $150\%$. By what percentage does her time fall?`, ans:60,
+   sol:S([R`Speed multiplier $2.5$, so time multiplier $\dfrac1{2.5}=0.4$.`,R`The time falls by $\mathbf{60\%}$. (Theorem 4: $\dfrac{100\times150}{250}=60$.)`]) },
+ { id:'h14', type:'num', q:R`Fifteen workers can finish a job in $8$ days. After $2$ days, five workers leave. How many days in total does the job take?`, ans:11,
+   sol:S([R`Total effort: $15\times8=120$ worker-days.`,R`After $2$ days, $30$ are done and $90$ remain.`,R`With $10$ workers: $90\div10=9$ more days. Total $2+9=\mathbf{11}$ days.`]) },
+ { id:'h15', type:'num', q:R`Tap A fills a tank in $9$ hours and tap B fills it in $18$ hours. How many hours do they take together?`, ans:6,
+   sol:S([R`$\dfrac19+\dfrac1{18}=\dfrac3{18}=\dfrac16$.`,R`Time $=\mathbf{6}$ hours.`]) },
+ { id:'h16', type:'num', q:R`Nia cycles to school at $15$ km/h and arrives $4$ minutes late. At $20$ km/h she would arrive $2$ minutes early. How many kilometres is it to school?`, ans:6,
+   sol:S([R`Speeds $15:20=3:4$, so times $4:3$. The difference is $4+2=6$ minutes $=1$ part.`,R`Slow journey $24$ min. Distance $=15\times\dfrac{24}{60}=\mathbf6$ km.`]) },
+ { id:'h17', type:'num', q:R`The cost of wallpapering a wall is proportional to its area. A wall $5$ m by $2.4$ m costs $\$144$. How many dollars does a wall $6$ m by $3$ m cost?`, ans:216,
+   sol:S([R`Area $12$ m&sup2; costs $144$, so $12$ dollars per m&sup2;.`,R`Area $18$ m&sup2;: $18\times12=\mathbf{216}$ dollars.`]) },
+ { level:'Level 3: Challenge', id:'h18', type:'num', q:R`A $120$ km trip would take $2$ hours less if the speed were $10$ km/h faster. What is the usual speed in km/h?`, ans:20,
+   sol:S([R`Usual speed $v$, faster speed $v+10$, $\Delta=2$ h.`,R`Theorem 6: $v(v+10)=\dfrac{Dd}{\Delta}=\dfrac{120\times10}{2}=600$.`,R`$600=20\times30$, so $v=\mathbf{20}$ km/h. (Check: $6$ h and $4$ h &#10003;.)`]) },
+ { id:'h19', type:'num', q:R`Runner A takes $14$ seconds for $100$ m and runner B takes $20$ seconds for $100$ m. For a fair race, A starts $100$ m from the finish. How many metres in front of A should B start?`, ans:30,
+   sol:S([R`In equal time, distances are in the ratio of speeds, which is the reverse of the times: A : B $=20:14=10:7$.`,R`A runs $100$ m so B runs $70$ m.`,R`B starts $100-70=\mathbf{30}$ m in front of A.`]) },
+ { id:'h20', type:'num', q:R`A bus has $4$ tyres in use and $2$ spares. All $6$ are used equally over a total of $90\,000$ km. How many kilometres of wear does each tyre have?`, ans:60000,
+   sol:S([R`Total tyre-km: $4\times90\,000=360\,000$.`,R`Per tyre: $360\,000\div6=\mathbf{60\,000}$ km.`]) },
+ { id:'h21', type:'num', q:R`A $20$ litre solution is $25\%$ acid, the rest water. How many litres of pure acid must be added to make it $40\%$ acid?`, ans:5,
+   sol:S([R`Water: $15$ L, unchanged.`,R`Water is $60\%$ of the new solution: total $=15\div0.6=25$ L.`,R`Acid added: $25-20=\mathbf5$ L.`]) },
+ { id:'h22', type:'num', q:R`At a party each table has $4$ legs, with $3$ stools of $3$ legs each and $3$ guests of $2$ legs each. One waiter (2 legs) stands. There are $154$ legs in total. How many tables are there?`, ans:8,
+   sol:S([R`Bundle per table: $4+3\times3+3\times2=19$ legs.`,R`$19t+2=154$ gives $19t=152$, so $t=\mathbf8$.`]) },
+ { id:'h23', type:'num', q:R`Ana and Ben play $24$ games. When Ana wins, Ben gives her $3$ stickers. When Ben wins, Ana gives him $5$ stickers. At the end nobody has gained or lost any stickers. How many games did Ben win?`, ans:9,
+   sol:S([R`Ana wins $a$ games and Ben wins $b$: $3a=5b$, so $a:b=5:3$.`,R`$24$ games give $15$ and $9$. Ben won $\mathbf9$ games.`]) },
+ { id:'h24', type:'num', q:R`An escalator carries Dev to the top in $45$ seconds when he stands still. When it is broken he walks up in $90$ seconds. How many seconds does he take if he walks up the working escalator?`, ans:30,
+   sol:S([R`$\dfrac1{45}+\dfrac1{90}=\dfrac3{90}=\dfrac1{30}$.`,R`Time $=\mathbf{30}$ seconds.`]) },
+ { id:'h25', type:'num', q:R`Three gardeners take $3$ hours to dig $3$ circular beds, each of diameter $3$ m. How many hours do four gardeners take to dig $4$ circular beds, each of diameter $6$ m?`, ans:12,
+   sol:S([R`Gardener-hours: $3\times3=9$ for $3$ beds of diameter $3$, so $3$ per bed of diameter $3$.`,R`A bed of diameter $6$ has $\left(\dfrac63\right)^2=4$ times the area: $12$ gardener-hours.`,R`Four beds: $48$ gardener-hours. With $4$ gardeners: $\mathbf{12}$ hours.`]) }
+];
+
+const CONCEPTS={
+ dpr:{label:'Direct proportion and unit rates',tab:'t1',where:'Tab 1, Theorem 1 and Techniques 1 to 5',
+   tips:['Divide each $y$ by its $x$. If the quotient is always the <strong>same</strong>, the quantities are directly proportional, with $y=kx$.','Find the <strong>unit rate</strong> first (cost of one), then multiply; or find the scale factor from old $x$ to new $x$ and apply it to $y$.','A percentage change in a rate is the new rate divided by the old rate, minus $1$.']},
+ unt:{label:'Units, conversion chains and constants',tab:'t2',where:'Tab 2, Theorem 2 and Techniques 6 to 9',
+   tips:['In a chain of conversions the constants <strong>multiply</strong>. Going back, divide.','Lengths scale by $k$, areas by $k^2$ and volumes by $k^3$: $1$ m$^2=10\\,000$ cm$^2$.','Density links mass and volume: $m=\\rho V$. Make the units match before you divide.']},
+ ivp:{label:'Inverse proportion',tab:'t3',where:'Tab 3, Theorems 3 and 4, Techniques 10 to 13',
+   tips:['For inverse proportion the <strong>product</strong> $xy$ is fixed. Find $k=x_1y_1$ and divide.','The ratio of the $y$-values is the <strong>reverse</strong> of the ratio of the $x$-values.','A $p\\%$ rise in one quantity makes the other fall by $\\dfrac{100p}{100+p}\\%$: the percentages are not equal.']},
+ rte:{label:'Rates, speeds and working together',tab:'t4',where:'Tab 4, Theorems 5 and 6, Techniques 14 to 17',
+   tips:['<strong>Add the rates</strong> (job per hour), not the times. Subtract a rate that works against you.','For one journey at two speeds the times are in the reverse ratio of the speeds. The difference between the times fixes the size of one part.','Same time: distances are in the ratio of the speeds. Time $=$ distance $\\div$ speed.']},
+ jnt:{label:'Several quantities changing at once',tab:'t5',where:'Tab 5, Theorem 7 and Techniques 18 to 21',
+   tips:['Count the effort in <strong>worker-hours</strong> and the work in units (use area, diameter squared, for round jobs). Then divide.','For equal sharing, find the total use first, then divide by the number of items sharing.','In a mixture where one part is fixed, use the fixed part to find the new total, then subtract the old total.']}
+};
+const SKILLS={
+ U:{label:'Understand (definitions and properties)',tips:['Before choosing an answer, <strong>explain the idea in one full sentence</strong> in your own words, then match it to an option.']},
+ C:{label:'Compute (carry out a method)',tips:['Cover the worked example, redo it yourself, then compare line by line. <strong>Write every step</strong> rather than doing it in your head.']},
+ A:{label:'Apply (use it in a problem or context)',tips:['Underline what is <strong>given</strong> and what is <strong>asked</strong>, turn the story into a maths sentence, and only then calculate. Check that the answer makes sense in the story.']},
+ Rz:{label:'Reason (multi-step and challenge problems)',tips:['Break the problem into small steps. After each step ask &ldquo;what does this tell me?&rdquo; and test a small case before the big one.']}
+};
+
+const TAGS={
+ t1q1:['dpr','U'],t1q2:['dpr','C'],t1q3:['dpr','C'],t1q4:['dpr','C'],t1q5:['dpr','C'],t1q6:['dpr','C'],t1q7:['dpr','U'],t1q8:['dpr','A'],t1q9:['dpr','A'],t1q10:['dpr','U'],t1q11:['dpr','A'],t1q12:['dpr','Rz'],t1q13:['dpr','Rz'],t1q14:['dpr','Rz'],t1q15:['dpr','A'],
+ t2q1:['unt','C'],t2q2:['unt','C'],t2q3:['unt','C'],t2q4:['unt','C'],t2q5:['unt','U'],t2q6:['unt','C'],t2q7:['unt','C'],t2q8:['unt','C'],t2q9:['unt','C'],t2q10:['unt','A'],t2q11:['unt','A'],t2q12:['unt','Rz'],t2q13:['unt','Rz'],t2q14:['unt','Rz'],t2q15:['unt','A'],
+ t3q1:['ivp','C'],t3q2:['ivp','U'],t3q3:['ivp','C'],t3q4:['ivp','A'],t3q5:['ivp','C'],t3q6:['ivp','U'],t3q7:['ivp','A'],t3q8:['ivp','A'],t3q9:['ivp','C'],t3q10:['ivp','C'],t3q11:['ivp','Rz'],t3q12:['ivp','Rz'],t3q13:['ivp','Rz'],t3q14:['ivp','Rz'],t3q15:['ivp','Rz'],
+ t4q1:['rte','C'],t4q2:['rte','C'],t4q3:['rte','C'],t4q4:['rte','U'],t4q5:['rte','A'],t4q6:['rte','Rz'],t4q7:['rte','C'],t4q8:['rte','A'],t4q9:['rte','Rz'],t4q10:['rte','C'],t4q11:['rte','Rz'],t4q12:['rte','Rz'],t4q13:['rte','Rz'],t4q14:['rte','Rz'],t4q15:['rte','A'],
+ t5q1:['jnt','U'],t5q2:['jnt','C'],t5q3:['jnt','C'],t5q4:['jnt','C'],t5q5:['jnt','U'],t5q6:['jnt','C'],t5q7:['jnt','C'],t5q8:['jnt','Rz'],t5q9:['jnt','A'],t5q10:['jnt','Rz'],t5q11:['jnt','A'],t5q12:['jnt','Rz'],t5q13:['jnt','Rz'],t5q14:['jnt','A'],t5q15:['jnt','A'],
+ h1:['dpr','C'],h2:['dpr','C'],h3:['unt','C'],h4:['unt','C'],h5:['ivp','C'],h6:['rte','C'],h7:['jnt','U'],
+ h8:['dpr','A'],h9:['dpr','A'],h10:['unt','C'],h11:['unt','A'],h12:['unt','A'],h13:['ivp','A'],h14:['ivp','A'],h15:['rte','C'],h16:['rte','A'],h17:['jnt','A'],
+ h18:['rte','Rz'],h19:['rte','Rz'],h20:['jnt','Rz'],h21:['jnt','Rz'],h22:['jnt','Rz'],h23:['ivp','Rz'],h24:['rte','Rz'],h25:['jnt','Rz']
+};
+const TAB_NAMES={t1:'Tab 1 Direct Proportion',t2:'Tab 2 Units and Constants',t3:'Tab 3 Inverse Proportion',t4:'Tab 4 Rates and Speeds',t5:'Tab 5 Several Things at Once',t6:'Tab 6 Homework'};
+
+/* ============ EXERCISE ENGINE ============ */
+const EXMAP={}, ST={};
+const now=()=>Date.now()+(window.__skew||0);
+function normSet(s){
+  s=cleanNum(s).toLowerCase().trim();
+  if(/∅|empty|^\{\s*\}$/.test(s)) return '';
+  s=s.replace(/[{}\s]/g,''); const arr=s.split(',').filter(x=>x!==''); arr.sort(sorter); return arr.join(',');
+}
+function parseFact(s){
+  s=String(s).toLowerCase().replace(/[×x·\*]/g,'*').replace(/²/g,'^2').replace(/³/g,'^3').replace(/\s/g,'');
+  if(!s) return null; const m={};
+  for(const t of s.split('*')){ const mm=t.match(/^(\d+)(?:\^(\d+))?$/); if(!mm) return null; const p=+mm[1], k=mm[2]?+mm[2]:1; m[p]=(m[p]||0)+k; }
+  return m;
+}
+function sameFact(a,b){ const ka=Object.keys(a), kb=Object.keys(b); return ka.length===kb.length && ka.every(k=>a[k]===b[k]); }
+
+/* live LaTeX preview of a typed factorisation */
+function factToLatex(raw){
+  const s0=String(raw).trim(); if(!s0) return {state:'empty'};
+  let t=s0.toLowerCase().replace(/[×x·]/g,'*').replace(/²/g,'^2').replace(/³/g,'^3').replace(/\s/g,'');
+  const tm=t.match(/[*^]+$/); let dang='';
+  if(tm){ if(tm[0].length>1) return {state:'bad'}; dang=tm[0]; t=t.slice(0,-1); }
+  if(!t) return {state:'bad'};
+  const out=[], bases=[];
+  for(const p of t.split('*')){ const m=p.match(/^(\d+)(?:\^(\d+))?$/); if(!m) return {state:'bad'}; bases.push(+m[1]); out.push(m[2]!==undefined? m[1]+'^{'+m[2]+'}' : m[1]); }
+  if(dang==='^') out[out.length-1]+='^{\\square}';
+  let tex=out.join('\\times ');
+  if(dang==='*') tex+='\\times\\,\\square';
+  const notPrime=[...new Set(bases.filter(b=>!isPrime(b)))];
+  return {state:'ok',tex,notPrime};
+}
+const _pt={};
+function factPreview(id){
+  const el=document.getElementById('prev-'+id), inp=document.getElementById('inp-'+id); if(!el||!inp) return;
+  const r=factToLatex(inp.value); let h='<span class="lab">Preview</span>';
+  if(r.state==='empty') h+='<span class="msg">Your answer will appear here as you type, for example $2^3\\times3\\times5$.</span>';
+  else if(r.state==='bad') h+='<span class="msg">This cannot be read yet. Use numbers, <kbd class="k">^</kbd> and <kbd class="k">*</kbd> only.</span>';
+  else { h+='<span class="text-lg">$'+r.tex+'$</span>'; if(r.notPrime.length) h+='<span class="block text-xs text-amber-700 font-semibold mt-1">Not all factors are prime yet: '+r.notPrime.map(b=>'$'+b+'$').join(', ')+' can be split further.</span>'; }
+  el.innerHTML=h; clearTimeout(_pt[id]); _pt[id]=setTimeout(()=>typeset(el),120);
+}
+
+function exHTML(e,n){
+  let inp='';
+  const enter=`onkeydown="if(event.key==='Enter')checkEx('${e.id}')"`;
+  if(e.type==='num') inp=`<input type="text" inputmode="decimal" class="inp" id="inp-${e.id}" placeholder="Your answer" ${enter}>`;
+  else if(e.type==='set') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="e.g. 2, 3, 5" ${enter}><p class="text-xs text-slate-500 mt-1">Type the elements separated by commas.</p>`;
+  else if(e.type==='fact') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="Type your factorisation" oninput="factPreview('${e.id}')" ${enter}><p class="text-xs text-slate-500 mt-1">Use <kbd class="k">^</kbd> for a power and <kbd class="k">*</kbd> for $\\times$. Primes only.</p><div class="fprev" id="prev-${e.id}"></div>`;
+  else if(e.type==='text') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="Your answer" ${enter}>`;
+  else if(e.type==='ratio') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="e.g. 3:2" oninput="ratioPreview('${e.id}')" ${enter}><p class="text-xs text-slate-500 mt-1">Type the terms with colons between them, for example <kbd class="k">3:2</kbd>. Give the ratio in simplest form.</p><div class="fprev" id="prev-${e.id}"></div>`;
+  else if(e.type==='frac') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="e.g. 3/4" oninput="fracPreview('${e.id}')" ${enter}><p class="text-xs text-slate-500 mt-1">Type a fraction as <kbd class="k">a/b</kbd> (or a whole number).${e.simp===false?'':' Give it in simplest form.'}</p><div class="fprev" id="prev-${e.id}"></div>`;
+  else if(e.type==='mc') inp=e.opts.map((o,i)=>`<button class="opt" id="opt-${e.id}-${i}" onclick="pickOpt('${e.id}',${i})">${o}</button>`).join('');
+  return `<div class="ex-card" id="card-${e.id}" onfocusin="markSeen('${e.id}')" onclick="markSeen('${e.id}')"><div class="flex items-start gap-3"><div class="qnum">${n}</div><div class="flex-1 min-w-0">
+    <div class="qtext text-slate-800 leading-relaxed">${e.q}</div>
+    <div class="mt-3">${inp}</div>
+    <div class="mt-3 flex items-center gap-3 flex-wrap"><button class="btn" id="btn-${e.id}" onclick="checkEx('${e.id}')">Check answer</button><span id="att-${e.id}" class="text-xs font-semibold text-slate-500">Attempts left: 3</span></div>
+    <div id="fb-${e.id}" class="mt-2 text-sm font-semibold"></div>
+    <div id="sol-${e.id}" class="hidden mt-3 sol-box"><h4 class="font-bold text-slate-800 mb-1" id="solh-${e.id}">Step-by-step solution</h4>${e.sol}</div>
+  </div></div></div>`;
+}
+function markSeen(id){ const st=ST[id]; if(st && !st.t0 && !st.done){ st.t0=st.last=now(); } }
+function mountEx(key){
+  const box=document.getElementById('ex-'+key); let h='', lv='', n=0;
+  EX[key].forEach(e=>{ if(e.level&&e.level!==lv){ lv=e.level; h+=`<div class="lvl">${lv}</div>`; } e.lv=lv; n++; e.no=n; h+=exHTML(e,n); });
+  box.innerHTML=h;
+  EX[key].forEach(e=>{ EXMAP[e.id]=e; ST[e.id]={tries:0,done:false,pick:null,tab:key,correct:false,t0:null,last:null,log:[]}; });
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting && (en.intersectionRatio>=0.15 || en.intersectionRect.height>=180)) markSeen(en.target.id.slice(5)); }),{threshold:[0.05,0.15,0.3,0.5]});
+    box.querySelectorAll('.ex-card').forEach(c=>io.observe(c));
+  }
+}
+function pickOpt(id,i){ const st=ST[id]; if(st.done) return; markSeen(id); st.pick=i; EXMAP[id].opts.forEach((_,k)=>document.getElementById(`opt-${id}-${k}`).classList.toggle('sel',k===i)); }
+function checkEx(id){
+  const e=EXMAP[id], st=ST[id]; if(st.done) return;
+  const fb=document.getElementById('fb-'+id); let correct=false, ansText=''; const warn=m=>{ fb.className='mt-2 text-sm font-semibold text-amber-700'; fb.textContent=m; };
+  if(e.type==='num'){
+    const raw=document.getElementById('inp-'+id).value; const v=cleanNum(raw).replace(/[, %$]/g,''); if(v===''||isNaN(Number(v))) return warn('Type a number first.');
+    ansText=raw.trim(); correct=Math.abs(Number(v)-e.ans)<1e-9;
+  } else if(e.type==='ratio'){
+    const raw=document.getElementById('inp-'+id).value; const r=parseRatio(raw); if(!r) return warn('Type a ratio like 3:2, whole numbers separated by colons.');
+    if(r.some(v=>v<=0)) return warn('Every term of the ratio must be greater than 0.');
+    const t=parseRatio(e.ans); ansText=raw.trim(); correct = r.length===t.length && r.every((v,i)=>v*t[0]===t[i]*r[0]);
+    if(correct && r.reduce((g,v)=>gcd2(g,v),0)!==1) return warn('That ratio has the right value, but it is not in simplest form yet. Divide every term by the highest common factor and try again (this does not use up an attempt).');
+  } else if(e.type==='frac'){
+    const raw=document.getElementById('inp-'+id).value; const f=parseFrac(raw); if(!f) return warn('Type a fraction like 3/4, or a whole number.');
+    if(f.d===0) return warn('The denominator cannot be 0.');
+    if(f.d<0) return warn('Put any minus sign on the top. The bottom must be a positive number.');
+    const t=parseFrac(e.ans); ansText=raw.trim(); correct = f.n*t.d===f.d*t.n;
+    if(correct && e.simp!==false && gcd2(f.n,f.d)!==1) return warn('That fraction has the right value, but it is not in simplest form yet. Simplify it and try again (this does not use up an attempt).');
+  } else if(e.type==='set'){
+    const v=document.getElementById('inp-'+id).value; if(v.trim()==='') return warn('Type your answer first.'); ansText=v.trim(); correct=normSet(v)===normSet(e.ans);
+  } else if(e.type==='fact'){
+    const v=document.getElementById('inp-'+id).value; if(v.trim()==='') return warn('Type your answer first.');
+    const pf=parseFact(v); if(!pf) return warn('This cannot be read yet. Use numbers, ^ and * only (see the preview).');
+    ansText=v.trim(); correct = sameFact(pf, parseFact(e.ans)) && Object.keys(pf).every(k=>isPrime(+k));
+  } else if(e.type==='text'){
+    const v=document.getElementById('inp-'+id).value.toLowerCase().replace(/[^a-z0-9]/g,''); if(v==='') return warn('Type your answer first.'); ansText=v; correct=e.ans.includes(v);
+  } else if(e.type==='mc'){
+    if(st.pick===null) return warn('Choose an option first.'); ansText=String(e.opts[st.pick]); correct=st.pick===e.ans;
+  }
+  const t=now(); if(!st.t0){ st.t0=st.last=t; }
+  st.log.push({dt:t-st.last, ans:ansText, ok:correct}); st.last=t;
+  st.tries++; const left=3-st.tries; document.getElementById('att-'+id).textContent='Attempts left: '+Math.max(left,0);
+  if(correct) finishEx(id,true); else if(left<=0) finishEx(id,false);
+  else { fb.className='mt-2 text-sm font-semibold text-red-700'; fb.textContent='Not quite. Try again: '+left+' attempt'+(left===1?'':'s')+' left.'; const c=document.getElementById('card-'+id); c.classList.add('bad'); setTimeout(()=>{ if(!st.done) c.classList.remove('bad'); },900); }
+}
+function finishEx(id,ok){
+  const e=EXMAP[id], st=ST[id]; st.done=true; st.correct=ok;
+  const card=document.getElementById('card-'+id), fb=document.getElementById('fb-'+id), sol=document.getElementById('sol-'+id);
+  card.classList.remove('bad'); if(ok) card.classList.add('ok');
+  fb.className='mt-2 text-sm font-bold '+(ok?'text-emerald-700':'text-red-700');
+  { const pts=ok?4-st.tries:0; fb.textContent= ok?`Correct! You earned ${pts} point${pts>1?'s':''} (correct on attempt ${st.tries} of 3).`:'All 3 attempts used: 0 points. Study the full solution below.'; }
+  sol.classList.remove('hidden'); if(!ok) sol.classList.add('fail');
+  document.getElementById('solh-'+id).textContent= ok?'Full solution (compare with your method)':'Full step-by-step solution';
+  document.getElementById('btn-'+id).disabled=true;
+  if(e.type==='mc') e.opts.forEach((_,k)=>{ const b=document.getElementById(`opt-${id}-${k}`); b.disabled=true; b.classList.remove('sel'); if(k===e.ans) b.classList.add('right'); else if(k===st.pick) b.classList.add('wrong'); });
+  else document.getElementById('inp-'+id).disabled=true;
+  typeset(sol); refreshProgress();
+}
+let reportUnlocked=false;
+function allDone(){ return Object.keys(EX).every(k=>EX[k].every(e=>ST[e.id]&&ST[e.id].done)); }
+function refreshProgress(){
+  let done=0,total=0;
+  Object.keys(EX).forEach(k=>{ let d=0; EX[k].forEach(e=>{ total++; if(ST[e.id]&&ST[e.id].done){done++;d++;} }); const b=document.querySelector('.tab-link[data-tab="'+k+'"]'); if(b) b.classList.toggle('tab-done',d===EX[k].length); });
+  document.getElementById('prog-count').textContent=done; document.getElementById('prog-total').textContent=total;
+  let c=0,r=0; EX.t6.forEach(e=>{ if(ST[e.id].done){ ST[e.id].correct?c++:r++; } });
+  document.getElementById('hw-score').textContent=`Homework status: ${c} correct, ${r} revealed after 3 attempts, ${EX.t6.length-c-r} remaining`;
+  const ready=allDone(); const lab=document.getElementById('t7-label');
+  if(lab) lab.textContent='7. Learning Report';
+  if(ready && !reportUnlocked){ reportUnlocked=true; showToast(); }
+  if(document.getElementById('t7').classList.contains('active')) buildReport();
+}
+function showToast(){
+  const t=document.createElement('div'); t.className='toast no-print'; t.id='report-toast';
+  t.innerHTML='<strong>All questions finished.</strong> Your Learning Report is ready.<div class="mt-2"><button class="btn" style="background:#fff;color:#1c2230" onclick="document.getElementById(\'report-toast\').remove();openTab(null,\'t7\')">View my report</button></div>';
+  document.body.appendChild(t);
+}
+
+/* ============ LEARNING REPORT ============ */
+const EFFORT={
+ flu:{label:'Secure',long:'Correct first time',cls:'b-flu',score:1},
+ per:{label:'Persistent',long:'Corrected with real thought between attempts',cls:'b-per',score:0.8},
+ gue:{label:'Guess-and-check',long:'Quick retries, close to guessing',cls:'b-gue',score:0.45},
+ rus:{label:'Rushed',long:'Used the attempts quickly to reach the solution',cls:'b-rus',score:0},
+ str:{label:'Needs support',long:'Real effort, but the idea is not secure yet',cls:'b-str',score:0.2}
+};
+function thrFor(e){
+  const base={mc:4,num:7,set:9,fact:10,text:6,frac:8,ratio:8}[e.type]||7; const tg=TAGS[e.id]||[]; let f=1;
+  if(tg[1]==='Rz') f=1.5; else if(tg[1]==='A') f=1.25;
+  if(/Level 2/.test(e.lv||'')) f*=1.2; if(/Level 3/.test(e.lv||'')) f*=1.5;
+  return base*f*1000;
+}
+function analyzeQ(e){
+  const st=ST[e.id], thr=thrFor(e), L=st.log, n=L.length, quick=L.map(a=>a.dt<thr);
+  const norm=a=>String(a).toLowerCase().replace(/\s/g,'');
+  const wrong=L.filter(a=>!a.ok); const repeated=wrong.length>1 && new Set(wrong.map(a=>norm(a.ans))).size<wrong.length;
+  let key;
+  if(st.correct){ if(n===1) key='flu'; else { const qr=quick.slice(1).filter(Boolean).length; key= qr===0?'per':'gue'; } }
+  else { const q=quick.filter(Boolean).length; key= q===n?'rus' : q>=2?'gue':'str'; }
+  const tg=TAGS[e.id]||['smart','C'];
+  return {id:e.id, tab:st.tab, no:e.no, concept:tg[0], skill:tg[1], n, ok:st.correct, key, repeated, score:EFFORT[key].score, pts:(st.correct?4-n:0), log:L, thr};
+}
+function aggregate(rows){
+  const n=rows.length; if(!n) return null;
+  const sum=f=>rows.reduce((a,r)=>a+f(r),0);
+  const first=rows.filter(r=>r.ok&&r.n===1).length, rev=rows.filter(r=>!r.ok).length;
+  const rush=rows.filter(r=>r.key==='rus'||r.key==='gue').length;
+  const pts=sum(r=>r.pts), score=pts/(3*n);
+  const status= score>=0.8?'sec': score>=0.5?'dev':'need';
+  const by=[0,1,2,3].map(p=>rows.filter(r=>r.pts===p).length);
+  return {n, first, rev, rush, att:sum(r=>r.n)/n, score, pts, max:3*n, by, status, habit: rush/n>=0.34, str: rows.filter(r=>r.key==='str').length};
+}
+const STAT={sec:['Secure','b-sec'],dev:['Developing','b-dev'],need:['Needs support','b-need']};
+function pct(x){ return Math.round(x*100)+'%'; }
+function secs(ms){ return (ms/1000).toFixed(ms<10000?1:0)+'s'; }
+/* ============ KNOWLEDGE MAP  ============ */
+const KM_NODES={
+ dpr:[90,175,'Direct proportion'], unt:[290,70,'Units and constants'], ivp:[290,300,'Inverse proportion'],
+ rte:[510,175,'Rates and speeds'], jnt:[720,175,'Several things at once']
+};
+const KM_EDGES=[
+ ['dpr','unt','Every unit conversion is a direct proportion'],
+ ['dpr','ivp','Inverse proportion is the reciprocal partner of direct proportion'],
+ ['unt','rte','Rates such as speed and density are constants with units'],
+ ['ivp','rte','For a fixed distance, speed and time are inversely proportional'],
+ ['rte','jnt','Worker-hours extend rates to several changing quantities'],
+ ['dpr','jnt','Joint proportion multiplies direct proportions'],
+ ['ivp','jnt','Equal sharing of a fixed total is an inverse proportion'],
+ ['unt','jnt','Area and volume factors enter joint proportion']
+];
+function kmWrap(s,n){ const w=s.split(' '), L=[]; let cur=''; w.forEach(x=>{ if((cur+' '+x).trim().length>n && cur){ L.push(cur); cur=x; } else cur=(cur+' '+x).trim(); }); if(cur) L.push(cur); return L; }
+function kmDownstream(c){ const out=new Set(), q=[c]; while(q.length){ const x=q.pop(); KM_EDGES.forEach(([a,b])=>{ if(a===x && !out.has(b)){ out.add(b); q.push(b); } }); } return [...out]; }
+function kmSupports(c){ const d=kmDownstream(c); if(!d.length) return ''; return `<p class="text-sm text-slate-700 mt-2"><strong>Why fix this first:</strong> this idea feeds ${d.map(x=>'<em>'+KM_NODES[x][2]+'</em>').join(', ')} on the knowledge map.</p>`; }
+function kmapHTML(agg){
+  const W=160, H=62;
+  const edge=(a,b)=>{
+    const [x1,y1]=KM_NODES[a], [x2,y2]=KM_NODES[b]; const dx=x2-x1, dy=y2-y1;
+    const t=Math.min((W/2)/Math.abs(dx||1e-9),(H/2)/Math.abs(dy||1e-9));
+    const sx=x1+dx*t, sy=y1+dy*t, ex=x2-dx*t-Math.sign(dx)*2, ey=y2-dy*t-Math.sign(dy)*2;
+    const risk=agg[a]&&agg[a].status==='need';
+    return `<line x1="${sx.toFixed(1)}" y1="${sy.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="${risk?'#dc2626':'#64748b'}" stroke-width="${risk?2.6:2}" ${risk?'stroke-dasharray="7 5"':''} marker-end="url(#${risk?'kmr':'kmg'})"><title>${KM_NODES[a][2]} leads to ${KM_NODES[b][2]}</title></line>`;
+  };
+  let svg=`<svg viewBox="0 0 1010 390" style="min-width:780px;width:100%" role="img" aria-label="Knowledge map: how the ideas of this chapter connect, coloured by your score"><defs><marker id="kmg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker><marker id="kmr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>`;
+  svg+=KM_EDGES.map(([a,b])=>edge(a,b)).join('');
+  Object.keys(KM_NODES).forEach(c=>{
+    const [x,y,label]=KM_NODES[c], g=agg[c]; const f=g?g.score:0, hue=Math.round(f*120);
+    const lines=kmWrap(label,19), total=lines.length+1, y0=y-(total*14)/2+11;
+    const stroke=g&&g.status==='need'?'#dc2626':`hsl(${hue},55%,32%)`;
+    svg+=`<g style="cursor:pointer" onclick="openTab(null,'${CONCEPTS[c].tab}')"><title>${CONCEPTS[c].label}: ${g?g.pts+' of '+g.max+' points':'no questions'}. Click to revisit ${CONCEPTS[c].where}.</title>
+      <rect x="${x-W/2}" y="${y-H/2}" width="${W}" height="${H}" rx="12" fill="hsl(${hue},70%,86%)" stroke="${stroke}" stroke-width="${g&&g.status==='need'?3.5:2}"/>`+
+      lines.map((l,i)=>`<text x="${x}" y="${y0+i*14}" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(${hue},60%,16%)" font-family="Inter,Arial,sans-serif">${l}</text>`).join('')+
+      `<text x="${x}" y="${y0+lines.length*14}" text-anchor="middle" font-size="12" font-weight="800" fill="hsl(${hue},65%,22%)" font-family="Inter,Arial,sans-serif">${g?pct(f)+' ('+g.pts+'/'+g.max+')':'-'}</text></g>`;
+  });
+  svg+='</svg>';
+  const weak=Object.keys(KM_NODES).filter(c=>agg[c]&&agg[c].status==='need');
+  const mid=Object.keys(KM_NODES).filter(c=>agg[c]&&agg[c].status==='dev');
+  let note='';
+  if(weak.length){
+    note=`<div class="warn text-sm text-slate-800 mb-3"><p class="font-bold">Where to start</p><p class="mt-1">The red dashed arrows leave a concept with a low score. Ideas further along those arrows are built on it, so improve the <strong>earliest</strong> red concept first: ${weak.map(c=>'<em>'+KM_NODES[c][2]+'</em>').join(', ')}.</p></div>`;
+  } else if(mid.length){
+    note=`<div class="key text-sm text-slate-800 mb-3"><strong>No concept is in the red.</strong> The amber-looking ones (${mid.map(c=>'<em>'+KM_NODES[c][2]+'</em>').join(', ')}) are the best place to gain more points.</div>`;
+  } else {
+    note=`<div class="key text-sm text-slate-800 mb-3"><strong>The whole network is green.</strong> Every idea is secure, and the ideas that depend on each other support each other.</div>`;
+  }
+  const legend=`<div class="flex items-center gap-2 flex-wrap text-xs text-slate-600 mb-2"><span>Node colour = your score:</span><span class="kmswatch" style="background:hsl(0,70%,86%)">low</span><span class="kmswatch" style="background:hsl(60,70%,86%)">middle</span><span class="kmswatch" style="background:hsl(120,70%,86%)">high</span><span>Arrow A &rarr; B means &ldquo;B builds on A&rdquo;. Click a concept to revisit it.</span></div>`;
+  const how=`<details class="mt-2"><summary class="cursor-pointer font-bold text-slate-800 text-sm">How the ideas connect</summary><ul class="list-disc pl-6 text-sm text-slate-700 mt-2 grid md:grid-cols-2 gap-x-6 gap-y-1">${KM_EDGES.map(([a,b,r])=>`<li><strong>${KM_NODES[a][2]} &rarr; ${KM_NODES[b][2]}:</strong> ${r}.</li>`).join('')}</ul></details>`;
+  return `<h3 class="text-lg font-bold text-slate-800 mt-2 mb-2">Your knowledge map</h3><p class="text-sm text-slate-600 mb-2">The ideas of this chapter form a network. Each box is a concept, coloured by how many points you earned on its questions. Arrows show which idea builds on which.</p>${legend}<div class="card mb-3 overflow-x-auto">${svg}</div>${note}${how}`;
+}
+/* ============ SCORE  ============ */
+function scoreHTML(rows,A){
+  const tot=rows.length, max=3*tot, st=STAT[A.status];
+  const cols=['#dc2626','#d97706','#0891b2','#059669'], labs=['0 points: not solved in 3 attempts','1 point: correct on attempt 3','2 points: correct on attempt 2','3 points: correct on attempt 1'];
+  let h=`<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">Your score</h3><div class="card mb-3">
+   <p class="text-sm text-slate-700 mb-3"><strong>How points work.</strong> Each question is worth up to <strong>3 points</strong>: <strong>3</strong> if you are correct on the first attempt, <strong>2</strong> on the second, <strong>1</strong> on the third, and <strong>0</strong> if all three attempts fail. Points show how securely you knew the idea. The effort check below shows <em>how</em> you worked.</p>
+   <div class="flex items-center gap-4 flex-wrap mb-3"><div class="rp-tile" style="min-width:13rem"><div class="v">${A.pts} / ${max}</div><div class="l">total points (${pct(A.score)})</div></div><div><span class="badge ${st[1]}">${st[0]}</span><div class="text-xs text-slate-600 mt-1">Secure from 80%, Developing from 50%</div></div></div>
+   <div class="rp-bar mb-2">${[3,2,1,0].filter(p=>A.by[p]).map(p=>`<div style="width:${A.by[p]/tot*100}%;background:${cols[p]}" title="${labs[p]}">${A.by[p]}</div>`).join('')}</div>
+   <div class="grid md:grid-cols-2 gap-x-6 gap-y-1 text-sm mb-3">${[3,2,1,0].map(p=>`<div><span class="pts p${p}">${p}</span> <strong>${A.by[p]}</strong> &nbsp;${labs[p].split(': ')[1]}</div>`).join('')}</div>
+   <table class="rp"><tr><th>Tab</th><th>Questions</th><th>Points</th><th>Score</th></tr>`;
+  Object.keys(EX).forEach(k=>{ const rs=rows.filter(r=>r.tab===k), p=rs.reduce((a,r)=>a+r.pts,0), m=3*rs.length, f=p/m, s=STAT[f>=0.8?'sec':f>=0.5?'dev':'need'];
+    h+=`<tr><td class="font-semibold">${TAB_NAMES[k]}</td><td>${rs.length}</td><td>${p} / ${m}</td><td>${pct(f)}<div class="meter mt-1"><div style="width:${f*100}%"></div></div></td></tr>`; });
+  return h+'</table></div>';
+}
+
+function reportPart(rows,title,note){
+  if(!rows.length) return `<h2 class="text-xl font-bold text-slate-800 mt-8 mb-2">${title}</h2><div class="card mb-3 text-slate-600">No questions finished in this part yet. ${note}</div>`;
+  const A=aggregate(rows), tot=rows.length;
+  const cnt={flu:0,per:0,gue:0,rus:0,str:0}; rows.forEach(r=>cnt[r.key]++);
+  const firstDt=rows.map(r=>r.log[0]?r.log[0].dt:0), avgThink=firstDt.reduce((a,b)=>a+b,0)/tot;
+  const habitShare=(cnt.rus+cnt.gue)/tot;
+  let h='';
+  h+=`<p class="text-slate-600 mb-4">This report is built automatically from what you did on the ${tot} questions you have finished in this part. It looks at <strong>what you got right</strong> and also at <strong>how you got there</strong>: how many attempts you used and whether each attempt showed real thinking. Timing is only a guide, so read the advice as suggestions, not a verdict.</p>`;
+  const concAggAll={}; Object.keys(CONCEPTS).forEach(c=>{ const rs=rows.filter(r=>r.concept===c); if(rs.length) concAggAll[c]=aggregate(rs); });
+  h+=kmapHTML(concAggAll);
+  h+=scoreHTML(rows,A);
+  h+='<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">At a glance</h3>';
+  h+=`<div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-5">
+    <div class="rp-tile"><div class="v">${tot}</div><div class="l">questions finished</div></div>
+    <div class="rp-tile"><div class="v">${pct(A.first/tot)}</div><div class="l">correct on the first attempt</div></div>
+    <div class="rp-tile"><div class="v">${A.att.toFixed(1)}</div><div class="l">average attempts per question</div></div>
+    <div class="rp-tile"><div class="v">${A.rev}</div><div class="l">solutions revealed after 3 attempts</div></div>
+    <div class="rp-tile"><div class="v">${secs(avgThink)}</div><div class="l">average thinking time before the first answer</div></div></div>`;
+  // effort
+  const order=['flu','per','gue','rus','str'], colors={flu:'#059669',per:'#0891b2',gue:'#d97706',rus:'#dc2626',str:'#7c3aed'};
+  h+=`<h3 class="text-lg font-bold text-slate-800 mb-2">1. Effort check: how you got your answers</h3><div class="card mb-3"><div class="rp-bar mb-3">${order.filter(k=>cnt[k]).map(k=>`<div style="width:${cnt[k]/tot*100}%;background:${colors[k]}" title="${EFFORT[k].label}">${cnt[k]}</div>`).join('')}</div>
+   <div class="grid md:grid-cols-2 gap-x-6 gap-y-1 text-sm">${order.map(k=>`<div><span class="badge ${EFFORT[k].cls}">${EFFORT[k].label}</span> <strong>${cnt[k]}</strong> &nbsp;${EFFORT[k].long}</div>`).join('')}</div></div>`;
+  if(habitShare>=0.2){
+    h+=`<div class="warn mb-4 text-sm text-slate-800"><p class="font-bold">Work habit to fix: slow down on retries</p><p class="mt-1">On ${cnt.rus+cnt.gue} of ${tot} questions (${pct(habitShare)}) your attempts came very quickly, one after another. The three attempts are there for <em>thinking</em>, not for trying the next answer. After a wrong answer, do this before you click again:</p>
+    <ol class="list-decimal pl-6 mt-1"><li>Re-read the question and underline what is asked.</li><li>Look back at the worked example in the tab and find the step you skipped.</li><li>Change something in your method, then answer.</li></ol></div>`;
+  } else if(cnt.rus+cnt.gue===0){
+    h+=`<div class="key mb-4 text-sm text-slate-800"><strong>Good work habits.</strong> You did not rush to a solution on any question. Where an answer was wrong, you took time between attempts.</div>`;
+  } else {
+    h+=`<div class="key mb-4 text-sm text-slate-800"><strong>Mostly steady.</strong> A few questions (${cnt.rus+cnt.gue}) had very quick retries. They are marked in the table below. Slow down on those and compare with the worked solution.</div>`;
+  }
+  // concept table
+  const concRows=Object.keys(CONCEPTS).map(c=>({c, rows:rows.filter(r=>r.concept===c)})).filter(x=>x.rows.length);
+  h+=`<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">2. Results by concept</h3><div class="card mb-3 overflow-x-auto"><table class="rp"><tr><th>Concept</th><th>Questions</th><th>Score</th><th>First attempt</th><th>Avg attempts</th><th>Effort flags</th><th>Understanding</th></tr>`;
+  const concAgg={};
+  concRows.forEach(({c,rows:rs})=>{ const g=aggregate(rs); concAgg[c]=g; const st=STAT[g.status];
+    h+=`<tr><td class="font-semibold">${CONCEPTS[c].label}</td><td>${g.n}</td><td>${g.pts} / ${g.max}<div class="meter mt-1"><div style="width:${g.score*100}%"></div></div></td><td>${g.first} of ${g.n}<div class="meter mt-1"><div style="width:${g.first/g.n*100}%"></div></div></td><td>${g.att.toFixed(1)}</td><td>${g.rush?`<span class="badge b-rus">${g.rush} quick</span>`:'<span class="text-slate-400">none</span>'}${g.str?` <span class="badge b-str">${g.str} struggled</span>`:''}</td><td><span class="badge ${st[1]}">${st[0]}</span></td></tr>`; });
+  h+='</table></div>';
+  // skills
+  h+=`<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">3. Results by skill</h3><div class="card mb-3 overflow-x-auto"><table class="rp"><tr><th>Skill</th><th>Questions</th><th>Score</th><th>First attempt</th><th>Avg attempts</th><th>Effort flags</th><th>Level</th></tr>`;
+  const skAgg={};
+  Object.keys(SKILLS).forEach(k=>{ const rs=rows.filter(r=>r.skill===k); if(!rs.length) return; const g=aggregate(rs); skAgg[k]=g; const st=STAT[g.status];
+    h+=`<tr><td class="font-semibold">${SKILLS[k].label}</td><td>${g.n}</td><td>${g.pts} / ${g.max}<div class="meter mt-1"><div style="width:${g.score*100}%"></div></div></td><td>${g.first} of ${g.n}<div class="meter mt-1"><div style="width:${g.first/g.n*100}%"></div></div></td><td>${g.att.toFixed(1)}</td><td>${g.rush?`<span class="badge b-rus">${g.rush} quick</span>`:'<span class="text-slate-400">none</span>'}</td><td><span class="badge ${st[1]}">${st[0]}</span></td></tr>`; });
+  h+='</table></div>';
+  // heat map
+  h+=`<p class="text-sm font-bold text-slate-700 mt-4 mb-1">Concept by skill (each cell: average score, number of questions)</p><div class="card mb-3 overflow-x-auto"><table class="rp heat"><tr><th>Concept</th>${Object.keys(SKILLS).map(k=>`<th>${SKILLS[k].label.split(' (')[0]}</th>`).join('')}</tr>`;
+  concRows.forEach(({c,rows:rs})=>{ h+=`<tr><td class="font-semibold">${CONCEPTS[c].label}</td>`+Object.keys(SKILLS).map(k=>{ const cell=rs.filter(r=>r.skill===k); if(!cell.length) return '<td class="h text-slate-300">&ndash;</td>'; const sc=cell.reduce((a,r)=>a+r.pts/3,0)/cell.length; const hue=Math.round(sc*120); return `<td class="h" style="background:hsl(${hue},70%,88%);color:hsl(${hue},60%,22%)">${Math.round(sc*100)}%<div class="text-xs font-semibold">${cell.length} q</div></td>`; }).join('')+'</tr>'; });
+  h+='</table></div>';
+  // study plan
+  const weak=concRows.map(x=>({c:x.c,g:concAgg[x.c]})).filter(x=>x.g.status!=='sec').sort((a,b)=>a.g.score-b.g.score);
+  h+=`<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">4. How to understand better: your study plan</h3>`;
+  if(!weak.length){
+    h+=`<div class="key text-sm text-slate-800 mb-3"><strong>Every concept looks secure.</strong> Next step: choose the skill with the lowest result in the table above and explain one solved <em>Reason</em> question aloud to a friend, step by step. Then try writing out the printable homework by hand.</div>`;
+  } else {
+    weak.forEach(({c,g})=>{ const cc=CONCEPTS[c], st=STAT[g.status];
+      h+=`<div class="card mb-3"><div class="flex items-center gap-2 flex-wrap mb-1"><span class="font-bold text-slate-800">${cc.label}</span><span class="badge ${st[1]}">${st[0]}</span><span class="text-xs text-slate-500">${g.first} of ${g.n} correct first time</span></div>`;
+      if(g.habit) h+=`<p class="text-sm text-amber-800 bg-amber-50 border-l-4 border-amber-400 rounded px-3 py-1 mb-2"><strong>First, slow down.</strong> Many attempts here were very quick, so the result may show haste more than a gap in understanding. Redo these questions carefully, writing each step.</p>`;
+      h+=`<ul class="list-disc pl-6 text-sm text-slate-700 space-y-1">${cc.tips.map(t=>`<li>${t}</li>`).join('')}</ul>
+        ${kmSupports(c)}<div class="mt-2 flex items-center gap-2 flex-wrap"><button class="btn-ghost" onclick="openTab(null,'${cc.tab}')">Revisit: ${cc.where}</button></div></div>`; });
+  }
+  const weakSk=Object.keys(skAgg).filter(k=>skAgg[k].status!=='sec');
+  if(weakSk.length){
+    h+=`<div class="card mb-3"><p class="font-bold text-slate-800 mb-1">Skill advice</p><ul class="list-disc pl-6 text-sm text-slate-700 space-y-1">${weakSk.map(k=>`<li><strong>${SKILLS[k].label}.</strong> ${SKILLS[k].tips[0]}</li>`).join('')}</ul></div>`;
+  }
+  // question table
+  h+=`<details class="mt-4"><summary class="cursor-pointer font-bold text-slate-800 text-lg">5. Question by question</summary><div class="card mt-2 overflow-x-auto"><table class="rp"><tr><th>Question</th><th>Concept</th><th>Skill</th><th>Attempts</th><th>Result</th><th>Points</th><th>Effort</th><th>Time before each attempt</th></tr>`;
+  rows.forEach(r=>{ const dots=r.log.map(a=>a.ok?'<span class="ok-t">&#10003;</span>':'<span class="bad-t">&#10007;</span>').join(' ');
+    h+=`<tr><td>${TAB_NAMES[r.tab].split(' ').slice(0,2).join(' ')} Q${r.no}</td><td>${CONCEPTS[r.concept].label}</td><td>${SKILLS[r.skill].label.split(' (')[0]}</td><td>${dots}</td><td>${r.ok?'Correct on attempt '+r.n:'Not solved (solution revealed)'}</td><td><span class="pts p${r.pts}">${r.pts} / 3</span></td><td><span class="badge ${EFFORT[r.key].cls}">${EFFORT[r.key].label}</span>${r.repeated?' <span class="text-xs text-slate-500">repeated the same wrong answer</span>':''}</td><td class="text-xs text-slate-600">${r.log.map(a=>secs(a.dt)).join(', ')}</td></tr>`; });
+  h+='</table></div></details>';
+  h+=``;
+  return `<h2 class="text-xl font-bold text-slate-800 mt-8 mb-2">${title}</h2><p class="text-sm text-slate-500 mb-3">${note}</p>`+h;
+}
+
+
+function isComp(e){ return /^C\. /.test(e.lv||'') || /^Level 3/.test(e.lv||''); }
+function buildReport(){
+  const root=document.getElementById('report-root');
+  const all=[]; Object.keys(EX).forEach(k=>EX[k].forEach(e=>{ if(ST[e.id]&&ST[e.id].done){ const r=analyzeQ(e); r.comp=isComp(Object.assign({tab:k},e)); all.push(r); } }));
+  const nCore=Object.keys(EX).reduce((n,k)=>n+EX[k].filter(e=>!isComp(Object.assign({tab:k},e))).length,0), nAll=Object.keys(EX).reduce((n,k)=>n+EX[k].length,0);
+  const core=all.filter(r=>!r.comp), comp=all.filter(r=>r.comp);
+  let h=`<div class="card mb-3"><p class="text-slate-700">Your report grows as you work. It is built from the questions you have <strong>finished</strong> (correct, or all 3 attempts used): how many attempts you used, whether you made a real effort on each try, and which ideas are secure. Finished so far: <strong>${all.length} of ${nAll}</strong>.</p>
+  <p class="text-slate-700 mt-2">It has two parts. <strong>Part A</strong> is the core knowledge of this section (levels A and B of Tabs 1 to 5, and homework Levels 1 and 2). <strong>Part B</strong> is the competition side (level C of each tab, and homework Level 3). Your core result is not lowered by the competition questions.</p></div>`;
+  if(!all.length){ root.innerHTML=h+'<div class="card text-slate-600">Finish a few questions and come back: your report will start here.</div>'; return; }
+  h+=reportPart(core,'Part A · Core knowledge',`Levels A and B of Tabs 1 to 5, and homework Levels 1 and 2 (${core.length} of ${nCore} finished).`);
+  h+=reportPart(comp,'Part B · Competition thinking',`Level C of each tab, and homework Level 3 (${comp.length} of ${nAll-nCore} finished). These questions go beyond the core: treat this part as a challenge.`);
+  h+=`<div class="mt-5 flex gap-2 flex-wrap no-print"><button class="btn" onclick="window.print()">Print or save this report</button><button class="btn-ghost" onclick="openTab(null,'t6')">Back to homework</button></div>`;
+  root.innerHTML=h; typeset(root);
+}
+
+window.addEventListener('DOMContentLoaded',()=>{
+  Object.keys(EX).forEach(mountEx);
+  Object.keys(EXMAP).forEach(id=>{ if(!TAGS[id]) console.error('missing tag for '+id); else if(!CONCEPTS[TAGS[id][0]]) console.error('bad concept '+id); });
+  Object.keys(TAGS).forEach(id=>{ if(!EXMAP[id]) console.error('tag without question '+id); });
+  pcUpdate(); ccUpdate(); ivUpdate(); rtUpdate(); ssUpdate(); jpUpdate();
+  refreshProgress(); buildReport(); typeset();
+});
+</script>
+<!-- table-scroll-fix --><style id="tblfix">.katex{position:relative}.tblwrap{position:relative;display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.tblwrap>table{display:table!important;overflow:visible!important;max-width:none!important}</style><script id="tblfix-js">(function(){function wrap(){document.querySelectorAll("table").forEach(function(t){var p=t.parentElement;if(!p||p.classList.contains("tblwrap"))return;var w=document.createElement("div");w.className="tblwrap";p.insertBefore(w,t);w.appendChild(t);});}function go(){wrap();new MutationObserver(wrap).observe(document.body,{childList:true,subtree:true});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();</script><!-- end table-scroll-fix -->
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4572b9e5c4984cd3a0d53765770f398c"}'></script><!-- End Cloudflare Web Analytics -->
+<script id="hz-stepper-data">window.HZ_STEPPERS = {
+  t1: {
+    title: '$4$ kg of rice costs $\\$9.20$. How much do $7$ kg cost?',
+    steps: [
+      { q: 'Is the cost directly proportional to the mass?',
+        opts: [
+          ['Yes: twice the rice costs twice as much', true],
+          ['No: more rice should cost less per kilogram', false, 'The price per kilogram is the same here, so doubling the mass doubles the cost. That is direct proportion.']
+        ],
+        ok: 'Direct proportion: cost $\\div$ mass is always the same number.' },
+      { q: 'The unitary method first finds the cost of <em>one</em> unit. What is the one unit here?',
+        opts: [
+          ['$1$ kg of rice', true],
+          ['$\\$1$', false, 'We want the price of rice, so the one unit is $1$ kg. "How much rice for $\\$1$" answers a different question.'],
+          ['$4$ kg of rice', false, '$4$ kg is the amount we already know. One unit means $1$ kg.']
+        ],
+        ok: 'We find the cost of $1$ kg.' },
+      { q: 'What does $1$ kg cost?',
+        opts: [
+          ['$9.20\\div4=\\$2.30$', true],
+          ['$9.20\\times4=\\$36.80$', false, 'That is the cost of $16$ kg. Going from $4$ kg down to $1$ kg, we divide by $4$.'],
+          ['$4\\div9.20\\approx0.43$', false, 'That is how many kilograms you get for $\\$1$. We want dollars for $1$ kg: $9.20\\div4$.']
+        ],
+        ok: '$1$ kg costs $\\$2.30$.' },
+      { q: 'Now multiply by the number of units you want. What do $7$ kg cost?',
+        opts: [
+          ['$2.30\\times7=\\$16.10$', true],
+          ['$9.20\\times7=\\$64.40$', false, 'That is the cost of $7$ bags of $4$ kg, which is $28$ kg. Use the price of $1$ kg.'],
+          ['$2.30+7=\\$9.30$', false, 'Proportion means multiplying, not adding: $7$ kg costs $7$ times as much as $1$ kg.']
+        ],
+        ok: '$7$ kg cost $\\$16.10$.' },
+      { q: 'Check: is $\\$16.10$ sensible?',
+        opts: [
+          ['Yes: $7$ kg is more than $4$ kg, so it costs more than $\\$9.20$', true],
+          ['No: it should be less than $\\$9.20$', false, 'More rice costs more. $\\$16.10$ is more than $\\$9.20$, as it should be.']
+        ],
+        ok: 'The answer is $\\$16.10$.' }
+    ],
+    end: 'Done! <b>Method (Technique 2):</b> divide to find the value for one unit, then multiply by the number of units you want. Check that the answer is sensible: more units should give a bigger answer.'
+  },
+  t2: {
+    title: '$1$ fathom $=2$ yards, $1$ yard $=3$ feet and $1$ foot $=12$ inches. How many inches are there in $5$ fathoms?',
+    steps: [
+      { q: 'Each fact says "$1$ big unit $=k$ small units". Which chain takes us from fathoms to inches?',
+        opts: [
+          ['fathom $\\to$ yard $\\to$ foot $\\to$ inch', true],
+          ['fathom $\\to$ foot $\\to$ yard $\\to$ inch', false, 'We only know fathoms in yards, yards in feet and feet in inches, so the links must go in that order.']
+        ],
+        ok: 'Fathom to yard ($\\times2$), yard to foot ($\\times3$), foot to inch ($\\times12$).' },
+      { q: 'How many feet are there in $1$ fathom?',
+        opts: [
+          ['$2\\times3=6$ feet', true],
+          ['$2+3=5$ feet', false, '$1$ fathom is $2$ yards, and each of those yards is $3$ feet. Two lots of $3$ is $2\\times3$, so multiply.']
+        ],
+        ok: '$1$ fathom $=6$ feet.' },
+      { q: 'How many inches are there in $1$ fathom?',
+        opts: [
+          ['$6\\times12=72$ inches', true],
+          ['$6\\div12=0.5$ inches', false, 'An inch is a <em>smaller</em> unit than a foot, so the number of inches must be bigger. Multiply by $12$.'],
+          ['$6+12=18$ inches', false, 'Each of the $6$ feet is $12$ inches: multiply, do not add.']
+        ],
+        ok: 'Multiply along the chain: $1$ fathom $=2\\times3\\times12=72$ inches.' },
+      { q: 'How many inches are there in $5$ fathoms?',
+        opts: [
+          ['$72\\times5=360$ inches', true],
+          ['$72\\div5=14.4$ inches', false, '$5$ fathoms is longer than $1$ fathom, so we need more inches: multiply by $5$.']
+        ],
+        ok: '$5$ fathoms $=360$ inches.' },
+      { q: 'To go back from inches to fathoms, what would you do?',
+        opts: [
+          ['Divide by $72$', true],
+          ['Multiply by $72$', false, 'Fathoms are the bigger unit, so the number gets smaller: divide by the product $72$.']
+        ],
+        ok: 'For example, $360\\div72=5$ fathoms. The answer is $360$ inches.' }
+    ],
+    end: 'Done! <b>Method (Technique 6):</b> write each fact as "$1$ big unit $=k$ small units" and multiply the constants along the chain to go from the big unit to the small one; divide by the product to go back. If a link is missing, find a second route between two units you know.'
+  },
+  t3: {
+    title: '$4$ machines harvest a field in $15$ hours. How many hours do $6$ machines take, working at the same rate?',
+    steps: [
+      { q: 'Check the story first. More machines means:',
+        opts: [
+          ['less time, so this is inverse proportion', true],
+          ['more time, so this is direct proportion', false, 'More machines share the same field, so the job finishes sooner. More of one, less of the other: inverse proportion.']
+        ],
+        ok: 'The field (the job) stays the same, so this is inverse proportion.' },
+      { q: 'Multiply to find the constant: how many machine-hours does the field need?',
+        opts: [
+          ['$4\\times15=60$ machine-hours', true],
+          ['$15\\div4=3.75$', false, 'In inverse proportion the <em>product</em> stays the same. Multiply: $4\\times15$.'],
+          ['$4+15=19$', false, 'The constant is a product, not a sum: $4$ machines for $15$ hours is $4\\times15$ machine-hours.']
+        ],
+        ok: 'The job is $60$ machine-hours.' },
+      { q: 'Divide by the new number of machines. How long do $6$ machines take?',
+        opts: [
+          ['$60\\div6=10$ hours', true],
+          ['$60\\times6=360$ hours', false, 'We share the $60$ machine-hours among $6$ machines, so divide.'],
+          ['$15\\times\\dfrac64=22.5$ hours', false, 'That treats it as direct proportion. More machines must give less time.']
+        ],
+        ok: '$6$ machines take $10$ hours.' },
+      { q: 'Check: is $10$ hours sensible?',
+        opts: [
+          ['Yes: more machines, so less than $15$ hours', true],
+          ['No: it should be more than $15$ hours', false, '$6$ machines is more than $4$, so they finish sooner. $10\\lt15$ is right.']
+        ],
+        ok: 'Also $6\\times10=60$, the same machine-hours. The answer is $10$ hours.' }
+    ],
+    end: 'Done! <b>Method (Technique 10):</b> check that more of one means less of the other with a fixed job, multiply to get the constant $k=x_1y_1$, then divide: $y_2=\\dfrac{k}{x_2}$.'
+  },
+  t4: {
+    title: 'Tap A fills a tank in $4$ hours and tap B fills it in $12$ hours. How long do they take together?',
+    steps: [
+      { q: 'Turn A\'s time into a rate. How much of the tank does A fill in $1$ hour?',
+        opts: [
+          ['$\\dfrac14$ of the tank', true],
+          ['$4$ tanks', false, 'A needs $4$ hours for <em>one</em> tank, so in $1$ hour it fills only $\\dfrac14$ of it.']
+        ],
+        ok: 'A\'s rate is $\\dfrac14$ tank per hour.' },
+      { q: 'How much of the tank does B fill in $1$ hour?',
+        opts: [
+          ['$\\dfrac1{12}$ of the tank', true],
+          ['$12$ tanks', false, 'B takes $12$ hours for one tank, so in $1$ hour it fills $\\dfrac1{12}$.']
+        ],
+        ok: 'B\'s rate is $\\dfrac1{12}$ tank per hour.' },
+      { q: 'Both taps help, so add the rates. What is $\\dfrac14+\\dfrac1{12}$?',
+        opts: [
+          ['$\\dfrac3{12}+\\dfrac1{12}=\\dfrac4{12}=\\dfrac13$', true],
+          ['$\\dfrac2{16}=\\dfrac18$', false, 'Do not add the tops and the bottoms. Use a common denominator: $\\dfrac14=\\dfrac3{12}$.']
+        ],
+        ok: 'Together they fill $\\dfrac13$ of the tank per hour.' },
+      { q: 'Take the reciprocal of the total rate. How long do they take together?',
+        opts: [
+          ['$3$ hours', true],
+          ['$8$ hours', false, 'That is the average of the two times. Working together must be faster than A alone ($4$ hours).'],
+          ['$16$ hours', false, 'Adding the times is wrong: two taps together are faster than either one alone.']
+        ],
+        ok: '$\\dfrac13$ of a tank per hour means $3$ hours for the whole tank.' },
+      { q: 'Check: is $3$ hours sensible?',
+        opts: [
+          ['Yes: it is less than $4$ hours, the time of the faster tap alone', true],
+          ['No: it should be between $4$ and $12$ hours', false, 'B adds extra water, so together they must beat A\'s $4$ hours.']
+        ],
+        ok: 'The answer is $3$ hours.' }
+    ],
+    end: 'Done! <b>Method (Technique 14):</b> turn each time into a rate $\\dfrac1{\\text{time}}$, add the rates that help (subtract any that hinder), and take the reciprocal of the total rate to get the time.'
+  },
+  t5: {
+    title: '$3$ workers lay $2$ identical paths in $6$ hours. How many hours do $4$ workers take to lay $6$ such paths?',
+    steps: [
+      { q: 'Count the effort in the first situation. How many worker-hours is it?',
+        opts: [
+          ['$3\\times6=18$ worker-hours', true],
+          ['$3+6=9$ worker-hours', false, '$3$ workers each working $6$ hours is $3\\times6$ worker-hours: multiply.'],
+          ['$6\\div3=2$ worker-hours', false, 'Effort is workers <em>times</em> hours.']
+        ],
+        ok: 'The first job used $18$ worker-hours.' },
+      { q: 'Those $18$ worker-hours laid $2$ paths. How many worker-hours does one path need?',
+        opts: [
+          ['$18\\div2=9$ worker-hours', true],
+          ['$18\\times2=36$ worker-hours', false, 'One path is half the work of two paths, so divide by $2$.']
+        ],
+        ok: 'One path needs $9$ worker-hours.' },
+      { q: 'How many worker-hours do $6$ paths need?',
+        opts: [
+          ['$9\\times6=54$ worker-hours', true],
+          ['$9\\times4=36$ worker-hours', false, 'The effort depends on the number of <em>paths</em> ($6$), not the number of workers.']
+        ],
+        ok: '$6$ paths need $54$ worker-hours.' },
+      { q: 'Share the effort among $4$ workers. How many hours do they take?',
+        opts: [
+          ['$54\\div4=13.5$ hours', true],
+          ['$54\\times4=216$ hours', false, 'More workers share the effort, so divide by $4$.'],
+          ['$54\\div6=9$ hours', false, 'Divide by the number of workers ($4$), not the number of paths.']
+        ],
+        ok: '$4$ workers take $13.5$ hours.' },
+      { q: 'Check another way. The paths are multiplied by $3$ and the workers by $\\dfrac43$. The time is multiplied by:',
+        opts: [
+          ['$3\\div\\dfrac43=\\dfrac94$, and $6\\times\\dfrac94=13.5$', true],
+          ['$3\\times\\dfrac43=4$, so $24$ hours', false, 'More workers means <em>less</em> time, so divide by $\\dfrac43$, do not multiply.']
+        ],
+        ok: 'Both ways give $13.5$ hours.' }
+    ],
+    end: 'Done! <b>Method (Technique 18):</b> count the effort (workers $\\times$ hours), divide by the work units to get the effort for one unit, multiply by the new work units, then divide by the new number of workers to get the time.'
+  }
+};
+</script>
+<!-- hz-stepper engine --><style id="hz-stepper-css">
+.tutor{border:2px solid #3b4fa8;border-radius:18px;background:#fff;padding:1rem;margin:1.25rem 0}
+.tutor .who{font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#3b4fa8;margin-bottom:.15rem}
+.tutor .ttl{font-weight:700;color:#1c2230;margin-bottom:.4rem}
+.tutor .tq{font-size:1.05rem;margin:.5rem 0 .7rem;line-height:1.6}
+.tutor .tbtns{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.4rem}
+.tutor .tbtns button{background:#fff;color:#1c2230;border:2px solid #c9d0ef;border-radius:.5rem;padding:.4rem .9rem;font-weight:600;cursor:pointer}
+.tutor .tbtns button:hover{border-color:#3b4fa8;background:#eef0fa}
+.tutor .tbtns button:disabled{opacity:.45;color:#64748b;text-decoration:line-through;cursor:default}
+.tutor .tbtns button.primary{background:#3b4fa8;color:#fff;border-color:#3b4fa8}
+.tutor .tfb{border-radius:10px;padding:.5rem .8rem;margin:.4rem 0;font-size:.95rem}
+.tutor .tfb.ok{background:#e5f4ea;color:#24683b}.tutor .tfb.no{background:#fdecea;color:#9b2c2c}
+.tutor .dots{display:flex;gap:5px;margin:.3rem 0}.tutor .dots i{width:22px;height:6px;border-radius:3px;background:#dcd8e6}.tutor .dots i.on{background:#3b4fa8}
+</style><script id="hz-stepper-js">
+(function(){
+function tex(el){try{if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]);}catch(e){}}
+function run(box,S){var i=0,fb='',ok=true,solved=false;
+ function render(){var h='<div class="who">Let\'s do it together</div><div class="ttl">'+S.title+'</div>';
+  if(i>=S.steps.length){box.innerHTML=h+'<div class="tfb ok">'+S.end+'</div><div class="tbtns"><button type="button" data-again>Do it again</button></div>';
+   box.querySelector('[data-again]').onclick=function(){i=0;fb='';solved=false;render();};tex(box);return;}
+  var st=S.steps[i];h+='<div class="dots">'+S.steps.map(function(_,j){return '<i class="'+(j<=i?'on':'')+'"></i>';}).join('')+'</div>';
+  if(st.vis)h+='<div style="margin:.4rem 0">'+st.vis+'</div>';
+  h+='<div class="tq">'+st.q+'</div>';if(fb)h+='<div class="tfb '+(ok?'ok':'no')+'">'+fb+'</div>';
+  if(!solved){var n=st.opts.length,k=(i*2+1)%n;h+='<div class="tbtns">'+st.opts.map(function(_,j){return (j+k)%n;}).map(function(j){return '<button type="button" data-j="'+j+'"'+(st._off&&st._off[j]?' disabled':'')+'>'+st.opts[j][0]+'</button>';}).join('')+'</div>';}
+  else h+='<div class="tbtns"><button type="button" class="primary" data-next>'+(i<S.steps.length-1?'Next →':'Finish ✓')+'</button></div>';
+  box.innerHTML=h;
+  box.querySelectorAll('[data-j]').forEach(function(b){b.onclick=function(){var j=+b.dataset.j,o=st.opts[j];
+   if(o[1]){fb=st.ok;ok=true;solved=true;st._off=null;}else{fb=o[2]||'Not quite. Have another look.';ok=false;st._off=st._off||{};st._off[j]=1;}render();};});
+  var nx=box.querySelector('[data-next]');if(nx)nx.onclick=function(){i++;fb='';solved=false;render();};
+  tex(box);}
+ render();}
+function go(){var D=window.HZ_STEPPERS||{};document.querySelectorAll('.tutor[data-stepper]').forEach(function(box){var S=D[box.dataset.stepper];if(S)run(box,S);});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+</script><!-- end hz-stepper engine -->
+</body>
+</html>
