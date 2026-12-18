@@ -22,3 +22,17 @@ Same branch as Section 4.3 (`reports/H1-4-3.md`). Depends on PR #20 (Section 4.2
 - Playwright at 390 px and 1280 px: pressed "descend", called all 13 toys, scrolled through all 23 sheets. scrollWidth = 390 / 1280, Home button present, no page errors. The only console errors come from the analytics beacon on a local file.
 - `python3 inject_analytics.py` second run → `done: 0`.
 - `node tools/check.js --shots horizon/gate-4.html horizon/4-3-accuracy-bounds.html index.html` → `All 3 pages passed.`
+
+## Independent review (12/19, fresh Claude Opus session, same family)
+- Verdict: PASS WITH CHANGES. The reviewer confirmed the renumbering, every cross-reference, the five precision fixes in the text, the shell, the home-page entry and the `mk` change (other markers unchanged).
+- Must-fix, applied: the Fig. 11 label still said "√2 correct to 6 decimals". Now "5 decimals", the same as the text.
+- Optional, applied:
+  1. Andromeda: "left it before there were humans" → "before our own species existed" (early *Homo* is about 2.8 million years old, older than the 2.5-million-year-old light).
+  2. Descent toy, top floor: "Light needs 93 billion years to cross it" → "About 93 billion light-years across" (the universe is expanding and only 13.8 billion years old).
+  3. Voyager: "roughly one part in a thousand" → "less than one part in a thousand" (6×10⁻⁴ ≈ 1/1700).
+  4. Fig. 4: "107.6 Sun-widths" → "about 107 Sun-widths" (1.496×10¹¹ ÷ 1.3927×10⁹ = 107.4).
+  5. AU: "For a century nobody knew its value exactly" → "For centuries it could only be estimated".
+  6. AU: "the uncertainty moved … into the length of the metre" → "What is still measured is the real distance from the Earth to the Sun, in metres, and the metre itself, which we will meet on Sheet 6." (The metre has been exact since 1983.)
+  7. Ariane 5: "the guidance computer shut down" → "the rocket's inertial reference system shut down".
+  8. Lorenz: "That accident became chaos theory" → "was one of the starting points of chaos theory".
+- Kept: Ariane's "about 370 million dollars". The reviewer says sources differ but the figure is defensible.
