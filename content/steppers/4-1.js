@@ -182,7 +182,7 @@ window.HZ_STEPPERS = {
       { q: 'Check with decimals ($\\sqrt5\\approx2.236$). Is $\\dfrac{6}{5.236}$ about the same as $\\dfrac{9-6.708}{2}$?',
         opts: [
           ['Yes: both are about $1.146$', true],
-          ['No: the right side is about $7.88$', false, '$3\\sqrt5\\approx6.708$, and $9-6.708=2.292$, so the right side is $2.292\\div2=1.146$.']
+          ['No: the right side is about $7.85$', false, 'That uses $+$ instead of $-$: $(9+6.708)\\div2\\approx7.85$. The conjugate gives $9-6.708=2.292$, and $2.292\\div2=1.146$.']
         ],
         ok: '$6\\div5.236\\approx1.146$ and $2.292\\div2=1.146$ ✓.' }
     ],

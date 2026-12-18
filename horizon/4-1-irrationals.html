@@ -784,7 +784,7 @@ input,select,button,textarea{font-family:inherit}
     <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">The nested sets</h3></div>
     <div class="scene">
       <div class="sh">Scene 1: a map of all numbers</div>
-      <p>Here are the five sets of this chapter, each fitting inside the next:</p>
+      <p>Here are the five sets of this section, each fitting inside the next:</p>
       <ul class="list-disc pl-6 text-sm text-slate-700 mt-1 space-y-1">
         <li>$\mathbb N=\{1,2,3,\ldots\}$, the natural (counting) numbers;</li>
         <li>$\mathbb Z=\{\ldots,-2,-1,0,1,2,\ldots\}$, the integers;</li>
@@ -893,7 +893,7 @@ input,select,button,textarea{font-family:inherit}
       <div class="flex items-center gap-2 flex-wrap mt-3"><span>Test a fraction or decimal $q$:</span><input type="text" id="tr-q" class="inp" style="max-width:9rem" value="1.41" aria-label="q"><button class="btn-ghost" onclick="trTest()">Which side?</button></div>
       <div id="tr-qout" class="text-sm mt-1"></div>
     </div>
-    <div class="ask">Here is the deepest idea of the chapter. Split all the fractions into two sets: $L$ (the ones that are too small, whose square is below $2$ or which are negative) and $U$ (the ones that are too big). There is no largest member of $L$ and no smallest member of $U$. The number $\sqrt2$ is the <em>gap</em> between them. This is how mathematicians in the 1870s (Dedekind) <em>defined</em> a real number: as a cut in the rationals.</div>
+    <div class="ask">Here is the deepest idea of the section. Split all the fractions into two sets: $L$ (the ones that are too small, whose square is below $2$ or which are negative) and $U$ (the ones that are too big). There is no largest member of $L$ and no smallest member of $U$. The number $\sqrt2$ is the <em>gap</em> between them. This is how mathematicians in the 1870s (Dedekind) <em>defined</em> a real number: as a cut in the rationals.</div>
     <div class="tech">
       <div class="tt">Technique 8: describe a set in words and in symbols</div>
       <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
@@ -2182,6 +2182,7 @@ window.addEventListener('DOMContentLoaded',()=>{
 });
 </script>
 <!-- table-scroll-fix --><style id="tblfix">.katex{position:relative}.tblwrap{position:relative;display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.tblwrap>table{display:table!important;overflow:visible!important;max-width:none!important}</style><script id="tblfix-js">(function(){function wrap(){document.querySelectorAll("table").forEach(function(t){var p=t.parentElement;if(!p||p.classList.contains("tblwrap"))return;var w=document.createElement("div");w.className="tblwrap";p.insertBefore(w,t);w.appendChild(t);});}function go(){wrap();new MutationObserver(wrap).observe(document.body,{childList:true,subtree:true});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();</script><!-- end table-scroll-fix -->
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4572b9e5c4984cd3a0d53765770f398c"}'></script><!-- End Cloudflare Web Analytics -->
 <script id="hz-stepper-data">window.HZ_STEPPERS = {
   t1: {
     title: 'Is $\\sqrt{288}$ rational? If not, what is the smallest whole number you can multiply $288$ by to get a perfect square?',
@@ -2366,7 +2367,7 @@ window.addEventListener('DOMContentLoaded',()=>{
       { q: 'Check with decimals ($\\sqrt5\\approx2.236$). Is $\\dfrac{6}{5.236}$ about the same as $\\dfrac{9-6.708}{2}$?',
         opts: [
           ['Yes: both are about $1.146$', true],
-          ['No: the right side is about $7.88$', false, '$3\\sqrt5\\approx6.708$, and $9-6.708=2.292$, so the right side is $2.292\\div2=1.146$.']
+          ['No: the right side is about $7.85$', false, 'That uses $+$ instead of $-$: $(9+6.708)\\div2\\approx7.85$. The conjugate gives $9-6.708=2.292$, and $2.292\\div2=1.146$.']
         ],
         ok: '$6\\div5.236\\approx1.146$ and $2.292\\div2=1.146$ ✓.' }
     ],
@@ -2409,6 +2410,5 @@ function go(){var D=window.HZ_STEPPERS||{};document.querySelectorAll('.tutor[dat
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();
 </script><!-- end hz-stepper engine -->
-<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4572b9e5c4984cd3a0d53765770f398c"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
