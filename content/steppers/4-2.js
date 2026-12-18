@@ -19,7 +19,7 @@ window.HZ_STEPPERS = {
       { q: 'How many places does the point move to go from $0.0000306$ to $3.06$, and which way?',
         opts: [
           ['$5$ places to the right', true],
-          ['$4$ places to the right', false, 'Count every jump, up to and including the one past the $3$: $0.0000|3$ is five places.'],
+          ['$4$ places to the right', false, 'Count every jump: past the four zeros and then past the $3$, that is five places.'],
           ['$5$ places to the left', false, 'To reach the $3$ the point moves towards the right. A small number means the point moves right.']
         ],
         ok: 'The point moves $5$ places to the right.' },
