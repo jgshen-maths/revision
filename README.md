@@ -27,12 +27,13 @@ Chapter 2 · Rational Numbers, in `horizon/`:
 - `2-4-decimals.html`: 2.4 Decimals
 - `gate-2.html`: Horizon Gate II: The Space Between
 
-Chapter 3 · Percentages and Proportion, in `horizon/` (being added section by section):
+Chapter 3 · Percentages and Proportion, in `horizon/`:
 - `3-1-percentages.html`: 3.1 Percentages
 - `3-2-further-percentages.html`: 3.2 Further percentages
 - `3-3-ratio-scale.html`: 3.3 Ratio and scale
 - `3-4-proportion.html`: 3.4 Proportional reasoning
 - `3-5-money-time.html`: 3.5 Money, finance and time
+- `gate-3.html`: Horizon Gate III: The Market of Worlds
 
 Horizon sections are listed in `HORIZON` in `index.html`, not in `RESOURCES`.
 

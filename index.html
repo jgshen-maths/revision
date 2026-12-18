@@ -240,9 +240,10 @@ const HORIZON = {
       {n:'3.3', title:'Ratio and scale', d:'Simplifying and sharing in a ratio, linking two ratios, ratios that change, ratios from conditions and rates, map and model scales, and the golden ratio.', href:'horizon/3-3-ratio-scale.html', tags:['5 steps','Competition questions','Learning report']},
       {n:'3.4', title:'Proportional reasoning', d:'Direct and inverse proportion, unit rates and chains of units, density, rates that add, two speeds and two arrival times, fair races, and worker-hours.', href:'horizon/3-4-proportion.html', tags:['5 steps','Competition questions','Learning report']},
       {n:'3.5', title:'Money, finance and time', d:'Exchange rates and fees, wages, GST and tax bands, simple interest, hire purchase and inflation, clock and calendar times, leap years, and average and relative speed.', href:'horizon/3-5-money-time.html', tags:['5 steps','Competition questions','Learning report']}
-     ]}
+     ],
+     gate:{title:'HORIZON GATE', sub:'The Market of Worlds', d:'Nine market stalls where ratio, money, time and speed were invented: clay-cone interest, the rule of three, e and the Rule of 72, the golden ratio and runaway prices. A reading journey, no exercises.', href:'horizon/gate-3.html'}}
   ],
-  next:'More of Chapter 3 is on the horizon.'
+  next:'Chapter 4 is on the horizon.'
 };
 function horizonScene(){
   let st='';const R=(a,b)=>a+Math.random()*(b-a);
@@ -259,7 +260,7 @@ function horizonScene(){
   <path d="M 330,340 C 450,314 520,292 575,272 S 610,254 620,250" fill="none" stroke="#f4c95d" stroke-opacity=".35" stroke-width="26" stroke-linecap="round"/>
   <path d="M 330,340 C 450,314 520,292 575,272 S 610,254 620,250" fill="none" stroke="#ffe3a1" stroke-width="2" stroke-dasharray="10 9"/>
   <line x1="0" y1="250" x2="1000" y2="250" stroke="#ffd58a" stroke-opacity=".6"/>
-  ${mk(470,312,8,true,'Chapter 1')}${mk(548,284,6,true,'Chapter 2')}${mk(598,262,3.5,false,'')}
+  ${mk(470,312,8,true,'Chapter 1')}${mk(548,284,6,true,'Chapter 2')}${mk(598,262,4.5,true,'Chapter 3')}${mk(613,254,2.5,false,'')}
   </svg>`;
 }
 function renderHorizon(){
