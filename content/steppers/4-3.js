@@ -125,7 +125,7 @@ window.HZ_STEPPERS = {
           ['Yes: $5.3$ is the lower bound, so it is included', false, 'The lower bound uses the upper bound of $b$, and $b\\lt3.25$. So $a-b$ only gets as close to $5.3$ as we like.'],
           ['Yes: $8.55$ is included, so $5.3$ is too', false, 'It needs both $a=8.55$ and $b=3.25$, and $b$ can never be $3.25$.']
         ],
-        ok: 'Neither end can be reached, so $5.3\\lt a-b\\lt5.5$ ✓.' }
+        ok: 'Neither end can be reached ($5.5$ would need $a=8.65$ too), so $5.3\\lt a-b\\lt5.5$ ✓.' }
     ],
     end: 'Done! <b>Method (Technique 11):</b> list the bounds of $a$ and $b$ first. Upper bound of $a-b$ = upper of $a$ $-$ lower of $b$; lower bound = lower of $a$ $-$ upper of $b$. Then check which ends can really be reached.'
   },
@@ -166,7 +166,7 @@ window.HZ_STEPPERS = {
           ['$\\dfrac{125}{45}\\approx2.78$ g/cm$^3$', false, 'For the smallest answer, divide by the biggest volume, $55$.'],
           ['$\\dfrac{135}{55}\\approx2.45$ g/cm$^3$', false, 'For the smallest answer, use the smallest mass, $125$.']
         ],
-        ok: 'Lower bound $=\\dfrac{125}{55}=\\dfrac{25}{11}\\approx2.27$ g/cm$^3$. So the density is between about $2.27$ and $3$ g/cm$^3$ ✓.' }
+        ok: 'Lower bound $=\\dfrac{125}{55}=\\dfrac{25}{11}\\approx2.27$ g/cm$^3$. Neither end can be reached, so the density is between about $2.27$ and $3$ g/cm$^3$ ✓.' }
     ],
     end: 'Done! <b>Method (Technique 15):</b> list the bounds of the top and the bottom first. Upper bound of $\\dfrac ab$ = upper of $a$ $\\div$ lower of $b$; lower bound = lower of $a$ $\\div$ upper of $b$. Dividing by a smaller number gives a bigger answer.'
   }
