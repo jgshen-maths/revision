@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Horizon Gate III: The Market of Worlds</title>
+<style>
+:root{
+  --ink:#0d2b2a; --teal:#0f5e57; --deep:#08403c; --mint:#e6f2ee; --paper:#fffdf6;
+  --saffron:#f4a62a; --coral:#e8574a; --sky:#2f8fb5; --steel:#8aa09d; --line:#cfe0db;
+  --slab:Rockwell,"Roboto Slab","Rockwell Nova",Georgia,serif;
+  --sans:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--mint);line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:var(--slab);line-height:1.15;margin:0}
+p{margin:.6em 0}
+a{color:var(--sky)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff;border-bottom:4px solid var(--saffron)}
+.bar .wrap{display:flex;align-items:center;gap:14px;padding:8px 16px;flex-wrap:wrap}
+.brand{font-family:var(--slab);font-weight:700;letter-spacing:.04em;font-size:15px}
+.brand small{display:block;font-family:var(--sans);font-weight:400;opacity:.75;letter-spacing:.08em;font-size:11px;text-transform:uppercase}
+.meter{flex:1;min-width:140px;display:flex;gap:4px}
+.meter i{flex:1;height:10px;border-radius:3px;background:#2b6c66;transition:background .4s}
+.meter i.on{background:var(--saffron)}
+.purse{font-weight:700;background:#0b2f2c;border:2px solid var(--saffron);border-radius:999px;padding:2px 14px;white-space:nowrap}
+.purse b{color:var(--saffron)}
+
+/* hero gate */
+.hero{background:linear-gradient(180deg,#06312e 0%,#0f5e57 70%,#17756c 100%);color:#fff;text-align:center;padding:0 0 0;position:relative;overflow:hidden}
+.bunting{height:54px;background:
+ linear-gradient(135deg,var(--coral) 25%,transparent 25%) 0 0/48px 48px,
+ linear-gradient(225deg,var(--saffron) 25%,transparent 25%) 0 0/48px 48px;
+ opacity:.95;mask-image:linear-gradient(180deg,#000 55%,transparent);-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent)}
+.hero .inner{padding:30px 16px 0}
+.edition{display:inline-block;border:2px solid var(--saffron);color:var(--saffron);border-radius:999px;padding:3px 16px;letter-spacing:.14em;text-transform:uppercase;font-size:13px;font-weight:700}
+.hero h1{font-size:clamp(40px,8vw,84px);margin:16px 0 6px;text-shadow:4px 4px 0 #06312e;letter-spacing:.01em}
+.hero h1 span{color:var(--saffron)}
+.hero .tag{font-size:clamp(17px,2.4vw,22px);max-width:660px;margin:0 auto;opacity:.95}
+.ticker{margin-top:26px;background:#06312e;border-top:3px dashed var(--saffron);border-bottom:3px dashed var(--saffron);overflow:hidden;white-space:nowrap}
+.ticker div{display:inline-block;padding:9px 0;animation:tick 80s linear infinite;font-weight:600;letter-spacing:.03em}
+.ticker span{margin:0 26px}
+.ticker span::before{content:"\25C6";color:var(--coral);margin-right:26px}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.door{margin:0 auto;max-width:620px;padding:28px 0 0}
+.sign-open{display:inline-block;border:4px solid var(--coral);color:var(--coral);background:#0a2523;padding:6px 26px;border-radius:10px;font-family:var(--slab);font-size:30px;letter-spacing:.2em;box-shadow:0 0 18px rgba(232,87,74,.55),inset 0 0 12px rgba(232,87,74,.35);animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 34px rgba(232,87,74,.9),inset 0 0 18px rgba(232,87,74,.6)}}
+.big-shutter{margin-top:18px;height:150px;background:repeating-linear-gradient(180deg,#9cb0ad 0 11px,#85999a 11px 13px);border-top:6px solid #5e7472;border-radius:6px 6px 0 0;position:relative;transition:height .9s cubic-bezier(.7,0,.3,1)}
+.big-shutter button{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--saffron);color:#3a2300;border:0;border-radius:999px;padding:10px 24px;font-weight:800;box-shadow:0 4px 0 #b36f0b}
+.big-shutter button:active{transform:translateX(-50%) translateY(3px);box-shadow:0 1px 0 #b36f0b}
+body.up .big-shutter{height:16px}
+body.up .big-shutter button{opacity:0;pointer-events:none}
+
+/* intro */
+.intro{background:var(--paper);border:3px solid var(--ink);border-radius:14px;margin:-1px 0 30px;padding:20px 24px;position:relative;box-shadow:8px 8px 0 var(--ink)}
+.intro h2{font-size:26px;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;padding:0;list-style:none}
+.chips li{background:var(--mint);border:1.5px solid var(--teal);border-radius:999px;padding:1px 12px;font-size:13px;color:var(--teal);font-weight:600}
+
+/* stalls */
+.lane{padding:6px 0 30px}
+.stall{scroll-margin-top:84px;margin:0 0 28px;border:3px solid var(--ink);border-radius:14px;background:var(--paper);overflow:hidden;box-shadow:8px 8px 0 var(--ink)}
+.sign{display:flex;align-items:center;gap:14px;padding:14px 18px;color:#fff;background:var(--c,var(--teal))}
+.sign .no{font-family:var(--slab);font-weight:700;font-size:34px;line-height:1;background:#fff;color:var(--c,var(--teal));border-radius:50%;width:54px;height:54px;display:grid;place-items:center;flex:none}
+.sign h2{font-size:clamp(20px,3.4vw,28px)}
+.sign small{display:block;opacity:.9;font-size:14px}
+.shutter{display:block;width:100%;border:0;border-top:5px solid #5e7472;background:repeating-linear-gradient(180deg,#9cb0ad 0 11px,#85999a 11px 13px);height:96px;position:relative;transition:height .8s cubic-bezier(.7,0,.3,1);overflow:hidden;color:#173231;text-align:center;font-weight:800;letter-spacing:.06em}
+.shutter .pull{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:#fff;border:2px solid #173231;border-radius:999px;padding:3px 18px;font-size:14px}
+.shutter .pull::before{content:"\25B2  "}
+.stall.open .shutter{height:14px;cursor:default}
+.stall.open .shutter .pull{display:none}
+.room{display:grid;grid-template-rows:0fr;transition:grid-template-rows .8s cubic-bezier(.7,0,.3,1)}
+.room>div{overflow:hidden;min-height:0}
+.stall.open .room{grid-template-rows:1fr}
+.content{padding:6px 22px 22px}
+.content h3{font-size:21px;margin:22px 0 4px;color:var(--c,var(--teal))}
+.cols{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:820px){.cols.two{grid-template-columns:1.1fr .9fr}}
+.fact{background:#fff;border-left:6px solid var(--c,var(--teal));padding:8px 14px;border-radius:0 10px 10px 0;margin:12px 0}
+.fact b.k{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--c,var(--teal))}
+.link{background:var(--mint);border:2px dashed var(--c,var(--teal));border-radius:10px;padding:6px 14px;font-size:15px;margin:12px 0}
+.link b{color:var(--c,var(--teal))}
+
+/* toys */
+.toy{background:#102f2d;color:#eafaf6;border-radius:12px;padding:14px 16px;margin:14px 0;border:3px solid var(--c,var(--teal))}
+.toy h4{font-family:var(--slab);margin:0 0 8px;font-size:17px;color:var(--saffron);letter-spacing:.03em}
+.toy label{display:inline-flex;align-items:center;gap:6px;margin:3px 12px 3px 0;font-size:15px}
+.toy input[type=number],.toy input[type=time],.toy select{width:90px;border-radius:6px;border:2px solid var(--steel);background:#f6fffd;color:var(--ink);padding:3px 6px;font:inherit}
+.toy input[type=time]{width:120px}
+.toy input[type=range]{accent-color:var(--saffron);width:min(300px,100%)}
+.toy .out{margin-top:8px;font-size:16px;background:#0a2220;border-radius:8px;padding:8px 12px;min-height:44px}
+.toy .out b{color:var(--saffron)}
+.toy button{background:var(--saffron);border:0;border-radius:8px;padding:4px 12px;color:#3a2300;font-weight:700;margin:3px 6px 3px 0}
+.toy .good{color:#8cf5c4}.toy .bad{color:#ff9a8f}
+.bars{display:flex;flex-direction:column;gap:3px;margin-top:8px}
+.bars div{display:flex;align-items:center;gap:8px;font-size:13px}
+.bars span.n{width:46px;text-align:right;opacity:.85}
+.bars span.b{height:13px;border-radius:3px;background:var(--saffron);display:block;min-width:2px;transition:width .4s}
+.bars span.b.s{background:var(--sky)}
+.bars span.v{opacity:.9;white-space:nowrap}
+table.mini{border-collapse:collapse;width:100%;margin-top:8px;font-size:14px}
+table.mini th,table.mini td{border-bottom:1px solid #2b5a56;padding:3px 8px;text-align:right}
+table.mini th:first-child,table.mini td:first-child{text-align:left}
+canvas{max-width:100%;background:#fffdf6;border-radius:8px;display:block}
+.cap{font-size:13px;opacity:.85;margin-top:4px}
+.soon{font-style:italic}
+
+/* finale */
+.finale{background:var(--deep);color:#fff;padding:40px 0 70px;margin-top:10px;border-top:8px solid var(--saffron)}
+.finale h2{font-size:clamp(28px,5vw,44px);text-align:center}
+.finale p.lead{text-align:center;max-width:640px;margin:8px auto 24px;opacity:.92}
+.receipt{max-width:430px;margin:0 auto;background:#fffdf4;color:#222;font-family:"Courier New",ui-monospace,monospace;font-size:15px;padding:22px 24px 30px;position:relative;box-shadow:0 12px 30px rgba(0,0,0,.45);transform:rotate(-1deg);
+ -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%}
+.receipt h3{text-align:center;font-size:20px;letter-spacing:.12em}
+.receipt hr{border:0;border-top:2px dashed #888;margin:10px 0}
+.receipt .row{display:flex;justify-content:space-between;gap:10px}
+.receipt .row.miss{opacity:.38;text-decoration:line-through}
+.receipt .tot{font-weight:700;font-size:17px}
+.receipt .bar2{height:36px;margin-top:10px;background:repeating-linear-gradient(90deg,#222 0 2px,#fffdf4 2px 5px,#222 5px 6px,#fffdf4 6px 10px,#222 10px 13px,#fffdf4 13px 15px)}
+.next{display:grid;gap:14px;margin:36px auto 0;grid-template-columns:1fr}
+@media(min-width:760px){.next{grid-template-columns:repeat(3,1fr)}}
+.next div{background:#0b3a36;border:2px solid var(--saffron);border-radius:12px;padding:14px 16px}
+.next h3{color:var(--saffron);font-size:19px}
+.next ul{padding-left:18px;margin:6px 0 0}
+.foot{text-align:center;margin-top:30px;opacity:.75;font-size:14px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%20role%3D%22img%22%20aria-label%3D%22%E7%94%B3%20Shen%20Studio%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2212%22%20fill%3D%22%23B3261E%22/%3E%3Cpath%20d%3D%22M41.57%2027.7V42.46H27.58V27.7ZM15.1%2025.34V70.78H16.95C22.18%2070.78%2027.58%2067.91%2027.58%2066.65V62.18H41.57V90H44.01C48.82%2090%2054.3%2086.88%2054.3%2085.62V62.18H68.97V68.93H71.07C75.37%2068.93%2081.53%2066.65%2081.61%2065.89V29.64C83.38%2029.3%2084.39%2028.55%2084.9%2027.87L73.69%2019.19L68.12%2025.34H54.3V13.96C56.74%2013.62%2057.33%2012.7%2057.5%2011.52L41.57%2010V25.34H28.42L15.1%2020.2ZM54.3%2027.7H68.97V42.46H54.3ZM41.57%2059.82H27.58V44.82H41.57ZM54.3%2059.82V44.82H68.97V59.82Z%22%20fill%3D%22%23FFFFFF%22/%3E%3C/svg%3E">
+<style id="home-link">
+.homebtn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--line,#ddd);border-radius:999px;background:#fff;color:var(--ink,#1c2230);text-decoration:none;font:600 .88rem/1 Inter,system-ui,sans-serif;white-space:nowrap;flex-shrink:0}
+.homebtn:hover{background:#f1eff6}
+.homebtn svg{width:16px;height:16px}
+@media print{.homebtn{display:none!important}}
+</style>
+<style id="shen-brand">
+.shen-footer{display:flex;align-items:center;justify-content:center;gap:8px;padding:18px 12px 26px;font:500 13px/1.3 Inter,"Helvetica Neue",Arial,sans-serif;color:#6B6458;letter-spacing:.03em;text-align:center}
+.shen-footer svg{width:20px;height:20px;flex-shrink:0}
+.shen-footer b{font-weight:600;color:#1A1A1A}
+.shen-print-mark{display:none}
+@media print{.shen-footer{display:none!important}
+.shen-print-mark{display:flex!important;position:fixed;right:0;bottom:0;align-items:center;gap:1.5mm;font:500 7.5pt/1 Inter,Arial,sans-serif;color:#555;opacity:.75;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.shen-print-mark svg{width:4mm;height:4mm}}
+</style>
+<style id="hz-gate">
+.homebtn.gatehome{position:fixed;left:14px;bottom:14px;z-index:70;background:rgba(255,253,247,.92)!important;color:#1c1a16!important;border:1px solid rgba(28,26,22,.25)!important;backdrop-filter:blur(6px);font-family:Inter,system-ui,sans-serif}
+.shen-footer{position:relative;z-index:5;padding-bottom:70px!important;background:transparent!important}
+@media print{.homebtn.gatehome{display:none}}
+</style>
+</head>
+<body>
+
+<div class="bar" role="banner"><div class="wrap">
+  <div class="brand">THE MARKET OF WORLDS<small>Horizon Gate &middot; Chapter 3</small></div>
+  <div class="meter" id="meter" aria-label="Stalls opened"></div>
+  <div class="purse" aria-live="polite">Coins <b id="coins">0</b></div>
+</div></div>
+
+<header class="hero">
+  <div class="bunting" aria-hidden="true"></div>
+  <div class="inner">
+    <span class="edition">Horizon Gate &middot; Edition III</span>
+    <h1>The Market <span>of</span> Worlds</h1>
+    <p class="tag">Every price is a ratio. Every ratio has a story. Walk through the market where proportion, money, time and speed were invented, argued over and put to work.</p>
+    <div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+    <div class="door">
+      <div class="sign-open">OPEN</div>
+      <div class="big-shutter"><button id="raise">Raise the shutter</button></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="market">
+  <section class="intro">
+    <h2>Welcome, traveller</h2>
+    <p>In this chapter you learned that a price is a rate, an exchange rate is a multiplier, a bank fee is a repeated factor and speed is distance per time. None of that was invented in a classroom. Merchants on the Silk Road, scribes in Sumer, bankers in Florence and traders in Wellington needed exactly these ideas to survive, and some of them wrote the answers down in clay, in ink and in code.</p>
+    <p>Nine stalls line the lane. Each one is closed by a metal shutter. <b>Pull a shutter up</b> to hear a story, then play with the toy inside. There are no exercises here and nothing is marked. You earn a coin for each stall you open and each toy you try, and at the end of the lane the market prints your receipt.</p>
+    <ul class="chips"><li>ratio</li><li>proportion</li><li>exchange rates</li><li>interest and e</li><li>the golden ratio</li><li>time</li><li>speed</li><li>inflation</li></ul>
+  </section>
+  <div class="lane" id="lane"></div>
+</main>
+
+<section class="finale" id="finale">
+  <div class="wrap">
+    <h2>The market closes</h2>
+    <p class="lead">The lamps go out one by one. Before you leave, the clerk hands you a receipt. Every stall you opened is on it. Every stall you skipped is crossed out, and the market stays open until you come back.</p>
+    <div class="receipt" id="receipt" aria-live="polite"></div>
+    <div class="next">
+      <div><h3>Read</h3><ul>
+        <li><i>The Man of Numbers</i> by Keith Devlin, the story of Fibonacci and his <i>Liber Abaci</i></li>
+        <li><i>e: The Story of a Number</i> by Eli Maor</li>
+        <li><i>The Golden Ratio</i> by Mario Livio</li>
+        <li><i>The Ascent of Money</i> by Niall Ferguson</li></ul></div>
+      <div><h3>Explore</h3><ul>
+        <li>Check the foreign-exchange numbers yourself in the Bank for International Settlements triennial survey</li>
+        <li>Compare how long prices take to double in different countries and decades using the Rule of 72</li>
+        <li>Find the oldest coin or banknote in your family and work out what it would buy today</li></ul></div>
+      <div><h3>Climb</h3><ul>
+        <li>Prove that (1 + 1/m)<sup>m</sup> always increases as m grows, and that it never passes 3</li>
+        <li>Show that two consecutive Fibonacci ratios always sit on opposite sides of the golden ratio</li>
+        <li>Why does the meeting rule T = &radic;(t<sub>1</sub>t<sub>2</sub>) work? Find a proof of your own</li></ul></div>
+    </div>
+    <p class="foot">Horizon Gate &middot; Edition III &middot; end of Chapter 3, Percentages and Proportion &middot; Designed by Mr. Shen &middot; Next: the gate of Chapter 4 opens onto a different land</p>
+  </div>
+</section>
+
+<script>
+(function(){
+'use strict';
+/* ---------- helpers ---------- */
+function $(id){return document.getElementById(id)}
+function fmt(x,d){ if(!isFinite(x)) return String(x); d=(d===undefined)?4:d; return (Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toLocaleString('en-US',{maximumFractionDigits:d}); }
+function sci(x){ if(x===0) return '0'; if(Math.abs(x)>=1e6||Math.abs(x)<1e-3){ var e=Math.floor(Math.log10(Math.abs(x))); var m=x/Math.pow(10,e); return m.toFixed(2)+' &times; 10<sup>'+e+'</sup>'; } return fmt(x,3); }
+function num(id){ return parseFloat($(id).value); }
+
+/* ---------- state: coins & stalls ---------- */
+var coins=0, earned={}, opened={};
+var NAMES=[
+ ['The Barter Stall','Before there was money'],
+ ['The Scribe’s Stall','Interest in clay, 4,400 years ago'],
+ ['The Merchant’s Rule','The rule of three and the golden rule'],
+ ['The Money-Changer’s Bench','Banks, spreads and fees'],
+ ['The Interest Stall','Bernoulli, e and the Rule of 72'],
+ ['The Golden Ratio Stall','A ratio that contains itself'],
+ ['The Hall of Clocks','Time is a ratio too'],
+ ['The Speed Road','Catching up, meeting and Zeno'],
+ ['The Exchange of Worlds','Trillions a day, and prices that run away']
+];
+var COL=['#0f5e57','#b8641a','#2f6fa3','#7b3f98','#c0392b','#a07a00','#1e7f6b','#c4561f','#3b5a9d'];
+function earn(key){ if(earned[key]) return; earned[key]=1; coins++; $('coins').textContent=coins; }
+
+/* ---------- ticker ---------- */
+var TICK=[
+ 'About 9.6 trillion US dollars change hands every day in the foreign-exchange market (BIS survey, April 2025)',
+ 'New Zealand switched from pounds to dollars on 10 July 1967',
+ 'In 1478 an anonymous author printed the Treviso Arithmetic, the earliest known dated printed maths book in the West',
+ 'A Sumerian clay cone from about 2400 BCE records a debt of barley that grew with interest',
+ 'New Zealand adopted a national standard time on 2 November 1868, 11½ hours ahead of Greenwich',
+ 'In 1683 Jacob Bernoulli asked what happens if interest is paid every instant, and met the number e',
+ 'Luca Pacioli wrote the Rule of 72 in his Summa in 1494',
+ 'In 1946 Hungarian prices were doubling roughly every 15 hours'
+];
+var th=''; for(var r=0;r<2;r++) TICK.forEach(function(t){ th+='<span>'+t+'</span>'; }); $('tick').innerHTML=th;
+
+/* ---------- build stalls ---------- */
+var lane=$('lane'), meter=$('meter');
+var BODY=[];
+
+/* 1 Barter */
+BODY[0]=`
+<div class="cols two"><div>
+ <p>Imagine you have a goat and you want cloth. The weaver does not want a goat; she wants salt. The salt-seller wants a goat. So you trade goat for salt, salt for cloth, and now you have what you wanted, as long as everyone agrees how many sacks of salt a goat is worth. Economists call the problem the <b>double coincidence of wants</b>: barter works only if each side happens to want what the other has.</p>
+ <p>People solved it again and again by choosing a <b>common measuring stick</b>. Cowrie shells served for thousands of years across Africa, India and China. The Latin word <i>pecunia</i>, money, comes from <i>pecus</i>, cattle. On the island of Yap, huge stone discs called <i>rai</i>, some taller than a person, were too heavy to move, so ownership was simply remembered by the community.</p>
+ <div class="fact"><b class="k">The hidden maths</b>A price list is a list of ratios. With a measuring stick every good needs only one number, its price. Without it, three goods need three exchange rates, and those rates must multiply to 1 around any loop or someone makes money for free.</div>
+</div><div>
+ <div class="link"><b>From your chapter:</b> Theorem 1 of section 3.5. Rates multiply along a chain, and a loop that does not return to 1 is an arbitrage.</div>
+ <div class="toy"><h4>Barter Web</h4>
+  <label>1 goat = <input id="b-a" type="number" value="3" step="any" min="0"> sacks of salt</label>
+  <label>1 sack = <input id="b-b" type="number" value="2" step="any" min="0"> bolts of cloth</label>
+  <label>1 bolt = <input id="b-c" type="number" value="0.2" step="any" min="0"> goats</label>
+  <div><button id="b-fair">Make it fair</button><button id="b-r5">Trade 5 rounds with 10 goats</button></div>
+  <div class="out" id="b-out"></div></div>
+</div></div>`;
+
+/* 2 Sumer */
+BODY[1]=`
+<div class="cols two"><div>
+ <p>Around 2400 BCE Enmetena, ruler of the city of Lagash, had a long border dispute carved onto a clay cone. Lagash said it had lent barley to its neighbour Umma, and Umma had not paid it back. With interest, the debt it claimed had grown to a vast amount of barley, far more than Umma could ever pay. Barley loans in Sumer usually carried interest of <b>one third per year</b>.</p>
+ <p>Look at what that rate means if the interest is added to the debt each year: the debt is multiplied by <b>4/3</b>. After seven years the multiplier is (4/3)<sup>7</sup> &asymp; 7.49, so a debt of 5 measures becomes about 37. Many historians read the cone as one of the oldest records of <b>compound interest</b>: the multiplier idea of section 3.2, written in clay. (How the scribes reached their exact figure is still argued about.)</p>
+ <div class="fact"><b class="k">Why it matters</b>Adding one third of the original loan each year (simple interest) would reach only 3.3 times the loan after seven years. Compounding is what made the debt explode. Rulers have been tempted ever since to cancel debts, and some did, as the Babylonian kings did with their clean-slate decrees.</div>
+</div><div>
+ <div class="link"><b>From your chapter:</b> compound interest and the multiplier, section 3.2; simple against compound, section 3.5.</div>
+ <div class="toy"><h4>The Scribe&rsquo;s Calculator</h4>
+  <label>Rate per year <select id="s-r"><option value="0.3333333333">1/3 (usual barley rate)</option><option value="0.1">10%</option><option value="0.2">20%</option><option value="0.05">5%</option></select></label>
+  <label>Years <input id="s-n" type="range" min="0" max="12" value="7"> <b id="s-nv">7</b></label>
+  <div class="out" id="s-out"></div><div class="bars" id="s-bars"></div></div>
+</div></div>`;
+
+/* 3 Rule of three */
+BODY[2]=`
+<div class="cols two"><div>
+ <p>If 4 books cost 18 dollars, what do 10 books cost? Merchants of India, the Arab world and Italy answered this a thousand times a day with a single recipe: <b>multiply the middle number by the third, then divide by the first</b>. In India Aryabhata described the <i>rule of three</i> in 499 CE and Brahmagupta set it out in 628 CE. It crossed the Arab lands to Italy, where Fibonacci used it throughout his <i>Liber Abaci</i> (1202), a book of arithmetic for merchants dealing with prices, profit and the exchange of money.</p>
+ <p>In 1478 the <i>Treviso Arithmetic</i>, written in everyday Venetian rather than Latin, became the earliest known dated printed mathematics book in the West. Merchants called the rule of three the <b>golden rule</b>, because with it you could answer almost any question about buying and selling.</p>
+ <div class="fact"><b class="k">Two ways to see it</b>As a <i>unit rate</i>: one book costs 18 &divide; 4, then multiply by 10. As a <i>proportion</i>: 4 is to 18 as 10 is to the answer. Both are direct proportion. When more of one thing means less of the other (more workers, fewer days) the rule turns upside down: multiply the first two and divide by the third.</div>
+</div><div>
+ <div class="link"><b>From your chapter:</b> direct and inverse proportion, section 3.4, Theorems 1 and 3.</div>
+ <div class="toy"><h4>The Rule of Three Machine</h4>
+  <div><label><input type="radio" name="r3" value="d" checked> direct (price)</label><label><input type="radio" name="r3" value="i"> inverse (workers and days)</label></div>
+  <label>a <input id="r-a" type="number" value="4" step="any"></label>
+  <label>b <input id="r-b" type="number" value="18" step="any"></label>
+  <label>c <input id="r-c" type="number" value="10" step="any"></label>
+  <div class="out" id="r-out"></div></div>
+</div></div>`;
+
+/* 4 Bench */
+BODY[3]=`
+<div class="cols two"><div>
+ <p>In medieval Italian cities money-changers sat at a bench, a <i>banca</i>, with scales and bags of coins from a dozen mints. Every town struck its own coin, so a traveller from Genoa needed to know how many Florentine florins a Genoese coin was worth. The changer posted two prices: one at which he would <b>sell</b> you a coin and a lower one at which he would <b>buy</b> it back. That gap, the <b>spread</b>, was his wage.</p>
+ <p>Our word <i>bank</i> comes from that bench. A popular story says that when a changer failed, his bench was broken in the square, <i>banca rotta</i>, and that is where we get &ldquo;bankrupt&rdquo;. Historians argue about the tale, but the bench itself is real.</p>
+ <p>The great Florentine banking families, the Medici among them, grew rich on <b>bills of exchange</b>: a merchant paid in one city and the bill was settled in another in a different currency, and the exchange rate hid the interest that the Church officially forbade.</p>
+ <div class="fact"><b class="k">The hidden maths</b>A buy price B and a sell price S keep the fraction S/B of your money on one round trip, and (S/B)<sup>n</sup> after n trips. A small spread is a big loss when it is repeated.</div>
+</div><div>
+ <div class="link"><b>From your chapter:</b> Theorem 2 of section 3.5, repeated fees multiply.</div>
+ <div class="toy"><h4>The Bench</h4>
+  <label>Bench sells at <input id="k-b" type="number" value="1.10" step="0.01" min="0.01"></label>
+  <label>Bench buys at <input id="k-s" type="number" value="1.04" step="0.01" min="0.01"></label>
+  <label>Start with <input id="k-m" type="number" value="1000" step="any" min="0"></label>
+  <label>Round trips <input id="k-n" type="range" min="1" max="30" value="5"> <b id="k-nv">5</b></label>
+  <div class="out" id="k-out"></div></div>
+</div></div>`;
+
+/* 5 Interest, e, rule of 72 */
+BODY[4]=`
+<div class="cols two"><div>
+ <p>In 1683 the Swiss mathematician <b>Jacob Bernoulli</b> asked a banker&rsquo;s question. Put 1 dollar in an account paying 100% interest a year. If the interest is paid once, you have 2 dollars. If it is paid twice, half now and half later, you have (1 + 1/2)<sup>2</sup> = 2.25. Four times: 2.44. Every day: 2.7146. Every second? Bernoulli saw that the amounts keep growing but slow down, and seem to get stuck below 3.</p>
+ <p>The number they approach is <b>e = 2.71828&hellip;</b> Leonhard Euler began using the letter <i>e</i> for it in the 1720s and used it in a letter to Goldbach in November 1731. In 1873 Charles Hermite proved that e is <i>transcendental</i>, which means it is not the solution of any polynomial equation with whole-number coefficients. It was the first number proved transcendental without being built for the purpose.</p>
+ <p>Bankers wanted something simpler. In 1494 the friar <b>Luca Pacioli</b>, who also wrote the first printed account of double-entry bookkeeping, wrote down the <b>Rule of 72</b>: at r percent a year, money doubles in about 72 &divide; r years. (He did not explain it, so the rule is probably older.) The exact figure is ln 2 &divide; ln(1 + r/100), and 72 beats 69.3 in practice because it divides nicely by 2, 3, 4, 6, 8, 9 and 12.</p>
+</div><div>
+ <div class="link"><b>From your chapter:</b> Theorem 8 of section 3.2 (Rule of 72) and Theorem 7 (Bernoulli).</div>
+ <div class="toy"><h4>Compounding faster and faster</h4>
+  <label>Times per year <input id="e-i" type="range" min="0" max="8" value="3"> <b id="e-iv"></b></label>
+  <div class="out" id="e-out"></div></div>
+ <div class="toy"><h4>Rule of 72 against the truth</h4>
+  <label>Rate per year (%) <input id="d-r" type="number" value="6" step="any" min="0.1" max="100"></label>
+  <div class="out" id="d-out"></div></div>
+</div></div>`;
+
+/* 6 Golden */
+BODY[5]=`
+<div class="cols two"><div>
+ <p>Cut a line so that the whole is to the longer part as the longer part is to the shorter. Euclid called this the <b>extreme and mean ratio</b> in Book VI of his <i>Elements</i> (about 300 BCE). We call the ratio <b>&phi; = (1 + &radic;5)/2 = 1.6180339887&hellip;</b>. It satisfies &phi;<sup>2</sup> = &phi; + 1, which is why it &ldquo;contains itself&rdquo;: &phi; = 1 + 1/&phi;, and you can keep substituting forever to get 1 + 1/(1 + 1/(1 + &hellip;)).</p>
+ <p>Fibonacci&rsquo;s rabbit puzzle in the same <i>Liber Abaci</i> gives 1, 1, 2, 3, 5, 8, 13, 21, &hellip; and the ratios of neighbours, 1, 2, 1.5, 1.667, 1.6, 1.625, &hellip;, close in on &phi;, jumping from one side to the other. This is the continued fraction of the Chapter 2 gate, with every term equal to 1. That makes &phi; the number hardest to approximate by fractions, and the reason sunflowers that use the golden angle pack their seeds so evenly and efficiently.</p>
+ <div class="fact"><b class="k">Be a sceptic</b>You will read that the Parthenon, the <i>Mona Lisa</i> and the Great Pyramid are built on &phi;. Mostly this is not true: the measurements are chosen after the fact. The maths is gorgeous without the myths. Real golden ratios are in the pentagram, in plant growth, and in the Fibonacci numbers.</div>
+</div><div>
+ <div class="link"><b>From your chapter:</b> ratio and the golden ratio in section 3.3, and continued fractions in the Chapter 2 gate.</div>
+ <div class="toy"><h4>Fibonacci closes in</h4>
+  <label>Steps <input id="g-n" type="range" min="1" max="14" value="6"> <b id="g-nv">6</b></label>
+  <canvas id="g-cv" width="420" height="260" aria-label="Golden rectangle built from squares"></canvas>
+  <div class="out" id="g-out"></div></div>
+</div></div>`;
+
+/* 7 Clocks */
+BODY[6]=`
+<div class="cols two"><div>
+ <p>Why does the hour have 60 minutes? Babylonian scribes counted in <b>base 60</b>, which has many divisors (2, 3, 4, 5, 6, 10, 12, 15, 20, 30). The Egyptians split the day into 24 parts. Put the two together and you get the clock on your wall, a ratio system 4,000 years old.</p>
+ <p>People have tried to tidy it up. In 1793 revolutionary France made a <b>decimal clock</b>: 10 hours in a day, 100 minutes in an hour, 100 seconds in a minute. Watches were made, a few still survive, but nobody could bear to change their lives, and decimal time was dropped in 1795. Under that clock, 6 am is 2:50.</p>
+ <p>Our calendar is also a ratio that does not divide neatly. The year is about 365.2422 days. Julius Caesar&rsquo;s calendar used 365.25 and drifted. In 1582 Pope Gregory XIII removed ten days (4 October was followed by 15 October) and introduced the rule you used in this chapter: leap years except centuries, unless divisible by 400.</p>
+ <div class="fact"><b class="k">A New Zealand first</b>On 2 November 1868 New Zealand became the first place in the world to adopt a national standard time, set 11&frac12; hours ahead of Greenwich on the 172&deg;30&prime;E meridian recommended by the scientist James Hector. When the world met in 1884 to choose a prime meridian, Greenwich was selected and the idea of one agreed time for a whole land had already been working in Aotearoa for 16 years.</div>
+</div><div>
+ <div class="link"><b>From your chapter:</b> time as base 60 and the leap-year count, Theorem 7 of section 3.5.</div>
+ <div class="toy"><h4>The 1793 clock</h4>
+  <label>Ordinary time <input id="c-t" type="time" value="06:00"></label>
+  <div class="out" id="c-out"></div>
+  <label>Decimal <input id="c-h" type="number" value="2" min="0" max="9" style="width:60px"> h <input id="c-m" type="number" value="50" min="0" max="99" style="width:60px"> min</label>
+  <div class="out" id="c-out2"></div></div>
+</div></div>`;
+
+/* 8 Speed Road */
+BODY[7]=`
+<div class="cols two"><div>
+ <p>Achilles, the fastest runner in Greece, gives a tortoise a head start. By the time he reaches where the tortoise was, it has moved a little. By the time he reaches that spot, it has moved again. Zeno of Elea (about 450 BCE) concluded that Achilles can never catch the tortoise. We know he does, because the gaps shrink geometrically: 100 m, then 10 m, then 1 m, then 0.1 m, and an infinite list of steps adds to a finite total. 100 + 10 + 1 + 0.1 + &hellip; = 111.1&hellip; m.</p>
+ <p>The relative-speed trick of this chapter answers the same question without any infinite sum. Achilles closes the gap at 10 &minus; 1 = 9 m/s, so 100 m takes 11.1 s, and in that time he runs 111.1 m. The two answers must agree, and they do.</p>
+ <p>Speed puzzles are everywhere, and they are famous for their traps. A driver who goes to the beach at 30 km/h and returns at 60 km/h does <i>not</i> average 45 km/h; the average is 40 km/h because more time is spent going slowly. And two trains that leave opposite stations at the same moment and meet, then need 9 and 4 more hours, met after &radic;(9 &times; 4) = 6 hours. That square root appears from nowhere, a small piece of magic hiding inside constant speeds.</p>
+</div><div>
+ <div class="link"><b>From your chapter:</b> Theorems 9, 10 and 11 of section 3.5: average speed, closing speed, the meeting rule.</div>
+ <div class="toy"><h4>Achilles and the tortoise</h4>
+  <label>Achilles (m/s) <input id="z-a" type="number" value="10" step="any" min="0.1"></label>
+  <label>Tortoise (m/s) <input id="z-t" type="number" value="1" step="any" min="0"></label>
+  <label>Head start (m) <input id="z-h" type="number" value="100" step="any" min="0"></label>
+  <div class="out" id="z-out"></div></div>
+ <div class="toy"><h4>Two trains meet</h4>
+  <label>Hours left (first train) <input id="t-1" type="number" value="9" step="any" min="0.1"></label>
+  <label>Hours left (second train) <input id="t-2" type="number" value="4" step="any" min="0.1"></label>
+  <div class="out" id="t-out"></div></div>
+</div></div>`;
+
+/* 9 Exchange of worlds */
+BODY[8]=`
+<div class="cols two"><div>
+ <p>Today the biggest market on Earth has no stalls and no building. The Bank for International Settlements counted <b>9.6 trillion US dollars</b> traded every day in the foreign-exchange market in April 2025, up 28% on three years before. Computers watch many exchange rates at once, looking for the loops of this chapter: if the product of the rates around a triangle of currencies is not exactly 1, a program buys and sells in milliseconds until it is.</p>
+ <p>New Zealand moved from pounds to dollars on <b>10 July 1967</b>, two dollars to the pound, with coins of 1, 2, 5, 10, 20 and 50 cents, and the dollar&rsquo;s value has floated against other currencies since 1985. Each day the exchange rate on the news is the market&rsquo;s running answer to the question: how many of their dollars is one of ours worth?</p>
+ <p>Money can also fail. In Hungary in 1946 the pengő lost its value so fast that prices doubled roughly every 15 hours. The government printed notes up to 100 million <i>b&ouml;-pengő</i> (that is 10<sup>20</sup> pengő), and on 1 August 1946 it introduced the forint, worth 400 octillion pengő. That is a 4 followed by 29 zeros.</p>
+ <div class="fact"><b class="k">The hidden maths</b>Doubling every h hours means a daily multiplier of 2<sup>24/h</sup>. For h = 15 that is 3.03: the price triples every day. Compare ordinary inflation of 3% a year, which by the Rule of 72 takes about 24 years to double.</div>
+</div><div>
+ <div class="link"><b>From your chapter:</b> inflation and real growth, Theorem 6 of section 3.5, and the Rule of 72.</div>
+ <div class="toy"><h4>Price-doubling clock</h4>
+  <label>Prices double every <input id="h-h" type="number" value="15" step="any" min="0.1"> hours</label>
+  <label>For <input id="h-d" type="number" value="30" step="1" min="1" style="width:70px"> days</label>
+  <div class="out" id="h-out"></div></div>
+ <div class="fact"><b class="k">Where this leads</b>Mathematical finance prices options and risk with the maths of random growth; the Black&ndash;Scholes formula (1973) led to the 1997 Nobel memorial prize in economics for Scholes and Merton (Black had died in 1995). Actuaries turn rates and probabilities into pensions and insurance. Economists model whole countries. All of them begin where this chapter began, with a ratio.</div>
+</div></div>`;
+
+NAMES.forEach(function(nm,i){
+  var s=document.createElement('section'); s.className='stall'; s.id='stall'+i; s.style.setProperty('--c',COL[i]);
+  s.innerHTML='<div class="sign"><div class="no">'+(i+1)+'</div><div><h2>'+nm[0]+'</h2><small>'+nm[1]+'</small></div></div>'+
+   '<button class="shutter" aria-expanded="false" aria-controls="room'+i+'"><span class="pull">Pull up the shutter</span></button>'+
+   '<div class="room" id="room'+i+'"><div><div class="content">'+BODY[i]+'</div></div></div>';
+  lane.appendChild(s);
+  var m=document.createElement('i'); meter.appendChild(m);
+  s.querySelector('.shutter').addEventListener('click',function(){ openStall(i); });
+});
+function openStall(i){
+  var s=$('stall'+i); if(s.classList.contains('open')) return;
+  s.classList.add('open'); s.querySelector('.shutter').setAttribute('aria-expanded','true');
+  opened[i]=1; earn('open'+i); meter.children[i].className='on'; renderReceipt();
+  setTimeout(function(){ if(i===5) drawGolden(); },50);
+}
+$('raise').addEventListener('click',function(){ document.body.classList.add('up'); setTimeout(function(){ $('market').scrollIntoView({behavior:'smooth'}); },700); });
+
+/* toy helper: mark first use */
+function use(i){ earn('toy'+i); renderReceipt(); }
+
+/* ---------- toy 1: barter ---------- */
+function barter(){
+  var a=num('b-a'),b=num('b-b'),c=num('b-c'); var p=a*b*c; var o=$('b-out');
+  if(!(a>0&&b>0&&c>0)){ o.innerHTML='Use positive numbers.'; return; }
+  var msg;
+  if(Math.abs(p-1)<1e-4) msg='<span class="good">Fair: the rates multiply to 1, so going round the loop changes nothing.</span>';
+  else if(p>1) msg='<span class="bad">Not fair: a clever trader gains '+fmt((p-1)*100,2)+'% every round. Everyone would copy her, and the rates would soon move.</span>';
+  else msg='<span class="bad">Not fair: going round the loop loses '+fmt((1-p)*100,2)+'% each time. Going the other way round makes money.</span>';
+  o.innerHTML='Round trip: goat &rarr; salt &rarr; cloth &rarr; goat multiplies by '+fmt(a,4)+' &times; '+fmt(b,4)+' &times; '+fmt(c,4)+' = <b>'+fmt(p,5)+'</b><br>'+msg;
+}
+['b-a','b-b','b-c'].forEach(function(id){ $(id).addEventListener('input',function(){ barter(); use(0); }); });
+$('b-fair').addEventListener('click',function(){ $('b-c').value=fmt(1/(num('b-a')*num('b-b')),6); barter(); use(0); });
+$('b-r5').addEventListener('click',function(){ var p=num('b-a')*num('b-b')*num('b-c'); $('b-out').innerHTML+='<br>Start with 10 goats. After 5 rounds: 10 &times; '+fmt(p,5)+'<sup>5</sup> = <b>'+fmt(10*Math.pow(p,5),3)+'</b> goats.'; use(0); });
+barter();
+
+/* ---------- toy 2: Sumer ---------- */
+function sumer(){
+  var r=parseFloat($('s-r').value), n=parseInt($('s-n').value,10); $('s-nv').textContent=n;
+  var comp=Math.pow(1+r,n), simp=1+r*n;
+  var o='After <b>'+n+'</b> years the debt is multiplied by (1 + '+fmt(r,4)+')<sup>'+n+'</sup> = <b>'+fmt(comp,3)+'</b>. Simple interest would give '+fmt(simp,3)+'.';
+  if(Math.abs(r-1/3)<1e-6 && n===7) o+='<br><span class="good">At the usual barley rate, seven years multiplies the debt by about 7.5 (more exactly 7.49).</span>';
+  $('s-out').innerHTML=o;
+  var mx=Math.max(1,Math.pow(1+r,12)), h='';
+  for(var k=0;k<=12;k++){ var cv=Math.pow(1+r,k), sv=1+r*k;
+    if(k%2===0||k===n||k===7) h+='<div><span class="n">yr '+k+'</span><span class="b" style="width:'+(cv/mx*55)+'%"></span><span class="v">'+fmt(cv,2)+'</span></div>'; }
+  $('s-bars').innerHTML=h;
+}
+$('s-r').addEventListener('change',function(){sumer();use(1)}); $('s-n').addEventListener('input',function(){sumer();use(1)}); sumer();
+
+/* ---------- toy 3: rule of three ---------- */
+function r3(){
+  var a=num('r-a'),b=num('r-b'),c=num('r-c'); var mode=document.querySelector('input[name=r3]:checked').value; var o=$('r-out');
+  if(!(a>0&&c>0)||!isFinite(b)){ o.innerHTML='Use positive numbers for a and c.'; return; }
+  if(mode==='d'){ var x=b*c/a;
+    o.innerHTML='Direct: '+fmt(a,3)+' is to '+fmt(b,3)+' as '+fmt(c,3)+' is to <b>'+fmt(x,4)+'</b>.<br>Unit rate: '+fmt(b,3)+' &divide; '+fmt(a,3)+' = '+fmt(b/a,4)+', then &times; '+fmt(c,3)+'.<br>Golden-rule recipe: '+fmt(b,3)+' &times; '+fmt(c,3)+' &divide; '+fmt(a,3)+'.'; }
+  else { var y=a*b/c;
+    o.innerHTML='Inverse: '+fmt(a,3)+' workers take '+fmt(b,3)+' days, so '+fmt(c,3)+' workers take <b>'+fmt(y,4)+'</b> days.<br>The total work stays fixed: '+fmt(a,3)+' &times; '+fmt(b,3)+' = '+fmt(a*b,4)+' worker-days, &divide; '+fmt(c,3)+'.'; }
+}
+['r-a','r-b','r-c'].forEach(function(id){ $(id).addEventListener('input',function(){r3();use(2)}); });
+document.querySelectorAll('input[name=r3]').forEach(function(e){ e.addEventListener('change',function(){r3();use(2)}); }); r3();
+
+/* ---------- toy 4: bench ---------- */
+function bench(){
+  var B=num('k-b'),S=num('k-s'),M=num('k-m'),n=parseInt($('k-n').value,10); $('k-nv').textContent=n; var o=$('k-out');
+  if(!(B>0&&S>0&&M>=0)){ o.innerHTML='Use positive prices.'; return; }
+  if(S>B){ o.innerHTML='<span class="bad">The bench would lose money if it bought for more than it sells. Make the buy price lower.</span>'; return; }
+  var f=S/B, left=M*Math.pow(f,n), h=(f<1)?Math.log(0.5)/Math.log(f):Infinity;
+  o.innerHTML='One round trip keeps S/B = '+fmt(S,3)+' &divide; '+fmt(B,3)+' = <b>'+fmt(f,5)+'</b> of your money ('+fmt((1-f)*100,2)+'% lost).<br>After '+n+' round trips: '+fmt(M,2)+' &times; '+fmt(f,5)+'<sup>'+n+'</sup> = <b>'+fmt(left,2)+'</b>.<br>Half your money is gone after about <b>'+(isFinite(h)?fmt(h,1):'never')+'</b> round trips.';
+}
+['k-b','k-s','k-m'].forEach(function(id){ $(id).addEventListener('input',function(){bench();use(3)}); }); $('k-n').addEventListener('input',function(){bench();use(3)}); bench();
+
+/* ---------- toy 5: e ---------- */
+var MS=[1,2,4,12,365,8760,525600,31536000,1000000000];
+var MN=['1 (yearly)','2 (half-yearly)','4 (quarterly)','12 (monthly)','365 (daily)','8,760 (hourly)','525,600 (every minute)','31,536,000 (every second)','1,000,000,000'];
+function eToy(){
+  var i=parseInt($('e-i').value,10), m=MS[i]; $('e-iv').textContent=MN[i];
+  var v=Math.exp(m*Math.log1p(1/m)), E=Math.E;
+  $('e-out').innerHTML='$1 at 100% a year, paid '+m.toLocaleString('en-US')+' time'+(m>1?'s':'')+': (1 + 1/'+m.toLocaleString('en-US')+')<sup>'+m.toLocaleString('en-US')+'</sup> = <b>'+v.toFixed(7)+'</b><br>e = '+E.toFixed(7)+', short by '+(E-v).toExponential(2)+'. The amount always creeps up but never reaches e.';
+}
+$('e-i').addEventListener('input',function(){eToy();use(4)}); eToy();
+function d72(){
+  var r=num('d-r'), o=$('d-out'); if(!(r>0)){ o.innerHTML='Use a positive rate.'; return; }
+  var exact=Math.log(2)/Math.log(1+r/100), rule=72/r;
+  o.innerHTML='Exact doubling time: ln 2 &divide; ln(1 + '+fmt(r,3)+'/100) = <b>'+fmt(exact,3)+'</b> years<br>Rule of 72: 72 &divide; '+fmt(r,3)+' = <b>'+fmt(rule,3)+'</b> years ('+fmt(Math.abs(rule-exact)/exact*100,2)+'% off).';
+}
+$('d-r').addEventListener('input',function(){d72();use(4)}); d72();
+
+/* ---------- toy 6: golden ---------- */
+var PHI=(1+Math.sqrt(5))/2;
+function fib(n){ var a=1,b=1; for(var i=2;i<n;i++){ var t=a+b; a=b; b=t; } return b; }
+function drawGolden(){
+  var cv=$('g-cv'); if(!cv||!cv.getContext) return; var ctx=cv.getContext('2d'); var n=parseInt($('g-n').value,10);
+  ctx.fillStyle='#fffdf6'; ctx.fillRect(0,0,cv.width,cv.height);
+  var F=[1,1]; for(var i=2;i<=n+1;i++) F.push(F[i-1]+F[i-2]);
+  var cols=['#f4a62a','#2f8fb5','#e8574a','#1e7f6b','#7b3f98','#c4561f'];
+  var sq=[{x:0,y:0,s:1}], minx=0,miny=0,maxx=1,maxy=1;
+  for(var k=1;k<n;k++){
+    var s=F[k], d=k%4;
+    if(d===1){ sq.push({x:maxx,y:miny,s:s}); maxx+=s; }
+    else if(d===2){ sq.push({x:minx,y:miny-s,s:s}); miny-=s; }
+    else if(d===3){ sq.push({x:minx-s,y:miny,s:s}); minx-=s; }
+    else { sq.push({x:minx,y:maxy,s:s}); maxy+=s; }
+  }
+  var tw=maxx-minx, th=maxy-miny, sc=Math.min((cv.width-24)/tw,(cv.height-24)/th);
+  var ox=(cv.width-tw*sc)/2-minx*sc, oy=(cv.height-th*sc)/2-miny*sc;
+  sq.forEach(function(q,idx){
+    ctx.fillStyle=cols[idx%cols.length]; ctx.globalAlpha=.85; ctx.fillRect(ox+q.x*sc,oy+q.y*sc,q.s*sc,q.s*sc); ctx.globalAlpha=1;
+    ctx.strokeStyle='#0d2b2a'; ctx.lineWidth=1.5; ctx.strokeRect(ox+q.x*sc,oy+q.y*sc,q.s*sc,q.s*sc);
+    if(q.s*sc>16){ ctx.fillStyle='#0d2b2a'; ctx.font='bold '+Math.min(18,q.s*sc/2)+'px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(String(q.s),ox+(q.x+q.s/2)*sc,oy+(q.y+q.s/2)*sc); }
+  });
+  ctx.strokeStyle='#0d2b2a'; ctx.lineWidth=3; ctx.strokeRect(ox+minx*sc,oy+miny*sc,tw*sc,th*sc);
+}
+function golden(){
+  var n=parseInt($('g-n').value,10); $('g-nv').textContent=n;
+  var a=fib(n+1), b=fib(n), r=a/b;
+  $('g-out').innerHTML='Neighbouring Fibonacci numbers '+a+' and '+b+': '+a+' &divide; '+b+' = <b>'+r.toFixed(6)+'</b><br>&phi; = '+PHI.toFixed(6)+', error '+Math.abs(r-PHI).toExponential(2)+' ('+(r>PHI?'above':'below')+' &phi;)<br>The rectangle has sides '+fib(n+1)+' and '+fib(n)+'.';
+  drawGolden();
+}
+$('g-n').addEventListener('input',function(){golden();use(5)}); golden();
+
+/* ---------- toy 7: decimal clock ---------- */
+function p2(n){ return (n<10?'0':'')+n; }
+function dclock(){
+  var v=$('c-t').value; if(!v) return; var p=v.split(':'); var mins=parseInt(p[0],10)*60+parseInt(p[1],10);
+  var frac=mins/1440, dh=frac*10, h=Math.floor(dh), dm=(dh-h)*100, m=Math.floor(dm+1e-9), s=Math.round((dm-m)*100);
+  if(s===100){ s=0; m++; }
+  $('c-out').innerHTML=p[0]+':'+p[1]+' is '+fmt(frac,4)+' of a day, so on the 1793 clock it reads <b>'+h+':'+p2(m)+':'+p2(s)+'</b> (hours : minutes : seconds).';
+}
+function dback(){
+  var h=num('c-h'), m=num('c-m'); if(!(h>=0&&m>=0)) return;
+  var frac=(h*100+m)/1000, mins=Math.round(frac*1440);
+  $('c-out2').innerHTML='Decimal '+h+':'+p2(m)+' is '+fmt(frac,4)+' of a day, which is <b>'+p2(Math.floor(mins/60)%24)+':'+p2(mins%60)+'</b> on an ordinary clock.';
+}
+$('c-t').addEventListener('input',function(){dclock();use(6)}); ['c-h','c-m'].forEach(function(id){ $(id).addEventListener('input',function(){dback();use(6)}); }); dclock(); dback();
+
+/* ---------- toy 8: zeno + trains ---------- */
+function zeno(){
+  var a=num('z-a'),t=num('z-t'),h=num('z-h'),o=$('z-out');
+  if(!(a>0&&t>=0&&h>=0)){ o.innerHTML='Use sensible numbers.'; return; }
+  if(a<=t){ o.innerHTML='<span class="bad">Achilles is not faster than the tortoise, so he never catches it.</span>'; return; }
+  var q=t/a, gap=h, tot=0, rows='<table class="mini"><tr><th>Stage</th><th>Gap to cover (m)</th><th>Total run (m)</th></tr>';
+  for(var k=1;k<=7;k++){ tot+=gap; rows+='<tr><td>'+k+'</td><td>'+fmt(gap,4)+'</td><td>'+fmt(tot,4)+'</td></tr>'; gap*=q; }
+  rows+='</table>';
+  var T=h/(a-t), D=a*T;
+  o.innerHTML='Closing speed '+fmt(a,3)+' &minus; '+fmt(t,3)+' = '+fmt(a-t,3)+' m/s, so the catch takes '+fmt(h,3)+' &divide; '+fmt(a-t,3)+' = <b>'+fmt(T,4)+' s</b>, after Achilles has run <b>'+fmt(D,4)+' m</b>.<br>Zeno&rsquo;s stages add up to the same: '+fmt(h,3)+' &times; 1/(1 &minus; '+fmt(q,4)+') = '+fmt(h/(1-q),4)+' m.'+rows;
+}
+['z-a','z-t','z-h'].forEach(function(id){ $(id).addEventListener('input',function(){zeno();use(7)}); }); zeno();
+function trains(){
+  var a=num('t-1'),b=num('t-2'),o=$('t-out'); if(!(a>0&&b>0)){ o.innerHTML='Use positive times.'; return; }
+  var T=Math.sqrt(a*b);
+  o.innerHTML='They met after &radic;('+fmt(a,3)+' &times; '+fmt(b,3)+') = <b>'+fmt(T,4)+'</b> hours. Whole journeys: '+fmt(T+a,3)+' h and '+fmt(T+b,3)+' h.<br>Speed ratio (faster : slower) = &radic;'+fmt(Math.max(a,b),3)+' : &radic;'+fmt(Math.min(a,b),3)+' = '+fmt(Math.sqrt(Math.max(a,b)/Math.min(a,b)),4)+' : 1.';
+}
+['t-1','t-2'].forEach(function(id){ $(id).addEventListener('input',function(){trains();use(7)}); }); trains();
+
+/* ---------- toy 9: hyperinflation ---------- */
+function hyper(){
+  var h=num('h-h'),d=num('h-d'),o=$('h-out'); if(!(h>0&&d>0)){ o.innerHTML='Use positive numbers.'; return; }
+  var daily=Math.pow(2,24/h), total=Math.pow(2,24*d/h);
+  var yrs72=72/3;
+  o.innerHTML='Daily multiplier 2<sup>24/'+fmt(h,3)+'</sup> = <b>'+fmt(daily,3)+'</b>. A loaf costing 1 unit today costs <b>'+sci(total)+'</b> units after '+fmt(d,2)+' days.<br>Real wages, savings and pensions fall at the same rate. For comparison, 3% inflation a year doubles prices in about '+yrs72+' years (Rule of 72).';
+}
+['h-h','h-d'].forEach(function(id){ $(id).addEventListener('input',function(){hyper();use(8)}); }); hyper();
+
+/* ---------- receipt ---------- */
+function renderReceipt(){
+  var h='<h3>MARKET OF WORLDS</h3><div style="text-align:center">Horizon Gate &middot; Ch. 3</div><hr>';
+  var items=['Barter, 1 goat','Sumerian interest, 4/3','Rule of three','Bench spread','e and Rule of 72','Golden ratio','Decimal clock','Zeno’s tortoise','Hyperinflation'];
+  for(var i=0;i<9;i++){ h+='<div class="row'+(opened[i]?'':' miss')+'"><span>'+(i+1)+'. '+items[i]+'</span><span>'+(opened[i]?(earned['toy'+i]?'2 coins':'1 coin'):'--')+'</span></div>'; }
+  h+='<hr><div class="row tot"><span>TOTAL COINS</span><span>'+coins+' / 18</span></div>';
+  h+='<div class="row"><span>Stalls opened</span><span>'+Object.keys(opened).length+' / 9</span></div><hr>';
+  h+='<div style="text-align:center">Every price is a ratio.<br>Thank you for shopping.</div><div class="bar2" aria-hidden="true"></div>';
+  $('receipt').innerHTML=h;
+}
+renderReceipt();
+})();
+</script>
+<footer class="shen-footer"><svg viewBox="0 0 100 100" role="img" aria-label="申 Shen Studio"><rect width="100" height="100" rx="12" fill="#B3261E"/><path d="M41.57 27.7V42.46H27.58V27.7ZM15.1 25.34V70.78H16.95C22.18 70.78 27.58 67.91 27.58 66.65V62.18H41.57V90H44.01C48.82 90 54.3 86.88 54.3 85.62V62.18H68.97V68.93H71.07C75.37 68.93 81.53 66.65 81.61 65.89V29.64C83.38 29.3 84.39 28.55 84.9 27.87L73.69 19.19L68.12 25.34H54.3V13.96C56.74 13.62 57.33 12.7 57.5 11.52L41.57 10V25.34H28.42L15.1 20.2ZM54.3 27.7H68.97V42.46H54.3ZM41.57 59.82H27.58V44.82H41.57ZM54.3 59.82V44.82H68.97V59.82Z" fill="#FFFFFF"/></svg><span><b>Shen Studio</b> · Designed by Mr. Shen</span></footer>
+<div class="shen-print-mark" aria-hidden="true"><svg viewBox="0 0 100 100" role="img" aria-label="申 Shen Studio"><rect width="100" height="100" rx="12" fill="#B3261E"/><path d="M41.57 27.7V42.46H27.58V27.7ZM15.1 25.34V70.78H16.95C22.18 70.78 27.58 67.91 27.58 66.65V62.18H41.57V90H44.01C48.82 90 54.3 86.88 54.3 85.62V62.18H68.97V68.93H71.07C75.37 68.93 81.53 66.65 81.61 65.89V29.64C83.38 29.3 84.39 28.55 84.9 27.87L73.69 19.19L68.12 25.34H54.3V13.96C56.74 13.62 57.33 12.7 57.5 11.52L41.57 10V25.34H28.42L15.1 20.2ZM54.3 27.7H68.97V42.46H54.3ZM41.57 59.82H27.58V44.82H41.57ZM54.3 59.82V44.82H68.97V59.82Z" fill="#FFFFFF"/></svg><span>Shen Studio</span></div>
+
+<a class="homebtn gatehome" href="../index.html#horizon" aria-label="Back to the Maths Atlas home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Home</a>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4572b9e5c4984cd3a0d53765770f398c"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
