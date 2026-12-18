@@ -35,6 +35,9 @@ Chapter 3 · Percentages and Proportion, in `horizon/`:
 - `3-5-money-time.html`: 3.5 Money, finance and time
 - `gate-3.html`: Horizon Gate III: The Market of Worlds
 
+Chapter 4 · Real numbers, in `horizon/`:
+- `4-1-irrationals.html`: 4.1 Irrational numbers and surds
+
 Horizon sections are listed in `HORIZON` in `index.html`, not in `RESOURCES`.
 
 ## Workflow
