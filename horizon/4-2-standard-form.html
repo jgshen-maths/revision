@@ -1,0 +1,2111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style id="tw">/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
+@layer properties;
+@layer theme, base, components, utilities;
+@layer theme {
+  :root, :host {
+    --font-sans: "Avenir Next","Segoe UI",system-ui,sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+    --color-red-700: oklch(50.5% 0.213 27.518);
+    --color-amber-50: oklch(98.7% 0.022 95.277);
+    --color-amber-400: oklch(82.8% 0.189 84.429);
+    --color-amber-700: oklch(55.5% 0.163 48.998);
+    --color-amber-800: oklch(47.3% 0.137 46.201);
+    --color-emerald-700: oklch(50.8% 0.118 165.612);
+    --color-teal-50: #f1f3fb;
+    --color-teal-200: #c9d0ef;
+    --color-teal-600: #3b4fa8;
+    --color-teal-700: #33449a;
+    --color-slate-100: oklch(96.8% 0.007 247.896);
+    --color-slate-300: oklch(86.9% 0.022 252.894);
+    --color-slate-400: oklch(70.4% 0.04 256.788);
+    --color-slate-500: oklch(55.4% 0.046 257.417);
+    --color-slate-600: oklch(44.6% 0.043 257.281);
+    --color-slate-700: oklch(37.2% 0.044 257.287);
+    --color-slate-800: oklch(27.9% 0.041 260.031);
+    --spacing: 0.25rem;
+    --text-xs: 0.75rem;
+    --text-xs--line-height: calc(1 / 0.75);
+    --text-sm: 0.875rem;
+    --text-sm--line-height: calc(1.25 / 0.875);
+    --text-lg: 1.125rem;
+    --text-lg--line-height: calc(1.75 / 1.125);
+    --text-xl: 1.25rem;
+    --text-xl--line-height: calc(1.75 / 1.25);
+    --text-2xl: 1.5rem;
+    --text-2xl--line-height: calc(2 / 1.5);
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --leading-relaxed: 1.625;
+    --radius-lg: 0.5rem;
+    --ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --default-font-family: var(--font-sans);
+    --default-mono-font-family: var(--font-mono);
+  }
+}
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+  html, :host {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    font-family: var(--default-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji');
+    font-feature-settings: var(--default-font-feature-settings, normal);
+    font-variation-settings: var(--default-font-variation-settings, normal);
+    -webkit-tap-highlight-color: transparent;
+  }
+  hr {
+    height: 0;
+    color: inherit;
+    border-top-width: 1px;
+  }
+  abbr:where([title]) {
+    -webkit-text-decoration: underline dotted;
+    text-decoration: underline dotted;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  a {
+    color: inherit;
+    -webkit-text-decoration: inherit;
+    text-decoration: inherit;
+  }
+  b, strong {
+    font-weight: bolder;
+  }
+  code, kbd, samp, pre {
+    font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace);
+    font-feature-settings: var(--default-mono-font-feature-settings, normal);
+    font-variation-settings: var(--default-mono-font-variation-settings, normal);
+    font-size: 1em;
+  }
+  small {
+    font-size: 80%;
+  }
+  sub, sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+  sub {
+    bottom: -0.25em;
+  }
+  sup {
+    top: -0.5em;
+  }
+  table {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+  :-moz-focusring:where(:not(iframe)) {
+    outline: auto;
+  }
+  progress {
+    vertical-align: baseline;
+  }
+  summary {
+    display: list-item;
+  }
+  ol, ul, menu {
+    list-style: none;
+  }
+  img, svg, video, canvas, audio, iframe, embed, object {
+    display: block;
+    vertical-align: middle;
+  }
+  img, video {
+    max-width: 100%;
+    height: auto;
+  }
+  button, input, select, optgroup, textarea, ::file-selector-button {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+  :where(select:is([multiple], [size])) optgroup {
+    font-weight: bolder;
+  }
+  :where(select:is([multiple], [size])) optgroup option {
+    padding-inline-start: 20px;
+  }
+  ::file-selector-button {
+    margin-inline-end: 4px;
+  }
+  ::placeholder {
+    opacity: 1;
+  }
+  @supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
+    ::placeholder {
+      color: currentcolor;
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, currentcolor 50%, transparent);
+      }
+    }
+  }
+  textarea {
+    resize: vertical;
+  }
+  ::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+  ::-webkit-date-and-time-value {
+    min-height: 1lh;
+    text-align: inherit;
+  }
+  ::-webkit-datetime-edit {
+    display: inline-flex;
+  }
+  ::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+  }
+  ::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field {
+    padding-block: 0;
+  }
+  ::-webkit-calendar-picker-indicator {
+    line-height: 1;
+  }
+  :-moz-ui-invalid {
+    box-shadow: none;
+  }
+  button, input:where([type='button'], [type='reset'], [type='submit']), ::file-selector-button {
+    appearance: button;
+  }
+  ::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
+    height: auto;
+  }
+  [hidden]:where(:not([hidden='until-found'])) {
+    display: none !important;
+  }
+}
+@layer utilities {
+  .mt-1 {
+    margin-top: var(--spacing);
+  }
+  .mt-2 {
+    margin-top: calc(var(--spacing) * 2);
+  }
+  .mt-3 {
+    margin-top: calc(var(--spacing) * 3);
+  }
+  .mt-4 {
+    margin-top: calc(var(--spacing) * 4);
+  }
+  .mt-5 {
+    margin-top: calc(var(--spacing) * 5);
+  }
+  .mt-6 {
+    margin-top: calc(var(--spacing) * 6);
+  }
+  .mt-8 {
+    margin-top: calc(var(--spacing) * 8);
+  }
+  .mb-1 {
+    margin-bottom: var(--spacing);
+  }
+  .mb-2 {
+    margin-bottom: calc(var(--spacing) * 2);
+  }
+  .mb-3 {
+    margin-bottom: calc(var(--spacing) * 3);
+  }
+  .mb-4 {
+    margin-bottom: calc(var(--spacing) * 4);
+  }
+  .mb-5 {
+    margin-bottom: calc(var(--spacing) * 5);
+  }
+  .block {
+    display: block;
+  }
+  .flex {
+    display: flex;
+  }
+  .grid {
+    display: grid;
+  }
+  .hidden {
+    display: none;
+  }
+  .inline-block {
+    display: inline-block;
+  }
+  .table {
+    display: table;
+  }
+  .min-w-0 {
+    min-width: 0px;
+  }
+  .flex-1 {
+    flex: 1;
+  }
+  .border-collapse {
+    border-collapse: collapse;
+  }
+  .cursor-pointer {
+    cursor: pointer;
+  }
+  .list-decimal {
+    list-style-type: decimal;
+  }
+  .list-disc {
+    list-style-type: disc;
+  }
+  .grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .flex-wrap {
+    flex-wrap: wrap;
+  }
+  .items-center {
+    align-items: center;
+  }
+  .items-start {
+    align-items: flex-start;
+  }
+  .gap-2 {
+    gap: calc(var(--spacing) * 2);
+  }
+  .gap-3 {
+    gap: calc(var(--spacing) * 3);
+  }
+  .gap-4 {
+    gap: calc(var(--spacing) * 4);
+  }
+  :where(.space-y-1 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(var(--spacing) * var(--tw-space-y-reverse));
+    margin-block-end: calc(var(--spacing) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  .gap-x-6 {
+    column-gap: calc(var(--spacing) * 6);
+  }
+  .gap-y-1 {
+    row-gap: var(--spacing);
+  }
+  .overflow-x-auto {
+    overflow-x: auto;
+  }
+  .rounded {
+    border-radius: 0.25rem;
+  }
+  .rounded-lg {
+    border-radius: var(--radius-lg);
+  }
+  .border {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
+  .border-b-4 {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 4px;
+  }
+  .border-l-4 {
+    border-left-style: var(--tw-border-style);
+    border-left-width: 4px;
+  }
+  .border-amber-400 {
+    border-color: var(--color-amber-400);
+  }
+  .border-teal-200 {
+    border-color: var(--color-teal-200);
+  }
+  .border-teal-600 {
+    border-color: var(--color-teal-600);
+  }
+  .bg-amber-50 {
+    background-color: var(--color-amber-50);
+  }
+  .bg-slate-100 {
+    background-color: var(--color-slate-100);
+  }
+  .bg-teal-50 {
+    background-color: var(--color-teal-50);
+  }
+  .p-3 {
+    padding: calc(var(--spacing) * 3);
+  }
+  .px-2 {
+    padding-inline: calc(var(--spacing) * 2);
+  }
+  .px-3 {
+    padding-inline: calc(var(--spacing) * 3);
+  }
+  .py-1 {
+    padding-block: var(--spacing);
+  }
+  .pl-5 {
+    padding-left: calc(var(--spacing) * 5);
+  }
+  .pl-6 {
+    padding-left: calc(var(--spacing) * 6);
+  }
+  .text-center {
+    text-align: center;
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+  .text-2xl {
+    font-size: var(--text-2xl);
+    line-height: var(--tw-leading, var(--text-2xl--line-height));
+  }
+  .text-lg {
+    font-size: var(--text-lg);
+    line-height: var(--tw-leading, var(--text-lg--line-height));
+  }
+  .text-sm {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+  .text-xl {
+    font-size: var(--text-xl);
+    line-height: var(--tw-leading, var(--text-xl--line-height));
+  }
+  .text-xs {
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+  }
+  .leading-relaxed {
+    --tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
+  }
+  .font-bold {
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+  }
+  .font-semibold {
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+  }
+  .text-amber-700 {
+    color: var(--color-amber-700);
+  }
+  .text-amber-800 {
+    color: var(--color-amber-800);
+  }
+  .text-emerald-700 {
+    color: var(--color-emerald-700);
+  }
+  .text-red-700 {
+    color: var(--color-red-700);
+  }
+  .text-slate-300 {
+    color: var(--color-slate-300);
+  }
+  .text-slate-400 {
+    color: var(--color-slate-400);
+  }
+  .text-slate-500 {
+    color: var(--color-slate-500);
+  }
+  .text-slate-600 {
+    color: var(--color-slate-600);
+  }
+  .text-slate-700 {
+    color: var(--color-slate-700);
+  }
+  .text-slate-800 {
+    color: var(--color-slate-800);
+  }
+  .text-teal-700 {
+    color: var(--color-teal-700);
+  }
+  .overline {
+    text-decoration-line: overline;
+  }
+  .underline {
+    text-decoration-line: underline;
+  }
+  .ease-out {
+    --tw-ease: var(--ease-out);
+    transition-timing-function: var(--ease-out);
+  }
+  @media (width >= 48rem) {
+    .md\:grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .md\:grid-cols-5 {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+}
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ease {
+  syntax: "*";
+  inherits: false;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-space-y-reverse: 0;
+      --tw-border-style: solid;
+      --tw-leading: initial;
+      --tw-font-weight: initial;
+      --tw-ease: initial;
+    }
+  }
+}
+</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Horizon · Section 4.2 · Standard form</title>
+<style>
+  body { font-family: 'Inter', system-ui, sans-serif; background-color: #f1f5f9; color: #0f172a; overflow-x: hidden; }
+  .tab-content { display: none; animation: fadeIn 0.4s ease-out; }
+  .tab-content.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; background: transparent; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; height: 20px; width: 20px; border-radius: 50%; background: #0369a1; cursor: pointer; margin-top: -8px; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+  input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 6px; cursor: pointer; background: #cbd5e1; border-radius: 3px; }
+  .btn { background:#0369a1; color:#fff; font-weight:700; padding:.45rem 1rem; border-radius:.4rem; font-size:.875rem; transition:.15s; box-shadow:0 1px 2px rgba(0,0,0,.15); }
+  .btn:hover { background:#075985; } .btn:disabled { background:#94a3b8; cursor:not-allowed; }
+  .btn-ghost { background:#fff; color:#075985; border:2px solid #bae6fd; font-weight:700; padding:.3rem .75rem; border-radius:.4rem; font-size:.8rem; transition:.15s; }
+  .btn-ghost:hover { background:#f0f9ff; border-color:#0369a1; } .btn-ghost.on { background:#0369a1; color:#fff; border-color:#0369a1; }
+  .card { background:#fff; border:1px solid #e2e8f0; border-radius:.75rem; padding:1.25rem; }
+  .key { background:#f0f9ff; border-left:5px solid #0369a1; border-radius:.5rem; padding:1rem 1.25rem; }
+  .warn { background:#fffbeb; border-left:5px solid #f59e0b; border-radius:.5rem; padding:1rem 1.25rem; }
+  .step-badge { display:inline-flex; align-items:center; justify-content:center; width:1.75rem; height:1.75rem; border-radius:9999px; background:#0369a1; color:#fff; font-weight:800; font-size:.85rem; flex-shrink:0; }
+  .ex-card { background:#fff; border:1px solid #cbd5e1; border-radius:.75rem; padding:1.1rem 1.25rem; margin-bottom:1rem; }
+  .ex-card.ok { border-color:#34d399; background:#f0fdf4; } .ex-card.bad { border-color:#fca5a5; background:#fef2f2; }
+  .qnum { width:2rem; height:2rem; border-radius:.5rem; background:#0c4a6e; color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .inp { border:2px solid #cbd5e1; border-radius:.4rem; padding:.45rem .7rem; font-family: ui-monospace, monospace; font-weight:700; width:100%; max-width:22rem; }
+  .inp:focus { outline:none; border-color:#0369a1; box-shadow:0 0 0 3px #bae6fd; }
+  .opt { display:block; width:100%; text-align:left; border:2px solid #cbd5e1; background:#fff; border-radius:.5rem; padding:.5rem .8rem; margin-bottom:.4rem; font-size:.9rem; transition:.15s; }
+  .opt:hover { border-color:#0369a1; background:#f0f9ff; } .opt.sel { border-color:#0369a1; background:#e0f2fe; font-weight:700; }
+  .opt.right { border-color:#10b981; background:#d1fae5; } .opt.wrong { border-color:#ef4444; background:#fee2e2; }
+  .chip { display:inline-flex; align-items:center; justify-content:center; min-width:2.6rem; height:2.4rem; padding:0 .5rem; border:2px solid #cbd5e1; border-radius:.5rem; background:#fff; font-weight:700; cursor:pointer; transition:.15s; user-select:none; }
+  .chip:hover { border-color:#0369a1; background:#f0f9ff; transform:translateY(-2px); }
+  .chip.selA { background:#bae6fd; border-color:#0369a1; color:#0c4a6e; } .chip.selB { background:#fde68a; border-color:#d97706; color:#78350f; }
+  .chip.pos { background:#ecfeff; border-color:#22d3ee; color:#155e75; } .chip.neg { background:#fff1f2; border-color:#fb7185; color:#9f1239; }
+  .chip.pick { outline:4px solid #f59e0b; }
+  .chip.static { cursor:default; } .chip.static:hover { transform:none; }
+  .sol-box { background:#f0fdf4; border:1px solid #bbf7d0; border-radius:.6rem; padding:1rem 1.2rem; } .sol-box.fail { background:#fff7ed; border-color:#fed7aa; }
+  .lvl { background:#0c4a6e; color:#fff; border-radius:.6rem; padding:.6rem 1rem; font-weight:800; margin:1.5rem 0 .8rem; }
+  .tab-done::after { content:" ✓"; color:#10b981; }
+  .ok-t { color:#047857; font-weight:700; } .bad-t { color:#b91c1c; font-weight:700; }
+  table.tb { border-collapse:collapse; font-size:.85rem; } table.tb th, table.tb td { border:1px solid #cbd5e1; padding:.35rem .6rem; text-align:center; }
+  table.tb th { background:#f0f9ff; }
+  .tech { background:#fff; border:1px solid #bae6fd; border-left:6px solid #0369a1; border-radius:.6rem; padding:1rem 1.2rem; margin-bottom:1rem; }
+  .tech .tt { font-weight:800; color:#075985; margin-bottom:.35rem; }
+  .eg { background:#f8fafc; border:1px dashed #94a3b8; border-radius:.5rem; padding:.6rem .9rem; margin-top:.5rem; font-size:.9rem; }
+  .turn { display:inline-block; background:#fef3c7; color:#92400e; font-weight:800; font-size:.72rem; padding:.1rem .5rem; border-radius:9999px; margin-bottom:.4rem; }
+  .chip.sm { min-width:2.1rem; height:2rem; font-size:.8rem; padding:0 .3rem; }
+  .chip.prime { background:#bae6fd; border-color:#0369a1; color:#0c4a6e; }
+  .chip.struck { background:#f1f5f9; color:#94a3b8; text-decoration:line-through; border-color:#e2e8f0; }
+  .chip.one { background:#fee2e2; border-color:#f87171; color:#991b1b; }
+  .chip.oddd { background:#fef3c7; border-color:#f59e0b; color:#78350f; }
+  .dot { width:1.15rem; height:1.15rem; border-radius:9999px; background:#0ea5e9; display:inline-block; }
+  .dot.b { background:#f59e0b; }
+  sup { font-size:.7em; }
+
+  /* ---- additions ---- */
+  .qtext p { margin:.4rem 0; } .qtext p:first-child { margin-top:0; } .qtext p:last-child { margin-bottom:0; }
+  .qtext ul { list-style:disc; padding-left:1.4rem; margin:.4rem 0; } .qtext li { margin:.15rem 0; }
+  .qlabel { display:inline-block; background:#e0f2fe; color:#0c4a6e; font-weight:800; font-size:.78rem; letter-spacing:.02em; padding:.1rem .65rem; border-radius:9999px; }
+  .hint { background:#fffbeb; border-left:4px solid #f59e0b; padding:.4rem .75rem; border-radius:.35rem; font-size:.88rem; color:#78350f; }
+  .codetab { margin:.2rem 0 .5rem; } .codetab td, .codetab th { min-width:2.1rem; padding:.2rem .35rem; }
+  .codetab th { background:#e0f2fe; }
+  mjx-container[display="true"] { overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .fprev { margin-top:.55rem; border:2px dashed #7dd3fc; background:#f0f9ff; border-radius:.5rem; padding:.4rem .8rem; min-height:3rem; max-width:34rem; }
+  .fprev .lab { font-size:.68rem; font-weight:800; color:#075985; text-transform:uppercase; letter-spacing:.05em; display:block; }
+  .fprev .msg { font-size:.85rem; color:#475569; }
+  kbd.k { background:#f1f5f9; border:1px solid #94a3b8; border-bottom-width:3px; border-radius:.3rem; padding:0 .4rem; font-family:ui-monospace,monospace; font-weight:700; font-size:.85em; }
+  .proof { background:#fff; border:2px solid #075985; border-radius:.75rem; padding:1.1rem 1.3rem; margin-bottom:1.2rem; }
+  .proof .ph { font-weight:800; color:#075985; font-size:1.05rem; margin-bottom:.4rem; }
+  .proof .ps { margin:.7rem 0; padding-left:.9rem; border-left:4px solid #bae6fd; font-size:.92rem; color:#1e293b; }
+  .proof .ps b.n { color:#075985; }
+  .rp-tile { background:#f8fafc; border:1px solid #cbd5e1; border-radius:.6rem; padding:.7rem .9rem; text-align:center; }
+  .rp-tile .v { font-size:1.6rem; font-weight:800; color:#0c4a6e; } .rp-tile .l { font-size:.72rem; color:#475569; font-weight:700; }
+  .badge { display:inline-block; font-size:.72rem; font-weight:800; padding:.1rem .55rem; border-radius:9999px; white-space:nowrap; }
+  .b-sec { background:#d1fae5; color:#065f46; } .b-dev { background:#fef3c7; color:#92400e; } .b-need { background:#fee2e2; color:#991b1b; }
+  .b-flu { background:#d1fae5; color:#065f46; } .b-per { background:#cffafe; color:#155e75; } .b-gue { background:#fef3c7; color:#92400e; } .b-rus { background:#fee2e2; color:#991b1b; } .b-str { background:#ede9fe; color:#5b21b6; }
+  .rp-bar { display:flex; height:1.6rem; border-radius:.4rem; overflow:hidden; border:1px solid #cbd5e1; }
+  .rp-bar div { display:flex; align-items:center; justify-content:center; font-size:.72rem; font-weight:800; color:#fff; }
+  .meter { height:.6rem; background:#e2e8f0; border-radius:9999px; overflow:hidden; min-width:6rem; } .meter > div { height:100%; background:#0369a1; }
+  table.rp { border-collapse:collapse; width:100%; font-size:.84rem; } table.rp th, table.rp td { border-bottom:1px solid #e2e8f0; padding:.45rem .5rem; text-align:left; vertical-align:top; }
+  table.rp th { background:#f0f9ff; font-size:.75rem; text-transform:uppercase; letter-spacing:.03em; color:#075985; }
+  .heat td.h { text-align:center; font-weight:800; border-radius:.3rem; }
+  .toast { position:fixed; right:1rem; bottom:1rem; background:#0c4a6e; color:#fff; padding:.8rem 1.1rem; border-radius:.6rem; box-shadow:0 6px 18px rgba(0,0,0,.3); z-index:50; max-width:20rem; font-size:.9rem; }
+  @media print { body { background:#fff; } .toast, .tab-link, .no-print { display:none !important; } }
+
+  /* ---- additions ---- */
+  .chip.struck-lite { opacity:.55; }
+  select.inp { background:#fff; }
+  /* ---- additions: examples, proof drawers, scenes, scoring, map ---- */
+  .seeit { background:#fffbeb; border:2px solid #fcd34d; border-radius:.6rem; padding:.7rem 1rem; margin:.7rem 0; }
+  .seeit .sh { font-weight:800; color:#92400e; font-size:.95rem; margin-bottom:.35rem; }
+  .seg { margin:.55rem 0; padding:.1rem 0 .1rem .8rem; border-left:4px solid #f59e0b; font-size:.9rem; color:#1e293b; }
+  .seg .et { font-weight:800; color:#78350f; margin-bottom:.15rem; } .seg p { margin:.25rem 0; }
+  details.pf { border:1px dashed #7dd3fc; border-radius:.5rem; background:#f8fafc; padding:.45rem .8rem; margin:.6rem 0 .2rem; }
+  details.pf > summary { cursor:pointer; font-weight:800; color:#075985; font-size:.92rem; }
+  details.pf[open] > summary { margin-bottom:.4rem; }
+  .scene { border:2px solid #cbd5e1; border-radius:.75rem; padding:.9rem 1.15rem; margin-bottom:1rem; background:#fff; font-size:.92rem; color:#1e293b; }
+  .scene.bad { border-color:#fca5a5; background:#fef2f2; } .scene.good { border-color:#6ee7b7; background:#ecfdf5; }
+  .scene .sh { font-weight:800; color:#075985; font-size:.78rem; text-transform:uppercase; letter-spacing:.05em; margin-bottom:.4rem; }
+  .scene.bad .sh { color:#b91c1c; } .scene .ask { margin-top:.7rem; background:#fffbeb; border-left:4px solid #f59e0b; padding:.45rem .75rem; border-radius:.35rem; }
+  .machine { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.8rem; background:#0f172a; color:#a7f3d0; border-radius:.45rem; padding:.45rem .75rem; margin:.5rem 0; overflow-x:auto; }
+  .mono { font-family:ui-monospace,Menlo,Consolas,monospace; font-weight:700; background:#e2e8f0; padding:0 .3rem; border-radius:.25rem; }
+  .pts { display:inline-block; min-width:2.6rem; text-align:center; font-weight:800; font-size:.75rem; padding:.1rem .45rem; border-radius:9999px; color:#fff; }
+  .pts.p3 { background:#059669; } .pts.p2 { background:#0891b2; } .pts.p1 { background:#d97706; } .pts.p0 { background:#dc2626; }
+  .kmswatch { padding:.05rem .6rem; border-radius:9999px; border:1px solid #94a3b8; font-weight:700; }
+
+  /* ---- 4.2 additions ---- */
+  .qlabel { display:inline-block; background:#4f46e5; color:#fff; font-weight:800; font-size:.7rem; letter-spacing:.04em; text-transform:uppercase; border-radius:.35rem; padding:.1rem .5rem; margin-bottom:.35rem; }
+  .good-m { color:#166534; background:#f0fdf4; border-left:4px solid #22c55e; padding:.3rem .6rem; border-radius:.25rem; }
+  .bad-m { color:#7c2d12; background:#fff7ed; border-left:4px solid #f97316; padding:.3rem .6rem; border-radius:.25rem; }
+  .mono { font-family:ui-monospace,Menlo,Consolas,monospace; background:#f1f5f9; border-radius:.25rem; padding:0 .25rem; }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+/* MathJax-compatible shim: the lesson code calls MathJax.typesetPromise; we render with KaTeX */
+window.MathJax={typesetPromise:function(els){try{(els&&els.length?els:[document.body]).forEach(function(e){if(e&&window.renderMathInElement)renderMathInElement(e,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}],throwOnError:false,ignoredClasses:['nomath']})})}catch(err){}return Promise.resolve()}};
+</script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%20role%3D%22img%22%20aria-label%3D%22%E7%94%B3%20Shen%20Studio%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2212%22%20fill%3D%22%23B3261E%22/%3E%3Cpath%20d%3D%22M41.57%2027.7V42.46H27.58V27.7ZM15.1%2025.34V70.78H16.95C22.18%2070.78%2027.58%2067.91%2027.58%2066.65V62.18H41.57V90H44.01C48.82%2090%2054.3%2086.88%2054.3%2085.62V62.18H68.97V68.93H71.07C75.37%2068.93%2081.53%2066.65%2081.61%2065.89V29.64C83.38%2029.3%2084.39%2028.55%2084.9%2027.87L73.69%2019.19L68.12%2025.34H54.3V13.96C56.74%2013.62%2057.33%2012.7%2057.5%2011.52L41.57%2010V25.34H28.42L15.1%2020.2ZM54.3%2027.7H68.97V42.46H54.3ZM41.57%2059.82H27.58V44.82H41.57ZM54.3%2059.82V44.82H68.97V59.82Z%22%20fill%3D%22%23FFFFFF%22/%3E%3C/svg%3E">
+<style id="shen-brand">
+.shen-footer{display:flex;align-items:center;justify-content:center;gap:8px;padding:18px 12px 26px;font:500 13px/1.3 Inter,"Helvetica Neue",Arial,sans-serif;color:#6B6458;letter-spacing:.03em;text-align:center}
+.shen-footer svg{width:20px;height:20px;flex-shrink:0}
+.shen-footer b{font-weight:600;color:#1A1A1A}
+.shen-print-mark{display:none}
+@media print{.shen-footer{display:none!important}
+.shen-print-mark{display:flex!important;position:fixed;right:0;bottom:0;align-items:center;gap:1.5mm;font:500 7.5pt/1 Inter,Arial,sans-serif;color:#555;opacity:.75;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.shen-print-mark svg{width:4mm;height:4mm}}
+</style>
+<style id="home-link">
+.homebtn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--line,#ddd);border-radius:999px;background:#fff;color:var(--ink,#1c2230);text-decoration:none;font:600 .88rem/1 Inter,system-ui,sans-serif;white-space:nowrap;flex-shrink:0}
+.homebtn:hover{background:#f1eff6}
+.homebtn svg{width:16px;height:16px}
+@media print{.homebtn{display:none!important}}
+</style>
+<style id="hz">/* ===== Horizon lessons on the Maths Atlas theme ===== */
+:root{--ink:#1c2230;--muted:#5b6475;--paper:#f7f6fb;--line:#e2e0ea;--a:#3b4fa8;--a-soft:#e8ebf8;--b:#b5487a;--hz:#d4693a;--hz-soft:#fdf0e8}
+html,body{margin:0;padding:0}
+body{background:var(--paper)!important;color:var(--ink);font:17px/1.62 "Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif!important;overflow-x:hidden}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif}
+h2{color:var(--ink)}
+header.top{position:sticky;top:0;z-index:30;background:rgba(247,246,251,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.topin{max-width:980px;margin:0 auto;padding:.55rem 1rem .35rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.brand{font-family:Georgia,serif;font-weight:600;font-size:1.02rem;flex:1;min-width:180px;line-height:1.3}
+.brand .hzk{display:inline-block;font:700 .66rem/1 "Avenir Next",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:linear-gradient(90deg,#2b2350,var(--hz));border-radius:999px;padding:.28rem .6rem;margin-right:.4rem;vertical-align:2px}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:.84rem}
+.prog{font-size:.82rem;color:var(--muted);text-align:right;white-space:nowrap}
+nav.tabs{max-width:980px;margin:0 auto;display:flex;gap:.35rem;overflow-x:auto;padding:.1rem 1rem .6rem;scrollbar-width:thin}
+nav.tabs .tab-link{flex:0 0 auto;border:1px solid var(--line)!important;background:#fff!important;color:var(--ink)!important;border-radius:999px!important;padding:.32rem .8rem!important;font:400 .9rem/1.4 "Avenir Next",system-ui,sans-serif!important;cursor:pointer;white-space:nowrap}
+nav.tabs .tab-link.border-teal-600{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
+nav.tabs .tab-link.tab-done::after{color:#2f8a4c}
+nav.tabs .tab-link.border-teal-600.tab-done::after{color:#9be3b0}
+main.hzmain{max-width:980px;margin:0 auto;padding:1.4rem 1rem 3rem}
+main.hzmain h2{font-size:1.65rem!important}
+main.hzmain .card{border-color:var(--line)}
+.katex{font-size:1.06em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+input,select,button,textarea{font-family:inherit}
+@media print{header.top{position:static}}
+
+.hzr h3{font-size:1.15rem;margin:1.4rem 0 .4rem;font-weight:600}
+.hzr .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.8rem 1rem;margin:.5rem 0}
+.hzr-t{overflow-x:auto}.hzr-t table{width:100%;border-collapse:collapse}
+.hzr-t td{padding:.3rem .35rem;vertical-align:middle;font-size:.95rem}
+.hzr-t td:last-child{white-space:nowrap;font-size:.82rem}
+.hzr-ul{list-style:disc;padding-left:1.2rem;margin:.2rem 0}.hzr-ul li{margin:.25rem 0}
+@media(max-width:480px){.hzr-t td:nth-child(2){min-width:70px}.hzr-t td:nth-child(2) div{min-width:60px!important}}
+.codetab,table.tb,table.rp{display:block;overflow-x:auto;max-width:100%}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin"><a class="homebtn" href="../index.html#horizon" aria-label="Back to the Maths Atlas home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Home</a><div class="brand"><span class="hzk">Horizon</span>Chapter 4 · Real numbers<small>Section 4.2 · Standard form: writing, calculating with and comparing very large and very small numbers</small></div><div class="prog"><span id="prog-count">0</span> / <span id="prog-total">0</span> done</div></div><nav class="tabs" id="tabs"><button type="button" class="tab-link text-teal-700 border-b-4 border-teal-600 font-bold" data-tab="t1" onclick="openTab(event,'t1')">1. Giant &amp; Tiny Numbers</button><button type="button" class="tab-link" data-tab="t2" onclick="openTab(event,'t2')">2. Multiply &amp; Divide</button><button type="button" class="tab-link" data-tab="t3" onclick="openTab(event,'t3')">3. Compare &amp; Add</button><button type="button" class="tab-link" data-tab="t4" onclick="openTab(event,'t4')">4. Reasoning with Powers</button><button type="button" class="tab-link" data-tab="t5" onclick="openTab(event,'t5')">5. Smart Thinking</button><button type="button" class="tab-link" data-tab="t6" onclick="openTab(event,'t6')">6. Homework</button><button type="button" class="tab-link" data-tab="t7" onclick="openTab(event,'t7')"><span id="t7-label">7. Learning Report</span></button></nav></header>
+<main class="hzmain">
+
+  <div id="t1" class="tab-content active">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 1: Writing Giant and Tiny Numbers</h2>
+    <p class="text-slate-600 mb-5">In 5.1 we found numbers that no fraction can describe. Here we meet the opposite problem: numbers that are perfectly ordinary, but so big or so small that writing every digit is a nuisance and a danger. Scientists and engineers use one tidy format for all of them, called <strong>standard form</strong> (also called scientific notation).</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">Why not just write the digits?</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: the distance to the Sun</div>
+      <p>The Sun is about $149\,600\,000\,000$ metres from the Earth. Try copying that onto a calculator, or reading it aloud: is it $149$ billion or $14.9$ billion? One missing zero changes the answer by a factor of ten, and nobody notices. At the other end, an atom of hydrogen is about $0.0000000001$ metres wide. Count the zeros: nine after the point, and then the $1$.</p>
+      <p class="mt-2">Standard form solves both problems. The Sun is $1.496\times10^{11}$ m away and the hydrogen atom is $1\times10^{-10}$ m wide. You can see the size of the number at a glance: it is the little number up in the air (the <strong>power</strong> or <strong>index</strong>). And you can compare two lengths by comparing two small numbers.</p>
+      <div class="ask">Rule: a number in standard form looks like $a\times10^{n}$ where $1\le a\lt10$ and $n$ is a whole number (positive, negative or zero).</div>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 1: standard form always exists, and only one way</div>
+      <p class="text-sm">Every positive number $x$ can be written as $a\times10^{n}$ with $1\le a\lt10$ and $n$ an integer, and this can be done in <strong>exactly one way</strong>.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: a big number</p><p>$45\,000\,000=4.5\times10^{7}$. The only way: if we wrote $45\times10^{6}$ the front number $45$ would be too big; $0.45\times10^{8}$ would be too small.</p></div>
+        <div class="seg"><p class="et">Example 2: a small number</p><p>$0.00032=3.2\times10^{-4}$.</p></div>
+        <div class="seg"><p class="et">Example 3: numbers between 1 and 10</p><p>$7.3=7.3\times10^{0}$, because $10^{0}=1$. So standard form works for every positive number.</p></div>
+        <div class="seg"><p class="et">Example 4: what the front number carries</p><p>$3.2\times10^{5}$ and $3.2\times10^{6}$ have the same front number but different sizes: the front number carries the <em>digits</em> and the power carries the <em>size</em>.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Existence.</b> Powers of ten are $\ldots,0.01,0.1,1,10,100,\ldots$ and they increase without end in both directions. Given $x\gt0$, choose the largest power $10^{n}$ that is at most $x$. Then $10^{n}\le x\lt10^{n+1}$. Divide by $10^{n}$: $1\le\dfrac{x}{10^{n}}\lt10$. Put $a=\dfrac{x}{10^{n}}$.</div>
+      <div class="ps"><b class="n">Uniqueness.</b> If $x=a\times10^{n}$ with $1\le a\lt10$, then $10^{n}\le x\lt10^{n+1}$, so $n$ must be the exponent of the largest power of ten not exceeding $x$. That fixes $n$, and then $a=x\div10^{n}$ is fixed too. $\blacksquare$</div>
+      </details>
+    </div>
+    <p class="text-sm font-bold text-slate-700 mb-2">Try it: the Standard Form Converter</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-2 flex-wrap mb-2"><span>Type a positive number:</span><input type="text" id="cv-x" class="inp" style="max-width:14rem" value="45000000" oninput="cvUpdate()" aria-label="number"></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="cvSet('149600000000')">distance to the Sun (m)</button><button class="btn-ghost" onclick="cvSet('0.0000000001')">hydrogen atom (m)</button><button class="btn-ghost" onclick="cvSet('0.00032')">0.00032</button><button class="btn-ghost" onclick="cvSet('7.3')">7.3</button></div>
+      <div id="cv-out" class="text-sm space-y-1"></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 1: write a number in standard form</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Find the first non-zero digit. Put the decimal point just after it: this is the front number $a$ (between $1$ and $10$).</li>
+        <li>Count how many places the point moved <strong>from the original position</strong> to there.</li>
+        <li>If the number was <strong>big</strong> (point moves left) the power is <strong>positive</strong>. If the number was <strong>small</strong> (point moves right) the power is <strong>negative</strong>.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $0.000072$: the first non-zero digit is $7$; the point moves $5$ places to the right to sit after it, so $0.000072=7.2\times10^{-5}$. And $380\,000$: the point moves $5$ places left, so $3.8\times10^{5}$.</p></div>
+    </div>
+    <p class="text-sm font-bold text-slate-700 mb-2">Try it: back to an ordinary number</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-2 flex-wrap mb-2"><input type="text" id="od-a" class="inp" style="max-width:7rem" value="3.7" oninput="odUpdate()" aria-label="front number"><span>$\times10^{n}$ with $n=$</span><input type="number" id="od-n" class="inp" style="max-width:6rem" value="4" step="1" oninput="odUpdate()" aria-label="power"></div>
+      <div id="od-out" class="text-sm space-y-1"></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 2: turn standard form into an ordinary number</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Look at the sign of the power. Positive: move the point to the <strong>right</strong>. Negative: move it to the <strong>left</strong>.</li>
+        <li>Move it as many places as the power says, filling empty places with zeros.</li>
+        <li>Check that the size is sensible: a negative power must give a number smaller than $1$.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $4.2\times10^{-3}=0.0042$ (three places left). $6.02\times10^{5}=602\,000$ (five places right: two digits after the point are used, three zeros are added).</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Powers of ten and negative indices</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 2: counting down</div>
+      <p>Start at $10^{4}=10\,000$ and divide by $10$ each time: $10^{3}=1000$, $10^{2}=100$, $10^{1}=10$. The next one down is $10\div10=1$, so $10^{0}=1$. The pattern does not need to stop: $10^{-1}=1\div10=0.1$, $10^{-2}=0.01$, $10^{-3}=0.001$. Each step down in the power divides by $10$. So a negative power just means &ldquo;divide by that power of ten&rdquo;: $10^{-3}=\dfrac{1}{10^{3}}=\dfrac1{1000}$.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 2: negative indices and the index laws</div>
+      <p class="text-sm">For every integer $n$, $10^{-n}=\dfrac{1}{10^{n}}$, and the index laws $10^{m}\times10^{n}=10^{m+n}$, $10^{m}\div10^{n}=10^{m-n}$ and $(10^{m})^{n}=10^{mn}$ hold for <strong>all</strong> integers $m,n$, positive, zero or negative. (The same holds for any base other than $0$.)</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1</p><p>$10^{5}\times10^{-3}=10^{2}$: multiplying by $100\,000$ and then dividing by $1000$ leaves $\times100$.</p></div>
+        <div class="seg"><p class="et">Example 2</p><p>$10^{-2}\div10^{-5}=10^{-2-(-5)}=10^{3}$. Check: $0.01\div0.00001=1000$ ✓.</p></div>
+        <div class="seg"><p class="et">Example 3</p><p>$(10^{-3})^{2}=10^{-6}=0.000001$.</p></div>
+        <div class="seg"><p class="et">Example 4: the same for other bases</p><p>$2^{-3}=\dfrac1{2^{3}}=\dfrac18$ and $5^{-2}=\dfrac1{25}=0.04$. (See the power rules of 3.1.)</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Why this definition?</b> We want the rule $10^{m}\times10^{n}=10^{m+n}$ to keep working when $n$ is negative. Take $m=3$, $n=-3$: it would say $10^{3}\times10^{-3}=10^{0}=1$. So $10^{-3}$ <em>has to be</em> the number which multiplies $1000$ to give $1$: that is $\dfrac1{1000}=\dfrac1{10^{3}}$. The same argument works for every $n$.</div>
+      <div class="ps"><b class="n">The laws.</b> With $10^{-n}=\dfrac{1}{10^{n}}$ each law becomes a statement about multiplying and dividing by powers of ten, which we can check by cancelling the matching factors of $10$. $\blacksquare$</div>
+      </details>
+    </div>
+    <p class="text-sm font-bold text-slate-700 mb-2">Try it: the Powers-of-Ten Ladder</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-3 flex-wrap mb-2"><span>Power $n$</span><input type="range" id="pw-n" min="-15" max="26" value="0" oninput="pwUpdate()" aria-label="power of ten"><b id="pw-nv">0</b></div>
+      <div id="pw-out" class="text-sm space-y-1"></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 3: switch between negative powers and fractions</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>$10^{-n}$ is $1$ divided by a $1$ followed by $n$ zeros: it is $0.$ followed by $n-1$ zeros and then a $1$.</li>
+        <li>To write $\dfrac1{10^{k}}$ as a power, write $10^{-k}$.</li>
+        <li>For a fraction like $\dfrac{1}{100\,000}$ count the zeros: $5$, so it is $10^{-5}$.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $0.0001=10^{-4}$ (three zeros after the point, then the $1$: the power is the position of the $1$). And $\dfrac{1}{10^{3}\times10^{2}}=\dfrac1{10^{5}}=10^{-5}$.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">3</span><h3 class="text-lg font-bold text-slate-800">The power tells you how many digits</h3></div>
+    <div class="proof">
+      <div class="ph">Theorem 3: digits and the power of ten</div>
+      <p class="text-sm">A positive whole number $N=a\times10^{n}$ (in standard form, $n\ge0$) has exactly $n+1$ digits before the point.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1</p><p>$6.2\times10^{9}=6\,200\,000\,000$ has $10$ digits.</p></div>
+        <div class="seg"><p class="et">Example 2</p><p>$10^{100}$ (a googol) is a $1$ followed by $100$ zeros: $101$ digits.</p></div>
+        <div class="seg"><p class="et">Example 3</p><p>A number with $13$ digits is at least $10^{12}$ and less than $10^{13}$, so its power is $12$.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Counting.</b> The numbers with exactly $d$ digits are $10^{d-1},\ldots,10^{d}-1$, so $10^{d-1}\le N\lt10^{d}$. Compare with $10^{n}\le N\lt10^{n+1}$ from standard form: $d-1=n$. $\blacksquare$</div>
+      </details>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 4: compare sizes by the power</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Put both numbers in standard form.</li>
+        <li>The <strong>bigger power</strong> means the bigger number (more on this in Tab 3).</li>
+        <li>The power also tells the number of digits of a whole number: $n+1$.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> A bacterium ($10^{-6}$ m) against a hair width ($7\times10^{-5}$ m): the hair is about $70$ times wider, since $\dfrac{7\times10^{-5}}{10^{-6}}=7\times10^{1}$.</p></div>
+    </div>
+
+    <div class="tutor" data-stepper="t1"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t1"></div>
+  </div>
+
+  <div id="t2" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 2: Multiplying and Dividing in Standard Form</h2>
+    <p class="text-slate-600 mb-5">The big advantage of standard form is that multiplication splits into two easy jobs: multiply the front numbers, and add the powers of ten. Calculators do this too, but understanding the rule lets you check a result in your head and solve puzzles that no calculator can.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">The product and quotient rules</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: how many seconds in a century?</div>
+      <p>A year has about $3.15\times10^{7}$ seconds. How many seconds in $100$ years? Write $100=1\times10^{2}$ and multiply: $(3.15\times10^{7})\times(1\times10^{2})=3.15\times10^{9}$ seconds. Nothing to it: $3.15\times1=3.15$ and $10^{7}\times10^{2}=10^{9}$.</p>
+      <p class="mt-2">Now a slightly harder one: a typical computer works at $2\times10^{9}$ operations a second. In one minute ($6\times10^{1}$ seconds) it does $(2\times10^{9})(6\times10^{1})=12\times10^{10}$. But $12\times10^{10}$ is <em>not</em> standard form: the front number must be below $10$. So we adjust: $12=1.2\times10^{1}$, and the answer is $1.2\times10^{11}$ operations.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 4: multiplying, dividing and powering in standard form</div>
+      <p class="text-sm">$(a\times10^{m})\times(b\times10^{n})=(ab)\times10^{m+n}$, $\ \dfrac{a\times10^{m}}{b\times10^{n}}=\dfrac{a}{b}\times10^{m-n}$, and $(a\times10^{m})^{k}=a^{k}\times10^{mk}$. If the new front number is $10$ or more, or less than $1$, shift it into $[1,10)$ and change the power to match.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: product, adjust upwards</p><p>$(4\times10^{5})(5\times10^{2})=20\times10^{7}=2\times10^{8}$.</p></div>
+        <div class="seg"><p class="et">Example 2: quotient, adjust downwards</p><p>$\dfrac{1.2\times10^{6}}{4\times10^{-3}}=0.3\times10^{9}=3\times10^{8}$.</p></div>
+        <div class="seg"><p class="et">Example 3: a power</p><p>$(3\times10^{-4})^{2}=9\times10^{-8}$ and $(5\times10^{4})^{2}=25\times10^{8}=2.5\times10^{9}$.</p></div>
+        <div class="seg"><p class="et">Example 4: why adjust?</p><p>Without adjusting, $20\times10^{7}$ and $2\times10^{8}$ look different, and the first one hides its size. Standard form is only useful if everyone writes it the same way (Theorem 1).</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Product.</b> Multiplication can be done in any order (commutative and associative laws), so $(a\times10^{m})(b\times10^{n})=(a\times b)\times(10^{m}\times10^{n})=ab\times10^{m+n}$ by the index law (Theorem 2).</div>
+      <div class="ps"><b class="n">Quotient and power.</b> In the same way, $\dfrac{a\times10^{m}}{b\times10^{n}}=\dfrac ab\times\dfrac{10^{m}}{10^{n}}$ and $(a\times10^{m})^{k}=a^{k}\times(10^{m})^{k}$.</div>
+      <div class="ps"><b class="n">Adjusting.</b> If $ab=c\times10^{j}$ with $1\le c\lt10$, then $ab\times10^{m+n}=c\times10^{m+n+j}$. Since $a,b\in[1,10)$, $ab\in[1,100)$, so $j$ is only ever $0$ or $1$. For a quotient $\dfrac ab\in(0.1,10)$, so $j$ is $0$ or $-1$. $\blacksquare$</div>
+      </details>
+    </div>
+    <p class="text-sm font-bold text-slate-700 mb-2">Try it: the Standard Form Multiplier</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-2 flex-wrap mb-2"><span>(</span><input type="number" id="ml-a" class="inp" style="max-width:5.5rem" value="4" step="any" oninput="mlUpdate()" aria-label="a"><span>&times;10</span><sup><input type="number" id="ml-m" class="inp" style="max-width:4.5rem" value="5" step="1" oninput="mlUpdate()" aria-label="m"></sup><span>)</span>
+        <select id="ml-op" class="inp" style="max-width:6rem" onchange="mlUpdate()" aria-label="operation"><option value="*">&times;</option><option value="/">&divide;</option><option value="p">squared</option></select>
+        <span>(</span><input type="number" id="ml-b" class="inp" style="max-width:5.5rem" value="5" step="any" oninput="mlUpdate()" aria-label="b"><span>&times;10</span><sup><input type="number" id="ml-n" class="inp" style="max-width:4.5rem" value="2" step="1" oninput="mlUpdate()" aria-label="n"></sup><span>)</span></div>
+      <div class="text-xs text-slate-500 mb-2">With &ldquo;squared&rdquo; only the first bracket is used.</div>
+      <div id="ml-out" class="text-sm space-y-1"></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 5: multiply in standard form</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Multiply the front numbers. Add the powers.</li>
+        <li>If the front number is $10$ or more, divide it by $10$ and <strong>add $1$</strong> to the power.</li>
+        <li>Check the size: the answer should be about $10^{\text{(power)}}$.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $(6\times10^{-3})(3\times10^{-2})=18\times10^{-5}=1.8\times10^{-4}$. Check: $0.006\times0.03=0.00018$ ✓.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 6: divide in standard form</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Divide the front numbers. <strong>Subtract</strong> the powers (top minus bottom).</li>
+        <li>If the front number is less than $1$, multiply it by $10$ and <strong>subtract $1$</strong> from the power.</li>
+        <li>Take care with negative powers: $m-(-n)=m+n$.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $\dfrac{9\times10^{7}}{3\times10^{-2}}=3\times10^{7-(-2)}=3\times10^{9}$. And $\dfrac{2\times10^{5}}{8\times10^{2}}=0.25\times10^{3}=2.5\times10^{2}$.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Pairs of 2 and 5 make tens</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 2: a product that hides a power of ten</div>
+      <p>How many digits are in $2^{3}\times5^{3}$? You could work out $8\times125=1000$. Or notice $2^{3}\times5^{3}=(2\times5)^{3}=10^{3}$. Every pair of one $2$ and one $5$ makes a $10$, which is exactly what standard form is built from. Now try $2^{18}\times5^{12}$. Twelve of the $2$s pair up with the twelve $5$s, giving $10^{12}$, and six $2$s are left over: $2^{6}=64$. So $2^{18}\times5^{12}=64\times10^{12}=6.4\times10^{13}$, a number with $14$ digits. No calculator needed.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 5: tens from twos and fives</div>
+      <p class="text-sm">For whole numbers $a\ge b$: $2^{a}\times5^{b}=10^{b}\times2^{a-b}$. For $b\ge a$: $2^{a}\times5^{b}=10^{a}\times5^{b-a}$. So $2^a\times5^b$ ends in $\min(a,b)$ zeros.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1</p><p>$2^{5}\times5^{3}=10^{3}\times2^{2}=4000$.</p></div>
+        <div class="seg"><p class="et">Example 2</p><p>$2^{2}\times5^{6}=10^{2}\times5^{4}=625\times10^{2}=62\,500$.</p></div>
+        <div class="seg"><p class="et">Example 3: with other bases first</p><p>$4^{7}\times25^{3}=2^{14}\times5^{6}=10^{6}\times2^{8}=256\times10^{6}$: nine digits.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Splitting the power.</b> If $a\ge b$ then $2^{a}=2^{b}\times2^{a-b}$ (index law). So $2^{a}5^{b}=2^{a-b}\times(2^{b}\times5^{b})=2^{a-b}\times(2\times5)^{b}=2^{a-b}\times10^{b}$. The case $b\ge a$ is the same with the roles swapped. $\blacksquare$</div>
+      </details>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 7: write every product as powers of a single base</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Split each number into prime factors: $4=2^{2}$, $8=2^{3}$, $64=2^{6}$, $25=5^{2}$, $125=5^{3}$.</li>
+        <li>Combine with the index laws: add powers when multiplying.</li>
+        <li>Pair a $2$ with a $5$ to make a $10$; read off the digits.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $64$ men and $64$ women each get $64$ pence. The total is $(64+64)\times64=2^{7}\times2^{6}=2^{13}$ pence (that is $8192$ pence). Writing everything as a power of $2$ turned a sum and a product into one addition of powers.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 8: count digits of a product of powers of 2 and 5</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Rewrite with the primes $2$ and $5$ only.</li>
+        <li>Remove the pairs: you are left with $10^{k}$ times a small power of $2$ or $5$.</li>
+        <li>Count the digits of that small number and add $k$.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $8^{4}\times5^{10}=2^{12}\times5^{10}=10^{10}\times2^{2}=4\times10^{10}$: $11$ digits.</p></div>
+    </div>
+
+    <div class="tutor" data-stepper="t2"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t2"></div>
+  </div>
+
+  <div id="t3" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 3: Comparing, Adding and Subtracting</h2>
+    <p class="text-slate-600 mb-5">Multiplying was easy because the powers of ten simply add. Adding numbers is different: you can only add things measured in the <em>same unit</em>. Here the unit is the power of ten. We also learn to compare sizes and to read a calculator display.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">Which is bigger?</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: the planets</div>
+      <p>The mass of the Earth is $5.97\times10^{24}$ kg and the mass of Mars is $6.4\times10^{23}$ kg. Which is larger? You do not need to expand either number. The Earth has the higher power: $24\gt23$. Compare the powers first; only if the powers are equal do you look at the front numbers: $3.2\times10^{5}\lt4.1\times10^{5}$.</p>
+      <p class="mt-2">Why can we trust the power alone? Because a front number is always less than $10$, a number $b\times10^{n}$ is smaller than $10^{n+1}$, but every number with the power $n+1$ is at least $10^{n+1}$.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 6: ordering numbers in standard form</div>
+      <p class="text-sm">Let $x=a\times10^{m}$ and $y=b\times10^{n}$ be in standard form. If $m\gt n$ then $x\gt y$. If $m=n$ then $x\gt y$ exactly when $a\gt b$.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: different powers</p><p>$1.0\times10^{4}\gt9.9\times10^{3}$, even though $9.9\gt1.0$: the power wins.</p></div>
+        <div class="seg"><p class="et">Example 2: same power</p><p>$2.9\times10^{-3}\lt3.2\times10^{-3}$.</p></div>
+        <div class="seg"><p class="et">Example 3: negative powers</p><p>$4.1\times10^{-4}\lt2.9\times10^{-3}$, because $-4\lt-3$. The number with the <em>less negative</em> power is bigger.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Different powers.</b> If $m\gt n$ then $m\ge n+1$. Then $x=a\times10^{m}\ge1\times10^{n+1}=10^{n+1}$ because $a\ge1$. And $y=b\times10^{n}\lt10\times10^{n}=10^{n+1}$ because $b\lt10$. So $y\lt10^{n+1}\le x$.</div>
+      <div class="ps"><b class="n">Same power.</b> Multiplying both $a$ and $b$ by the same positive number $10^{m}$ keeps their order. $\blacksquare$</div>
+      </details>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 9: order a list of numbers</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Convert every number to standard form (Technique 1).</li>
+        <li>Sort by power first (remember $-4\lt-3$).</li>
+        <li>For equal powers, sort by the front number.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $0.0072,\ 71\times10^{-4},\ 6.9\times10^{-2},\ 0.0072\times10$. In standard form: $7.2\times10^{-3},\ 7.1\times10^{-3},\ 6.9\times10^{-2},\ 7.2\times10^{-2}$. Order: $7.1\times10^{-3}\lt7.2\times10^{-3}\lt6.9\times10^{-2}\lt7.2\times10^{-2}$.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 10: how many times bigger?</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Divide the bigger by the smaller (Technique 6).</li>
+        <li>The answer is a pure number; write it in standard form if it is large.</li>
+        <li>Rough check: the difference of the powers gives the order of magnitude.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> The Earth ($6\times10^{24}$ kg) against the Moon ($7.5\times10^{22}$ kg): $\dfrac{6\times10^{24}}{7.5\times10^{22}}=0.8\times10^{2}=80$. The Earth is about $80$ times as heavy as the Moon.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Adding and subtracting: match the units</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 2: metres and kilometres</div>
+      <p>You cannot add $3$ metres and $4$ kilometres by writing $3+4=7$. You first change both to the same unit: $0.003$ km $+\ 4$ km $=4.003$ km. Numbers in standard form are the same. $3\times10^{4}+5\times10^{3}$ cannot be added until both use the same power of ten. Choose the <strong>larger</strong> power, here $10^{4}$, and rewrite $5\times10^{3}=0.5\times10^{4}$. Then $3\times10^{4}+0.5\times10^{4}=3.5\times10^{4}$.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 7: the bigger term dominates a sum</div>
+      <p class="text-sm">If $m\gt n$, then $a\times10^{m}+b\times10^{n}$ is a little more than $a\times10^{m}$ but less than $(a+1)\times10^{m}$. So adding a number with a smaller power only changes digits further to the right.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1</p><p>$6\times10^{3}+8\times10^{2}=6.8\times10^{3}$: between $6\times10^{3}$ and $7\times10^{3}$.</p></div>
+        <div class="seg"><p class="et">Example 2: negligible</p><p>$5\times10^{9}+3\times10^{2}=5.0000003\times10^{9}$: the second number only shows up in the seventh decimal place of the front number. In many measurements it is lost altogether.</p></div>
+        <div class="seg"><p class="et">Example 3: subtraction can shrink the power</p><p>$1.2\times10^{7}-1.1\times10^{7}=0.1\times10^{7}=1\times10^{6}$. After subtracting we may need to adjust.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Bounds.</b> Since $b\lt10$, $b\times10^{n}\lt10^{n+1}\le10^{m}$ (because $n+1\le m$). So $0\lt b\times10^{n}\lt10^{m}$, and then $a\times10^{m}\lt a\times10^{m}+b\times10^{n}\lt(a+1)\times10^{m}$. $\blacksquare$</div>
+      </details>
+    </div>
+    <p class="text-sm font-bold text-slate-700 mb-2">Try it: the Standard Form Adder</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-2 flex-wrap mb-2"><span>(</span><input type="number" id="ad-a" class="inp" style="max-width:5.5rem" value="3.5" step="any" oninput="adUpdate()" aria-label="a"><span>&times;10</span><sup><input type="number" id="ad-m" class="inp" style="max-width:4.5rem" value="5" step="1" oninput="adUpdate()" aria-label="m"></sup><span>)</span>
+        <select id="ad-op" class="inp" style="max-width:5rem" onchange="adUpdate()" aria-label="operation"><option value="+">+</option><option value="-">&minus;</option></select>
+        <span>(</span><input type="number" id="ad-b" class="inp" style="max-width:5.5rem" value="4" step="any" oninput="adUpdate()" aria-label="b"><span>&times;10</span><sup><input type="number" id="ad-n" class="inp" style="max-width:4.5rem" value="4" step="1" oninput="adUpdate()" aria-label="n"></sup><span>)</span></div>
+      <div id="ad-out" class="text-sm space-y-1"></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 11: add or subtract in standard form</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Rewrite so that both numbers use the <strong>larger</strong> power of ten (the smaller number gets a front number below $1$).</li>
+        <li>Add or subtract the front numbers; keep the power.</li>
+        <li>If the front number is no longer between $1$ and $10$, adjust (Technique 5).</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $8.4\times10^{-2}-6\times10^{-3}=8.4\times10^{-2}-0.6\times10^{-2}=7.8\times10^{-2}$. And $9\times10^{6}+3\times10^{6}=12\times10^{6}=1.2\times10^{7}$.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">3</span><h3 class="text-lg font-bold text-slate-800">Calculators and significant figures</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 3: the strange E on the screen</div>
+      <p>Type $6\,000\,000\times3\,000\,000$ into a calculator. It may show <strong>1.8E13</strong> (or $1.8\times10^{13}$). The letter E means &ldquo;times ten to the power&rdquo;. A calculator has only room for about ten digits, so for big and small answers it switches to standard form on its own. On paper never write E; write $1.8\times10^{13}$.</p>
+      <p class="mt-2">Calculator results often have many digits that mean nothing. If the Earth&rsquo;s mass is known to three figures, $5.97219\times10^{24}$ must be rounded: $5.97\times10^{24}$. As in Section 2.4, we round the front number to the required number of <strong>significant figures</strong>, leaving the power alone (unless rounding gives $10.0$, as in $9.996\times10^{5}\to10.0\times10^{5}=1\times10^{6}$).</p>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 12: round to significant figures in standard form</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Write the number in standard form.</li>
+        <li>Round the <em>front number</em> to the required number of significant figures (all of its digits count).</li>
+        <li>If it rounds up to $10$, change it to $1$ and add $1$ to the power.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $3\,456\,000$ to $2$ s.f.: $3.456\times10^{6}\to3.5\times10^{6}$. And $0.0009996$ to $3$ s.f.: $9.996\times10^{-4}\to10.0\times10^{-4}=1.00\times10^{-3}$.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 13: Fermi estimates</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Round every quantity to <strong>one</strong> significant figure in standard form.</li>
+        <li>Multiply the front numbers (small ones) and add the powers.</li>
+        <li>Quote the result as &ldquo;about $\ldots\times10^{n}$&rdquo;; the power is the part you can trust.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> About how many heartbeats in a lifetime? $70$ beats a minute $\approx7\times10^{1}$; a year has about $5\times10^{5}$ minutes; $80$ years $\approx8\times10^{1}$. Total $\approx7\times10^{1}\times5\times10^{5}\times8\times10^{1}=280\times10^{7}=2.8\times10^{9}$: about three billion beats.</p></div>
+    </div>
+
+    <div class="tutor" data-stepper="t3"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t3"></div>
+  </div>
+
+  <div id="t4" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 4: Reasoning with Powers</h2>
+    <p class="text-slate-600 mb-5">Some numbers are too big to write out, and a calculator will happily say &ldquo;overflow&rdquo;. Yet we can still answer questions about them: which is larger, how many digits, how many factors. The secret is to compare <em>powers</em> using the index laws, without ever computing the huge numbers. Competition problems love this.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">Same base or same exponent</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: the chessboard problem</div>
+      <p>A legend says that the inventor of chess asked a king for one grain of rice on the first square of the board, two on the second, four on the third, doubling each time. On the 64th square there would be $2^{63}$ grains, and on the whole board about $2^{64}$ grains, more than $1.8\times10^{19}$ grains: an absurdly large amount of rice, far more than any real granary could hold. Numbers like this are everywhere in nature and in computing, and they are always written as powers.</p>
+      <p class="mt-2">Which is bigger, $2^{100}$ or $3^{60}$? The bases differ and so do the exponents. The trick is to make <em>one</em> of them the same. Since $100=20\times5$ and $60=20\times3$ we can write $2^{100}=(2^{5})^{20}=32^{20}$ and $3^{60}=(3^{3})^{20}=27^{20}$. Now both have the exponent $20$, and clearly $32\gt27$, so $2^{100}\gt3^{60}$.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 8: comparing powers with a common exponent</div>
+      <p class="text-sm">For positive numbers $p,q$ and a positive integer $k$: $p\lt q$ if and only if $p^{k}\lt q^{k}$. Hence if the exponents of two powers have a common factor $k$, so that the numbers are $p^{k}$ and $q^{k}$, the one with the bigger $p$ or $q$ is bigger.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: $2^{800}, 3^{500}, 5^{400}, 6^{300}$</p><p>All exponents are multiples of $100$. Write them as $(2^{8})^{100}=256^{100}$, $(3^{5})^{100}=243^{100}$, $(5^{4})^{100}=625^{100}$, $(6^{3})^{100}=216^{100}$. Order: $216\lt243\lt256\lt625$, so $6^{300}\lt3^{500}\lt2^{800}\lt5^{400}$.</p></div>
+        <div class="seg"><p class="et">Example 2: powers of the same base</p><p>If the base is bigger than $1$ the bigger exponent wins: $2^{25}\gt2^{24}$. If the base is between $0$ and $1$ the order flips: $\left(\tfrac12\right)^{3}\gt\left(\tfrac12\right)^{5}$.</p></div>
+        <div class="seg"><p class="et">Example 3: rewriting to a base</p><p>$8^{8}=(2^{3})^{8}=2^{24}$, so $8^{8}\lt2^{25}$. And $3^{11}=177\,147$ is much smaller than $2^{24}=16\,777\,216$.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Squares first.</b> If $0\lt p\lt q$ then $p^{2}\lt pq\lt q^{2}$ (multiply $p\lt q$ by $p$, then by $q$). Repeating the argument, $p^{k}\lt q^{k}$ for every positive integer $k$.</div>
+      <div class="ps"><b class="n">The converse.</b> If $p\ge q$ then $p^{k}\ge q^{k}$ by the same argument, so $p^{k}\lt q^{k}$ forces $p\lt q$. $\blacksquare$</div>
+      </details>
+    </div>
+    <p class="text-sm font-bold text-slate-700 mb-2">Try it: the Power Comparer</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-2 flex-wrap mb-2"><input type="number" id="pc-a" class="inp" style="max-width:5rem" value="2" step="1" oninput="pcUpdate()" aria-label="first base"><sup><input type="number" id="pc-m" class="inp" style="max-width:5rem" value="100" step="1" oninput="pcUpdate()" aria-label="first power"></sup><span>against</span><input type="number" id="pc-b" class="inp" style="max-width:5rem" value="3" step="1" oninput="pcUpdate()" aria-label="second base"><sup><input type="number" id="pc-n" class="inp" style="max-width:5rem" value="60" step="1" oninput="pcUpdate()" aria-label="second power"></sup></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="pcSet(2,800,5,400)">2^800 v 5^400</button><button class="btn-ghost" onclick="pcSet(3,500,6,300)">3^500 v 6^300</button><button class="btn-ghost" onclick="pcSet(2,25,3,11)">2^25 v 3^11</button></div>
+      <div id="pc-out" class="text-sm space-y-1"></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 14: compare huge powers</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>If the bases can be written as powers of one prime ($4=2^{2}$, $8=2^{3}$, $16=2^{4}$), rewrite everything with that base and compare exponents.</li>
+        <li>Otherwise find the <strong>highest common factor</strong> $k$ of the exponents and rewrite each number as (something)$^{k}$.</li>
+        <li>Compare the somethings (Theorem 8).</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> Which power of $16$ equals $64^{6}$? $64^{6}=(2^{6})^{6}=2^{36}$ and $16^{k}=2^{4k}$, so $4k=36$ and $k=9$. And to what power must we raise $4^{4}$ to get $8^{8}$? $4^{4}=2^{8}$ and $8^{8}=2^{24}$; $(2^{8})^{k}=2^{8k}=2^{24}$, so $k=3$.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 15: evaluate small cases to compare expressions</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>When letters are involved and the claim must hold for a whole range (such as $0\lt x\lt1$), test a friendly value, for example $x=\tfrac12$.</li>
+        <li>Rank the values; this gives a candidate order.</li>
+        <li>Confirm with reasoning: for $0\lt x\lt1$, higher powers are <strong>smaller</strong>, since each multiplication by $x$ shrinks the number.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> For $0\lt x\lt1$ order $x^{2}+x,\ x^{2},\ x^{3},\ x^{3}+x^{2},\ x^{4}$. With $x=\tfrac12$: $\tfrac34,\ \tfrac14,\ \tfrac18,\ \tfrac38,\ \tfrac1{16}$. Smallest to largest: $x^{4},x^{3},x^{2},x^{3}+x^{2},x^{2}+x$.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Counting factors and trailing zeros</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 2: how many numbers divide a power of a prime?</div>
+      <p>The factors of $2^{5}=32$ are $1,2,4,8,16,32$: they are $2^{0},2^{1},\ldots,2^{5}$. Six factors, one more than the exponent. Which of them are perfect squares? $1=2^{0}$, $4=2^{2}$, $16=2^{4}$: the ones with <strong>even</strong> exponents. Which are perfect cubes? $1=2^{0}$ and $8=2^{3}$: exponents that are multiples of $3$. This is the same idea as in Section 4.1 (the parity of an exponent decides squares), now used for counting.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 9: factors of a prime power</div>
+      <p class="text-sm">The factors of $p^{e}$ ($p$ prime) are exactly $p^{0},p^{1},\ldots,p^{e}$. Among them, $\left\lfloor\dfrac e3\right\rfloor+1$ are perfect cubes and $\left\lfloor\dfrac e2\right\rfloor+1$ are perfect squares. For a product of powers of different primes, the exponents are chosen independently, so the counts multiply.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: cubes</p><p>$9^{9}=3^{18}$. The cube factors are $3^{0},3^{3},\ldots,3^{18}$: $\lfloor18/3\rfloor+1=7$ of them.</p></div>
+        <div class="seg"><p class="et">Example 2: two primes</p><p>$2^{4}\times3^{2}$ has $(4+1)(2+1)=15$ factors. Its square factors need an even exponent on each prime: $(2+1)\times(1+1)=6$ of them ($1,4,16,9,36,144$).</p></div>
+        <div class="seg"><p class="et">Example 3: highest power of $2$ dividing a number</p><p>$1\,000\,000=10^{6}=2^{6}\times5^{6}$. The highest power of $2$ that divides it is $2^{6}$.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">The factors.</b> A factor of $p^{e}$ can only contain the prime $p$ (unique factorisation), and at most $e$ times: so it is $p^{k}$ with $0\le k\le e$.</div>
+      <div class="ps"><b class="n">Cubes.</b> $p^{k}=(p^{j})^{3}$ exactly when $k=3j$. The multiples of $3$ in $0,\ldots,e$ are $0,3,\ldots,3\lfloor e/3\rfloor$: that is $\lfloor e/3\rfloor+1$ numbers. Squares are the same with $2$. $\blacksquare$</div>
+      </details>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 16: counting special factors</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Write the number as a product of prime powers.</li>
+        <li>For each prime list the allowed exponents ($0$ to $e$; only multiples of $2$ for squares; of $3$ for cubes).</li>
+        <li>Multiply the numbers of choices.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> Square factors of $2^{10}\times3^{6}$: exponent of $2$ even in $0,2,\ldots,10$ gives $6$ choices; exponent of $3$ even in $0,2,4,6$ gives $4$ choices. Total $6\times4=24$.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 17: factor out the smallest power</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>When the same base appears with different exponents in a sum or difference, take out the <strong>smallest</strong> power as a common factor.</li>
+        <li>What remains inside the bracket is a plain number.</li>
+        <li>Then compare powers of the same base.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> Find $x$ if $2^{x+1}-2^{x-1}=12$. Write $2^{x+1}=2^{x-1}\times2^{2}=4\times2^{x-1}$. So the left side is $4\times2^{x-1}-2^{x-1}=3\times2^{x-1}$. Then $3\times2^{x-1}=12$ gives $2^{x-1}=4=2^{2}$, so $x-1=2$ and $x=3$. Check: $2^{4}-2^{2}=16-4=12$ ✓.</p></div>
+    </div>
+
+    <div class="tutor" data-stepper="t4"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t4"></div>
+  </div>
+
+  <div id="t5" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 5: Smart Thinking with Giant Numbers</h2>
+    <p class="text-slate-600 mb-5">This last tab puts everything together. How many digits does $2^{100}$ have? How long would a spacecraft take to reach the nearest star? What is the biggest number a computer can count to? We will answer with standard form and a little cleverness, and no calculator magic.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">The thousand-and-twenty-four trick</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: kilobytes and kibibytes</div>
+      <p>Computers count in twos. One kilobyte, as a computer scientist first meant it, is $2^{10}=1024$ bytes, close to $1000=10^{3}$. A megabyte is $2^{20}=1\,048\,576\approx10^{6}$. A gigabyte is $2^{30}\approx1.07\times10^{9}$. This near-coincidence, $2^{10}=1.024\times10^{3}$, lets us convert powers of $2$ into standard form quickly: every ten $2$s are worth about three tens.</p>
+      <p class="mt-2">How many digits does $2^{100}$ have? $2^{100}=(2^{10})^{10}=(1.024\times10^{3})^{10}=1.024^{10}\times10^{30}$. Now $1.024^{10}$ is about $1.27$. So $2^{100}\approx1.27\times10^{30}$ and by Theorem 3 it has $30+1=\mathbf{31}$ digits.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 10: digits of a power</div>
+      <p class="text-sm">$2^{10k}=1.024^{k}\times10^{3k}$. As long as $1.024^{k}\lt10$ (that is, for $k\le97$), the number $2^{10k}$ has exactly $3k+1$ digits. More generally, a power $b^{e}$ has $\lfloor e\times t\rfloor+1$ digits where $t$ is the &ldquo;tens-content&rdquo; of $b$: $t=0.301$ for $b=2$, $0.477$ for $b=3$, $0.699$ for $b=5$ and $0.845$ for $b=7$, because $b\approx10^{t}$.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1</p><p>$2^{20}=1.024^{2}\times10^{6}\approx1.05\times10^{6}$: $7$ digits ($1\,048\,576$).</p></div>
+        <div class="seg"><p class="et">Example 2: another base</p><p>$5^{30}$: tens-content $30\times0.699=20.97$, so $5^{30}\approx10^{20.97}\approx9.3\times10^{20}$ and has $21$ digits.</p></div>
+        <div class="seg"><p class="et">Example 3: a product</p><p>$4^{50}\times25^{30}=2^{100}\times5^{60}=10^{60}\times2^{40}$, and $2^{40}\approx1.1\times10^{12}$ has $13$ digits, so the whole number has $60+13=73$ digits.</p></div>
+        <div class="seg"><p class="et">Example 4: how far can we trust it?</p><p>If $e\times t$ is very close to a whole number, the estimate can be one digit out. Use the Digit Counter below, or work with exact powers of $2$ and $5$ (Technique 8), to be sure.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">The identity.</b> $2^{10k}=(2^{10})^{k}=(1.024\times10^{3})^{k}=1.024^{k}\times10^{3k}$ by Theorem 4.</div>
+      <div class="ps"><b class="n">Digits.</b> If $1\le1.024^{k}\lt10$ this is standard form with the power $3k$, so by Theorem 3 the number has $3k+1$ digits. Now $1.024^{97}\approx9.98\lt10$ but $1.024^{98}\approx10.2\ge10$, so the rule works exactly for $k\le97$. $\blacksquare$</div>
+      </details>
+    </div>
+    <p class="text-sm font-bold text-slate-700 mb-2">Try it: the Digit Counter</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-2 flex-wrap mb-2"><input type="number" id="dg-b" class="inp" style="max-width:5rem" value="2" step="1" oninput="dgUpdate()" aria-label="base"><sup><input type="number" id="dg-e" class="inp" style="max-width:7rem" value="100" step="1" oninput="dgUpdate()" aria-label="power"></sup></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="dgSet(2,64)">2^64</button><button class="btn-ghost" onclick="dgSet(2,100)">2^100</button><button class="btn-ghost" onclick="dgSet(3,50)">3^50</button><button class="btn-ghost" onclick="dgSet(5,30)">5^30</button><button class="btn-ghost" onclick="dgSet(2,10000)">2^10000</button></div>
+      <div id="dg-out" class="text-sm space-y-1"></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 18: count the digits of a power</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>For a power of $2$, use $2^{10}\approx10^{3}$: write $e=10k+r$; then $2^{e}=2^{r}\times1.024^{k}\times10^{3k}$.</li>
+        <li>Or multiply the exponent by the tens-content ($0.301$ for $2$, $0.477$ for $3$, $0.699$ for $5$) and take the whole-number part plus $1$.</li>
+        <li>For a product of powers of $2$ and $5$ use Technique 8: it is exact.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $2^{64}$: $64\times0.301=19.26$, so $2^{64}\approx10^{19.26}\approx1.8\times10^{19}$ with $20$ digits. The exact value is $18\,446\,744\,073\,709\,551\,616$: $20$ digits ✓.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Space, atoms and time</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 2: how long to get to the nearest star?</div>
+      <p>The nearest star after the Sun is Proxima Centauri, about $4.0\times10^{16}$ metres away. Light, the fastest thing there is, travels at $3\times10^{8}$ m/s. So light takes $\dfrac{4.0\times10^{16}}{3\times10^{8}}\approx1.3\times10^{8}$ seconds. A year has $3.15\times10^{7}$ seconds, so that is about $4.2$ years: the star is &ldquo;$4.2$ light-years away&rdquo;. The Voyager 1 probe, at about $1.7\times10^{4}$ m/s, would need about $2.4\times10^{12}$ s, which is about $75\,000$ years. Standard form turns a puzzle that is impossible to picture into a few lines of arithmetic. Use the calculator to try more journeys.</p>
+    </div>
+    <div class="card mb-5">
+      <div class="flex items-center gap-2 flex-wrap mb-2"><span>Travel to</span>
+        <select id="trv-obj" class="inp" style="max-width:15rem" onchange="trvUpdate()" aria-label="destination"><option value="moon">the Moon</option><option value="sun">the Sun</option><option value="nep">Neptune</option><option value="prox" selected>Proxima Centauri</option></select>
+        <span>at the speed of</span>
+        <select id="trv-sp" class="inp" style="max-width:17rem" onchange="trvUpdate()" aria-label="speed"><option value="walk">walking</option><option value="car">a car</option><option value="jet">a jet plane</option><option value="voy" selected>Voyager 1</option><option value="light">light</option></select></div>
+      <div id="trv-out" class="text-sm space-y-1"></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 19: rate problems with big numbers</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Put every quantity in the same units (metres and seconds), and write each in standard form.</li>
+        <li>Use time $=$ distance $\div$ speed, or amount $=$ rate $\times$ time, with Techniques 5 and 6.</li>
+        <li>Convert the answer to a friendly unit (years, days) at the end by dividing by $3.15\times10^{7}$ or $8.64\times10^{4}$.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> A computer does $2\times10^{9}$ operations a second. In a day ($8.64\times10^{4}$ s): $2\times10^{9}\times8.64\times10^{4}=17.28\times10^{13}=1.728\times10^{14}$ operations.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 20: how many of the small thing make the big thing?</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Divide the big quantity by the small one.</li>
+        <li>With standard form, subtract the powers; keep an eye on the front numbers.</li>
+        <li>Check by the order of magnitude: the answer is about $10^{\text{(difference of powers)}}$.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> A person weighs about $6\times10^{1}$ kg and the Earth $6\times10^{24}$ kg. It would take $\dfrac{6\times10^{24}}{6\times10^{1}}=1\times10^{23}$ people to balance the Earth.</p></div>
+    </div>
+
+    <h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t5"></div>
+  </div>
+
+  <div id="t6" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Homework: Standard Form</h2>
+    <p class="text-slate-600 mb-3">Three levels, from understanding to challenge, ending with competition-style reasoning about huge powers, digits and real-world numbers. Each question gives you 3 attempts, then shows the full solution. When every question in the chapter is finished, your <strong>Learning Report</strong> unlocks in Tab 7.</p>
+    <div class="card mb-3 bg-sky-50 border-sky-200"><p class="text-sm text-slate-800" id="hw-score">Homework status: 0 correct, 0 revealed, 0 remaining</p></div>
+    <div id="ex-t6"></div>
+  </div>
+
+  <div id="t7" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Your Learning Report</h2>
+    <div id="report-root"></div>
+  </div>
+
+
+  </main>
+<footer class="shen-footer"><svg viewBox="0 0 100 100" role="img" aria-label="申 Shen Studio"><rect width="100" height="100" rx="12" fill="#B3261E"/><path d="M41.57 27.7V42.46H27.58V27.7ZM15.1 25.34V70.78H16.95C22.18 70.78 27.58 67.91 27.58 66.65V62.18H41.57V90H44.01C48.82 90 54.3 86.88 54.3 85.62V62.18H68.97V68.93H71.07C75.37 68.93 81.53 66.65 81.61 65.89V29.64C83.38 29.3 84.39 28.55 84.9 27.87L73.69 19.19L68.12 25.34H54.3V13.96C56.74 13.62 57.33 12.7 57.5 11.52L41.57 10V25.34H28.42L15.1 20.2ZM54.3 27.7H68.97V42.46H54.3ZM41.57 59.82H27.58V44.82H41.57ZM54.3 59.82V44.82H68.97V59.82Z" fill="#FFFFFF"/></svg><span><b>Shen Studio</b> · Designed by Mr. Shen</span></footer>
+<div class="shen-print-mark" aria-hidden="true"><svg viewBox="0 0 100 100" role="img" aria-label="申 Shen Studio"><rect width="100" height="100" rx="12" fill="#B3261E"/><path d="M41.57 27.7V42.46H27.58V27.7ZM15.1 25.34V70.78H16.95C22.18 70.78 27.58 67.91 27.58 66.65V62.18H41.57V90H44.01C48.82 90 54.3 86.88 54.3 85.62V62.18H68.97V68.93H71.07C75.37 68.93 81.53 66.65 81.61 65.89V29.64C83.38 29.3 84.39 28.55 84.9 27.87L73.69 19.19L68.12 25.34H54.3V13.96C56.74 13.62 57.33 12.7 57.5 11.52L41.57 10V25.34H28.42L15.1 20.2ZM54.3 27.7H68.97V42.46H54.3ZM41.57 59.82H27.58V44.82H41.57ZM54.3 59.82V44.82H68.97V59.82Z" fill="#FFFFFF"/></svg><span>Shen Studio</span></div>
+
+
+<script>
+
+/* ============ helpers ============ */
+const R = String.raw;
+function typeset(el){ try{ if(window.MathJax && MathJax.typesetPromise){ MathJax.typesetPromise(el?[el]:undefined).catch(()=>{}); } }catch(e){} }
+function sorter(a,b){ const na=Number(a), nb=Number(b); if(!isNaN(na)&&!isNaN(nb)) return na-nb; return String(a)<String(b)?-1:String(a)>String(b)?1:0; }
+function fm(n){ return n<0 ? '−'+(-n) : ''+n; }
+function fp(n){ return n<0 ? '(−'+(-n)+')' : ''+n; }
+function range(a,b){ const r=[]; for(let i=a;i<=b;i++) r.push(i); return r; }
+function fmtSet(arr){ return arr.length? '{ '+arr.join(', ')+' }' : '∅'; }
+function cleanNum(s){ return String(s).replace(/[−–—]/g,'-'); }
+function gcd(a,b){ while(b){ [a,b]=[b,a%b]; } return a; }
+function isPrime(n){ if(n<2) return false; for(let i=2;i*i<=n;i++) if(n%i===0) return false; return true; }
+function factorize(n){ const f={}; let d=2; while(d*d<=n){ while(n%d===0){ f[d]=(f[d]||0)+1; n/=d; } d++; } if(n>1) f[n]=(f[n]||0)+1; return f; }
+function indexForm(f){ const ks=Object.keys(f).map(Number).sort((a,b)=>a-b); return ks.map(p=>f[p]>1? p+'<sup>'+f[p]+'</sup>' : ''+p).join(' × ') || '1'; }
+function divisorsOf(n){ const r=[]; for(let d=1; d<=n; d++) if(n%d===0) r.push(d); return r; }
+function clampInt(v,lo,hi){ v=parseInt(v); if(isNaN(v)) return lo; return Math.max(lo,Math.min(hi,v)); }
+
+function openTab(evt, id){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-link').forEach(b=>{ b.classList.remove('text-teal-700','border-b-4','border-teal-600','font-bold'); b.classList.add('text-slate-500','font-semibold'); });
+  document.getElementById(id).classList.add('active');
+  const btn=document.querySelector('.tab-link[data-tab="'+id+'"]'); btn.classList.remove('text-slate-500','font-semibold'); btn.classList.add('text-teal-700','border-b-4','border-teal-600','font-bold');
+  if(id==='t7') buildReport();
+  typeset(document.getElementById(id)); window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ============ modular helpers ============ */
+
+function S(steps){ return '<ol class="list-decimal pl-5 space-y-1 text-sm text-slate-700">'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol>'; }
+const EX={};
+const P=(...ps)=>ps.map(p=>`<p>${p}</p>`).join('');
+
+function parseFrac(raw){ const v=cleanNum(raw).replace(/\s/g,''); const m=v.match(/^(-?\d+)(?:\/(-?\d+))?$/); if(!m) return null; return {n:parseInt(m[1],10), d:m[2]===undefined?1:parseInt(m[2],10)}; }
+var _pf={};
+function fracPreview(id){
+  const el=document.getElementById('prev-'+id), inp=document.getElementById('inp-'+id); if(!el||!inp) return;
+  const f=parseFrac(inp.value); let h='<span class="lab">Preview</span>';
+  if(inp.value.trim()==='') h+='<span class="msg">Your fraction will appear here as you type, for example $\\dfrac{3}{4}$ is typed as 3/4.</span>';
+  else if(!f) h+='<span class="msg">This cannot be read yet. Type a whole number, or two whole numbers with / between them.</span>';
+  else if(f.d===0) h+='<span class="msg">The denominator cannot be 0.</span>';
+  else if(f.d<0) h+='<span class="block text-xs text-amber-700 font-semibold">Put the minus sign on the top.</span>';
+  else h+='<span class="text-lg">$'+(f.d===1? String(f.n) : (f.n<0?'-':'')+'\\dfrac{'+Math.abs(f.n)+'}{'+f.d+'}')+'$</span>';
+  el.innerHTML=h; clearTimeout(_pf[id]); _pf[id]=setTimeout(()=>typeset(el),120);
+}
+
+function parseRatio(raw){ const v=cleanNum(raw).replace(/\s/g,''); if(!/^\d+(:\d+){1,3}$/.test(v)) return null; return v.split(':').map(x=>parseInt(x,10)); }
+function ratioPreview(id){
+  const el=document.getElementById('prev-'+id), inp=document.getElementById('inp-'+id); if(!el||!inp) return;
+  const r=parseRatio(inp.value); let h='<span class="lab">Preview</span>';
+  if(inp.value.trim()==='') h+='<span class="msg">Your ratio will appear here as you type, for example $3:2$ is typed as 3:2.</span>';
+  else if(!r) h+='<span class="msg">This cannot be read yet. Type whole numbers with a colon between each pair.</span>';
+  else h+='<span class="text-lg">$'+r.join(':')+'$</span>';
+  el.innerHTML=h; clearTimeout(_pf['r'+id]); _pf['r'+id]=setTimeout(()=>typeset(el),120);
+}
+/* ============ standard-form answer type ============ */
+function sfParse(raw){
+  const s=String(raw).replace(/[−–—]/g,'-').replace(/[×·]/g,'*').replace(/\s+/g,'').toLowerCase().replace(/\*\*/g,'^');
+  let m=s.match(/^(-?\d+(?:\.\d+)?)(?:\*|x)10\^\(?(-?\d+)\)?$/);
+  if(m) return {a:m[1],n:parseInt(m[2],10)};
+  m=s.match(/^10\^\(?(-?\d+)\)?$/);
+  if(m) return {a:'1',n:parseInt(m[1],10)};
+  return null;
+}
+function sfVal(p){ return parseFloat(p.a)*Math.pow(10,p.n); }
+function sfTex(p){ return p.a+'\\times10^{'+p.n+'}'; }
+var _sp={};
+function sfPreview(id){
+  const el=document.getElementById('prev-'+id), inp=document.getElementById('inp-'+id); if(!el||!inp) return;
+  let h='<span class="lab">Preview</span>';
+  if(inp.value.trim()==='') h+='<span class="msg">Your answer will appear here as you type. For example $3.2\\times10^{5}$ is typed as 3.2*10^5 and $4\\times10^{-3}$ is typed as 4*10^-3.</span>';
+  else { const p=sfParse(inp.value); if(!p) h+='<span class="msg">This cannot be read yet. Type a number, then <kbd class="k">*10^</kbd>, then the power, for example 3.2*10^5.</span>'; else h+='<span class="text-lg">$'+sfTex(p)+'$</span>'; }
+  el.innerHTML=h; clearTimeout(_sp[id]); _sp[id]=setTimeout(()=>typeset(el),120);
+}
+/* ============ 4.2 widgets ============ */
+function gv(id){ return Number(document.getElementById(id).value); }
+function sv(id){ return document.getElementById(id).value; }
+function gcd2(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ const t=a%b; a=b; b=t; } return a; }
+function bad(out,msg){ out.innerHTML='<p class="text-amber-700 font-semibold">'+msg+'</p>'; typeset(out); }
+function cl(x){ return Number(x.toPrecision(12)); }
+function fmtNum(x){ return String(cl(x)); }
+function sciOf(x){ /* x>0 number -> [mantissa, exponent] cleaned */
+  if(x===0) return [0,0]; let e=Math.floor(Math.log10(x)); let m=x/Math.pow(10,e); m=cl(m); if(m>=10){ m=cl(m/10); e++; } if(m<1){ m=cl(m*10); e--; } return [m,e];
+}
+function sciTex(m,e){ return fmtNum(m)+'\\times10^{'+e+'}'; }
+
+/* ---- Tab 1: converter to standard form ---- */
+function cvSet(s){ document.getElementById('cv-x').value=s; cvUpdate(); }
+function cvUpdate(){
+  const out=document.getElementById('cv-out'); let s=sv('cv-x').replace(/[ ,]/g,'');
+  if(!/^\d*\.?\d+$|^\d+\.?$/.test(s)){ bad(out,'Type a positive number such as 45000000 or 0.00032 (no letters).'); return; }
+  let [ip,fp]=s.split('.'); fp=fp||''; const all=ip+fp; const first=all.search(/[1-9]/);
+  if(first<0){ bad(out,'Zero cannot be written in standard form. Try a positive number.'); return; }
+  const exp=ip.length-first-1; let digs=all.slice(first).replace(/0+$/,''); const mant=digs[0]+(digs.length>1?'.'+digs.slice(1):'');
+  let h='<p>Step 1. Find the first non-zero digit: <strong>'+all[first]+'</strong>. The number in front of the power must be at least $1$ and less than $10$, so we put the decimal point just after it: $'+mant+'$.</p>';
+  if(exp>0) h+='<p>Step 2. To get back to the original number the point has to move <strong>'+exp+'</strong> place'+(exp>1?'s':'')+' to the <strong>right</strong>, which is multiplying by $10^{'+exp+'}$.</p>';
+  else if(exp<0) h+='<p>Step 2. To get back to the original number the point has to move <strong>'+(-exp)+'</strong> place'+(exp<-1?'s':'')+' to the <strong>left</strong>, which is dividing by $10^{'+(-exp)+'}$, that is multiplying by $10^{'+exp+'}$.</p>';
+  else h+='<p>Step 2. The point does not move, so the power is $10^{0}=1$.</p>';
+  h+='<p class="text-lg">$'+s.replace(/^0+(?=\d)/,'')+'='+mant+'\\times10^{'+exp+'}$</p>';
+  out.innerHTML=h; typeset(out);
+}
+/* ---- Tab 1: standard form to ordinary number ---- */
+function odUpdate(){
+  const out=document.getElementById('od-out'); const a=sv('od-a').trim(); const n=gv('od-n');
+  if(!/^\d+(\.\d+)?$/.test(a)||!Number.isInteger(n)||Math.abs(n)>30||parseFloat(a)<1||parseFloat(a)>=10){ bad(out,'Type a number $a$ with $1\\le a\\lt10$ and a whole-number power from $-30$ to $30$.'); return; }
+  let [ip,fp]=a.split('.'); fp=fp||''; let digits=ip+fp; let pt=ip.length+n; let res;
+  if(pt<=0) res='0.'+'0'.repeat(-pt)+digits; else if(pt>=digits.length) res=digits+'0'.repeat(pt-digits.length); else res=digits.slice(0,pt)+'.'+digits.slice(pt);
+  let shown=res; if(!/\./.test(res) && res.length>3) shown=res.replace(/\B(?=(\d{3})+(?!\d))/g,'\\,');
+  out.innerHTML='<p>$'+a+'\\times10^{'+n+'}$: move the point <strong>'+Math.abs(n)+'</strong> place'+(Math.abs(n)===1?'':'s')+' to the <strong>'+(n>0?'right':n<0?'left':'(no move)')+'</strong>, filling with zeros.</p><p class="text-lg">$='+shown+'$</p>'+(/\./.test(res)?'':'<p>That number has <strong>'+res.length+'</strong> digit'+(res.length===1?'':'s')+'.</p>');
+  typeset(out);
+}
+/* ---- Tab 1: power-of-ten ladder ---- */
+const LAD={'-15':'the width of a proton','-10':'the width of a hydrogen atom','-9':'a DNA double helix is about $2\\times10^{-9}$ m wide','-7':'a bacterium is about $10^{-6}$ m; a virus is about $10^{-7}$ m','-5':'the width of a human hair (about $7\\times10^{-5}$ m)','-3':'one millimetre; an ant is a few of these','0':'about the length of a stride (one metre)','3':'one kilometre','7':'the diameter of the Earth is about $1.3\\times10^{7}$ m','9':'a million kilometres','11':'the distance from the Earth to the Sun is about $1.5\\times10^{11}$ m','16':'one light-year is about $9.5\\times10^{15}$ m','21':'our Milky Way galaxy is about $10^{21}$ m across','26':'the observable universe is about $9\\times10^{26}$ m across'};
+function pwUpdate(){
+  const out=document.getElementById('pw-out'); const n=gv('pw-n'); document.getElementById('pw-nv').textContent=n;
+  let full; if(n>=0) full='1'+'0'.repeat(n); else full='0.'+'0'.repeat(-n-1)+'1';
+  if(n>=4) full=full.replace(/\B(?=(\d{3})+(?!\d))/g,'\\,');
+  const keys=Object.keys(LAD).map(Number).sort((a,b)=>Math.abs(a-n)-Math.abs(b-n)||a-b); const near=keys[0];
+  let h='<p class="text-lg">$10^{'+n+'}='+(n<0?'\\dfrac{1}{10^{'+(-n)+'}}=':'')+full+'$</p>';
+  h+='<p>Length of $10^{'+n+'}$ metres. Nearest landmark: $10^{'+near+'}$ m is '+LAD[near]+'.</p>';
+  out.innerHTML=h; typeset(out);
+}
+/* ---- Tab 2: multiply and divide ---- */
+function mlUpdate(){
+  const out=document.getElementById('ml-out'); const a=gv('ml-a'), m=gv('ml-m'), b=gv('ml-b'), n=gv('ml-n'), op=sv('ml-op');
+  const ok=x=>x>=1&&x<10;
+  if(!(ok(a)&&ok(b)&&Number.isInteger(m)&&Number.isInteger(n)&&Math.abs(m)<=60&&Math.abs(n)<=60)){ bad(out,'Use $1\\le a\\lt10$, $1\\le b\\lt10$ and whole-number powers between $-60$ and $60$.'); return; }
+  const A='('+fmtNum(a)+'\\times10^{'+m+'})', B='('+fmtNum(b)+'\\times10^{'+n+'})';
+  let h,p,e;
+  if(op==='*'){ p=cl(a*b); e=m+n; h='<p>$'+A+B+'=('+fmtNum(a)+'\\times'+fmtNum(b)+')\\times(10^{'+m+'}\\times10^{'+n+'})='+fmtNum(p)+'\\times10^{'+e+'}$.</p>'; }
+  else if(op==='/'){ p=cl(a/b); e=m-n; h='<p>$'+A+'\\div'+B+'=('+fmtNum(a)+'\\div'+fmtNum(b)+')\\times(10^{'+m+'}\\div10^{'+n+'})='+fmtNum(p)+'\\times10^{'+e+'}$.</p>'; }
+  else { p=cl(a*a); e=2*m; h='<p>$'+A+'^2=('+fmtNum(a)+')^2\\times(10^{'+m+'})^2='+fmtNum(p)+'\\times10^{'+e+'}$.</p>'; }
+  let [q,f]=sciOf(p); f+=e;
+  if(q!==p||f!==e) h+='<p>The number in front is '+(p>=10?'$10$ or more':'less than $1$')+', so we adjust: $'+fmtNum(p)+'='+fmtNum(q)+'\\times10^{'+(f-e)+'}$, and then the power becomes $'+e+(f-e>=0?'+':'-')+Math.abs(f-e)+'='+f+'$.</p>';
+  h+='<p class="text-lg">Standard form: $'+sciTex(q,f)+'$</p>';
+  out.innerHTML=h; typeset(out);
+}
+/* ---- Tab 3: add and subtract ---- */
+function adUpdate(){
+  const out=document.getElementById('ad-out'); const a=gv('ad-a'), m=gv('ad-m'), b=gv('ad-b'), n=gv('ad-n'), op=sv('ad-op');
+  const ok=x=>x>=1&&x<10;
+  if(!(ok(a)&&ok(b)&&Number.isInteger(m)&&Number.isInteger(n)&&Math.abs(m)<=30&&Math.abs(n)<=30)){ bad(out,'Use $1\\le a\\lt10$, $1\\le b\\lt10$ and whole-number powers between $-30$ and $30$.'); return; }
+  const E=Math.max(m,n);
+  const aa=cl(a*Math.pow(10,m-E)), bb=cl(b*Math.pow(10,n-E));
+  let h='<p>The larger power is $10^{'+E+'}$. Write both numbers with that power:</p><p>$'+fmtNum(a)+'\\times10^{'+m+'}='+fmtNum(aa)+'\\times10^{'+E+'}$ and $'+fmtNum(b)+'\\times10^{'+n+'}='+fmtNum(bb)+'\\times10^{'+E+'}$.</p>';
+  const r=cl(op==='+'?aa+bb:aa-bb);
+  h+='<p>Now '+(op==='+'?'add':'subtract')+' the front numbers: $'+fmtNum(aa)+(op==='+'?'+':'-')+fmtNum(bb)+'='+fmtNum(r)+'$, so the result is $'+fmtNum(r)+'\\times10^{'+E+'}$.</p>';
+  if(r<=0){ h+='<p>The result is '+(r===0?'zero':'negative')+', so it is not a positive number in standard form.</p>'; }
+  else { const [q,f]=sciOf(r); const F=f+E; if(q!==r||f!==0) h+='<p>Adjust to standard form: $'+fmtNum(r)+'\\times10^{'+E+'}='+fmtNum(q)+'\\times10^{'+F+'}$.</p>'; h+='<p class="text-lg">Standard form: $'+sciTex(q,F)+'$</p>'; }
+  out.innerHTML=h; typeset(out);
+}
+/* ---- Tab 4: digits of a power ---- */
+function dgSet(b,e){ document.getElementById('dg-b').value=b; document.getElementById('dg-e').value=e; dgUpdate(); }
+function dgUpdate(){
+  const out=document.getElementById('dg-out'); const b=gv('dg-b'), e=gv('dg-e');
+  if(!(Number.isInteger(b)&&Number.isInteger(e)&&b>=2&&b<=99&&e>=1&&e<=100000)){ bad(out,'Use a base from $2$ to $99$ and a whole-number power from $1$ to $100\\,000$.'); return; }
+  const L=e*Math.log10(b); const d=Math.floor(L)+1; const frac=L-Math.floor(L); const lead=Math.pow(10,frac);
+  let h='<p>Tens-content idea: $'+b+'^{'+e+'}$ has about $'+e+'\\times'+fmtNum(Math.log10(b))+'\\approx'+L.toFixed(3)+'$ tens, so it is about $'+lead.toPrecision(4)+'\\times10^{'+Math.floor(L)+'}$.</p>';
+  h+='<p class="text-lg">Number of digits: <strong>'+d+'</strong></p>';
+  if(L<300){ const big=BigInt(b)**BigInt(e); const s=big.toString(); h+='<p>Exact check by computer: it really has <strong>'+s.length+'</strong> digits'+(s.length>20?', starting '+s.slice(0,8)+'&hellip;':': '+s)+'.</p>'; }
+  out.innerHTML=h; typeset(out);
+}
+/* ---- Tab 4: compare two powers ---- */
+function pcSet(a,m,b,n){ ['pc-a','pc-m','pc-b','pc-n'].forEach((k,i)=>document.getElementById(k).value=[a,m,b,n][i]); pcUpdate(); }
+function pcUpdate(){
+  const out=document.getElementById('pc-out'); const a=gv('pc-a'), m=gv('pc-m'), b=gv('pc-b'), n=gv('pc-n');
+  if(![a,m,b,n].every(x=>Number.isInteger(x)&&x>=2)||a>99||b>99||m>3000||n>3000){ bad(out,'Use whole numbers: bases $2$ to $99$, powers $2$ to $3000$.'); return; }
+  const g=gcd2(m,n); const p=m/g, q=n/g; const A=BigInt(a)**BigInt(p), B=BigInt(b)**BigInt(q);
+  let h='<p>The highest common factor of the powers $'+m+'$ and $'+n+'$ is $'+g+'$. Take the $'+g+'$-th root of both numbers (this keeps their order):</p>';
+  h+='<p>$'+a+'^{'+m+'}\\to '+a+'^{'+p+'}='+A.toString()+'$ and $'+b+'^{'+n+'}\\to '+b+'^{'+q+'}='+B.toString()+'$.</p>';
+  h+='<p class="text-lg">'+(A<B?'$'+a+'^{'+m+'}\\lt'+b+'^{'+n+'}$':A>B?'$'+a+'^{'+m+'}\\gt'+b+'^{'+n+'}$':'They are equal.')+'</p>';
+  out.innerHTML=h; typeset(out);
+}
+/* ---- Tab 5: travel time ---- */
+const TRO={moon:['the Moon',3.84e8],sun:['the Sun',1.496e11],nep:['Neptune (closest approach)',4.3e12],prox:['Proxima Centauri (nearest star)',4.0e16]};
+const TRS={walk:['walking (1.4 m/s)',1.4],car:['a car (30 m/s)',30],jet:['a jet plane (250 m/s)',250],voy:['the Voyager 1 probe (about $1.7\\times10^{4}$ m/s)',1.7e4],light:['light ($3\\times10^{8}$ m/s)',3e8]};
+function trvUpdate(){
+  const out=document.getElementById('trv-out'); const o=TRO[sv('trv-obj')], s=TRS[sv('trv-sp')]; if(!o||!s) return;
+  const t=o[1]/s[1]; const [m,e]=sciOf(t);
+  let h='<p>Distance to '+o[0]+': $'+sciTex(...sciOf(o[1]))+'$ m. Speed of '+s[0]+'.</p>';
+  h+='<p>Time $=\\dfrac{\\text{distance}}{\\text{speed}}=\\dfrac{'+sciTex(...sciOf(o[1]))+'}{'+sciTex(...sciOf(s[1]))+'}='+sciTex(m,e)+'$ seconds.</p>';
+  let txt; const units=[[3.15576e7,'years'],[86400,'days'],[3600,'hours'],[60,'minutes']]; txt=fmtNum(Number(t.toPrecision(3)))+' seconds';
+  for(const [u,nm] of units){ if(t>=u){ txt='about '+Number((t/u).toPrecision(3)).toLocaleString('en-US')+' '+nm; break; } }
+  h+='<p class="text-lg">That is '+txt+'.</p>'; out.innerHTML=h; typeset(out);
+}
+
+const CQ=R`<span class="qlabel">Competition question</span>`;
+const SF=R`Type your answer in standard form, for example <kbd class="k">3.2*10^5</kbd>.`;
+EX.t1=[
+ { level:'A. Standard form and back', id:'t1q1', type:'sf', q:R`Write $45\,000\,000$ in standard form. ${SF}`, ans:'4.5*10^7',
+   sol:S([R`The first non-zero digit is $4$; the point moves $7$ places left to sit after it.`,R`$45\,000\,000=\mathbf{4.5\times10^{7}}$.`]) },
+ { id:'t1q2', type:'sf', q:R`Write $0.00032$ in standard form. ${SF}`, ans:'3.2*10^-4',
+   sol:S([R`The first non-zero digit is $3$; the point moves $4$ places right to sit after it, so the power is negative.`,R`$\mathbf{3.2\times10^{-4}}$.`]) },
+ { id:'t1q3', type:'sf', q:R`The Sun is $149\,600\,000$ km from the Earth. Write this in standard form. ${SF}`, ans:'1.496*10^8',
+   sol:S([R`Move the point $8$ places left: $1.496$.`,R`$\mathbf{1.496\times10^{8}}$ km.`]) },
+ { id:'t1q4', type:'mc', q:R`Which of these is written in standard form?`, opts:[R`$12\times10^{3}$`,R`$0.5\times10^{4}$`,R`$6.02\times10^{23}$`,R`$10\times10^{2}$`], ans:2,
+   sol:S([R`The front number must be at least $1$ and less than $10$.`,R`$12$ and $10$ are too big and $0.5$ is too small. Only <strong>$6.02\times10^{23}$</strong> qualifies.`]) },
+ { id:'t1q5', type:'num', q:R`Write $3.7\times10^{4}$ as an ordinary number.`, ans:37000,
+   sol:S([R`Move the point $4$ places right: $3.7\to37\,000$.`,R`$\mathbf{37\,000}$.`]) },
+ { level:'B. Small numbers and digits', id:'t1q6', type:'num', q:R`Write $4.2\times10^{-3}$ as an ordinary decimal.`, ans:0.0042,
+   sol:S([R`A negative power: move the point $3$ places left: $0.0042$.`]) },
+ { id:'t1q7', type:'sf', q:R`A human hair is $0.00007$ m wide. Write this in standard form. ${SF}`, ans:'7*10^-5',
+   sol:S([R`The point moves $5$ places right to sit after the $7$.`,R`$\mathbf{7\times10^{-5}}$ m.`]) },
+ { id:'t1q8', type:'num', q:R`How many digits does the number $6.2\times10^{9}$ have when written out in full?`, ans:10,
+   sol:S([R`By Theorem 3 a number with power $n$ has $n+1$ digits.`,R`$9+1=\mathbf{10}$ digits ($6\,200\,000\,000$).`]) },
+ { id:'t1q9', type:'num', q:R`How many zeros come straight after the decimal point in $4\times10^{-6}$ before the first non-zero digit?`, ans:5,
+   sol:S([R`$4\times10^{-6}=0.000004$.`,R`There are <strong>5</strong> zeros between the point and the $4$.`]) },
+ { id:'t1q10', type:'num', q:R`$\dfrac{1}{100\,000}=10^{n}$. What is $n$?`, ans:-5,
+   sol:S([R`$100\,000=10^{5}$, so $\dfrac1{10^{5}}=10^{-5}$ (Technique 3).`,R`$n=\mathbf{-5}$.`]) },
+ { level:'C. Reasoning with form and size', id:'t1q11', type:'num', q:R`How many digits does $10^{100}$ (a googol) have when written out in full?`, ans:101,
+   sol:S([R`$10^{100}$ is a $1$ followed by $100$ zeros.`,R`$100+1=\mathbf{101}$ digits.`]) },
+ { id:'t1q12', type:'num', q:R`How many digits does $7.5\times10^{12}$ have when written out in full?`, ans:13,
+   sol:S([R`Power $12$ means $12+1=\mathbf{13}$ digits.`]) },
+ { id:'t1q13', type:'sf', q:R`Write $250\times10^{6}$ in standard form. ${SF}`, ans:'2.5*10^8',
+   sol:S([R`$250=2.5\times10^{2}$, so $250\times10^{6}=2.5\times10^{2}\times10^{6}$.`,R`$=\mathbf{2.5\times10^{8}}$.`]) },
+ { id:'t1q14', type:'sf', q:R`Write $0.0004\times10^{7}$ in standard form. ${SF}`, ans:'4*10^3',
+   sol:S([R`$0.0004=4\times10^{-4}$.`,R`$4\times10^{-4}\times10^{7}=\mathbf{4\times10^{3}}$.`]) },
+ { id:'t1q15', type:'num', q:R`Find the integer $n$ for which $8\times10^{n}=0.0008$.`, ans:-4,
+   sol:S([R`$0.0008=8\times10^{-4}$ (the point moves $4$ places right).`,R`$n=\mathbf{-4}$.`]) }
+];
+EX.t2=[
+ { level:'A. Multiplying and dividing', id:'t2q1', type:'sf', q:R`Calculate $(2\times10^{3})(3\times10^{4})$. ${SF}`, ans:'6*10^7',
+   sol:S([R`$2\times3=6$ and $10^{3}\times10^{4}=10^{7}$.`,R`$\mathbf{6\times10^{7}}$.`]) },
+ { id:'t2q2', type:'sf', q:R`Calculate $(4\times10^{5})(5\times10^{2})$. ${SF}`, ans:'2*10^8',
+   sol:S([R`$20\times10^{7}$ is not standard form: $20=2\times10^{1}$.`,R`$\mathbf{2\times10^{8}}$.`]) },
+ { id:'t2q3', type:'sf', q:R`Calculate $\dfrac{8\times10^{9}}{2\times10^{4}}$. ${SF}`, ans:'4*10^5',
+   sol:S([R`$8\div2=4$ and $10^{9}\div10^{4}=10^{5}$.`,R`$\mathbf{4\times10^{5}}$.`]) },
+ { id:'t2q4', type:'sf', q:R`Calculate $(6\times10^{-3})(3\times10^{-2})$. ${SF}`, ans:'1.8*10^-4',
+   sol:S([R`$18\times10^{-5}$, then $18=1.8\times10^{1}$.`,R`$\mathbf{1.8\times10^{-4}}$.`]) },
+ { id:'t2q5', type:'sf', q:R`Calculate $\dfrac{9\times10^{7}}{3\times10^{-2}}$. ${SF}`, ans:'3*10^9',
+   sol:S([R`$9\div3=3$ and $7-(-2)=9$.`,R`$\mathbf{3\times10^{9}}$.`]) },
+ { level:'B. Powers and rates', id:'t2q6', type:'sf', q:R`Calculate $(3.2\times10^{4})(2.5\times10^{-7})$. ${SF}`, ans:'8*10^-3',
+   sol:S([R`$3.2\times2.5=8$ and $4+(-7)=-3$.`,R`$\mathbf{8\times10^{-3}}$.`]) },
+ { id:'t2q7', type:'sf', q:R`Calculate $\dfrac{1.2\times10^{6}}{4\times10^{-3}}$. ${SF}`, ans:'3*10^8',
+   sol:S([R`$1.2\div4=0.3$ and $6-(-3)=9$: $0.3\times10^{9}$.`,R`Adjust: $\mathbf{3\times10^{8}}$.`]) },
+ { id:'t2q8', type:'sf', q:R`Calculate $(5\times10^{4})^{2}$. ${SF}`, ans:'2.5*10^9',
+   sol:S([R`$5^{2}=25$ and $(10^{4})^{2}=10^{8}$: $25\times10^{8}$.`,R`$\mathbf{2.5\times10^{9}}$.`]) },
+ { id:'t2q9', type:'sf', q:R`Calculate $(2\times10^{-3})^{3}$. ${SF}`, ans:'8*10^-9',
+   sol:S([R`$2^{3}=8$ and $(10^{-3})^{3}=10^{-9}$.`,R`$\mathbf{8\times10^{-9}}$.`]) },
+ { id:'t2q10', type:'sf', q:R`Light travels at $3\times10^{8}$ m/s. The Sun is $1.5\times10^{11}$ m away. How many seconds does sunlight take to reach the Earth? ${SF}`, ans:'5*10^2',
+   sol:S([R`Time $=\dfrac{1.5\times10^{11}}{3\times10^{8}}=0.5\times10^{3}$.`,R`$\mathbf{5\times10^{2}}$ seconds (about $8$ minutes).`]) },
+ { level:'C. Competition and context', id:'t2q11', type:'num', q:CQ+R`<br>How many digits are in the product $2^{18}\times5^{12}$?`, ans:14,
+   sol:S([R`Pair twelve $2$s with twelve $5$s: $2^{18}\times5^{12}=2^{6}\times(2\times5)^{12}=64\times10^{12}$ (Theorem 5).`,R`$64\times10^{12}=6.4\times10^{13}$ has $13+1=\mathbf{14}$ digits.`]) },
+ { id:'t2q12', type:'num', q:CQ+R`<br>Every Maundy Thursday the monarch gives &ldquo;Maundy money&rdquo; to equal numbers of men and women. One year in Newcastle $64$ men and $64$ women each received $64$p. Written as a power of $2$, the total was $2^{k}$ pence. What is $k$?`, ans:13,
+   sol:S([R`There were $64+64=128=2^{7}$ people. Each got $64=2^{6}$ pence.`,R`Total $=2^{7}\times2^{6}=2^{13}$ pence, so $k=\mathbf{13}$ (Technique 7). In fact $2^{13}=8192$p.`]) },
+ { id:'t2q13', type:'sf', q:R`A person lives for $100$ years. Using $1$ year $=3.15\times10^{7}$ seconds, how many seconds is that? ${SF}`, ans:'3.15*10^9',
+   sol:S([R`$100=1\times10^{2}$.`,R`$(3.15\times10^{7})(1\times10^{2})=\mathbf{3.15\times10^{9}}$ seconds.`]) },
+ { id:'t2q14', type:'sf', q:R`There are $8\times10^{9}$ people and each uses $2\times10^{2}$ litres of water a day. How many litres is that in total each day? ${SF}`, ans:'1.6*10^12',
+   sol:S([R`$8\times2=16$ and $10^{9}\times10^{2}=10^{11}$: $16\times10^{11}$.`,R`$\mathbf{1.6\times10^{12}}$ litres.`]) },
+ { id:'t2q15', type:'sf', q:R`A speck has mass $2\times10^{-26}$ kg and a sample contains $6\times10^{23}$ specks. What is the mass of the sample in kg? ${SF}`, ans:'1.2*10^-2',
+   sol:S([R`$2\times6=12$ and $-26+23=-3$: $12\times10^{-3}$.`,R`$\mathbf{1.2\times10^{-2}}$ kg.`]) }
+];
+EX.t3=[
+ { level:'A. Ordering and adding', id:'t3q1', type:'sf', q:R`Calculate $3\times10^{4}+5\times10^{4}$. ${SF}`, ans:'8*10^4',
+   sol:S([R`Same power: add the front numbers, $3+5=8$.`,R`$\mathbf{8\times10^{4}}$.`]) },
+ { id:'t3q2', type:'sf', q:R`Calculate $4.5\times10^{6}+3\times10^{6}$. ${SF}`, ans:'7.5*10^6',
+   sol:S([R`$4.5+3=7.5$.`,R`$\mathbf{7.5\times10^{6}}$.`]) },
+ { id:'t3q3', type:'sf', q:R`Calculate $7\times10^{5}-2\times10^{5}$. ${SF}`, ans:'5*10^5',
+   sol:S([R`$7-2=5$.`,R`$\mathbf{5\times10^{5}}$.`]) },
+ { id:'t3q4', type:'mc', q:R`Which of these numbers is the largest?`, opts:[R`$9.9\times10^{3}$`,R`$1.0\times10^{4}$`,R`$5\times10^{3}$`,R`$99\times10^{2}$`], ans:1,
+   sol:S([R`In ordinary numbers: $9900$, $10\,000$, $5000$ and $9900$.`,R`The largest is <strong>$1.0\times10^{4}$</strong> (the higher power wins, Theorem 6).`]) },
+ { id:'t3q5', type:'text', q:R`Put these in order from smallest to largest. Type the letters in order, for example <kbd class="k">ABCD</kbd>.<br>A: $3.2\times10^{-3}$ &nbsp; B: $4.1\times10^{-4}$ &nbsp; C: $2.9\times10^{-3}$ &nbsp; D: $1.5\times10^{-2}$`, ans:['bcad'],
+   sol:S([R`Powers: $-3$, $-4$, $-3$, $-2$. The smallest power is $-4$: B.`,R`Then the two with $-3$: $2.9\lt3.2$, so C then A. The largest power $-2$ is D.`,R`Order: <strong>B, C, A, D</strong>.`]) },
+ { level:'B. Matching the powers', id:'t3q6', type:'sf', q:R`Calculate $3.5\times10^{5}+4\times10^{4}$. ${SF}`, ans:'3.9*10^5',
+   sol:S([R`$4\times10^{4}=0.4\times10^{5}$.`,R`$3.5+0.4=3.9$: $\mathbf{3.9\times10^{5}}$.`]) },
+ { id:'t3q7', type:'sf', q:R`Calculate $6\times10^{3}+8\times10^{2}$. ${SF}`, ans:'6.8*10^3',
+   sol:S([R`$8\times10^{2}=0.8\times10^{3}$.`,R`$6+0.8=6.8$: $\mathbf{6.8\times10^{3}}$.`]) },
+ { id:'t3q8', type:'sf', q:R`Calculate $2.5\times10^{-3}+5\times10^{-4}$. ${SF}`, ans:'3*10^-3',
+   sol:S([R`$5\times10^{-4}=0.5\times10^{-3}$.`,R`$2.5+0.5=3$: $\mathbf{3\times10^{-3}}$.`]) },
+ { id:'t3q9', type:'sf', q:R`Calculate $1.2\times10^{7}-3\times10^{6}$. ${SF}`, ans:'9*10^6',
+   sol:S([R`$1.2\times10^{7}=12\times10^{6}$.`,R`$12-3=9$: $\mathbf{9\times10^{6}}$.`]) },
+ { id:'t3q10', type:'sf', q:R`Calculate $8.4\times10^{-2}-6\times10^{-3}$. ${SF}`, ans:'7.8*10^-2',
+   sol:S([R`$6\times10^{-3}=0.6\times10^{-2}$.`,R`$8.4-0.6=7.8$: $\mathbf{7.8\times10^{-2}}$.`]) },
+ { level:'C. Sizes and estimates', id:'t3q11', type:'num', q:R`How many times bigger is $6\times10^{8}$ than $3\times10^{5}$?`, ans:2000,
+   sol:S([R`$\dfrac{6\times10^{8}}{3\times10^{5}}=2\times10^{3}$.`,R`$\mathbf{2000}$ times.`]) },
+ { id:'t3q12', type:'num', q:R`The Earth has mass $6\times10^{24}$ kg and the Moon $7.5\times10^{22}$ kg. How many times heavier is the Earth?`, ans:80,
+   sol:S([R`$\dfrac{6\times10^{24}}{7.5\times10^{22}}=0.8\times10^{2}$.`,R`$\mathbf{80}$ times.`]) },
+ { id:'t3q13', type:'num', q:R`A virus is $1\times10^{-7}$ m long and a cell is $1\times10^{-5}$ m across. How many viruses placed end to end would span the cell?`, ans:100,
+   sol:S([R`$\dfrac{10^{-5}}{10^{-7}}=10^{2}$.`,R`$\mathbf{100}$ viruses.`]) },
+ { id:'t3q14', type:'sf', q:R`Calculate $5\times10^{9}-5\times10^{8}$. ${SF}`, ans:'4.5*10^9',
+   sol:S([R`$5\times10^{8}=0.5\times10^{9}$.`,R`$5-0.5=4.5$: $\mathbf{4.5\times10^{9}}$.`]) },
+ { id:'t3q15', type:'sf', q:R`Calculate $\dfrac{3\times10^{6}+6\times10^{6}}{3\times10^{-2}}$. ${SF}`, ans:'3*10^8',
+   sol:S([R`Top: $9\times10^{6}$.`,R`$\dfrac{9\times10^{6}}{3\times10^{-2}}=3\times10^{8}$.`]) }
+];
+EX.t4=[
+ { level:'A. Powers as powers of two', id:'t4q1', type:'num', q:R`$16^{3}=2^{k}$. What is $k$?`, ans:12,
+   sol:S([R`$16=2^{4}$, so $16^{3}=(2^{4})^{3}=2^{12}$.`]) },
+ { id:'t4q2', type:'num', q:R`How many zeros does $2^{5}\times5^{5}$ end with when written out?`, ans:5,
+   sol:S([R`$2^{5}\times5^{5}=10^{5}=100\,000$.`,R`<strong>5</strong> zeros.`]) },
+ { id:'t4q3', type:'num', q:R`How many digits does $2^{3}\times5^{7}$ have?`, ans:6,
+   sol:S([R`$2^{3}\times5^{7}=10^{3}\times5^{4}=625\times10^{3}=625\,000$.`,R`<strong>6</strong> digits.`]) },
+ { id:'t4q4', type:'mc', q:R`Which of these is equal to $2^{12}$?`, opts:[R`$4^{6}$`,R`$8^{6}$`,R`$16^{6}$`,R`$2^{6}\times2^{2}$`], ans:0,
+   sol:S([R`$4^{6}=(2^{2})^{6}=2^{12}$ ✓.`,R`$8^{6}=2^{18}$, $16^{6}=2^{24}$ and $2^{6}\times2^{2}=2^{8}$.`]) },
+ { id:'t4q5', type:'num', q:R`How many factors does $2^{7}$ have?`, ans:8,
+   sol:S([R`They are $2^{0},2^{1},\ldots,2^{7}$ (Theorem 9): <strong>8</strong> factors.`]) },
+ { level:'B. Competition: comparing and fitting powers', id:'t4q6', type:'num', q:CQ+R`<br>Which power of $16$ is equal to $64^{6}$? Give the power.`, ans:9,
+   sol:S([R`$64^{6}=(2^{6})^{6}=2^{36}$ and $16^{k}=2^{4k}$.`,R`$4k=36$, so $k=\mathbf{9}$.`]) },
+ { id:'t4q7', type:'num', q:CQ+R`<br>To what power should we raise $4^{4}$ to get $8^{8}$?`, ans:3,
+   sol:S([R`$4^{4}=2^{8}$ and $8^{8}=2^{24}$.`,R`$(2^{8})^{k}=2^{8k}=2^{24}$, so $k=\mathbf{3}$.`]) },
+ { id:'t4q8', type:'text', q:CQ+R`<br>Put $A=2^{25}$, $B=8^{8}$ and $C=3^{11}$ in increasing order. Type the letters, for example <kbd class="k">ABC</kbd>.`, ans:['cba'],
+   sol:S([R`$B=8^{8}=2^{24}$, so $B\lt A$ (same base, $24\lt25$).`,R`$3^{11}=177\,147$ while $2^{24}=16\,777\,216$, so $C\lt B$.`,R`Order: <strong>C, B, A</strong>.`]) },
+ { id:'t4q9', type:'text', q:CQ+R`<br>Put these in order from smallest to largest: $A=2^{800}$, $B=3^{500}$, $C=5^{400}$, $D=6^{300}$. Type the four letters.`, ans:['dbac'],
+   sol:S([R`All exponents are multiples of $100$: $A=256^{100}$, $B=243^{100}$, $C=625^{100}$, $D=216^{100}$.`,R`$216\lt243\lt256\lt625$: order <strong>D, B, A, C</strong> (Theorem 8).`]) },
+ { id:'t4q10', type:'num', q:CQ+R`<br>What is the highest power of $2$ that divides exactly into $1\,000\,000$? Give the power.`, ans:6,
+   sol:S([R`$1\,000\,000=10^{6}=2^{6}\times5^{6}$.`,R`The highest power of $2$ is $2^{6}$, so the answer is <strong>6</strong>.`]) },
+ { level:'C. Competition: counting and puzzles', id:'t4q11', type:'num', q:CQ+R`<br>How many factors of $9^{9}$ are perfect cubes?`, ans:7,
+   sol:S([R`$9^{9}=3^{18}$. The factors are $3^{k}$, $0\le k\le18$.`,R`A cube needs $k$ to be a multiple of $3$: $0,3,6,9,12,15,18$, so <strong>7</strong> (Theorem 9).`]) },
+ { id:'t4q12', type:'text', q:CQ+R`<br>Put these in order from smallest to largest: $A=2^{7}+2$, $B=2(4^{3})-2$, $C=8^{2}+4^{3}$, $D=8\times4\times2$. Type the four letters.`, ans:['dbca'],
+   sol:S([R`$A=128+2=130$, $B=2\times64-2=126$, $C=64+64=128$, $D=64$.`,R`Order: $64\lt126\lt128\lt130$, that is <strong>D, B, C, A</strong>.`]) },
+ { id:'t4q13', type:'num', q:CQ+R`<br>Find $x$ if $2^{x+1}-2^{x-1}=12$. (Hint: write $2^{x+1}$ as $4\times2^{x-1}$.)`, ans:3,
+   sol:S([R`$4\times2^{x-1}-2^{x-1}=3\times2^{x-1}=12$, so $2^{x-1}=4=2^{2}$.`,R`$x-1=2$, so $x=\mathbf3$. Check: $2^{4}-2^{2}=12$ ✓.`]) },
+ { id:'t4q14', type:'text', q:CQ+R`<br>Given $0\lt x\lt1$, put these in order from smallest to largest: $A=x^{2}+x$, $B=x^{2}$, $C=x^{3}$, $D=x^{3}+x^{2}$, $E=x^{4}$. Type the five letters. (Try $x=\tfrac12$.)`, ans:['ecbda'],
+   sol:S([R`With $x=\tfrac12$: $A=\tfrac34$, $B=\tfrac14$, $C=\tfrac18$, $D=\tfrac38$, $E=\tfrac1{16}$.`,R`Order: $E\lt C\lt B\lt D\lt A$. In general: higher powers of a number between $0$ and $1$ are smaller, $x^{3}+x^{2}\gt x^{2}$, and $x^{2}+x\gt x^{3}+x^{2}$ because $x\gt x^{3}$.`]) },
+ { id:'t4q15', type:'num', q:R`How many digits does $4^{15}\times5^{25}$ have?`, ans:27,
+   sol:S([R`$4^{15}\times5^{25}=2^{30}\times5^{25}=10^{25}\times2^{5}=32\times10^{25}$.`,R`$32\times10^{25}$ has $2+25=\mathbf{27}$ digits.`]) }
+];
+EX.t5=[
+ { level:'A. Powers of two and rates', id:'t5q1', type:'sf', q:R`$2^{10}=1024$. Write $1024$ in standard form. ${SF}`, ans:'1.024*10^3',
+   sol:S([R`Move the point $3$ places left.`,R`$\mathbf{1.024\times10^{3}}$.`]) },
+ { id:'t5q2', type:'num', q:R`How many digits does $2^{20}=1\,048\,576$ have?`, ans:7,
+   sol:S([R`Count them: $1,0,4,8,5,7,6$. Or use $2^{20}\approx1.05\times10^{6}$: power $6$, so $7$ digits.`]) },
+ { id:'t5q3', type:'num', q:R`How many digits does $2^{30}$ have? (Use $2^{30}=(2^{10})^{3}=1.024^{3}\times10^{9}$.)`, ans:10,
+   sol:S([R`$1.024^{3}\approx1.07$, so $2^{30}\approx1.07\times10^{9}$.`,R`Power $9$, so $9+1=\mathbf{10}$ digits.`]) },
+ { id:'t5q4', type:'sf', q:R`Light travels at $3\times10^{5}$ km/s. How many kilometres does it travel in one hour ($3.6\times10^{3}$ s)? ${SF}`, ans:'1.08*10^9',
+   sol:S([R`$3\times3.6=10.8$ and $10^{5}\times10^{3}=10^{8}$: $10.8\times10^{8}$.`,R`$\mathbf{1.08\times10^{9}}$ km.`]) },
+ { id:'t5q5', type:'sf', q:R`A light-year is the distance light travels in a year. With $3\times10^{5}$ km/s and $3.15\times10^{7}$ s in a year, how many kilometres is one light-year? ${SF}`, ans:'9.45*10^12',
+   sol:S([R`$3\times3.15=9.45$ and $10^{5}\times10^{7}=10^{12}$.`,R`$\mathbf{9.45\times10^{12}}$ km.`]) },
+ { level:'B. Counting digits', id:'t5q6', type:'num', q:R`How many digits does $2^{100}$ have?`, ans:31,
+   sol:S([R`$2^{100}=1.024^{10}\times10^{30}\approx1.27\times10^{30}$.`,R`$30+1=\mathbf{31}$ digits.`]) },
+ { id:'t5q7', type:'num', q:R`How many digits does $5^{30}$ have?`, ans:21,
+   sol:S([R`$30\times0.699=20.97$, so $5^{30}\approx10^{20.97}$, about $9.3\times10^{20}$.`,R`Power $20$: $\mathbf{21}$ digits.`]) },
+ { id:'t5q8', type:'num', q:R`How many digits does $2^{64}$ have?`, ans:20,
+   sol:S([R`$64\times0.301=19.26$, so $2^{64}\approx1.8\times10^{19}$.`,R`$\mathbf{20}$ digits.`]) },
+ { id:'t5q9', type:'num', q:R`How many digits does $3^{50}$ have?`, ans:24,
+   sol:S([R`$50\times0.477=23.85$, so $3^{50}\approx10^{23.85}\approx7.2\times10^{23}$.`,R`$\mathbf{24}$ digits.`]) },
+ { id:'t5q10', type:'num', q:R`How many digits does $2^{100}\times5^{100}$ have?`, ans:101,
+   sol:S([R`$2^{100}\times5^{100}=10^{100}$.`,R`$\mathbf{101}$ digits.`]) },
+ { level:'C. Smart thinking with huge numbers', id:'t5q11', type:'num', q:R`What is the smallest whole number $n$ for which $2^{n}$ has $10$ digits?`, ans:30,
+   sol:S([R`$2^{10}\approx10^{3}$, so $2^{30}\approx1.07\times10^{9}$ has $10$ digits.`,R`$2^{29}=536\,870\,912$ has only $9$ digits. So $n=\mathbf{30}$.`]) },
+ { id:'t5q12', type:'num', q:R`How many digits does $2^{2026}$ have? (Use the tens-content of $2$: $t=0.30103$, because $2\approx10^{0.30103}$.)`, ans:610,
+   sol:S([R`$2026\times0.30103\approx609.9$, so $2^{2026}\approx10^{609.9}$.`,R`The power of ten is $609$, so $609+1=\mathbf{610}$ digits.`]) },
+ { id:'t5q13', type:'sf', q:R`A computer does $2\times10^{9}$ operations a second. How many operations does it do in a day ($8.64\times10^{4}$ s)? ${SF}`, ans:'1.728*10^14',
+   sol:S([R`$2\times8.64=17.28$ and $10^{9}\times10^{4}=10^{13}$: $17.28\times10^{13}$.`,R`$\mathbf{1.728\times10^{14}}$.`]) },
+ { id:'t5q14', type:'num', q:R`How many digits does $4^{50}\times25^{30}$ have?`, ans:73,
+   sol:S([R`$4^{50}\times25^{30}=2^{100}\times5^{60}=10^{60}\times2^{40}$.`,R`$2^{40}=1\,099\,511\,627\,776$ has $13$ digits, so the total is $60+13=\mathbf{73}$ digits.`]) },
+ { id:'t5q15', type:'sf', q:R`The universe is about $1.38\times10^{10}$ years old. Using $1$ year $=3.15\times10^{7}$ s, how many seconds old is it? ${SF}`, ans:'4.347*10^17',
+   sol:S([R`$1.38\times3.15=4.347$ and $10^{10}\times10^{7}=10^{17}$.`,R`$\mathbf{4.347\times10^{17}}$ seconds.`]) }
+];
+EX.t6=[
+ { level:'Level 1: Core skills', id:'h1', type:'sf', q:R`Write $560\,000$ in standard form. ${SF}`, ans:'5.6*10^5',
+   sol:S([R`$\mathbf{5.6\times10^{5}}$.`]) },
+ { id:'h2', type:'sf', q:R`Write $0.0000081$ in standard form. ${SF}`, ans:'8.1*10^-6',
+   sol:S([R`$\mathbf{8.1\times10^{-6}}$.`]) },
+ { id:'h3', type:'num', q:R`Write $2.5\times10^{3}$ as an ordinary number.`, ans:2500,
+   sol:S([R`$\mathbf{2500}$.`]) },
+ { id:'h4', type:'sf', q:R`Calculate $(3\times10^{4})(2\times10^{3})$. ${SF}`, ans:'6*10^7',
+   sol:S([R`$6\times10^{7}$.`]) },
+ { id:'h5', type:'sf', q:R`Calculate $\dfrac{8\times10^{6}}{4\times10^{2}}$. ${SF}`, ans:'2*10^4',
+   sol:S([R`$8\div4=2$, $6-2=4$: $\mathbf{2\times10^{4}}$.`]) },
+ { id:'h6', type:'sf', q:R`Calculate $4\times10^{5}+3\times10^{5}$. ${SF}`, ans:'7*10^5',
+   sol:S([R`$\mathbf{7\times10^{5}}$.`]) },
+ { id:'h7', type:'num', q:R`$8^{2}=2^{k}$. What is $k$?`, ans:6,
+   sol:S([R`$8^{2}=(2^{3})^{2}=2^{6}$: $k=\mathbf6$.`]) },
+ { level:'Level 2: Applying and connecting', id:'h8', type:'sf', q:R`Write $0.00045\times10^{-2}$ in standard form. ${SF}`, ans:'4.5*10^-6',
+   sol:S([R`$0.00045=4.5\times10^{-4}$, so the product is $4.5\times10^{-4-2}=\mathbf{4.5\times10^{-6}}$.`]) },
+ { id:'h9', type:'sf', q:R`Calculate $(7\times10^{-5})(6\times10^{8})$. ${SF}`, ans:'4.2*10^4',
+   sol:S([R`$42\times10^{3}=\mathbf{4.2\times10^{4}}$.`]) },
+ { id:'h10', type:'sf', q:R`Calculate $(1.5\times10^{4})^{2}$. ${SF}`, ans:'2.25*10^8',
+   sol:S([R`$1.5^{2}=2.25$ and $(10^{4})^{2}=10^{8}$: $\mathbf{2.25\times10^{8}}$.`]) },
+ { id:'h11', type:'sf', q:R`Calculate $9.1\times10^{5}-6\times10^{4}$. ${SF}`, ans:'8.5*10^5',
+   sol:S([R`$6\times10^{4}=0.6\times10^{5}$; $9.1-0.6=8.5$: $\mathbf{8.5\times10^{5}}$.`]) },
+ { id:'h12', type:'sf', q:R`Calculate $3.4\times10^{-3}+6\times10^{-4}$. ${SF}`, ans:'4*10^-3',
+   sol:S([R`$6\times10^{-4}=0.6\times10^{-3}$; $3.4+0.6=4$: $\mathbf{4\times10^{-3}}$.`]) },
+ { id:'h13', type:'mc', q:R`Which is the largest of $7.2\times10^{-3},\ 0.0072\times10^{1},\ 71\times10^{-4},\ 6.9\times10^{-3}$?`, opts:[R`$7.2\times10^{-3}$`,R`$0.0072\times10^{1}$`,R`$71\times10^{-4}$`,R`$6.9\times10^{-3}$`], ans:1,
+   sol:S([R`In ordinary numbers: $0.0072$, $0.072$, $0.0071$, $0.0069$.`,R`The largest is <strong>$0.0072\times10^{1}=0.072$</strong>.`]) },
+ { id:'h14', type:'num', q:R`How many times bigger is $2.4\times10^{9}$ than $6\times10^{6}$?`, ans:400,
+   sol:S([R`$\dfrac{2.4\times10^{9}}{6\times10^{6}}=0.4\times10^{3}=\mathbf{400}$.`]) },
+ { id:'h15', type:'sf', q:R`Sound travels at $3.4\times10^{2}$ m/s. How many seconds does it take to travel $6.8\times10^{3}$ m? ${SF}`, ans:'2*10^1',
+   sol:S([R`$\dfrac{6.8\times10^{3}}{3.4\times10^{2}}=2\times10^{1}=20$ seconds. Answer: $\mathbf{2\times10^{1}}$.`]) },
+ { id:'h16', type:'num', q:R`How many digits does $2^{40}\times5^{20}$ have?`, ans:27,
+   sol:S([R`$2^{40}\times5^{20}=2^{20}\times10^{20}=1\,048\,576\times10^{20}$.`,R`$7+20=\mathbf{27}$ digits.`]) },
+ { id:'h17', type:'num', q:R`$27^{2}=3^{k}$. What is $k$?`, ans:6,
+   sol:S([R`$27=3^{3}$, so $27^{2}=3^{6}$: $k=\mathbf6$.`]) },
+ { level:'Level 3: Reasoning and challenge', id:'h18', type:'num', q:R`Which power of $8$ is equal to $4^{12}$?`, ans:8,
+   sol:S([R`$4^{12}=2^{24}$ and $8^{k}=2^{3k}$, so $3k=24$ and $k=\mathbf8$.`]) },
+ { id:'h19', type:'num', q:R`How many digits does $8^{10}\times5^{30}$ have?`, ans:31,
+   sol:S([R`$8^{10}=2^{30}$, so the product is $2^{30}\times5^{30}=10^{30}$.`,R`$\mathbf{31}$ digits.`]) },
+ { id:'h20', type:'text', q:R`Put $A=3^{200}$, $B=2^{300}$ and $C=5^{100}$ in order from smallest to largest. Type the three letters.`, ans:['cba'],
+   sol:S([R`Exponents are multiples of $100$: $A=9^{100}$, $B=8^{100}$, $C=5^{100}$.`,R`Order: <strong>C, B, A</strong>.`]) },
+ { id:'h21', type:'num', q:R`What is the highest power of $2$ that divides $12^{5}\times15^{2}$? Give the power.`, ans:10,
+   sol:S([R`$12^{5}=(2^{2}\times3)^{5}=2^{10}\times3^{5}$ and $15^{2}=3^{2}\times5^{2}$ has no factor $2$.`,R`The power is <strong>10</strong>.`]) },
+ { id:'h22', type:'num', q:R`How many factors of $2^{10}\times3^{6}$ are perfect squares?`, ans:24,
+   sol:S([R`Even exponents of $2$: $0,2,\ldots,10$ is $6$ choices; even exponents of $3$: $0,2,4,6$ is $4$ choices.`,R`$6\times4=\mathbf{24}$.`]) },
+ { id:'h23', type:'num', q:R`How many digits does $2^{200}$ have?`, ans:61,
+   sol:S([R`$200\times0.30103=60.2$, so $2^{200}\approx1.6\times10^{60}$.`,R`$\mathbf{61}$ digits.`]) },
+ { id:'h24', type:'sf', q:R`The Earth has mass $6\times10^{24}$ kg and a person $6\times10^{1}$ kg. How many people would balance the Earth? ${SF}`, ans:'1*10^23',
+   sol:S([R`$\dfrac{6\times10^{24}}{6\times10^{1}}=1\times10^{23}$.`]) },
+ { id:'h25', type:'num', q:R`What is the smallest whole number $n$ for which $5^{n}$ has more than $20$ digits?`, ans:29,
+   sol:S([R`$28\times0.699=19.6$ gives $20$ digits. $29\times0.699=20.27$ gives $21$ digits.`,R`So $n=\mathbf{29}$.`]) }
+];
+const CONCEPTS={
+ std:{label:'Standard form and negative indices',tab:'t1',where:'Tab 1, Theorems 1 to 3 and Techniques 1 to 4',
+   tips:['The front number must be at least $1$ and less than $10$. Count how far the decimal point moves: <strong>big number, positive power; small number, negative power</strong>.','$10^{-n}=\\dfrac{1}{10^{n}}$: a negative power makes a number smaller than $1$, not negative.','A whole number with power $n$ has $n+1$ digits.']},
+ mul:{label:'Multiplying and dividing in standard form',tab:'t2',where:'Tab 2, Theorems 4 and 5 and Techniques 5 to 8',
+   tips:['Multiply the front numbers and <strong>add</strong> the powers; divide the front numbers and <strong>subtract</strong> the powers. Then check the front number is between $1$ and $10$.','If the front number is $10$ or more, divide by $10$ and add $1$ to the power; if it is below $1$, multiply by $10$ and subtract $1$.','Pairs of $2$ and $5$ make $10$: $2^{a}\\times5^{b}=10^{b}\\times2^{a-b}$ when $a\\ge b$.']},
+ add:{label:'Comparing, adding and subtracting',tab:'t3',where:'Tab 3, Theorems 6 and 7 and Techniques 9 to 13',
+   tips:['Compare the powers first (and remember $-4\\lt-3$), then the front numbers.','To add or subtract, rewrite both with the <strong>larger</strong> power of ten, combine the front numbers, then tidy up.','Round in the front number to the stated significant figures; if it becomes $10$, adjust the power.']},
+ pwr:{label:'Reasoning with powers',tab:'t4',where:'Tab 4, Theorems 8 and 9 and Techniques 14 to 17',
+   tips:['Rewrite every number as a power of the same prime, or give all numbers the same exponent (use the highest common factor of the exponents) and compare the bases.','The factors of $p^{e}$ are $p^{0},\\ldots,p^{e}$. Squares need even exponents and cubes need multiples of $3$.','Take out the smallest common power when powers are added or subtracted; test friendly values such as $x=\\tfrac12$ when comparing expressions.']},
+ app:{label:'Digits, estimation and real-world numbers',tab:'t5',where:'Tab 5, Theorem 10 and Techniques 18 to 20',
+   tips:['Use $2^{10}\\approx10^{3}$ or the tens-content ($0.301$ for $2$, $0.477$ for $3$, $0.699$ for $5$) to count digits of powers. For $2^{a}5^{b}$ use exact pairs.','Put all quantities in the same units (metres, seconds) in standard form before multiplying or dividing.','Check the order of magnitude of your answer: is the power sensible?']}
+};
+const SKILLS={
+ U:{label:'Understand (definitions and properties)',tips:['Before choosing an answer, <strong>explain the idea in one full sentence</strong> in your own words, then match it to an option.']},
+ C:{label:'Compute (carry out a method)',tips:['Cover the worked example, redo it yourself, then compare line by line. <strong>Write every step</strong> rather than doing it in your head.']},
+ A:{label:'Apply (use it in a problem or context)',tips:['Underline what is <strong>given</strong> and what is <strong>asked</strong>, turn the story into a maths sentence, and only then calculate. Check that the answer makes sense in the story.']},
+ Rz:{label:'Reason (multi-step and challenge problems)',tips:['Break the problem into small steps. After each step ask &ldquo;what does this tell me?&rdquo; and test a small case before the big one.']}
+};
+const TAGS={
+ t1q1:['std','C'],t1q2:['std','C'],t1q3:['std','A'],t1q4:['std','U'],t1q5:['std','C'],t1q6:['std','C'],t1q7:['std','A'],t1q8:['std','U'],t1q9:['std','U'],t1q10:['std','U'],t1q11:['std','U'],t1q12:['std','U'],t1q13:['std','Rz'],t1q14:['std','Rz'],t1q15:['std','Rz'],
+ t2q1:['mul','C'],t2q2:['mul','C'],t2q3:['mul','C'],t2q4:['mul','C'],t2q5:['mul','C'],t2q6:['mul','C'],t2q7:['mul','C'],t2q8:['mul','C'],t2q9:['mul','C'],t2q10:['mul','A'],t2q11:['mul','Rz'],t2q12:['mul','Rz'],t2q13:['mul','A'],t2q14:['mul','A'],t2q15:['mul','A'],
+ t3q1:['add','C'],t3q2:['add','C'],t3q3:['add','C'],t3q4:['add','U'],t3q5:['add','U'],t3q6:['add','C'],t3q7:['add','C'],t3q8:['add','C'],t3q9:['add','C'],t3q10:['add','C'],t3q11:['add','A'],t3q12:['add','A'],t3q13:['add','A'],t3q14:['add','C'],t3q15:['add','Rz'],
+ t4q1:['pwr','C'],t4q2:['pwr','U'],t4q3:['pwr','C'],t4q4:['pwr','U'],t4q5:['pwr','U'],t4q6:['pwr','A'],t4q7:['pwr','A'],t4q8:['pwr','Rz'],t4q9:['pwr','Rz'],t4q10:['pwr','A'],t4q11:['pwr','Rz'],t4q12:['pwr','A'],t4q13:['pwr','Rz'],t4q14:['pwr','Rz'],t4q15:['pwr','Rz'],
+ t5q1:['app','C'],t5q2:['app','C'],t5q3:['app','A'],t5q4:['app','A'],t5q5:['app','A'],t5q6:['app','A'],t5q7:['app','A'],t5q8:['app','A'],t5q9:['app','A'],t5q10:['app','U'],t5q11:['app','Rz'],t5q12:['app','Rz'],t5q13:['app','A'],t5q14:['app','Rz'],t5q15:['app','A'],
+ h1:['std','C'],h2:['std','C'],h3:['std','C'],h4:['mul','C'],h5:['mul','C'],h6:['add','C'],h7:['pwr','C'],
+ h8:['std','A'],h9:['mul','A'],h10:['mul','A'],h11:['add','A'],h12:['add','A'],h13:['add','A'],h14:['add','A'],h15:['app','A'],h16:['mul','A'],h17:['pwr','A'],
+ h18:['pwr','Rz'],h19:['mul','Rz'],h20:['pwr','Rz'],h21:['pwr','Rz'],h22:['pwr','Rz'],h23:['app','Rz'],h24:['app','Rz'],h25:['app','Rz']
+};
+const TAB_NAMES={t1:'Tab 1 Giant and Tiny Numbers',t2:'Tab 2 Multiplying and Dividing',t3:'Tab 3 Comparing and Adding',t4:'Tab 4 Reasoning with Powers',t5:'Tab 5 Smart Thinking',t6:'Tab 6 Homework'};
+
+/* ============ EXERCISE ENGINE ============ */
+const EXMAP={}, ST={};
+const now=()=>Date.now()+(window.__skew||0);
+function normSet(s){
+  s=cleanNum(s).toLowerCase().trim();
+  if(/∅|empty|^\{\s*\}$/.test(s)) return '';
+  s=s.replace(/[{}\s]/g,''); const arr=s.split(',').filter(x=>x!==''); arr.sort(sorter); return arr.join(',');
+}
+function parseFact(s){
+  s=String(s).toLowerCase().replace(/[×x·\*]/g,'*').replace(/²/g,'^2').replace(/³/g,'^3').replace(/\s/g,'');
+  if(!s) return null; const m={};
+  for(const t of s.split('*')){ const mm=t.match(/^(\d+)(?:\^(\d+))?$/); if(!mm) return null; const p=+mm[1], k=mm[2]?+mm[2]:1; m[p]=(m[p]||0)+k; }
+  return m;
+}
+function sameFact(a,b){ const ka=Object.keys(a), kb=Object.keys(b); return ka.length===kb.length && ka.every(k=>a[k]===b[k]); }
+
+/* live LaTeX preview of a typed factorisation */
+function factToLatex(raw){
+  const s0=String(raw).trim(); if(!s0) return {state:'empty'};
+  let t=s0.toLowerCase().replace(/[×x·]/g,'*').replace(/²/g,'^2').replace(/³/g,'^3').replace(/\s/g,'');
+  const tm=t.match(/[*^]+$/); let dang='';
+  if(tm){ if(tm[0].length>1) return {state:'bad'}; dang=tm[0]; t=t.slice(0,-1); }
+  if(!t) return {state:'bad'};
+  const out=[], bases=[];
+  for(const p of t.split('*')){ const m=p.match(/^(\d+)(?:\^(\d+))?$/); if(!m) return {state:'bad'}; bases.push(+m[1]); out.push(m[2]!==undefined? m[1]+'^{'+m[2]+'}' : m[1]); }
+  if(dang==='^') out[out.length-1]+='^{\\square}';
+  let tex=out.join('\\times ');
+  if(dang==='*') tex+='\\times\\,\\square';
+  const notPrime=[...new Set(bases.filter(b=>!isPrime(b)))];
+  return {state:'ok',tex,notPrime};
+}
+const _pt={};
+function factPreview(id){
+  const el=document.getElementById('prev-'+id), inp=document.getElementById('inp-'+id); if(!el||!inp) return;
+  const r=factToLatex(inp.value); let h='<span class="lab">Preview</span>';
+  if(r.state==='empty') h+='<span class="msg">Your answer will appear here as you type, for example $2^3\\times3\\times5$.</span>';
+  else if(r.state==='bad') h+='<span class="msg">This cannot be read yet. Use numbers, <kbd class="k">^</kbd> and <kbd class="k">*</kbd> only.</span>';
+  else { h+='<span class="text-lg">$'+r.tex+'$</span>'; if(r.notPrime.length) h+='<span class="block text-xs text-amber-700 font-semibold mt-1">Not all factors are prime yet: '+r.notPrime.map(b=>'$'+b+'$').join(', ')+' can be split further.</span>'; }
+  el.innerHTML=h; clearTimeout(_pt[id]); _pt[id]=setTimeout(()=>typeset(el),120);
+}
+
+function exHTML(e,n){
+  let inp='';
+  const enter=`onkeydown="if(event.key==='Enter')checkEx('${e.id}')"`;
+  if(e.type==='num') inp=`<input type="text" inputmode="decimal" class="inp" id="inp-${e.id}" placeholder="Your answer" ${enter}>`;
+  else if(e.type==='set') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="e.g. 2, 3, 5" ${enter}><p class="text-xs text-slate-500 mt-1">Type the elements separated by commas.</p>`;
+  else if(e.type==='fact') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="Type your factorisation" oninput="factPreview('${e.id}')" ${enter}><p class="text-xs text-slate-500 mt-1">Use <kbd class="k">^</kbd> for a power and <kbd class="k">*</kbd> for $\\times$. Primes only.</p><div class="fprev" id="prev-${e.id}"></div>`;
+  else if(e.type==='text') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="Your answer" ${enter}>`;
+  else if(e.type==='sf') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="e.g. 3.2*10^5" oninput="sfPreview('${e.id}')" ${enter}><p class="text-xs text-slate-500 mt-1">Type <kbd class="k">a*10^n</kbd>, for example <kbd class="k">3.2*10^5</kbd> or <kbd class="k">4*10^-3</kbd>. The number in front must be at least 1 and less than 10.</p><div class="fprev" id="prev-${e.id}"></div>`;
+  else if(e.type==='ratio') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="e.g. 3:2" oninput="ratioPreview('${e.id}')" ${enter}><p class="text-xs text-slate-500 mt-1">Type the terms with colons between them, for example <kbd class="k">3:2</kbd>. Give the ratio in simplest form.</p><div class="fprev" id="prev-${e.id}"></div>`;
+  else if(e.type==='frac') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="e.g. 3/4" oninput="fracPreview('${e.id}')" ${enter}><p class="text-xs text-slate-500 mt-1">Type a fraction as <kbd class="k">a/b</kbd> (or a whole number).${e.simp===false?'':' Give it in simplest form.'}</p><div class="fprev" id="prev-${e.id}"></div>`;
+  else if(e.type==='mc') inp=e.opts.map((o,i)=>`<button class="opt" id="opt-${e.id}-${i}" onclick="pickOpt('${e.id}',${i})">${o}</button>`).join('');
+  return `<div class="ex-card" id="card-${e.id}" onfocusin="markSeen('${e.id}')" onclick="markSeen('${e.id}')"><div class="flex items-start gap-3"><div class="qnum">${n}</div><div class="flex-1 min-w-0">
+    <div class="qtext text-slate-800 leading-relaxed">${e.q}</div>
+    <div class="mt-3">${inp}</div>
+    <div class="mt-3 flex items-center gap-3 flex-wrap"><button class="btn" id="btn-${e.id}" onclick="checkEx('${e.id}')">Check answer</button><span id="att-${e.id}" class="text-xs font-semibold text-slate-500">Attempts left: 3</span></div>
+    <div id="fb-${e.id}" class="mt-2 text-sm font-semibold"></div>
+    <div id="sol-${e.id}" class="hidden mt-3 sol-box"><h4 class="font-bold text-slate-800 mb-1" id="solh-${e.id}">Step-by-step solution</h4>${e.sol}</div>
+  </div></div></div>`;
+}
+function markSeen(id){ const st=ST[id]; if(st && !st.t0 && !st.done){ st.t0=st.last=now(); } }
+function mountEx(key){
+  const box=document.getElementById('ex-'+key); let h='', lv='', n=0;
+  EX[key].forEach(e=>{ if(e.level&&e.level!==lv){ lv=e.level; h+=`<div class="lvl">${lv}</div>`; } e.lv=lv; n++; e.no=n; h+=exHTML(e,n); });
+  box.innerHTML=h;
+  EX[key].forEach(e=>{ EXMAP[e.id]=e; ST[e.id]={tries:0,done:false,pick:null,tab:key,correct:false,t0:null,last:null,log:[]}; });
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting && (en.intersectionRatio>=0.15 || en.intersectionRect.height>=180)) markSeen(en.target.id.slice(5)); }),{threshold:[0.05,0.15,0.3,0.5]});
+    box.querySelectorAll('.ex-card').forEach(c=>io.observe(c));
+  }
+}
+function pickOpt(id,i){ const st=ST[id]; if(st.done) return; markSeen(id); st.pick=i; EXMAP[id].opts.forEach((_,k)=>document.getElementById(`opt-${id}-${k}`).classList.toggle('sel',k===i)); }
+function checkEx(id){
+  const e=EXMAP[id], st=ST[id]; if(st.done) return;
+  const fb=document.getElementById('fb-'+id); let correct=false, ansText=''; const warn=m=>{ fb.className='mt-2 text-sm font-semibold text-amber-700'; fb.textContent=m; };
+  if(e.type==='num'){
+    const raw=document.getElementById('inp-'+id).value; const v=cleanNum(raw).replace(/[, %$]/g,''); if(v===''||isNaN(Number(v))) return warn('Type a number first.');
+    ansText=raw.trim(); correct=Math.abs(Number(v)-e.ans)<1e-9;
+  } else if(e.type==='sf'){
+    const raw=document.getElementById('inp-'+id).value; if(raw.trim()==='') return warn('Type your answer first.');
+    const sp0=sfParse(raw); if(!sp0) return warn('This cannot be read yet. Type a number, then *10^, then the power, for example 3.2*10^5.');
+    const tp=sfParse(e.ans), fa=parseFloat(sp0.a); ansText=raw.trim();
+    correct = isFinite(sfVal(sp0)) && Math.abs(sfVal(sp0)-sfVal(tp))<=1e-9*Math.abs(sfVal(tp));
+    if(correct && (fa<1||fa>=10)) return warn('That has the right value, but it is not in standard form yet: the number in front must be at least 1 and less than 10. Adjust it and the power, then try again (this does not use up an attempt).');
+  } else if(e.type==='ratio'){
+    const raw=document.getElementById('inp-'+id).value; const r=parseRatio(raw); if(!r) return warn('Type a ratio like 3:2, whole numbers separated by colons.');
+    if(r.some(v=>v<=0)) return warn('Every term of the ratio must be greater than 0.');
+    const t=parseRatio(e.ans); ansText=raw.trim(); correct = r.length===t.length && r.every((v,i)=>v*t[0]===t[i]*r[0]);
+    if(correct && r.reduce((g,v)=>gcd2(g,v),0)!==1) return warn('That ratio has the right value, but it is not in simplest form yet. Divide every term by the highest common factor and try again (this does not use up an attempt).');
+  } else if(e.type==='frac'){
+    const raw=document.getElementById('inp-'+id).value; const f=parseFrac(raw); if(!f) return warn('Type a fraction like 3/4, or a whole number.');
+    if(f.d===0) return warn('The denominator cannot be 0.');
+    if(f.d<0) return warn('Put any minus sign on the top. The bottom must be a positive number.');
+    const t=parseFrac(e.ans); ansText=raw.trim(); correct = f.n*t.d===f.d*t.n;
+    if(correct && e.simp!==false && gcd2(f.n,f.d)!==1) return warn('That fraction has the right value, but it is not in simplest form yet. Simplify it and try again (this does not use up an attempt).');
+  } else if(e.type==='set'){
+    const v=document.getElementById('inp-'+id).value; if(v.trim()==='') return warn('Type your answer first.'); ansText=v.trim(); correct=normSet(v)===normSet(e.ans);
+  } else if(e.type==='fact'){
+    const v=document.getElementById('inp-'+id).value; if(v.trim()==='') return warn('Type your answer first.');
+    const pf=parseFact(v); if(!pf) return warn('This cannot be read yet. Use numbers, ^ and * only (see the preview).');
+    ansText=v.trim(); correct = sameFact(pf, parseFact(e.ans)) && Object.keys(pf).every(k=>isPrime(+k));
+  } else if(e.type==='text'){
+    const v=document.getElementById('inp-'+id).value.toLowerCase().replace(/[^a-z0-9]/g,''); if(v==='') return warn('Type your answer first.'); ansText=v; correct=e.ans.includes(v);
+  } else if(e.type==='mc'){
+    if(st.pick===null) return warn('Choose an option first.'); ansText=String(e.opts[st.pick]); correct=st.pick===e.ans;
+  }
+  const t=now(); if(!st.t0){ st.t0=st.last=t; }
+  st.log.push({dt:t-st.last, ans:ansText, ok:correct}); st.last=t;
+  st.tries++; const left=3-st.tries; document.getElementById('att-'+id).textContent='Attempts left: '+Math.max(left,0);
+  if(correct) finishEx(id,true); else if(left<=0) finishEx(id,false);
+  else { fb.className='mt-2 text-sm font-semibold text-red-700'; fb.textContent='Not quite. Try again: '+left+' attempt'+(left===1?'':'s')+' left.'; const c=document.getElementById('card-'+id); c.classList.add('bad'); setTimeout(()=>{ if(!st.done) c.classList.remove('bad'); },900); }
+}
+function finishEx(id,ok){
+  const e=EXMAP[id], st=ST[id]; st.done=true; st.correct=ok;
+  const card=document.getElementById('card-'+id), fb=document.getElementById('fb-'+id), sol=document.getElementById('sol-'+id);
+  card.classList.remove('bad'); if(ok) card.classList.add('ok');
+  fb.className='mt-2 text-sm font-bold '+(ok?'text-emerald-700':'text-red-700');
+  { const pts=ok?4-st.tries:0; fb.textContent= ok?`Correct! You earned ${pts} point${pts>1?'s':''} (correct on attempt ${st.tries} of 3).`:'All 3 attempts used: 0 points. Study the full solution below.'; }
+  sol.classList.remove('hidden'); if(!ok) sol.classList.add('fail');
+  document.getElementById('solh-'+id).textContent= ok?'Full solution (compare with your method)':'Full step-by-step solution';
+  document.getElementById('btn-'+id).disabled=true;
+  if(e.type==='mc') e.opts.forEach((_,k)=>{ const b=document.getElementById(`opt-${id}-${k}`); b.disabled=true; b.classList.remove('sel'); if(k===e.ans) b.classList.add('right'); else if(k===st.pick) b.classList.add('wrong'); });
+  else document.getElementById('inp-'+id).disabled=true;
+  typeset(sol); refreshProgress();
+}
+let reportUnlocked=false;
+function allDone(){ return Object.keys(EX).every(k=>EX[k].every(e=>ST[e.id]&&ST[e.id].done)); }
+function refreshProgress(){
+  let done=0,total=0;
+  Object.keys(EX).forEach(k=>{ let d=0; EX[k].forEach(e=>{ total++; if(ST[e.id]&&ST[e.id].done){done++;d++;} }); const b=document.querySelector('.tab-link[data-tab="'+k+'"]'); if(b) b.classList.toggle('tab-done',d===EX[k].length); });
+  document.getElementById('prog-count').textContent=done; document.getElementById('prog-total').textContent=total;
+  let c=0,r=0; EX.t6.forEach(e=>{ if(ST[e.id].done){ ST[e.id].correct?c++:r++; } });
+  document.getElementById('hw-score').textContent=`Homework status: ${c} correct, ${r} revealed after 3 attempts, ${EX.t6.length-c-r} remaining`;
+  const ready=allDone(); const lab=document.getElementById('t7-label');
+  if(lab) lab.textContent='7. Learning Report';
+  if(ready && !reportUnlocked){ reportUnlocked=true; showToast(); }
+  if(document.getElementById('t7').classList.contains('active')) buildReport();
+}
+function showToast(){
+  const t=document.createElement('div'); t.className='toast no-print'; t.id='report-toast';
+  t.innerHTML='<strong>All questions finished.</strong> Your Learning Report is ready.<div class="mt-2"><button class="btn" style="background:#fff;color:#1c2230" onclick="document.getElementById(\'report-toast\').remove();openTab(null,\'t7\')">View my report</button></div>';
+  document.body.appendChild(t);
+}
+
+/* ============ LEARNING REPORT ============ */
+const EFFORT={
+ flu:{label:'Secure',long:'Correct first time',cls:'b-flu',score:1},
+ per:{label:'Persistent',long:'Corrected with real thought between attempts',cls:'b-per',score:0.8},
+ gue:{label:'Guess-and-check',long:'Quick retries, close to guessing',cls:'b-gue',score:0.45},
+ rus:{label:'Rushed',long:'Used the attempts quickly to reach the solution',cls:'b-rus',score:0},
+ str:{label:'Needs support',long:'Real effort, but the idea is not secure yet',cls:'b-str',score:0.2}
+};
+function thrFor(e){
+  const base={mc:4,num:7,set:9,fact:10,text:6,frac:8,ratio:8,sf:8}[e.type]||7; const tg=TAGS[e.id]||[]; let f=1;
+  if(tg[1]==='Rz') f=1.5; else if(tg[1]==='A') f=1.25;
+  if(/Level 2/.test(e.lv||'')) f*=1.2; if(/Level 3/.test(e.lv||'')) f*=1.5;
+  return base*f*1000;
+}
+function analyzeQ(e){
+  const st=ST[e.id], thr=thrFor(e), L=st.log, n=L.length, quick=L.map(a=>a.dt<thr);
+  const norm=a=>String(a).toLowerCase().replace(/\s/g,'');
+  const wrong=L.filter(a=>!a.ok); const repeated=wrong.length>1 && new Set(wrong.map(a=>norm(a.ans))).size<wrong.length;
+  let key;
+  if(st.correct){ if(n===1) key='flu'; else { const qr=quick.slice(1).filter(Boolean).length; key= qr===0?'per':'gue'; } }
+  else { const q=quick.filter(Boolean).length; key= q===n?'rus' : q>=2?'gue':'str'; }
+  const tg=TAGS[e.id]||['smart','C'];
+  return {id:e.id, tab:st.tab, no:e.no, concept:tg[0], skill:tg[1], n, ok:st.correct, key, repeated, score:EFFORT[key].score, pts:(st.correct?4-n:0), log:L, thr};
+}
+function aggregate(rows){
+  const n=rows.length; if(!n) return null;
+  const sum=f=>rows.reduce((a,r)=>a+f(r),0);
+  const first=rows.filter(r=>r.ok&&r.n===1).length, rev=rows.filter(r=>!r.ok).length;
+  const rush=rows.filter(r=>r.key==='rus'||r.key==='gue').length;
+  const pts=sum(r=>r.pts), score=pts/(3*n);
+  const status= score>=0.8?'sec': score>=0.5?'dev':'need';
+  const by=[0,1,2,3].map(p=>rows.filter(r=>r.pts===p).length);
+  return {n, first, rev, rush, att:sum(r=>r.n)/n, score, pts, max:3*n, by, status, habit: rush/n>=0.34, str: rows.filter(r=>r.key==='str').length};
+}
+const STAT={sec:['Secure','b-sec'],dev:['Developing','b-dev'],need:['Needs support','b-need']};
+function pct(x){ return Math.round(x*100)+'%'; }
+function secs(ms){ return (ms/1000).toFixed(ms<10000?1:0)+'s'; }
+/* ============ KNOWLEDGE MAP  ============ */
+const KM_NODES={
+ std:[90,175,'Standard form and indices'], mul:[290,70,'Multiply and divide'], add:[290,300,'Compare, add, subtract'],
+ pwr:[510,175,'Reasoning with powers'], app:[720,175,'Digits and real-world numbers']
+};
+const KM_EDGES=[
+ ['std','mul','Once numbers are in standard form, multiplication adds the powers'],
+ ['std','add','Comparing sizes starts with the power of ten'],
+ ['mul','add','Both rules need the front number kept between 1 and 10'],
+ ['mul','pwr','Pairs of 2 and 5 make tens; index laws drive the reasoning'],
+ ['add','pwr','Ordering huge powers extends ordering standard form'],
+ ['pwr','app','Powers of 2 and 10 give the digits of giant numbers'],
+ ['std','app','The power of ten is the number of digits less one'],
+ ['mul','app','Rates and estimates are products and quotients']
+];
+function kmWrap(s,n){ const w=s.split(' '), L=[]; let cur=''; w.forEach(x=>{ if((cur+' '+x).trim().length>n && cur){ L.push(cur); cur=x; } else cur=(cur+' '+x).trim(); }); if(cur) L.push(cur); return L; }
+function kmDownstream(c){ const out=new Set(), q=[c]; while(q.length){ const x=q.pop(); KM_EDGES.forEach(([a,b])=>{ if(a===x && !out.has(b)){ out.add(b); q.push(b); } }); } return [...out]; }
+function kmSupports(c){ const d=kmDownstream(c); if(!d.length) return ''; return `<p class="text-sm text-slate-700 mt-2"><strong>Why fix this first:</strong> this idea feeds ${d.map(x=>'<em>'+KM_NODES[x][2]+'</em>').join(', ')} on the knowledge map.</p>`; }
+function kmapHTML(agg){
+  const W=160, H=62;
+  const edge=(a,b)=>{
+    const [x1,y1]=KM_NODES[a], [x2,y2]=KM_NODES[b]; const dx=x2-x1, dy=y2-y1;
+    const t=Math.min((W/2)/Math.abs(dx||1e-9),(H/2)/Math.abs(dy||1e-9));
+    const sx=x1+dx*t, sy=y1+dy*t, ex=x2-dx*t-Math.sign(dx)*2, ey=y2-dy*t-Math.sign(dy)*2;
+    const risk=agg[a]&&agg[a].status==='need';
+    return `<line x1="${sx.toFixed(1)}" y1="${sy.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="${risk?'#dc2626':'#64748b'}" stroke-width="${risk?2.6:2}" ${risk?'stroke-dasharray="7 5"':''} marker-end="url(#${risk?'kmr':'kmg'})"><title>${KM_NODES[a][2]} leads to ${KM_NODES[b][2]}</title></line>`;
+  };
+  let svg=`<svg viewBox="0 0 1010 390" style="min-width:780px;width:100%" role="img" aria-label="Knowledge map: how the ideas of this section connect, coloured by your score"><defs><marker id="kmg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker><marker id="kmr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>`;
+  svg+=KM_EDGES.map(([a,b])=>edge(a,b)).join('');
+  Object.keys(KM_NODES).forEach(c=>{
+    const [x,y,label]=KM_NODES[c], g=agg[c]; const f=g?g.score:0, hue=Math.round(f*120);
+    const lines=kmWrap(label,19), total=lines.length+1, y0=y-(total*14)/2+11;
+    const stroke=g&&g.status==='need'?'#dc2626':`hsl(${hue},55%,32%)`;
+    svg+=`<g style="cursor:pointer" onclick="openTab(null,'${CONCEPTS[c].tab}')"><title>${CONCEPTS[c].label}: ${g?g.pts+' of '+g.max+' points':'no questions'}. Click to revisit ${CONCEPTS[c].where}.</title>
+      <rect x="${x-W/2}" y="${y-H/2}" width="${W}" height="${H}" rx="12" fill="hsl(${hue},70%,86%)" stroke="${stroke}" stroke-width="${g&&g.status==='need'?3.5:2}"/>`+
+      lines.map((l,i)=>`<text x="${x}" y="${y0+i*14}" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(${hue},60%,16%)" font-family="Inter,Arial,sans-serif">${l}</text>`).join('')+
+      `<text x="${x}" y="${y0+lines.length*14}" text-anchor="middle" font-size="12" font-weight="800" fill="hsl(${hue},65%,22%)" font-family="Inter,Arial,sans-serif">${g?pct(f)+' ('+g.pts+'/'+g.max+')':'-'}</text></g>`;
+  });
+  svg+='</svg>';
+  const weak=Object.keys(KM_NODES).filter(c=>agg[c]&&agg[c].status==='need');
+  const mid=Object.keys(KM_NODES).filter(c=>agg[c]&&agg[c].status==='dev');
+  let note='';
+  if(weak.length){
+    note=`<div class="warn text-sm text-slate-800 mb-3"><p class="font-bold">Where to start</p><p class="mt-1">The red dashed arrows leave a concept with a low score. Ideas further along those arrows are built on it, so improve the <strong>earliest</strong> red concept first: ${weak.map(c=>'<em>'+KM_NODES[c][2]+'</em>').join(', ')}.</p></div>`;
+  } else if(mid.length){
+    note=`<div class="key text-sm text-slate-800 mb-3"><strong>No concept is in the red.</strong> The amber-looking ones (${mid.map(c=>'<em>'+KM_NODES[c][2]+'</em>').join(', ')}) are the best place to gain more points.</div>`;
+  } else {
+    note=`<div class="key text-sm text-slate-800 mb-3"><strong>The whole network is green.</strong> Every idea is secure, and the ideas that depend on each other support each other.</div>`;
+  }
+  const legend=`<div class="flex items-center gap-2 flex-wrap text-xs text-slate-600 mb-2"><span>Node colour = your score:</span><span class="kmswatch" style="background:hsl(0,70%,86%)">low</span><span class="kmswatch" style="background:hsl(60,70%,86%)">middle</span><span class="kmswatch" style="background:hsl(120,70%,86%)">high</span><span>Arrow A &rarr; B means &ldquo;B builds on A&rdquo;. Click a concept to revisit it.</span></div>`;
+  const how=`<details class="mt-2"><summary class="cursor-pointer font-bold text-slate-800 text-sm">How the ideas connect</summary><ul class="list-disc pl-6 text-sm text-slate-700 mt-2 grid md:grid-cols-2 gap-x-6 gap-y-1">${KM_EDGES.map(([a,b,r])=>`<li><strong>${KM_NODES[a][2]} &rarr; ${KM_NODES[b][2]}:</strong> ${r}.</li>`).join('')}</ul></details>`;
+  return `<h3 class="text-lg font-bold text-slate-800 mt-2 mb-2">Your knowledge map</h3><p class="text-sm text-slate-600 mb-2">The ideas of this section form a network. Each box is a concept, coloured by how many points you earned on its questions. Arrows show which idea builds on which.</p>${legend}<div class="card mb-3 overflow-x-auto">${svg}</div>${note}${how}`;
+}
+/* ============ SCORE  ============ */
+function scoreHTML(rows,A){
+  const tot=rows.length, max=3*tot, st=STAT[A.status];
+  const cols=['#dc2626','#d97706','#0891b2','#059669'], labs=['0 points: not solved in 3 attempts','1 point: correct on attempt 3','2 points: correct on attempt 2','3 points: correct on attempt 1'];
+  let h=`<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">Your score</h3><div class="card mb-3">
+   <p class="text-sm text-slate-700 mb-3"><strong>How points work.</strong> Each question is worth up to <strong>3 points</strong>: <strong>3</strong> if you are correct on the first attempt, <strong>2</strong> on the second, <strong>1</strong> on the third, and <strong>0</strong> if all three attempts fail. Points show how securely you knew the idea. The effort check below shows <em>how</em> you worked.</p>
+   <div class="flex items-center gap-4 flex-wrap mb-3"><div class="rp-tile" style="min-width:13rem"><div class="v">${A.pts} / ${max}</div><div class="l">total points (${pct(A.score)})</div></div><div><span class="badge ${st[1]}">${st[0]}</span><div class="text-xs text-slate-600 mt-1">Secure from 80%, Developing from 50%</div></div></div>
+   <div class="rp-bar mb-2">${[3,2,1,0].filter(p=>A.by[p]).map(p=>`<div style="width:${A.by[p]/tot*100}%;background:${cols[p]}" title="${labs[p]}">${A.by[p]}</div>`).join('')}</div>
+   <div class="grid md:grid-cols-2 gap-x-6 gap-y-1 text-sm mb-3">${[3,2,1,0].map(p=>`<div><span class="pts p${p}">${p}</span> <strong>${A.by[p]}</strong> &nbsp;${labs[p].split(': ')[1]}</div>`).join('')}</div>
+   <table class="rp"><tr><th>Tab</th><th>Questions</th><th>Points</th><th>Score</th></tr>`;
+  Object.keys(EX).forEach(k=>{ const rs=rows.filter(r=>r.tab===k), p=rs.reduce((a,r)=>a+r.pts,0), m=3*rs.length, f=p/m, s=STAT[f>=0.8?'sec':f>=0.5?'dev':'need'];
+    h+=`<tr><td class="font-semibold">${TAB_NAMES[k]}</td><td>${rs.length}</td><td>${p} / ${m}</td><td>${pct(f)}<div class="meter mt-1"><div style="width:${f*100}%"></div></div></td></tr>`; });
+  return h+'</table></div>';
+}
+
+function reportPart(rows,title,note){
+  if(!rows.length) return `<h2 class="text-xl font-bold text-slate-800 mt-8 mb-2">${title}</h2><div class="card mb-3 text-slate-600">No questions finished in this part yet. ${note}</div>`;
+  const A=aggregate(rows), tot=rows.length;
+  const cnt={flu:0,per:0,gue:0,rus:0,str:0}; rows.forEach(r=>cnt[r.key]++);
+  const firstDt=rows.map(r=>r.log[0]?r.log[0].dt:0), avgThink=firstDt.reduce((a,b)=>a+b,0)/tot;
+  const habitShare=(cnt.rus+cnt.gue)/tot;
+  let h='';
+  h+=`<p class="text-slate-600 mb-4">This report is built automatically from what you did on the ${tot} questions you have finished in this part. It looks at <strong>what you got right</strong> and also at <strong>how you got there</strong>: how many attempts you used and whether each attempt showed real thinking. Timing is only a guide, so read the advice as suggestions, not a verdict.</p>`;
+  const concAggAll={}; Object.keys(CONCEPTS).forEach(c=>{ const rs=rows.filter(r=>r.concept===c); if(rs.length) concAggAll[c]=aggregate(rs); });
+  h+=kmapHTML(concAggAll);
+  h+=scoreHTML(rows,A);
+  h+='<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">At a glance</h3>';
+  h+=`<div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-5">
+    <div class="rp-tile"><div class="v">${tot}</div><div class="l">questions finished</div></div>
+    <div class="rp-tile"><div class="v">${pct(A.first/tot)}</div><div class="l">correct on the first attempt</div></div>
+    <div class="rp-tile"><div class="v">${A.att.toFixed(1)}</div><div class="l">average attempts per question</div></div>
+    <div class="rp-tile"><div class="v">${A.rev}</div><div class="l">solutions revealed after 3 attempts</div></div>
+    <div class="rp-tile"><div class="v">${secs(avgThink)}</div><div class="l">average thinking time before the first answer</div></div></div>`;
+  // effort
+  const order=['flu','per','gue','rus','str'], colors={flu:'#059669',per:'#0891b2',gue:'#d97706',rus:'#dc2626',str:'#7c3aed'};
+  h+=`<h3 class="text-lg font-bold text-slate-800 mb-2">1. Effort check: how you got your answers</h3><div class="card mb-3"><div class="rp-bar mb-3">${order.filter(k=>cnt[k]).map(k=>`<div style="width:${cnt[k]/tot*100}%;background:${colors[k]}" title="${EFFORT[k].label}">${cnt[k]}</div>`).join('')}</div>
+   <div class="grid md:grid-cols-2 gap-x-6 gap-y-1 text-sm">${order.map(k=>`<div><span class="badge ${EFFORT[k].cls}">${EFFORT[k].label}</span> <strong>${cnt[k]}</strong> &nbsp;${EFFORT[k].long}</div>`).join('')}</div></div>`;
+  if(habitShare>=0.2){
+    h+=`<div class="warn mb-4 text-sm text-slate-800"><p class="font-bold">Work habit to fix: slow down on retries</p><p class="mt-1">On ${cnt.rus+cnt.gue} of ${tot} questions (${pct(habitShare)}) your attempts came very quickly, one after another. The three attempts are there for <em>thinking</em>, not for trying the next answer. After a wrong answer, do this before you click again:</p>
+    <ol class="list-decimal pl-6 mt-1"><li>Re-read the question and underline what is asked.</li><li>Look back at the worked example in the tab and find the step you skipped.</li><li>Change something in your method, then answer.</li></ol></div>`;
+  } else if(cnt.rus+cnt.gue===0){
+    h+=`<div class="key mb-4 text-sm text-slate-800"><strong>Good work habits.</strong> You did not rush to a solution on any question. Where an answer was wrong, you took time between attempts.</div>`;
+  } else {
+    h+=`<div class="key mb-4 text-sm text-slate-800"><strong>Mostly steady.</strong> A few questions (${cnt.rus+cnt.gue}) had very quick retries. They are marked in the table below. Slow down on those and compare with the worked solution.</div>`;
+  }
+  // concept table
+  const concRows=Object.keys(CONCEPTS).map(c=>({c, rows:rows.filter(r=>r.concept===c)})).filter(x=>x.rows.length);
+  h+=`<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">2. Results by concept</h3><div class="card mb-3 overflow-x-auto"><table class="rp"><tr><th>Concept</th><th>Questions</th><th>Score</th><th>First attempt</th><th>Avg attempts</th><th>Effort flags</th><th>Understanding</th></tr>`;
+  const concAgg={};
+  concRows.forEach(({c,rows:rs})=>{ const g=aggregate(rs); concAgg[c]=g; const st=STAT[g.status];
+    h+=`<tr><td class="font-semibold">${CONCEPTS[c].label}</td><td>${g.n}</td><td>${g.pts} / ${g.max}<div class="meter mt-1"><div style="width:${g.score*100}%"></div></div></td><td>${g.first} of ${g.n}<div class="meter mt-1"><div style="width:${g.first/g.n*100}%"></div></div></td><td>${g.att.toFixed(1)}</td><td>${g.rush?`<span class="badge b-rus">${g.rush} quick</span>`:'<span class="text-slate-400">none</span>'}${g.str?` <span class="badge b-str">${g.str} struggled</span>`:''}</td><td><span class="badge ${st[1]}">${st[0]}</span></td></tr>`; });
+  h+='</table></div>';
+  // skills
+  h+=`<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">3. Results by skill</h3><div class="card mb-3 overflow-x-auto"><table class="rp"><tr><th>Skill</th><th>Questions</th><th>Score</th><th>First attempt</th><th>Avg attempts</th><th>Effort flags</th><th>Level</th></tr>`;
+  const skAgg={};
+  Object.keys(SKILLS).forEach(k=>{ const rs=rows.filter(r=>r.skill===k); if(!rs.length) return; const g=aggregate(rs); skAgg[k]=g; const st=STAT[g.status];
+    h+=`<tr><td class="font-semibold">${SKILLS[k].label}</td><td>${g.n}</td><td>${g.pts} / ${g.max}<div class="meter mt-1"><div style="width:${g.score*100}%"></div></div></td><td>${g.first} of ${g.n}<div class="meter mt-1"><div style="width:${g.first/g.n*100}%"></div></div></td><td>${g.att.toFixed(1)}</td><td>${g.rush?`<span class="badge b-rus">${g.rush} quick</span>`:'<span class="text-slate-400">none</span>'}</td><td><span class="badge ${st[1]}">${st[0]}</span></td></tr>`; });
+  h+='</table></div>';
+  // heat map
+  h+=`<p class="text-sm font-bold text-slate-700 mt-4 mb-1">Concept by skill (each cell: average score, number of questions)</p><div class="card mb-3 overflow-x-auto"><table class="rp heat"><tr><th>Concept</th>${Object.keys(SKILLS).map(k=>`<th>${SKILLS[k].label.split(' (')[0]}</th>`).join('')}</tr>`;
+  concRows.forEach(({c,rows:rs})=>{ h+=`<tr><td class="font-semibold">${CONCEPTS[c].label}</td>`+Object.keys(SKILLS).map(k=>{ const cell=rs.filter(r=>r.skill===k); if(!cell.length) return '<td class="h text-slate-300">&ndash;</td>'; const sc=cell.reduce((a,r)=>a+r.pts/3,0)/cell.length; const hue=Math.round(sc*120); return `<td class="h" style="background:hsl(${hue},70%,88%);color:hsl(${hue},60%,22%)">${Math.round(sc*100)}%<div class="text-xs font-semibold">${cell.length} q</div></td>`; }).join('')+'</tr>'; });
+  h+='</table></div>';
+  // study plan
+  const weak=concRows.map(x=>({c:x.c,g:concAgg[x.c]})).filter(x=>x.g.status!=='sec').sort((a,b)=>a.g.score-b.g.score);
+  h+=`<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">4. How to understand better: your study plan</h3>`;
+  if(!weak.length){
+    h+=`<div class="key text-sm text-slate-800 mb-3"><strong>Every concept looks secure.</strong> Next step: choose the skill with the lowest result in the table above and explain one solved <em>Reason</em> question aloud to a friend, step by step. Then try writing out the printable homework by hand.</div>`;
+  } else {
+    weak.forEach(({c,g})=>{ const cc=CONCEPTS[c], st=STAT[g.status];
+      h+=`<div class="card mb-3"><div class="flex items-center gap-2 flex-wrap mb-1"><span class="font-bold text-slate-800">${cc.label}</span><span class="badge ${st[1]}">${st[0]}</span><span class="text-xs text-slate-500">${g.first} of ${g.n} correct first time</span></div>`;
+      if(g.habit) h+=`<p class="text-sm text-amber-800 bg-amber-50 border-l-4 border-amber-400 rounded px-3 py-1 mb-2"><strong>First, slow down.</strong> Many attempts here were very quick, so the result may show haste more than a gap in understanding. Redo these questions carefully, writing each step.</p>`;
+      h+=`<ul class="list-disc pl-6 text-sm text-slate-700 space-y-1">${cc.tips.map(t=>`<li>${t}</li>`).join('')}</ul>
+        ${kmSupports(c)}<div class="mt-2 flex items-center gap-2 flex-wrap"><button class="btn-ghost" onclick="openTab(null,'${cc.tab}')">Revisit: ${cc.where}</button></div></div>`; });
+  }
+  const weakSk=Object.keys(skAgg).filter(k=>skAgg[k].status!=='sec');
+  if(weakSk.length){
+    h+=`<div class="card mb-3"><p class="font-bold text-slate-800 mb-1">Skill advice</p><ul class="list-disc pl-6 text-sm text-slate-700 space-y-1">${weakSk.map(k=>`<li><strong>${SKILLS[k].label}.</strong> ${SKILLS[k].tips[0]}</li>`).join('')}</ul></div>`;
+  }
+  // question table
+  h+=`<details class="mt-4"><summary class="cursor-pointer font-bold text-slate-800 text-lg">5. Question by question</summary><div class="card mt-2 overflow-x-auto"><table class="rp"><tr><th>Question</th><th>Concept</th><th>Skill</th><th>Attempts</th><th>Result</th><th>Points</th><th>Effort</th><th>Time before each attempt</th></tr>`;
+  rows.forEach(r=>{ const dots=r.log.map(a=>a.ok?'<span class="ok-t">&#10003;</span>':'<span class="bad-t">&#10007;</span>').join(' ');
+    h+=`<tr><td>${TAB_NAMES[r.tab].split(' ').slice(0,2).join(' ')} Q${r.no}</td><td>${CONCEPTS[r.concept].label}</td><td>${SKILLS[r.skill].label.split(' (')[0]}</td><td>${dots}</td><td>${r.ok?'Correct on attempt '+r.n:'Not solved (solution revealed)'}</td><td><span class="pts p${r.pts}">${r.pts} / 3</span></td><td><span class="badge ${EFFORT[r.key].cls}">${EFFORT[r.key].label}</span>${r.repeated?' <span class="text-xs text-slate-500">repeated the same wrong answer</span>':''}</td><td class="text-xs text-slate-600">${r.log.map(a=>secs(a.dt)).join(', ')}</td></tr>`; });
+  h+='</table></div></details>';
+  h+=``;
+  return `<h2 class="text-xl font-bold text-slate-800 mt-8 mb-2">${title}</h2><p class="text-sm text-slate-500 mb-3">${note}</p>`+h;
+}
+
+
+function isComp(e){ return /^C\. /.test(e.lv||'') || /^Level 3/.test(e.lv||'') || /Competition question/.test(e.q||''); }
+function buildReport(){
+  const root=document.getElementById('report-root');
+  const all=[]; Object.keys(EX).forEach(k=>EX[k].forEach(e=>{ if(ST[e.id]&&ST[e.id].done){ const r=analyzeQ(e); r.comp=isComp(Object.assign({tab:k},e)); all.push(r); } }));
+  const nCore=Object.keys(EX).reduce((n,k)=>n+EX[k].filter(e=>!isComp(Object.assign({tab:k},e))).length,0), nAll=Object.keys(EX).reduce((n,k)=>n+EX[k].length,0);
+  const core=all.filter(r=>!r.comp), comp=all.filter(r=>r.comp);
+  let h=`<div class="card mb-3"><p class="text-slate-700">Your report grows as you work. It is built from the questions you have <strong>finished</strong> (correct, or all 3 attempts used): how many attempts you used, whether you made a real effort on each try, and which ideas are secure. Finished so far: <strong>${all.length} of ${nAll}</strong>.</p>
+  <p class="text-slate-700 mt-2">It has two parts. <strong>Part A</strong> is the core knowledge of this section (levels A and B of Tabs 1 to 5 without the competition questions, and homework Levels 1 and 2). <strong>Part B</strong> is the competition side (level C of each tab, every question marked &ldquo;Competition question&rdquo;, and homework Level 3). Your core result is not lowered by the competition questions.</p></div>`;
+  if(!all.length){ root.innerHTML=h+'<div class="card text-slate-600">Finish a few questions and come back: your report will start here.</div>'; return; }
+  h+=reportPart(core,'Part A · Core knowledge',`Levels A and B of Tabs 1 to 5, and homework Levels 1 and 2 (${core.length} of ${nCore} finished).`);
+  h+=reportPart(comp,'Part B · Competition thinking',`Level C of each tab, and homework Level 3 (${comp.length} of ${nAll-nCore} finished). These questions go beyond the core: treat this part as a challenge.`);
+  h+=`<div class="mt-5 flex gap-2 flex-wrap no-print"><button class="btn" onclick="window.print()">Print or save this report</button><button class="btn-ghost" onclick="openTab(null,'t6')">Back to homework</button></div>`;
+  root.innerHTML=h; typeset(root);
+}
+
+window.addEventListener('DOMContentLoaded',()=>{
+  Object.keys(EX).forEach(mountEx);
+  Object.keys(EXMAP).forEach(id=>{ if(!TAGS[id]) console.error('missing tag for '+id); else if(!CONCEPTS[TAGS[id][0]]) console.error('bad concept '+id); });
+  Object.keys(TAGS).forEach(id=>{ if(!EXMAP[id]) console.error('tag without question '+id); });
+  cvUpdate(); odUpdate(); pwUpdate(); mlUpdate(); adUpdate(); pcUpdate(); dgUpdate(); trvUpdate();
+  refreshProgress(); buildReport(); typeset();
+});
+</script>
+<!-- table-scroll-fix --><style id="tblfix">.katex{position:relative}.tblwrap{position:relative;display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.tblwrap>table{display:table!important;overflow:visible!important;max-width:none!important}</style><script id="tblfix-js">(function(){function wrap(){document.querySelectorAll("table").forEach(function(t){var p=t.parentElement;if(!p||p.classList.contains("tblwrap"))return;var w=document.createElement("div");w.className="tblwrap";p.insertBefore(w,t);w.appendChild(t);});}function go(){wrap();new MutationObserver(wrap).observe(document.body,{childList:true,subtree:true});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();</script><!-- end table-scroll-fix -->
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4572b9e5c4984cd3a0d53765770f398c"}'></script><!-- End Cloudflare Web Analytics -->
+<script id="hz-stepper-data">window.HZ_STEPPERS = {
+  t1: {
+    title: 'Write $0.0000306$ in standard form.',
+    steps: [
+      { q: 'What is the first non-zero digit?',
+        opts: [
+          ['$3$', true],
+          ['$0$', false, 'The zeros at the front only hold places. Look for the first digit that is not zero.'],
+          ['$6$', false, '$6$ is the last digit. Read from the left: the first non-zero digit comes before it.']
+        ],
+        ok: 'The first non-zero digit is $3$.' },
+      { q: 'Put the point just after the $3$. What is the front number $a$?',
+        opts: [
+          ['$3.06$', true],
+          ['$3.6$', false, 'The $0$ between $3$ and $6$ is a real digit. Only the zeros in front of the $3$ disappear.'],
+          ['$306$', false, 'The front number must be between $1$ and $10$, so the point goes just after the first digit.']
+        ],
+        ok: '$a=3.06$, which is between $1$ and $10$.' },
+      { q: 'How many places does the point move to go from $0.0000306$ to $3.06$, and which way?',
+        opts: [
+          ['$5$ places to the right', true],
+          ['$4$ places to the right', false, 'Count every jump: past the four zeros and then past the $3$, that is five places.'],
+          ['$5$ places to the left', false, 'To reach the $3$ the point moves towards the right. A small number means the point moves right.']
+        ],
+        ok: 'The point moves $5$ places to the right.' },
+      { q: 'So which power of ten do we need?',
+        opts: [
+          ['$10^{-5}$', true],
+          ['$10^{5}$', false, 'The number is smaller than $1$, so the power must be negative (Technique 1).'],
+          ['$10^{-6}$', false, 'The power is the number of places the point moved, and it moved $5$ places.']
+        ],
+        ok: '$0.0000306=3.06\\times10^{-5}$.' },
+      { q: 'Check with Technique 2: what is $3.06\\times10^{-5}$ as an ordinary number?',
+        opts: [
+          ['$0.0000306$', true],
+          ['$0.000306$', false, 'That moves the point only $4$ places to the left. The power is $-5$, so move it $5$ places.'],
+          ['$306\\,000$', false, 'A negative power moves the point to the left and gives a number smaller than $1$.']
+        ],
+        ok: 'We get back $0.0000306$ ✓.' }
+    ],
+    end: 'Done! <b>Method (Technique 1):</b> find the first non-zero digit and put the point just after it to get $a$ between $1$ and $10$. Count how many places the point moved: a big number gives a positive power, a small number gives a negative power. Check by turning it back (Technique 2).'
+  },
+  t2: {
+    title: 'Work out $\\dfrac{3.6\\times10^{4}}{4.5\\times10^{-3}}$ and give the answer in standard form.',
+    steps: [
+      { q: 'First divide the front numbers. What is $3.6\\div4.5$?',
+        opts: [
+          ['$0.8$', true],
+          ['$1.25$', false, 'That is $4.5\\div3.6$. Divide the top by the bottom.'],
+          ['$8.1$', false, 'That adds the front numbers. When we divide, we divide the front numbers.']
+        ],
+        ok: '$3.6\\div4.5=0.8$.' },
+      { q: 'Now the powers: what is $10^{4}\\div10^{-3}$?',
+        opts: [
+          ['$10^{7}$', true],
+          ['$10^{1}$', false, 'Top minus bottom is $4-(-3)$, and taking away a negative adds: $4+3=7$.'],
+          ['$10^{-12}$', false, 'That multiplies the powers. When we divide, we subtract them: $4-(-3)$.']
+        ],
+        ok: '$10^{4-(-3)}=10^{7}$, so the answer so far is $0.8\\times10^{7}$.' },
+      { q: '$0.8\\times10^{7}$ is not in standard form. What is it in standard form?',
+        opts: [
+          ['$8\\times10^{6}$', true],
+          ['$8\\times10^{8}$', false, 'The front number got $10$ times bigger, so the power must go down by $1$ to keep the same value.'],
+          ['$0.8\\times10^{7}$ is fine', false, 'The front number must be at least $1$. $0.8$ is less than $1$, so adjust it.']
+        ],
+        ok: '$0.8\\times10^{7}=8\\times10^{6}$.' },
+      { q: 'Check the size: what is $36\\,000\\div0.0045$?',
+        opts: [
+          ['$8\\,000\\,000$', true],
+          ['$800\\,000$', false, 'Dividing by a small number like $0.0045$ makes the answer much bigger. Count again: it is $8$ million.'],
+          ['$162$', false, 'That is $36\\,000\\times0.0045$. Dividing by a number smaller than $1$ makes the answer bigger than $36\\,000$.']
+        ],
+        ok: '$36\\,000\\div0.0045=8\\,000\\,000=8\\times10^{6}$ ✓.' }
+    ],
+    end: 'Done! <b>Method (Technique 6):</b> divide the front numbers and subtract the powers (top minus bottom, and $m-(-n)=m+n$). If the front number is less than $1$, multiply it by $10$ and take $1$ from the power.'
+  },
+  t3: {
+    title: 'Work out $4.7\\times10^{6}+8.5\\times10^{5}$ and give the answer in standard form.',
+    steps: [
+      { q: 'Which power of ten should both numbers use?',
+        opts: [
+          ['$10^{6}$, the larger power', true],
+          ['$10^{11}$', false, 'We do not add the powers when we add numbers. Both numbers must use the same power first.'],
+          ['None: just add $4.7+8.5$', false, 'The two numbers have different powers, so their front numbers count different things. Rewrite first.']
+        ],
+        ok: 'Use the larger power, $10^{6}$.' },
+      { q: 'Write $8.5\\times10^{5}$ as something $\\times10^{6}$.',
+        opts: [
+          ['$0.85\\times10^{6}$', true],
+          ['$85\\times10^{6}$', false, 'The power went up by $1$, so the front number must get $10$ times smaller, not bigger.'],
+          ['$8.5\\times10^{6}$', false, 'That changes the value: $8.5\\times10^{6}$ is ten times bigger than $8.5\\times10^{5}$.']
+        ],
+        ok: '$8.5\\times10^{5}=0.85\\times10^{6}$.' },
+      { q: 'Now add the front numbers and keep the power. What do you get?',
+        opts: [
+          ['$5.55\\times10^{6}$', true],
+          ['$13.2\\times10^{11}$', false, 'That adds the front numbers and the powers without rewriting. Use $4.7+0.85$ and keep $10^{6}$.'],
+          ['$5.55\\times10^{12}$', false, 'When we add, the power stays the same. Only the front numbers are added.']
+        ],
+        ok: '$4.7+0.85=5.55$, so the sum is $5.55\\times10^{6}$.' },
+      { q: 'Is $5.55\\times10^{6}$ in standard form?',
+        opts: [
+          ['Yes: $5.55$ is between $1$ and $10$', true],
+          ['No: it must be $55.5\\times10^{5}$', false, '$55.5$ is bigger than $10$, so that is not standard form. $5.55\\times10^{6}$ already is.']
+        ],
+        ok: 'Yes. Check: $4\\,700\\,000+850\\,000=5\\,550\\,000=5.55\\times10^{6}$ ✓.' }
+    ],
+    end: 'Done! <b>Method (Technique 11):</b> rewrite both numbers with the larger power of ten (the smaller number gets a front number below $1$), add or subtract the front numbers and keep the power, then adjust if the front number is not between $1$ and $10$.'
+  },
+  t4: {
+    title: 'Which is bigger, $2^{60}$ or $3^{40}$?',
+    steps: [
+      { q: 'The bases $2$ and $3$ are different primes. What is the highest common factor of the exponents $60$ and $40$?',
+        opts: [
+          ['$20$', true],
+          ['$10$', false, '$10$ divides both, but it is not the highest. $20$ also divides $60$ and $40$.'],
+          ['$120$', false, '$120$ is the lowest common multiple. We need a number that divides both exponents.']
+        ],
+        ok: 'The highest common factor is $k=20$.' },
+      { q: 'Write $2^{60}$ as (something)$^{20}$.',
+        opts: [
+          ['$8^{20}$', true],
+          ['$6^{20}$', false, '$2^{60}=(2^{3})^{20}$, and $2^{3}=2\\times2\\times2=8$, not $6$.'],
+          ['$2^{20}$', false, '$2^{20}$ is much smaller than $2^{60}$. Use $60=3\\times20$: $2^{60}=(2^{3})^{20}$.']
+        ],
+        ok: '$2^{60}=(2^{3})^{20}=8^{20}$.' },
+      { q: 'Write $3^{40}$ as (something)$^{20}$.',
+        opts: [
+          ['$9^{20}$', true],
+          ['$6^{20}$', false, '$3^{40}=(3^{2})^{20}$, and $3^{2}=3\\times3=9$, not $3\\times2$.'],
+          ['$3^{20}$', false, '$3^{20}$ is much smaller than $3^{40}$. Use $40=2\\times20$: $3^{40}=(3^{2})^{20}$.']
+        ],
+        ok: '$3^{40}=(3^{2})^{20}=9^{20}$.' },
+      { q: 'Now compare $8^{20}$ and $9^{20}$. Which is bigger?',
+        opts: [
+          ['$3^{40}$, because $9^{20}$ is bigger than $8^{20}$', true],
+          ['$2^{60}$, because $60$ is bigger than $40$', false, 'A bigger exponent does not win when the bases are different. Compare with the same exponent.'],
+          ['They are equal', false, 'Both have exponent $20$, but $9$ is bigger than $8$, so $9^{20}$ is bigger (Theorem 8).']
+        ],
+        ok: '$9^{20}>8^{20}$, so $3^{40}>2^{60}$.' }
+    ],
+    end: 'Done! <b>Method (Technique 14):</b> if the bases cannot be written as powers of one prime, find the highest common factor $k$ of the exponents, write each number as (something)$^{k}$, and compare the somethings (Theorem 8).'
+  }
+};
+</script>
+<!-- hz-stepper engine --><style id="hz-stepper-css">
+.tutor{border:2px solid #3b4fa8;border-radius:18px;background:#fff;padding:1rem;margin:1.25rem 0}
+.tutor .who{font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#3b4fa8;margin-bottom:.15rem}
+.tutor .ttl{font-weight:700;color:#1c2230;margin-bottom:.4rem}
+.tutor .tq{font-size:1.05rem;margin:.5rem 0 .7rem;line-height:1.6}
+.tutor .tbtns{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.4rem}
+.tutor .tbtns button{background:#fff;color:#1c2230;border:2px solid #c9d0ef;border-radius:.5rem;padding:.4rem .9rem;font-weight:600;cursor:pointer}
+.tutor .tbtns button:hover{border-color:#3b4fa8;background:#eef0fa}
+.tutor .tbtns button:disabled{opacity:.45;color:#64748b;text-decoration:line-through;cursor:default}
+.tutor .tbtns button.primary{background:#3b4fa8;color:#fff;border-color:#3b4fa8}
+.tutor .tfb{border-radius:10px;padding:.5rem .8rem;margin:.4rem 0;font-size:.95rem}
+.tutor .tfb.ok{background:#e5f4ea;color:#24683b}.tutor .tfb.no{background:#fdecea;color:#9b2c2c}
+.tutor .dots{display:flex;gap:5px;margin:.3rem 0}.tutor .dots i{width:22px;height:6px;border-radius:3px;background:#dcd8e6}.tutor .dots i.on{background:#3b4fa8}
+</style><script id="hz-stepper-js">
+(function(){
+function tex(el){try{if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]);}catch(e){}}
+function run(box,S){var i=0,fb='',ok=true,solved=false;
+ function render(){var h='<div class="who">Let\'s do it together</div><div class="ttl">'+S.title+'</div>';
+  if(i>=S.steps.length){box.innerHTML=h+'<div class="tfb ok">'+S.end+'</div><div class="tbtns"><button type="button" data-again>Do it again</button></div>';
+   box.querySelector('[data-again]').onclick=function(){i=0;fb='';solved=false;render();};tex(box);return;}
+  var st=S.steps[i];h+='<div class="dots">'+S.steps.map(function(_,j){return '<i class="'+(j<=i?'on':'')+'"></i>';}).join('')+'</div>';
+  if(st.vis)h+='<div style="margin:.4rem 0">'+st.vis+'</div>';
+  h+='<div class="tq">'+st.q+'</div>';if(fb)h+='<div class="tfb '+(ok?'ok':'no')+'">'+fb+'</div>';
+  if(!solved){var n=st.opts.length,k=(i*2+1)%n;h+='<div class="tbtns">'+st.opts.map(function(_,j){return (j+k)%n;}).map(function(j){return '<button type="button" data-j="'+j+'"'+(st._off&&st._off[j]?' disabled':'')+'>'+st.opts[j][0]+'</button>';}).join('')+'</div>';}
+  else h+='<div class="tbtns"><button type="button" class="primary" data-next>'+(i<S.steps.length-1?'Next →':'Finish ✓')+'</button></div>';
+  box.innerHTML=h;
+  box.querySelectorAll('[data-j]').forEach(function(b){b.onclick=function(){var j=+b.dataset.j,o=st.opts[j];
+   if(o[1]){fb=st.ok;ok=true;solved=true;st._off=null;}else{fb=o[2]||'Not quite. Have another look.';ok=false;st._off=st._off||{};st._off[j]=1;}render();};});
+  var nx=box.querySelector('[data-next]');if(nx)nx.onclick=function(){i++;fb='';solved=false;render();};
+  tex(box);}
+ render();}
+function go(){var D=window.HZ_STEPPERS||{};document.querySelectorAll('.tutor[data-stepper]').forEach(function(box){var S=D[box.dataset.stepper];if(S)run(box,S);});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+</script><!-- end hz-stepper engine -->
+</body>
+</html>
