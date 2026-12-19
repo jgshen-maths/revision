@@ -26,7 +26,7 @@ window.HZ_STEPPERS = {
       { q: 'So what is $\\left(\\dfrac{8}{27}\\right)^{1/3}$?',
         opts: [
           ['$\\dfrac23$', true],
-          ['$\\dfrac89$', false, 'Only the bottom was changed. Take the cube root of the top too: $\\sqrt[3]8=2$.'],
+          ['$\\dfrac83$', false, 'Only the bottom was changed. Take the cube root of the top too: $\\sqrt[3]8=2$.'],
           ['$\\dfrac32$', false, 'There is no minus sign in the index, so the fraction does not flip.']
         ],
         ok: '$\\left(\\dfrac{8}{27}\\right)^{1/3}=\\dfrac23$.' },
@@ -190,10 +190,10 @@ window.HZ_STEPPERS = {
       { q: 'Check $x=2$: what is $9^2-12\\times3^2+27$?',
         opts: [
           ['$0$', true],
-          ['$54$', false, '$12\\times3^2=12\\times9=108$, so $81-108+27=0$.'],
+          ['$216$', false, 'The middle term is minus: $81-108+27$, not $81+108+27$.'],
           ['$-27$', false, 'Remember the $+27$ at the end: $81-108+27=0$.']
         ],
-        ok: '$81-108+27=0$. Both solutions work.' }
+        ok: '$81-108+27=0$, so $x=2$ works, and $x=1$ gives $9-36+27=0$ too.' }
     ],
     end: 'Done! <b>Method (Technique 63):</b> spot that one power is the square of another, put $u=a^x$ to get a quadratic, factorise, reject any $u$ that is zero or negative, then solve $a^x=u$ for each remaining value.'
   }

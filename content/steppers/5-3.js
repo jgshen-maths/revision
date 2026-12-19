@@ -34,7 +34,7 @@ window.HZ_STEPPERS = {
         opts: [
           ['$12$', true],
           ['$6$', false, '$q^2=2^2=4$, not $2$. So $3\\times1\\times4=12$.'],
-          ['$36$', false, '$p^4=1^4=1$ and $q^2=4$, so $3\\times1\\times4=12$.']
+          ['$36$', false, 'That squares the $3$ as well: $(3\\times2)^2=36$. Only $q$ is squared: $3\\times1\\times4=12$.']
         ],
         ok: 'Both give $12$, so the answer is right.' }
     ],
@@ -57,7 +57,7 @@ window.HZ_STEPPERS = {
           ['$m^{64}$', false, 'Multiply the indices, $4\\times3$. Do not work out $4^3$.']
         ],
         ok: '$4\\times3=12$, so $m^{12}$.' },
-      { q: 'And the letter $n$. What is $n^3$ here? (Inside the bracket $n$ has index $1$.)',
+      { q: 'And the letter $n$. What does $n$ become? (Inside the bracket $n$ has index $1$.)',
         opts: [
           ['$n^3$', true],
           ['$n$', false, 'Every factor in the bracket is raised to the power, so $n$ becomes $n^3$.'],
@@ -143,7 +143,7 @@ window.HZ_STEPPERS = {
         opts: [
           ['$a^{-7}$', true],
           ['$a^{-5}$', false, 'That adds the indices. Dividing subtracts: $-6-1=-7$.'],
-          ['$a^{6}$', false, 'Top minus bottom: $-6-1=-7$. The minus sign on $-6$ does not disappear.']
+          ['$a^{-6}$', false, 'The $a$ on the bottom still counts: it has index $1$, so $-6-1=-7$.']
         ],
         ok: '$-6-1=-7$, so $a^{-7}$.' },
       { q: 'And $b$: the top has $b^3$ and the bottom has $b^5$. What is $b^3\\div b^5$?',
