@@ -19,3 +19,14 @@ Same branch as Section 5.5 (`reports/H1-5-5.md`). Depends on PR #24.
 - Playwright at 390 px and 1280 px: set every slider and number box to its minimum, maximum and middle, every option of every menu, clicked every visible button (29 of 33), scrolled the whole page. scrollWidth = 390 / 1280, Home button present, no page errors and no console errors apart from the analytics beacon on a local file.
 - `python3 inject_analytics.py` second run → `done: 0`.
 - `node tools/check.js --shots horizon/gate-5.html horizon/5-5-formulae.html index.html` → `All 3 pages passed.`
+
+## Independent review (12/20, fresh Claude Opus session, same family)
+- Verdict: PASS WITH CHANGES. The reviewer confirmed the renumbering ("Chapter 6" only in "the next gate opens at the end of Chapter 6"), the cited Theorem 28, Theorem 33 and Tab 5 lab on 5.5, the two precision fixes, the shell, the home page and README, and fact-checked the boards.
+- MUST, applied: board n stamp "1799 – 1832 · Göttingen, Oslo, Paris" → "Helmstedt, Oslo, Paris" (Gauss's 1799 thesis was at Helmstedt; he moved to Göttingen in 1807).
+- Optional, applied:
+  1. Board g stamp "1915 – 1935 · Göttingen" → "1915 – 1933" (Noether was forced out of Göttingen in 1933 and died in the USA in 1935).
+  2. "n solutions (counting complex ones)" → "(counting complex ones, and counting repeated ones)", on board n and in the degree-6 toy text ($x^2=0$ has one root).
+  3. Board h: "A machine like that is linear, as in Theorem 33" → "proportional: a linear formula with no constant term (Theorem 33 of Section 5.5)". Doubling the input doubles the output only without a constant term; $S=2n+1$ does not double. This changes Mr Shen's wording for accuracy.
+  4. Board x: "Notation took a thousand years" → "well over a thousand years" (Diophantus to Descartes is about 1,400 years).
+  5. Home page: the "Chapter 5" label on the sunrise is moved 16 px left (new optional `dx` argument of `mk`), so it no longer touches the card edge at 390 px.
+- After the fixes: `check.js --shots` on the gate, 5.5 and the home page → `All 3 pages passed.`; the Playwright toy run at 390/1280 px again has no errors and no overflow.

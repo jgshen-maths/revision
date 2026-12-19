@@ -104,7 +104,7 @@ window.HZ_STEPPERS = {
       { q: 'Undo the square. What is $x$?',
         opts: [
           ['$x=\\sqrt{\\dfrac{y+3}{5}}$', true],
-          ['$x=\\dfrac{\\sqrt y+\\sqrt3}{\\sqrt5}$', false, 'Take the root of the whole top: $\\sqrt{y+3}$ is not $\\sqrt y+\\sqrt3$ (Theorem 30).'],
+          ['$x=\\dfrac{\\sqrt y+\\sqrt3}{\\sqrt5}$', false, 'Take the root of the whole top: $\\sqrt{y+3}$ is not $\\sqrt y+\\sqrt3$ (Technique 74).'],
           ['$x=\\left(\\dfrac{y+3}{5}\\right)^2$', false, 'A square is undone by a square root, not by squaring again (Theorem 30).']
         ],
         ok: '$x=\\sqrt{\\dfrac{y+3}{5}}$.' },
@@ -151,7 +151,7 @@ window.HZ_STEPPERS = {
         opts: [
           ['$p=3$', true],
           ['$p=0$', false, 'If $p=0$ the bottom is $0-3=-3$, which is fine. We cannot divide by zero.'],
-          ['$q=-4$', false, 'Then the top is $0$ and $x=0$, which is fine. Only a zero bottom is a problem.']
+          ['$p=-3$', false, 'Then the bottom is $-3-3=-6$, which is fine. Only a zero bottom is a problem.']
         ],
         ok: 'If $p=3$ the bracket is $0$, and we cannot divide by $0$.' },
       { q: 'Check with $p=5$, $q=6$: the formula gives $x=\\dfrac{10}{2}=5$. Is $px-4=3x+q$ true for these numbers?',

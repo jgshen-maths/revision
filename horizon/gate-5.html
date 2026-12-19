@@ -142,7 +142,7 @@ footer{text-align:center;color:#8a8070;font-size:13px;padding:30px 16px 60px}
 <div class="cols two"><div>
 <p>A scribe named Ahmes copied a roll of problems onto papyrus about 3,500 years ago. We call it the Rhind Papyrus. Many of its problems begin with the same word, <em>aha</em>, which means <em>heap</em>. The heap is a quantity nobody has told you yet.</p>
 <p>One of them says: <span class="hl">a heap and its seventh together make 19. How big is the heap?</span> There was no letter and no equals sign, so the scribe used a trick: guess any heap, see how wrong the total is, and scale the guess up to fit.</p>
-<p>The trick works for one reason. If you double the heap, you double the total. A machine like that is <em>linear</em>, as in Theorem 33 of Section 5.5.</p></div>
+<p>The trick works for one reason. If you double the heap, you double the total. A machine like that is <em>proportional</em>: a linear formula with no constant term (Theorem 33 of Section 5.5).</p></div>
 <div class="fig"><svg viewBox="0 0 580 110" role="img" aria-label="Bar model: heap is seven parts, plus one part, makes eight parts worth 19"><g id="hFixed"></g></svg><p class="cap">The heap is seven parts and its seventh is one more part: eight equal parts share 19, so one part is 19/8 = 2⅜ and the heap is 7 × 2⅜ = 16⅝.</p></div></div>
 <div class="toy"><h3 class="chalk">Toy: the scribe's guess</h3>
 <div class="row"><label for="hG">Guess the heap: <b class="hl" id="hGv">7</b></label></div><input type="range" id="hG" min="1" max="40" step="0.125" value="7" aria-label="guess for the heap">
@@ -213,7 +213,7 @@ footer{text-align:center;color:#8a8070;font-size:13px;padding:30px 16px 60px}
 <section class="board" id="b-x"><div class="tag"><div class="letter chalk">x</div><div><div class="stamp chalk">1557 – 1637 · London, Paris, Leiden</div><h2 class="chalk">Why x?</h2></div></div>
 <div class="frame in">
 <div class="cols two"><div>
-<p>Notation took a thousand years. In 1557 the Welsh writer Robert Recorde introduced the equals sign in a book called <em>The Whetstone of Witte</em>. He drew two long parallel lines <em>&ldquo;bicause noe 2 thynges, can be moare equalle&rdquo;</em>.</p>
+<p>Notation took well over a thousand years. In 1557 the Welsh writer Robert Recorde introduced the equals sign in a book called <em>The Whetstone of Witte</em>. He drew two long parallel lines <em>&ldquo;bicause noe 2 thynges, can be moare equalle&rdquo;</em>.</p>
 <p>In 1591 François Viète made the next leap. He used vowels for the unknowns and consonants for the knowns, so that one rule, with letters in the place of numbers, solves a whole family of problems at once. That is the idea behind every formula in Section 5.5.</p>
 <p>In 1637 René Descartes published <em>La Géométrie</em> and chose the end of the alphabet for unknowns and the start for knowns: <i>a</i>, <i>b</i>, <i>c</i> for the numbers we know, <i>x</i>, <i>y</i>, <i>z</i> for the ones we hunt. We still follow him.</p></div>
 <div class="fig"><svg viewBox="0 0 330 230" role="img" aria-label="A printer's type case with compartments, where x, y and z are highlighted"><g id="xCase"></g></svg><p class="cap">A printer's type case: one compartment for each letter. Descartes's unknowns live in the last three.</p></div></div>
@@ -227,11 +227,11 @@ footer{text-align:center;color:#8a8070;font-size:13px;padding:30px 16px 60px}
 </div></section>
 
 <!-- BOARD n -->
-<section class="board" id="b-n"><div class="tag"><div class="letter chalk">n</div><div><div class="stamp chalk">1799 – 1832 · Göttingen, Oslo, Paris</div><h2 class="chalk">The Wall at Degree Five</h2></div></div>
+<section class="board" id="b-n"><div class="tag"><div class="letter chalk">n</div><div><div class="stamp chalk">1799 – 1832 · Helmstedt, Oslo, Paris</div><h2 class="chalk">The Wall at Degree Five</h2></div></div>
 <div class="frame in">
 <div class="cols two"><div>
 <p>After the cubic and the quartic, everyone expected a formula for the quintic, the equation with <i>x</i>⁵ in it, built from plus, minus, times, divide and roots. Mathematicians hunted for it for almost 300 years.</p>
-<p>In 1799 Carl Friedrich Gauss showed that a degree-<i>n</i> equation always has <i>n</i> solutions (counting complex ones). So the answers exist. In 1824 the young Norwegian Niels Henrik Abel proved something new and surprising: there is <em>no</em> such formula for the general quintic. The wall is real.</p>
+<p>In 1799 Carl Friedrich Gauss showed that a degree-<i>n</i> equation always has <i>n</i> solutions (counting complex ones, and counting repeated ones). So the answers exist. In 1824 the young Norwegian Niels Henrik Abel proved something new and surprising: there is <em>no</em> such formula for the general quintic. The wall is real.</p>
 <p>Évariste Galois, in France, found out <em>why</em>. He attached a group of symmetries to each equation. His ideas came out in the last years of a very short life: he died in 1832 at the age of 20, after a duel, having written his discoveries down the night before.</p></div>
 <div class="fig"><svg id="nSvg" viewBox="0 0 340 220" role="img" aria-label="Graph of a polynomial with its roots"></svg><p class="cap" id="nCap"></p></div></div>
 <div class="toy"><h3 class="chalk">Toy 1: climb the degrees</h3>
@@ -243,7 +243,7 @@ footer{text-align:center;color:#8a8070;font-size:13px;padding:30px 16px 60px}
 </div></section>
 
 <!-- BOARD g -->
-<section class="board" id="b-g"><div class="tag"><div class="letter chalk">g</div><div><div class="stamp chalk">1915 – 1935 · Göttingen</div><h2 class="chalk">Letters That Do Not Commute</h2></div></div>
+<section class="board" id="b-g"><div class="tag"><div class="letter chalk">g</div><div><div class="stamp chalk">1915 – 1933 · Göttingen</div><h2 class="chalk">Letters That Do Not Commute</h2></div></div>
 <div class="frame in">
 <div class="cols two"><div>
 <p>In Section 1.1 you learnt that 3 + 5 and 5 + 3 are the same: addition commutes. Galois's symmetries do not always behave like that. Flip a triangle and then rotate it, and you end up in a different place from rotating first and then flipping.</p>
@@ -467,7 +467,7 @@ if('IntersectionObserver' in window){
   {n:3,roots:[-2,0.5,2.2],txt:'Formula: <b>Cardano&rsquo;s formula</b>, printed in 1545 (del Ferro, Tartaglia).',f:'yes'},
   {n:4,roots:[-2.2,-0.8,0.9,2.1],txt:'Formula: <b>Ferrari&rsquo;s method</b>, printed in 1545.',f:'yes'},
   {n:5,roots:[-2,-1,0.5,1.5,2.2],txt:'<span class="bad">No formula</span> built from + − × ÷ and roots for the general equation. Abel proved it in 1824; Galois explained why.',f:'no'},
-  {n:6,roots:[-2.3,-1.4,-0.4,0.7,1.6,2.4],txt:'<span class="bad">No general formula</span> either, and none for any higher degree. The equation still has 6 solutions (counting complex ones).',f:'no'}];
+  {n:6,roots:[-2.3,-1.4,-0.4,0.7,1.6,2.4],txt:'<span class="bad">No general formula</span> either, and none for any higher degree. The equation still has 6 solutions (counting complex ones, and counting repeated ones).',f:'no'}];
  const eb=$('nBtns');
  function show(d){
   [...eb.children].forEach((b,i)=>b.classList.toggle('act',i===d.n-1));
