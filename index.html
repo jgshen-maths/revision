@@ -254,15 +254,17 @@ const HORIZON = {
       {n:'5.1', title:'Expressions', d:'Letters and substitution, collecting like terms, expanding single and double brackets, the special patterns, and proving statements for all whole numbers.', href:'horizon/5-1-expressions.html', tags:['5 steps','Competition questions','Learning report']},
       {n:'5.2', title:'Factorising', d:'Taking out common factors, grouping, the difference of two squares, factorising quadratics and solving them with factors, and simplifying, multiplying and adding algebraic fractions.', href:'horizon/5-2-factorising.html', tags:['5 steps','Competition questions','Learning report']},
       {n:'5.3', title:'Indices', d:'The index laws with letters: multiplying, dividing and powers of powers, zero and negative indices, simplifying in three passes, and using indices to prove, compare huge powers and solve simple exponential equations.', href:'horizon/5-3-indices.html', tags:['5 steps','Competition questions','Learning report']},
-      {n:'5.4', title:'Fractional indices and exponential equations', d:'Roots as indices, evaluating rational powers, the index laws with fractions, solving exponential equations by matching bases, exponential quadratics, and growth and half-life problems.', href:'horizon/5-4-fractional-indices.html', tags:['5 steps','Competition questions','Learning report']}
-     ]}
+      {n:'5.4', title:'Fractional indices and exponential equations', d:'Roots as indices, evaluating rational powers, the index laws with fractions, solving exponential equations by matching bases, exponential quadratics, and growth and half-life problems.', href:'horizon/5-4-fractional-indices.html', tags:['5 steps','Competition questions','Learning report']},
+      {n:'5.5', title:'Formulae', d:'Substituting into formulae with negatives and units, changing the subject by undoing the steps in reverse, brackets, fractions, squares and roots, a subject that appears twice, powers of the subject, and building formulae from patterns.', href:'horizon/5-5-formulae.html', tags:['5 steps','Competition questions','Learning report']}
+     ],
+     gate:{title:'HORIZON GATE', sub:'The Unknown Letter', d:'Four thousand years of chasing a number hidden behind a letter: the Egyptian heap, the Babylonian square, al-Khwarizmi&rsquo;s restoring and balancing, the duel of the cubics, why we write x, the wall at degree five, and the algebra inside computers and secret codes. A reading journey with toys, no exercises.', href:'horizon/gate-5.html'}}
   ],
-  next:'More of Chapter 5 is on the horizon.'
+  next:'Chapter 6 is on the horizon.'
 };
 function horizonScene(){
   let st='';const R=(a,b)=>a+Math.random()*(b-a);
   for(let i=0;i<38;i++)st+=`<circle class="${i%3?'':'hz-tw'}" style="animation-delay:${R(0,3).toFixed(1)}s" cx="${R(0,1000).toFixed(0)}" cy="${R(0,150).toFixed(0)}" r="${R(.6,1.7).toFixed(1)}" fill="#fff" opacity="${R(.4,.95).toFixed(2)}"/>`;
-  const mk=(x,y,r,lit,lab,dy=0)=>`<circle cx="${x}" cy="${y}" r="${r+6}" fill="${lit?'#ffd58a':'#fff'}" opacity="${lit?.25:.08}"/><circle cx="${x}" cy="${y}" r="${r}" fill="${lit?'#ffd58a':'#8a86a8'}"/>`+(lab?`<text x="${x+r+10}" y="${y+5+dy}" font-size="15" fill="${lit?'#ffe3a1':'#b9b3cf'}" font-family="Georgia,serif"${dy?' stroke="#2a2348" stroke-width="3" stroke-opacity=".75" paint-order="stroke"':''}>${lab}</text>`:'');
+  const mk=(x,y,r,lit,lab,dy=0,dx=0)=>`<circle cx="${x}" cy="${y}" r="${r+6}" fill="${lit?'#ffd58a':'#fff'}" opacity="${lit?.25:.08}"/><circle cx="${x}" cy="${y}" r="${r}" fill="${lit?'#ffd58a':'#8a86a8'}"/>`+(lab?`<text x="${x+r+10+dx}" y="${y+5+dy}" font-size="15" fill="${lit?'#ffe3a1':'#b9b3cf'}" font-family="Georgia,serif"${dy?' stroke="#2a2348" stroke-width="3" stroke-opacity=".75" paint-order="stroke"':''}>${lab}</text>`:'');
   return `<svg viewBox="0 0 1000 340" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
   <defs><linearGradient id="hzsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17143a"/><stop offset=".45" stop-color="#4a3270"/><stop offset=".78" stop-color="#c8664a"/><stop offset="1" stop-color="#f5b56c"/></linearGradient>
   <radialGradient id="hzsun"><stop offset="0" stop-color="#fff3c9"/><stop offset=".45" stop-color="#ffc977"/><stop offset="1" stop-color="#ff9a5a" stop-opacity="0"/></radialGradient>
@@ -274,7 +276,7 @@ function horizonScene(){
   <path d="M 330,340 C 450,314 520,292 575,272 S 610,254 620,250" fill="none" stroke="#f4c95d" stroke-opacity=".35" stroke-width="26" stroke-linecap="round"/>
   <path d="M 330,340 C 450,314 520,292 575,272 S 610,254 620,250" fill="none" stroke="#ffe3a1" stroke-width="2" stroke-dasharray="10 9"/>
   <line x1="0" y1="250" x2="1000" y2="250" stroke="#ffd58a" stroke-opacity=".6"/>
-  ${mk(470,312,8,true,'Chapter 1')}${mk(548,284,6,true,'Chapter 2')}${mk(598,262,4.5,true,'Chapter 3')}${mk(611,256,3.5,true,'Chapter 4',-16)}${mk(618,251.5,2,false,'')}
+  ${mk(470,312,8,true,'Chapter 1')}${mk(548,284,6,true,'Chapter 2')}${mk(598,262,4.5,true,'Chapter 3')}${mk(611,256,3.5,true,'Chapter 4',-16)}${mk(618,251.5,2,true,'Chapter 5',-36,-16)}${mk(621,250,1.2,false,'')}
   </svg>`;
 }
 function renderHorizon(){
