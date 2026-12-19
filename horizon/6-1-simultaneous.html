@@ -676,7 +676,7 @@ input,select,button,textarea{font-family:inherit}
 
   <div id="t1" class="tab-content active">
     <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 1: Two Clues, Two Unknowns</h2>
-    <p class="text-slate-600 mb-5">In 7.1 one equation found one unknown. Real puzzles often have <strong>two</strong> unknowns and <strong>two</strong> clues. A pair of equations which must hold at the same time is called a <strong>system of simultaneous equations</strong>, and a <strong>solution</strong> is a pair of numbers which makes <em>both</em> equations true.</p>
+    <p class="text-slate-600 mb-5">One equation can find one unknown. Real puzzles often have <strong>two</strong> unknowns and <strong>two</strong> clues. A pair of equations which must hold at the same time is called a <strong>system of simultaneous equations</strong>, and a <strong>solution</strong> is a pair of numbers which makes <em>both</em> equations true.</p>
 
     <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">The treasure map</h3></div>
     <div class="scene">
@@ -724,7 +724,7 @@ input,select,button,textarea{font-family:inherit}
     <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Substitution: one clue tells you what to swap</h3></div>
     <div class="scene">
       <div class="sh">Scene 2: two taxi companies</div>
-      <p>Taxi A charges $C=3+2d$ dollars for a ride of $d$ km. Taxi B charges $C=7+d$. Both formulae give the cost $C$, so for the distance where they cost the same the two expressions must be equal: $3+2d=7+d$. One equation, one unknown, and we know how to solve that from 7.1: $d=4$ km, and the cost is $3+8=11$ dollars.</p>
+      <p>Taxi A charges $C=3+2d$ dollars for a ride of $d$ km. Taxi B charges $C=7+d$. Both formulae give the cost $C$, so for the distance where they cost the same the two expressions must be equal: $3+2d=7+d$. One equation, one unknown, and we already know how to solve a linear equation: $d=4$ km, and the cost is $3+8=11$ dollars.</p>
       <p class="mt-2">What we did was <strong>substitute</strong>: because $C$ equals the first expression, we replaced $C$ in the second formula by it. Whenever one equation tells you what a letter equals ($y=\ldots$ or $x=\ldots$), swap that expression into the other equation. Put the swapped expression in <em>brackets</em>, so that a minus sign or a multiplier acts on all of it.</p>
     </div>
     <div class="tech">
@@ -1196,7 +1196,7 @@ function polyTex(p){
   return keys.map((k,i)=>{ const c=p[k]; const mono=k?k.split(',').map(t=>t[0]+(+t.slice(1)>1?'^{'+t.slice(1)+'}':'')).join(''):''; const ac=Math.abs(c);
     let body= (ac===1&&mono)?mono:polyFmtNum(ac)+mono; if(!Number.isInteger(c)&&mono&&body.indexOf('dfrac')>=0) body=body; return (c<0?'-':(i?'+':''))+body; }).join(''); }
 function polyKeyTex(k){ return k?k.split(',').map(t=>t[0]+(+t.slice(1)>1?'^{'+t.slice(1)+'}':'')).join(''):'1'; }
-/* ============ 6.1b: factorising and algebraic-fraction checks ============ */
+/* ============ Section 5.2: factorising and algebraic-fraction checks ============ */
 function polyDeg(p){ let d=0; for(const k in p){ const e=k?k.split(',').reduce((s,t)=>s+(+t.slice(1)),0):0; if(e>d) d=e; } return d; }
 function polyIsInt(p){ return Object.values(p).every(c=>Math.abs(c-Math.round(c))<1e-9); }
 function polyContent(p){ let g=0; Object.values(p).forEach(c=>{ g=gcd(g,Math.abs(Math.round(c))); }); return g; }
@@ -1924,17 +1924,17 @@ function reportPart(rows,title,note){
 }
 
 
-function isComp(e){ return /^C\. /.test(e.lv||'') || /^Level 3/.test(e.lv||'') || /Competition question/.test(e.q||''); }
+function isComp(e){ return /Competition question/.test(e.q||'') || /^F\. Challenge/.test(e.lv||''); }
 function buildReport(){
   const root=document.getElementById('report-root');
   const all=[]; Object.keys(EX).forEach(k=>EX[k].forEach(e=>{ if(ST[e.id]&&ST[e.id].done){ const r=analyzeQ(e); r.comp=isComp(Object.assign({tab:k},e)); all.push(r); } }));
   const nCore=Object.keys(EX).reduce((n,k)=>n+EX[k].filter(e=>!isComp(Object.assign({tab:k},e))).length,0), nAll=Object.keys(EX).reduce((n,k)=>n+EX[k].length,0);
   const core=all.filter(r=>!r.comp), comp=all.filter(r=>r.comp);
   let h=`<div class="card mb-3"><p class="text-slate-700">Your report grows as you work. It is built from the questions you have <strong>finished</strong> (correct, or all 3 attempts used): how many attempts you used, whether you made a real effort on each try, and which ideas are secure. Finished so far: <strong>${all.length} of ${nAll}</strong>.</p>
-  <p class="text-slate-700 mt-2">It has two parts. <strong>Part A</strong> is the core knowledge of this section (Tabs 1 to 5 without the competition questions, and homework Levels 1 and 2). <strong>Part B</strong> is the competition side (every question marked &ldquo;Competition question&rdquo;, and homework Level 3). Your core result is not lowered by the competition questions.</p></div>`;
+  <p class="text-slate-700 mt-2">It has two parts. <strong>Part A</strong> is the core knowledge of this section (Tabs 1 to 5 without the competition questions, and homework Levels 1 and 2). <strong>Part B</strong> is the competition side (every question marked &ldquo;Competition question&rdquo;, and the homework Challenge (F)). Your core result is not lowered by the competition questions.</p></div>`;
   if(!all.length){ root.innerHTML=h+'<div class="card text-slate-600">Finish a few questions and come back: your report will start here.</div>'; return; }
   h+=reportPart(core,'Part A · Core knowledge',`Tabs 1 to 5 without the competition questions, and homework Levels 1 and 2 (${core.length} of ${nCore} finished).`);
-  h+=reportPart(comp,'Part B · Competition thinking',`The competition questions of Tabs 1 to 5, and homework Level 3 (${comp.length} of ${nAll-nCore} finished). These questions go beyond the core: treat this part as a challenge.`);
+  h+=reportPart(comp,'Part B · Competition thinking',`The competition questions of Tabs 1 to 5, and the homework Challenge (F) (${comp.length} of ${nAll-nCore} finished). These questions go beyond the core: treat this part as a challenge.`);
   h+=`<div class="mt-5 flex gap-2 flex-wrap no-print"><button class="btn" onclick="window.print()">Print or save this report</button><button class="btn-ghost" onclick="openTab(null,'t6')">Back to homework</button></div>`;
   root.innerHTML=h; typeset(root);
 }
@@ -1979,7 +1979,7 @@ window.HZ_STEPPERS = {
         opts: [
           ['$y=5$', true],
           ['$y=11$', false, 'That is $4\\times2+3$. The formula says minus $3$.'],
-          ['$y=-1$', false, '$4\\times2=8$, and $8-3=5$.']
+          ['$y=-1$', false, 'You used $2-3$: the $4$ multiplies $x$, so $4\\times2-3=5$.']
         ],
         ok: '$y=4(2)-3=5$.' },
       { q: 'Is $(2,5)$ the solution?',
@@ -1997,7 +1997,7 @@ window.HZ_STEPPERS = {
       { q: 'No coefficients match yet. Which multipliers make the $y$-terms the same size?',
         opts: [
           ['First $\\times3$, second $\\times2$', true],
-          ['First $\\times2$, second $\\times3$', false, 'That gives $4y$ and $-9y$: not the same size. Aim for the lowest common multiple of $2$ and $3$, which is $6$.'],
+          ['First $\\times2$, second $\\times3$', false, 'That gives $4y$ and $-9y$: not the same size (it would match the $x$-terms instead). To remove $y$, aim for the lowest common multiple of $2$ and $3$, which is $6$.'],
           ['Add the equations as they are', false, 'That gives $5x-y=23$: both letters are still there.']
         ],
         ok: 'Both $y$-terms become $6y$ in size.' },
@@ -2023,7 +2023,7 @@ window.HZ_STEPPERS = {
         opts: [
           ['$y=2$', true],
           ['$y=4$', false, '$15+2y=19$ gives $2y=4$. Divide by $2$: $y=2$.'],
-          ['$y=17$', false, '$3x$ is $3\\times5=15$, not $3+5$.']
+          ['$y=17$', false, 'Moving $15$ across changes its sign: $2y=19-15=4$, not $19+15$.']
         ],
         ok: '$15+2y=19$, so $2y=4$ and $y=2$.' },
       { q: 'Check $(5,2)$ in the other equation, $2x-3y=4$.',

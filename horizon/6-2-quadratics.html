@@ -676,7 +676,7 @@ input,select,button,textarea{font-family:inherit}
 
   <div id="t1" class="tab-content active">
     <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 1: Factorise and Solve</h2>
-    <p class="text-slate-600 mb-5">In a linear equation the unknown appears only to the first power. Now it appears squared. A <strong>quadratic equation</strong> is one which can be written $ax^2+bx+c=0$ with $a\ne0$. Quadratics describe thrown balls, areas and many puzzles, and the simplest way to solve them is to <strong>factorise</strong>.</p>
+    <p class="text-slate-600 mb-5">In a linear equation, like those in Section 6.1, the unknown appears only to the first power. Now it appears squared. A <strong>quadratic equation</strong> is one which can be written $ax^2+bx+c=0$ with $a\ne0$. Quadratics describe thrown balls, areas and many puzzles, and the simplest way to solve them is to <strong>factorise</strong>.</p>
 
     <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">When does the ball hit the ground?</h3></div>
     <div class="scene">
@@ -1230,7 +1230,7 @@ function polyTex(p){
   return keys.map((k,i)=>{ const c=p[k]; const mono=k?k.split(',').map(t=>t[0]+(+t.slice(1)>1?'^{'+t.slice(1)+'}':'')).join(''):''; const ac=Math.abs(c);
     let body= (ac===1&&mono)?mono:polyFmtNum(ac)+mono; if(!Number.isInteger(c)&&mono&&body.indexOf('dfrac')>=0) body=body; return (c<0?'-':(i?'+':''))+body; }).join(''); }
 function polyKeyTex(k){ return k?k.split(',').map(t=>t[0]+(+t.slice(1)>1?'^{'+t.slice(1)+'}':'')).join(''):'1'; }
-/* ============ 6.1b: factorising and algebraic-fraction checks ============ */
+/* ============ Section 5.2: factorising and algebraic-fraction checks ============ */
 function polyDeg(p){ let d=0; for(const k in p){ const e=k?k.split(',').reduce((s,t)=>s+(+t.slice(1)),0):0; if(e>d) d=e; } return d; }
 function polyIsInt(p){ return Object.values(p).every(c=>Math.abs(c-Math.round(c))<1e-9); }
 function polyContent(p){ let g=0; Object.values(p).forEach(c=>{ g=gcd(g,Math.abs(Math.round(c))); }); return g; }
@@ -1960,17 +1960,17 @@ function reportPart(rows,title,note){
 }
 
 
-function isComp(e){ return /^C\. /.test(e.lv||'') || /^Level 3/.test(e.lv||'') || /Competition question/.test(e.q||''); }
+function isComp(e){ return /Competition question/.test(e.q||'') || /^F\. Challenge/.test(e.lv||''); }
 function buildReport(){
   const root=document.getElementById('report-root');
   const all=[]; Object.keys(EX).forEach(k=>EX[k].forEach(e=>{ if(ST[e.id]&&ST[e.id].done){ const r=analyzeQ(e); r.comp=isComp(Object.assign({tab:k},e)); all.push(r); } }));
   const nCore=Object.keys(EX).reduce((n,k)=>n+EX[k].filter(e=>!isComp(Object.assign({tab:k},e))).length,0), nAll=Object.keys(EX).reduce((n,k)=>n+EX[k].length,0);
   const core=all.filter(r=>!r.comp), comp=all.filter(r=>r.comp);
   let h=`<div class="card mb-3"><p class="text-slate-700">Your report grows as you work. It is built from the questions you have <strong>finished</strong> (correct, or all 3 attempts used): how many attempts you used, whether you made a real effort on each try, and which ideas are secure. Finished so far: <strong>${all.length} of ${nAll}</strong>.</p>
-  <p class="text-slate-700 mt-2">It has two parts. <strong>Part A</strong> is the core knowledge of this section (Tabs 1 to 5 without the competition questions, and homework Levels 1 and 2). <strong>Part B</strong> is the competition side (every question marked &ldquo;Competition question&rdquo;, and homework Level 3). Your core result is not lowered by the competition questions.</p></div>`;
+  <p class="text-slate-700 mt-2">It has two parts. <strong>Part A</strong> is the core knowledge of this section (Tabs 1 to 5 without the competition questions, and homework Levels 1 and 2). <strong>Part B</strong> is the competition side (every question marked &ldquo;Competition question&rdquo;, and the homework Challenge (F)). Your core result is not lowered by the competition questions.</p></div>`;
   if(!all.length){ root.innerHTML=h+'<div class="card text-slate-600">Finish a few questions and come back: your report will start here.</div>'; return; }
   h+=reportPart(core,'Part A · Core knowledge',`Tabs 1 to 5 without the competition questions, and homework Levels 1 and 2 (${core.length} of ${nCore} finished).`);
-  h+=reportPart(comp,'Part B · Competition thinking',`The competition questions of Tabs 1 to 5, and homework Level 3 (${comp.length} of ${nAll-nCore} finished). These questions go beyond the core: treat this part as a challenge.`);
+  h+=reportPart(comp,'Part B · Competition thinking',`The competition questions of Tabs 1 to 5, and the homework Challenge (F) (${comp.length} of ${nAll-nCore} finished). These questions go beyond the core: treat this part as a challenge.`);
   h+=`<div class="mt-5 flex gap-2 flex-wrap no-print"><button class="btn" onclick="window.print()">Print or save this report</button><button class="btn-ghost" onclick="openTab(null,'t6')">Back to homework</button></div>`;
   root.innerHTML=h; typeset(root);
 }
@@ -2027,40 +2027,40 @@ window.HZ_STEPPERS = {
     end: 'Done! <b>Method (Technique 108):</b> move every term to one side so the other side is $0$, factorise (Technique 109), set each bracket equal to $0$ (Theorem 43), and check both answers in the original equation.'
   },
   t2: {
-    title: 'Solve $x^2+10x+16=0$ by completing the square.',
+    title: 'Solve $x^2+12x+20=0$ by completing the square.',
     steps: [
       { q: 'Move the number to the right side.',
         opts: [
-          ['$x^2+10x=-16$', true],
-          ['$x^2+10x=16$', false, 'Subtract $16$ from both sides: the right side is $-16$.']
+          ['$x^2+12x=-20$', true],
+          ['$x^2+12x=20$', false, 'Subtract $20$ from both sides: the right side is $-20$.']
         ],
-        ok: '$x^2+10x=-16$.' },
+        ok: '$x^2+12x=-20$.' },
       { q: 'What do you add to both sides?',
         opts: [
-          ['$25$', true],
-          ['$100$', false, 'Halve the coefficient of $x$ first, then square: $\\left(\\dfrac{10}{2}\\right)^2=25$.'],
-          ['$5$', false, 'Half of $10$ is $5$, and you add its square: $5^2=25$.']
+          ['$36$', true],
+          ['$144$', false, 'Halve the coefficient of $x$ first, then square: $\\left(\\dfrac{12}{2}\\right)^2=36$.'],
+          ['$6$', false, 'Half of $12$ is $6$, and you add its square: $6^2=36$.']
         ],
-        ok: 'Add $\\left(\\dfrac{10}{2}\\right)^2=25$ to both sides.' },
+        ok: 'Add $\\left(\\dfrac{12}{2}\\right)^2=36$ to both sides.' },
       { q: 'What does the equation become?',
         opts: [
-          ['$(x+5)^2=9$', true],
-          ['$(x+5)^2=-41$', false, 'Add $25$ to the right side as well: $-16+25=9$.'],
-          ['$(x+10)^2=9$', false, 'The bracket uses half the coefficient: $x^2+10x+25=(x+5)^2$.']
+          ['$(x+6)^2=16$', true],
+          ['$(x+6)^2=-56$', false, 'Add $36$ to the right side as well: $-20+36=16$.'],
+          ['$(x+12)^2=16$', false, 'The bracket uses half the coefficient: $x^2+12x+36=(x+6)^2$.']
         ],
-        ok: '$x^2+10x+25=(x+5)^2$ and $-16+25=9$.' },
+        ok: '$x^2+12x+36=(x+6)^2$ and $-20+36=16$.' },
       { q: 'Take the square root of both sides.',
         opts: [
-          ['$x+5=\\pm3$', true],
-          ['$x+5=3$', false, 'A positive number has two square roots: write $\\pm$, or you lose a solution.']
+          ['$x+6=\\pm4$', true],
+          ['$x+6=4$', false, 'A positive number has two square roots: write $\\pm$, or you lose a solution.']
         ],
-        ok: '$x+5=3$ or $x+5=-3$.' },
+        ok: '$x+6=4$ or $x+6=-4$.' },
       { q: 'So what are the solutions?',
         opts: [
-          ['$x=-2$ or $x=-8$', true],
-          ['$x=8$ or $x=2$', false, 'Subtract $5$, do not add it: $x=-5\\pm3$.']
+          ['$x=-2$ or $x=-10$', true],
+          ['$x=10$ or $x=2$', false, 'Subtract $6$, do not add it: $x=-6\\pm4$.']
         ],
-        ok: '$x=-5+3=-2$ or $x=-5-3=-8$.' }
+        ok: '$x=-6+4=-2$ or $x=-6-4=-10$.' }
     ],
     end: 'Done! <b>Method (Technique 110):</b> get $x^2+px$ alone on the left, add $\\left(\\dfrac p2\\right)^2$ to both sides, write the left side as $\\left(x+\\dfrac p2\\right)^2$, take the square root with $\\pm$, and solve. A negative right side means no real solution.'
   },

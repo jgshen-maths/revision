@@ -39,40 +39,40 @@ window.HZ_STEPPERS = {
     end: 'Done! <b>Method (Technique 108):</b> move every term to one side so the other side is $0$, factorise (Technique 109), set each bracket equal to $0$ (Theorem 43), and check both answers in the original equation.'
   },
   t2: {
-    title: 'Solve $x^2+10x+16=0$ by completing the square.',
+    title: 'Solve $x^2+12x+20=0$ by completing the square.',
     steps: [
       { q: 'Move the number to the right side.',
         opts: [
-          ['$x^2+10x=-16$', true],
-          ['$x^2+10x=16$', false, 'Subtract $16$ from both sides: the right side is $-16$.']
+          ['$x^2+12x=-20$', true],
+          ['$x^2+12x=20$', false, 'Subtract $20$ from both sides: the right side is $-20$.']
         ],
-        ok: '$x^2+10x=-16$.' },
+        ok: '$x^2+12x=-20$.' },
       { q: 'What do you add to both sides?',
         opts: [
-          ['$25$', true],
-          ['$100$', false, 'Halve the coefficient of $x$ first, then square: $\\left(\\dfrac{10}{2}\\right)^2=25$.'],
-          ['$5$', false, 'Half of $10$ is $5$, and you add its square: $5^2=25$.']
+          ['$36$', true],
+          ['$144$', false, 'Halve the coefficient of $x$ first, then square: $\\left(\\dfrac{12}{2}\\right)^2=36$.'],
+          ['$6$', false, 'Half of $12$ is $6$, and you add its square: $6^2=36$.']
         ],
-        ok: 'Add $\\left(\\dfrac{10}{2}\\right)^2=25$ to both sides.' },
+        ok: 'Add $\\left(\\dfrac{12}{2}\\right)^2=36$ to both sides.' },
       { q: 'What does the equation become?',
         opts: [
-          ['$(x+5)^2=9$', true],
-          ['$(x+5)^2=-41$', false, 'Add $25$ to the right side as well: $-16+25=9$.'],
-          ['$(x+10)^2=9$', false, 'The bracket uses half the coefficient: $x^2+10x+25=(x+5)^2$.']
+          ['$(x+6)^2=16$', true],
+          ['$(x+6)^2=-56$', false, 'Add $36$ to the right side as well: $-20+36=16$.'],
+          ['$(x+12)^2=16$', false, 'The bracket uses half the coefficient: $x^2+12x+36=(x+6)^2$.']
         ],
-        ok: '$x^2+10x+25=(x+5)^2$ and $-16+25=9$.' },
+        ok: '$x^2+12x+36=(x+6)^2$ and $-20+36=16$.' },
       { q: 'Take the square root of both sides.',
         opts: [
-          ['$x+5=\\pm3$', true],
-          ['$x+5=3$', false, 'A positive number has two square roots: write $\\pm$, or you lose a solution.']
+          ['$x+6=\\pm4$', true],
+          ['$x+6=4$', false, 'A positive number has two square roots: write $\\pm$, or you lose a solution.']
         ],
-        ok: '$x+5=3$ or $x+5=-3$.' },
+        ok: '$x+6=4$ or $x+6=-4$.' },
       { q: 'So what are the solutions?',
         opts: [
-          ['$x=-2$ or $x=-8$', true],
-          ['$x=8$ or $x=2$', false, 'Subtract $5$, do not add it: $x=-5\\pm3$.']
+          ['$x=-2$ or $x=-10$', true],
+          ['$x=10$ or $x=2$', false, 'Subtract $6$, do not add it: $x=-6\\pm4$.']
         ],
-        ok: '$x=-5+3=-2$ or $x=-5-3=-8$.' }
+        ok: '$x=-6+4=-2$ or $x=-6-4=-10$.' }
     ],
     end: 'Done! <b>Method (Technique 110):</b> get $x^2+px$ alone on the left, add $\\left(\\dfrac p2\\right)^2$ to both sides, write the left side as $\\left(x+\\dfrac p2\\right)^2$, take the square root with $\\pm$, and solve. A negative right side means no real solution.'
   },

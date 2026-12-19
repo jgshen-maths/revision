@@ -27,7 +27,7 @@ window.HZ_STEPPERS = {
         opts: [
           ['$y=5$', true],
           ['$y=11$', false, 'That is $4\\times2+3$. The formula says minus $3$.'],
-          ['$y=-1$', false, '$4\\times2=8$, and $8-3=5$.']
+          ['$y=-1$', false, 'You used $2-3$: the $4$ multiplies $x$, so $4\\times2-3=5$.']
         ],
         ok: '$y=4(2)-3=5$.' },
       { q: 'Is $(2,5)$ the solution?',
@@ -45,7 +45,7 @@ window.HZ_STEPPERS = {
       { q: 'No coefficients match yet. Which multipliers make the $y$-terms the same size?',
         opts: [
           ['First $\\times3$, second $\\times2$', true],
-          ['First $\\times2$, second $\\times3$', false, 'That gives $4y$ and $-9y$: not the same size. Aim for the lowest common multiple of $2$ and $3$, which is $6$.'],
+          ['First $\\times2$, second $\\times3$', false, 'That gives $4y$ and $-9y$: not the same size (it would match the $x$-terms instead). To remove $y$, aim for the lowest common multiple of $2$ and $3$, which is $6$.'],
           ['Add the equations as they are', false, 'That gives $5x-y=23$: both letters are still there.']
         ],
         ok: 'Both $y$-terms become $6y$ in size.' },
@@ -71,7 +71,7 @@ window.HZ_STEPPERS = {
         opts: [
           ['$y=2$', true],
           ['$y=4$', false, '$15+2y=19$ gives $2y=4$. Divide by $2$: $y=2$.'],
-          ['$y=17$', false, '$3x$ is $3\\times5=15$, not $3+5$.']
+          ['$y=17$', false, 'Moving $15$ across changes its sign: $2y=19-15=4$, not $19+15$.']
         ],
         ok: '$15+2y=19$, so $2y=4$ and $y=2$.' },
       { q: 'Check $(5,2)$ in the other equation, $2x-3y=4$.',
