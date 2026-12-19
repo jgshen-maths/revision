@@ -41,6 +41,9 @@ Chapter 4 · Real numbers, in `horizon/`:
 - `4-3-accuracy-bounds.html`: 4.3 Accuracy and bounds
 - `gate-4.html`: Horizon Gate IV: The Scale of Everything
 
+Chapter 5 · Basic algebra, in `horizon/`:
+- `5-1-expressions.html`: 5.1 Expressions
+
 Horizon sections are listed in `HORIZON` in `index.html`, not in `RESOURCES`.
 
 ## Workflow
