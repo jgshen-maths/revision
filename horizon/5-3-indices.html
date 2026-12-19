@@ -1,0 +1,2354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style id="tw">/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
+@layer properties;
+@layer theme, base, components, utilities;
+@layer theme {
+  :root, :host {
+    --font-sans: "Avenir Next","Segoe UI",system-ui,sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+    --color-red-700: oklch(50.5% 0.213 27.518);
+    --color-amber-50: oklch(98.7% 0.022 95.277);
+    --color-amber-400: oklch(82.8% 0.189 84.429);
+    --color-amber-700: oklch(55.5% 0.163 48.998);
+    --color-amber-800: oklch(47.3% 0.137 46.201);
+    --color-emerald-700: oklch(50.8% 0.118 165.612);
+    --color-teal-50: #f1f3fb;
+    --color-teal-200: #c9d0ef;
+    --color-teal-600: #3b4fa8;
+    --color-teal-700: #33449a;
+    --color-slate-100: oklch(96.8% 0.007 247.896);
+    --color-slate-300: oklch(86.9% 0.022 252.894);
+    --color-slate-400: oklch(70.4% 0.04 256.788);
+    --color-slate-500: oklch(55.4% 0.046 257.417);
+    --color-slate-600: oklch(44.6% 0.043 257.281);
+    --color-slate-700: oklch(37.2% 0.044 257.287);
+    --color-slate-800: oklch(27.9% 0.041 260.031);
+    --spacing: 0.25rem;
+    --text-xs: 0.75rem;
+    --text-xs--line-height: calc(1 / 0.75);
+    --text-sm: 0.875rem;
+    --text-sm--line-height: calc(1.25 / 0.875);
+    --text-lg: 1.125rem;
+    --text-lg--line-height: calc(1.75 / 1.125);
+    --text-xl: 1.25rem;
+    --text-xl--line-height: calc(1.75 / 1.25);
+    --text-2xl: 1.5rem;
+    --text-2xl--line-height: calc(2 / 1.5);
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --leading-relaxed: 1.625;
+    --radius-lg: 0.5rem;
+    --ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --default-font-family: var(--font-sans);
+    --default-mono-font-family: var(--font-mono);
+  }
+}
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+  html, :host {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    font-family: var(--default-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji');
+    font-feature-settings: var(--default-font-feature-settings, normal);
+    font-variation-settings: var(--default-font-variation-settings, normal);
+    -webkit-tap-highlight-color: transparent;
+  }
+  hr {
+    height: 0;
+    color: inherit;
+    border-top-width: 1px;
+  }
+  abbr:where([title]) {
+    -webkit-text-decoration: underline dotted;
+    text-decoration: underline dotted;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  a {
+    color: inherit;
+    -webkit-text-decoration: inherit;
+    text-decoration: inherit;
+  }
+  b, strong {
+    font-weight: bolder;
+  }
+  code, kbd, samp, pre {
+    font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace);
+    font-feature-settings: var(--default-mono-font-feature-settings, normal);
+    font-variation-settings: var(--default-mono-font-variation-settings, normal);
+    font-size: 1em;
+  }
+  small {
+    font-size: 80%;
+  }
+  sub, sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+  sub {
+    bottom: -0.25em;
+  }
+  sup {
+    top: -0.5em;
+  }
+  table {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+  :-moz-focusring:where(:not(iframe)) {
+    outline: auto;
+  }
+  progress {
+    vertical-align: baseline;
+  }
+  summary {
+    display: list-item;
+  }
+  ol, ul, menu {
+    list-style: none;
+  }
+  img, svg, video, canvas, audio, iframe, embed, object {
+    display: block;
+    vertical-align: middle;
+  }
+  img, video {
+    max-width: 100%;
+    height: auto;
+  }
+  button, input, select, optgroup, textarea, ::file-selector-button {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+  :where(select:is([multiple], [size])) optgroup {
+    font-weight: bolder;
+  }
+  :where(select:is([multiple], [size])) optgroup option {
+    padding-inline-start: 20px;
+  }
+  ::file-selector-button {
+    margin-inline-end: 4px;
+  }
+  ::placeholder {
+    opacity: 1;
+  }
+  @supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
+    ::placeholder {
+      color: currentcolor;
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, currentcolor 50%, transparent);
+      }
+    }
+  }
+  textarea {
+    resize: vertical;
+  }
+  ::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+  ::-webkit-date-and-time-value {
+    min-height: 1lh;
+    text-align: inherit;
+  }
+  ::-webkit-datetime-edit {
+    display: inline-flex;
+  }
+  ::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+  }
+  ::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field {
+    padding-block: 0;
+  }
+  ::-webkit-calendar-picker-indicator {
+    line-height: 1;
+  }
+  :-moz-ui-invalid {
+    box-shadow: none;
+  }
+  button, input:where([type='button'], [type='reset'], [type='submit']), ::file-selector-button {
+    appearance: button;
+  }
+  ::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
+    height: auto;
+  }
+  [hidden]:where(:not([hidden='until-found'])) {
+    display: none !important;
+  }
+}
+@layer utilities {
+  .mt-1 {
+    margin-top: var(--spacing);
+  }
+  .mt-2 {
+    margin-top: calc(var(--spacing) * 2);
+  }
+  .mt-3 {
+    margin-top: calc(var(--spacing) * 3);
+  }
+  .mt-4 {
+    margin-top: calc(var(--spacing) * 4);
+  }
+  .mt-5 {
+    margin-top: calc(var(--spacing) * 5);
+  }
+  .mt-6 {
+    margin-top: calc(var(--spacing) * 6);
+  }
+  .mt-8 {
+    margin-top: calc(var(--spacing) * 8);
+  }
+  .mb-1 {
+    margin-bottom: var(--spacing);
+  }
+  .mb-2 {
+    margin-bottom: calc(var(--spacing) * 2);
+  }
+  .mb-3 {
+    margin-bottom: calc(var(--spacing) * 3);
+  }
+  .mb-4 {
+    margin-bottom: calc(var(--spacing) * 4);
+  }
+  .mb-5 {
+    margin-bottom: calc(var(--spacing) * 5);
+  }
+  .block {
+    display: block;
+  }
+  .flex {
+    display: flex;
+  }
+  .grid {
+    display: grid;
+  }
+  .hidden {
+    display: none;
+  }
+  .inline-block {
+    display: inline-block;
+  }
+  .table {
+    display: table;
+  }
+  .min-w-0 {
+    min-width: 0px;
+  }
+  .flex-1 {
+    flex: 1;
+  }
+  .border-collapse {
+    border-collapse: collapse;
+  }
+  .cursor-pointer {
+    cursor: pointer;
+  }
+  .list-decimal {
+    list-style-type: decimal;
+  }
+  .list-disc {
+    list-style-type: disc;
+  }
+  .grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .flex-wrap {
+    flex-wrap: wrap;
+  }
+  .items-center {
+    align-items: center;
+  }
+  .items-start {
+    align-items: flex-start;
+  }
+  .gap-2 {
+    gap: calc(var(--spacing) * 2);
+  }
+  .gap-3 {
+    gap: calc(var(--spacing) * 3);
+  }
+  .gap-4 {
+    gap: calc(var(--spacing) * 4);
+  }
+  :where(.space-y-1 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(var(--spacing) * var(--tw-space-y-reverse));
+    margin-block-end: calc(var(--spacing) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  .gap-x-6 {
+    column-gap: calc(var(--spacing) * 6);
+  }
+  .gap-y-1 {
+    row-gap: var(--spacing);
+  }
+  .overflow-x-auto {
+    overflow-x: auto;
+  }
+  .rounded {
+    border-radius: 0.25rem;
+  }
+  .rounded-lg {
+    border-radius: var(--radius-lg);
+  }
+  .border {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
+  .border-b-4 {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 4px;
+  }
+  .border-l-4 {
+    border-left-style: var(--tw-border-style);
+    border-left-width: 4px;
+  }
+  .border-amber-400 {
+    border-color: var(--color-amber-400);
+  }
+  .border-teal-200 {
+    border-color: var(--color-teal-200);
+  }
+  .border-teal-600 {
+    border-color: var(--color-teal-600);
+  }
+  .bg-amber-50 {
+    background-color: var(--color-amber-50);
+  }
+  .bg-slate-100 {
+    background-color: var(--color-slate-100);
+  }
+  .bg-teal-50 {
+    background-color: var(--color-teal-50);
+  }
+  .p-3 {
+    padding: calc(var(--spacing) * 3);
+  }
+  .px-2 {
+    padding-inline: calc(var(--spacing) * 2);
+  }
+  .px-3 {
+    padding-inline: calc(var(--spacing) * 3);
+  }
+  .py-1 {
+    padding-block: var(--spacing);
+  }
+  .pl-5 {
+    padding-left: calc(var(--spacing) * 5);
+  }
+  .pl-6 {
+    padding-left: calc(var(--spacing) * 6);
+  }
+  .text-center {
+    text-align: center;
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+  .text-2xl {
+    font-size: var(--text-2xl);
+    line-height: var(--tw-leading, var(--text-2xl--line-height));
+  }
+  .text-lg {
+    font-size: var(--text-lg);
+    line-height: var(--tw-leading, var(--text-lg--line-height));
+  }
+  .text-sm {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+  .text-xl {
+    font-size: var(--text-xl);
+    line-height: var(--tw-leading, var(--text-xl--line-height));
+  }
+  .text-xs {
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+  }
+  .leading-relaxed {
+    --tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
+  }
+  .font-bold {
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+  }
+  .font-semibold {
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+  }
+  .text-amber-700 {
+    color: var(--color-amber-700);
+  }
+  .text-amber-800 {
+    color: var(--color-amber-800);
+  }
+  .text-emerald-700 {
+    color: var(--color-emerald-700);
+  }
+  .text-red-700 {
+    color: var(--color-red-700);
+  }
+  .text-slate-300 {
+    color: var(--color-slate-300);
+  }
+  .text-slate-400 {
+    color: var(--color-slate-400);
+  }
+  .text-slate-500 {
+    color: var(--color-slate-500);
+  }
+  .text-slate-600 {
+    color: var(--color-slate-600);
+  }
+  .text-slate-700 {
+    color: var(--color-slate-700);
+  }
+  .text-slate-800 {
+    color: var(--color-slate-800);
+  }
+  .text-teal-700 {
+    color: var(--color-teal-700);
+  }
+  .overline {
+    text-decoration-line: overline;
+  }
+  .underline {
+    text-decoration-line: underline;
+  }
+  .ease-out {
+    --tw-ease: var(--ease-out);
+    transition-timing-function: var(--ease-out);
+  }
+  @media (width >= 48rem) {
+    .md\:grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .md\:grid-cols-5 {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+}
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ease {
+  syntax: "*";
+  inherits: false;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-space-y-reverse: 0;
+      --tw-border-style: solid;
+      --tw-leading: initial;
+      --tw-font-weight: initial;
+      --tw-ease: initial;
+    }
+  }
+}
+</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Horizon · Section 5.3 · Indices</title>
+<style>
+  body { font-family: 'Inter', system-ui, sans-serif; background-color: #f1f5f9; color: #0f172a; overflow-x: hidden; }
+  .tab-content { display: none; animation: fadeIn 0.4s ease-out; }
+  .tab-content.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; background: transparent; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; height: 20px; width: 20px; border-radius: 50%; background: #059669; cursor: pointer; margin-top: -8px; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+  input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 6px; cursor: pointer; background: #cbd5e1; border-radius: 3px; }
+  .btn { background:#059669; color:#fff; font-weight:700; padding:.45rem 1rem; border-radius:.4rem; font-size:.875rem; transition:.15s; box-shadow:0 1px 2px rgba(0,0,0,.15); }
+  .btn:hover { background:#047857; } .btn:disabled { background:#94a3b8; cursor:not-allowed; }
+  .btn-ghost { background:#fff; color:#047857; border:2px solid #a7f3d0; font-weight:700; padding:.3rem .75rem; border-radius:.4rem; font-size:.8rem; transition:.15s; }
+  .btn-ghost:hover { background:#ecfdf5; border-color:#059669; } .btn-ghost.on { background:#059669; color:#fff; border-color:#059669; }
+  .card { background:#fff; border:1px solid #e2e8f0; border-radius:.75rem; padding:1.25rem; }
+  .key { background:#ecfdf5; border-left:5px solid #059669; border-radius:.5rem; padding:1rem 1.25rem; }
+  .warn { background:#fffbeb; border-left:5px solid #f59e0b; border-radius:.5rem; padding:1rem 1.25rem; }
+  .step-badge { display:inline-flex; align-items:center; justify-content:center; width:1.75rem; height:1.75rem; border-radius:9999px; background:#059669; color:#fff; font-weight:800; font-size:.85rem; flex-shrink:0; }
+  .ex-card { background:#fff; border:1px solid #cbd5e1; border-radius:.75rem; padding:1.1rem 1.25rem; margin-bottom:1rem; }
+  .ex-card.ok { border-color:#34d399; background:#f0fdf4; } .ex-card.bad { border-color:#fca5a5; background:#fef2f2; }
+  .qnum { width:2rem; height:2rem; border-radius:.5rem; background:#064e3b; color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .inp { border:2px solid #cbd5e1; border-radius:.4rem; padding:.45rem .7rem; font-family: ui-monospace, monospace; font-weight:700; width:100%; max-width:22rem; }
+  .inp:focus { outline:none; border-color:#059669; box-shadow:0 0 0 3px #a7f3d0; }
+  .opt { display:block; width:100%; text-align:left; border:2px solid #cbd5e1; background:#fff; border-radius:.5rem; padding:.5rem .8rem; margin-bottom:.4rem; font-size:.9rem; transition:.15s; }
+  .opt:hover { border-color:#059669; background:#ecfdf5; } .opt.sel { border-color:#059669; background:#d1fae5; font-weight:700; }
+  .opt.right { border-color:#10b981; background:#d1fae5; } .opt.wrong { border-color:#ef4444; background:#fee2e2; }
+  .chip { display:inline-flex; align-items:center; justify-content:center; min-width:2.6rem; height:2.4rem; padding:0 .5rem; border:2px solid #cbd5e1; border-radius:.5rem; background:#fff; font-weight:700; cursor:pointer; transition:.15s; user-select:none; }
+  .chip:hover { border-color:#059669; background:#ecfdf5; transform:translateY(-2px); }
+  .chip.selA { background:#a7f3d0; border-color:#059669; color:#064e3b; } .chip.selB { background:#fde68a; border-color:#d97706; color:#78350f; }
+  .chip.pos { background:#ecfeff; border-color:#22d3ee; color:#155e75; } .chip.neg { background:#fff1f2; border-color:#fb7185; color:#9f1239; }
+  .chip.pick { outline:4px solid #f59e0b; }
+  .chip.static { cursor:default; } .chip.static:hover { transform:none; }
+  .sol-box { background:#f0fdf4; border:1px solid #bbf7d0; border-radius:.6rem; padding:1rem 1.2rem; } .sol-box.fail { background:#fff7ed; border-color:#fed7aa; }
+  .lvl { background:#064e3b; color:#fff; border-radius:.6rem; padding:.6rem 1rem; font-weight:800; margin:1.5rem 0 .8rem; }
+  .tab-done::after { content:" ✓"; color:#10b981; }
+  .ok-t { color:#047857; font-weight:700; } .bad-t { color:#b91c1c; font-weight:700; }
+  table.tb { border-collapse:collapse; font-size:.85rem; } table.tb th, table.tb td { border:1px solid #cbd5e1; padding:.35rem .6rem; text-align:center; }
+  table.tb th { background:#ecfdf5; }
+  .tech { background:#fff; border:1px solid #a7f3d0; border-left:6px solid #059669; border-radius:.6rem; padding:1rem 1.2rem; margin-bottom:1rem; }
+  .tech .tt { font-weight:800; color:#047857; margin-bottom:.35rem; }
+  .eg { background:#f8fafc; border:1px dashed #94a3b8; border-radius:.5rem; padding:.6rem .9rem; margin-top:.5rem; font-size:.9rem; }
+  .turn { display:inline-block; background:#fef3c7; color:#92400e; font-weight:800; font-size:.72rem; padding:.1rem .5rem; border-radius:9999px; margin-bottom:.4rem; }
+  .chip.sm { min-width:2.1rem; height:2rem; font-size:.8rem; padding:0 .3rem; }
+  .chip.prime { background:#a7f3d0; border-color:#059669; color:#064e3b; }
+  .chip.struck { background:#f1f5f9; color:#94a3b8; text-decoration:line-through; border-color:#e2e8f0; }
+  .chip.one { background:#fee2e2; border-color:#f87171; color:#991b1b; }
+  .chip.oddd { background:#fef3c7; border-color:#f59e0b; color:#78350f; }
+  .dot { width:1.15rem; height:1.15rem; border-radius:9999px; background:#10b981; display:inline-block; }
+  .dot.b { background:#f59e0b; }
+  sup { font-size:.7em; }
+
+  /* ---- additions ---- */
+  .qtext p { margin:.4rem 0; } .qtext p:first-child { margin-top:0; } .qtext p:last-child { margin-bottom:0; }
+  .qtext ul { list-style:disc; padding-left:1.4rem; margin:.4rem 0; } .qtext li { margin:.15rem 0; }
+  .qlabel { display:inline-block; background:#d1fae5; color:#064e3b; font-weight:800; font-size:.78rem; letter-spacing:.02em; padding:.1rem .65rem; border-radius:9999px; }
+  .hint { background:#fffbeb; border-left:4px solid #f59e0b; padding:.4rem .75rem; border-radius:.35rem; font-size:.88rem; color:#78350f; }
+  .codetab { margin:.2rem 0 .5rem; } .codetab td, .codetab th { min-width:2.1rem; padding:.2rem .35rem; }
+  .codetab th { background:#d1fae5; }
+  mjx-container[display="true"] { overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .fprev { margin-top:.55rem; border:2px dashed #6ee7b7; background:#ecfdf5; border-radius:.5rem; padding:.4rem .8rem; min-height:3rem; max-width:34rem; }
+  .fprev .lab { font-size:.68rem; font-weight:800; color:#047857; text-transform:uppercase; letter-spacing:.05em; display:block; }
+  .fprev .msg { font-size:.85rem; color:#475569; }
+  kbd.k { background:#f1f5f9; border:1px solid #94a3b8; border-bottom-width:3px; border-radius:.3rem; padding:0 .4rem; font-family:ui-monospace,monospace; font-weight:700; font-size:.85em; }
+  .proof { background:#fff; border:2px solid #047857; border-radius:.75rem; padding:1.1rem 1.3rem; margin-bottom:1.2rem; }
+  .proof .ph { font-weight:800; color:#047857; font-size:1.05rem; margin-bottom:.4rem; }
+  .proof .ps { margin:.7rem 0; padding-left:.9rem; border-left:4px solid #a7f3d0; font-size:.92rem; color:#1e293b; }
+  .proof .ps b.n { color:#047857; }
+  .rp-tile { background:#f8fafc; border:1px solid #cbd5e1; border-radius:.6rem; padding:.7rem .9rem; text-align:center; }
+  .rp-tile .v { font-size:1.6rem; font-weight:800; color:#064e3b; } .rp-tile .l { font-size:.72rem; color:#475569; font-weight:700; }
+  .badge { display:inline-block; font-size:.72rem; font-weight:800; padding:.1rem .55rem; border-radius:9999px; white-space:nowrap; }
+  .b-sec { background:#d1fae5; color:#065f46; } .b-dev { background:#fef3c7; color:#92400e; } .b-need { background:#fee2e2; color:#991b1b; }
+  .b-flu { background:#d1fae5; color:#065f46; } .b-per { background:#cffafe; color:#155e75; } .b-gue { background:#fef3c7; color:#92400e; } .b-rus { background:#fee2e2; color:#991b1b; } .b-str { background:#ede9fe; color:#5b21b6; }
+  .rp-bar { display:flex; height:1.6rem; border-radius:.4rem; overflow:hidden; border:1px solid #cbd5e1; }
+  .rp-bar div { display:flex; align-items:center; justify-content:center; font-size:.72rem; font-weight:800; color:#fff; }
+  .meter { height:.6rem; background:#e2e8f0; border-radius:9999px; overflow:hidden; min-width:6rem; } .meter > div { height:100%; background:#059669; }
+  table.rp { border-collapse:collapse; width:100%; font-size:.84rem; } table.rp th, table.rp td { border-bottom:1px solid #e2e8f0; padding:.45rem .5rem; text-align:left; vertical-align:top; }
+  table.rp th { background:#ecfdf5; font-size:.75rem; text-transform:uppercase; letter-spacing:.03em; color:#047857; }
+  .heat td.h { text-align:center; font-weight:800; border-radius:.3rem; }
+  .toast { position:fixed; right:1rem; bottom:1rem; background:#064e3b; color:#fff; padding:.8rem 1.1rem; border-radius:.6rem; box-shadow:0 6px 18px rgba(0,0,0,.3); z-index:50; max-width:20rem; font-size:.9rem; }
+  @media print { body { background:#fff; } .toast, .tab-link, .no-print { display:none !important; } }
+
+  /* ---- additions ---- */
+  .chip.struck-lite { opacity:.55; }
+  select.inp { background:#fff; }
+  /* ---- additions: examples, proof drawers, scenes, scoring, map ---- */
+  .seeit { background:#fffbeb; border:2px solid #fcd34d; border-radius:.6rem; padding:.7rem 1rem; margin:.7rem 0; }
+  .seeit .sh { font-weight:800; color:#92400e; font-size:.95rem; margin-bottom:.35rem; }
+  .seg { margin:.55rem 0; padding:.1rem 0 .1rem .8rem; border-left:4px solid #f59e0b; font-size:.9rem; color:#1e293b; }
+  .seg .et { font-weight:800; color:#78350f; margin-bottom:.15rem; } .seg p { margin:.25rem 0; }
+  details.pf { border:1px dashed #6ee7b7; border-radius:.5rem; background:#f8fafc; padding:.45rem .8rem; margin:.6rem 0 .2rem; }
+  details.pf > summary { cursor:pointer; font-weight:800; color:#047857; font-size:.92rem; }
+  details.pf[open] > summary { margin-bottom:.4rem; }
+  .scene { border:2px solid #cbd5e1; border-radius:.75rem; padding:.9rem 1.15rem; margin-bottom:1rem; background:#fff; font-size:.92rem; color:#1e293b; }
+  .scene.bad { border-color:#fca5a5; background:#fef2f2; } .scene.good { border-color:#6ee7b7; background:#ecfdf5; }
+  .scene .sh { font-weight:800; color:#047857; font-size:.78rem; text-transform:uppercase; letter-spacing:.05em; margin-bottom:.4rem; }
+  .scene.bad .sh { color:#b91c1c; } .scene .ask { margin-top:.7rem; background:#fffbeb; border-left:4px solid #f59e0b; padding:.45rem .75rem; border-radius:.35rem; }
+  .machine { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.8rem; background:#0f172a; color:#a7f3d0; border-radius:.45rem; padding:.45rem .75rem; margin:.5rem 0; overflow-x:auto; }
+  .mono { font-family:ui-monospace,Menlo,Consolas,monospace; font-weight:700; background:#e2e8f0; padding:0 .3rem; border-radius:.25rem; }
+  .pts { display:inline-block; min-width:2.6rem; text-align:center; font-weight:800; font-size:.75rem; padding:.1rem .45rem; border-radius:9999px; color:#fff; }
+  .pts.p3 { background:#059669; } .pts.p2 { background:#0891b2; } .pts.p1 { background:#d97706; } .pts.p0 { background:#dc2626; }
+  .kmswatch { padding:.05rem .6rem; border-radius:9999px; border:1px solid #94a3b8; font-weight:700; }
+
+  .qlabel { display:inline-block; background:#4f46e5; color:#fff; font-weight:800; font-size:.7rem; letter-spacing:.04em; text-transform:uppercase; border-radius:.35rem; padding:.1rem .5rem; margin-bottom:.35rem; }
+  .good-m { color:#166534; background:#f0fdf4; border-left:4px solid #22c55e; padding:.3rem .6rem; border-radius:.25rem; }
+  .bad-m { color:#7c2d12; background:#fff7ed; border-left:4px solid #f97316; padding:.3rem .6rem; border-radius:.25rem; }
+  .mono { font-family:ui-monospace,Menlo,Consolas,monospace; background:#f1f5f9; border-radius:.25rem; padding:0 .25rem; }
+  @media (max-width:480px){ .card .inp{max-width:100% !important; width:100%; box-sizing:border-box;} }
+  .hint { font-size:.75rem; color:#64748b; margin-top:.25rem; }
+  .chip { display:inline-block; width:1.5rem; height:1.5rem; line-height:1.5rem; border-radius:9999px; background:#059669; color:#fff; font-weight:700; text-align:center; font-size:.8rem; margin:2px; }
+  .chip.b { background:#4f46e5; }
+  .chip.x { background:#e2e8f0; color:#94a3b8; text-decoration:line-through; }
+  .chiprow { display:flex; flex-wrap:wrap; align-items:center; }
+  .fline { border-top:2px solid #334155; margin:.25rem 0; width:100%; }
+  .pair { display:inline-flex; border:1px dashed #94a3b8; border-radius:9999px; margin:2px; padding:0 2px; }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+/* MathJax-compatible shim: the lesson code calls MathJax.typesetPromise; we render with KaTeX */
+window.MathJax={typesetPromise:function(els){try{(els&&els.length?els:[document.body]).forEach(function(e){if(e&&window.renderMathInElement)renderMathInElement(e,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}],throwOnError:false,ignoredClasses:['nomath']})})}catch(err){}return Promise.resolve()}};
+</script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%20role%3D%22img%22%20aria-label%3D%22%E7%94%B3%20Shen%20Studio%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2212%22%20fill%3D%22%23B3261E%22/%3E%3Cpath%20d%3D%22M41.57%2027.7V42.46H27.58V27.7ZM15.1%2025.34V70.78H16.95C22.18%2070.78%2027.58%2067.91%2027.58%2066.65V62.18H41.57V90H44.01C48.82%2090%2054.3%2086.88%2054.3%2085.62V62.18H68.97V68.93H71.07C75.37%2068.93%2081.53%2066.65%2081.61%2065.89V29.64C83.38%2029.3%2084.39%2028.55%2084.9%2027.87L73.69%2019.19L68.12%2025.34H54.3V13.96C56.74%2013.62%2057.33%2012.7%2057.5%2011.52L41.57%2010V25.34H28.42L15.1%2020.2ZM54.3%2027.7H68.97V42.46H54.3ZM41.57%2059.82H27.58V44.82H41.57ZM54.3%2059.82V44.82H68.97V59.82Z%22%20fill%3D%22%23FFFFFF%22/%3E%3C/svg%3E">
+<style id="shen-brand">
+.shen-footer{display:flex;align-items:center;justify-content:center;gap:8px;padding:18px 12px 26px;font:500 13px/1.3 Inter,"Helvetica Neue",Arial,sans-serif;color:#6B6458;letter-spacing:.03em;text-align:center}
+.shen-footer svg{width:20px;height:20px;flex-shrink:0}
+.shen-footer b{font-weight:600;color:#1A1A1A}
+.shen-print-mark{display:none}
+@media print{.shen-footer{display:none!important}
+.shen-print-mark{display:flex!important;position:fixed;right:0;bottom:0;align-items:center;gap:1.5mm;font:500 7.5pt/1 Inter,Arial,sans-serif;color:#555;opacity:.75;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.shen-print-mark svg{width:4mm;height:4mm}}
+</style>
+<style id="home-link">
+.homebtn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--line,#ddd);border-radius:999px;background:#fff;color:var(--ink,#1c2230);text-decoration:none;font:600 .88rem/1 Inter,system-ui,sans-serif;white-space:nowrap;flex-shrink:0}
+.homebtn:hover{background:#f1eff6}
+.homebtn svg{width:16px;height:16px}
+@media print{.homebtn{display:none!important}}
+</style>
+<style id="hz">/* ===== Horizon lessons on the Maths Atlas theme ===== */
+:root{--ink:#1c2230;--muted:#5b6475;--paper:#f7f6fb;--line:#e2e0ea;--a:#3b4fa8;--a-soft:#e8ebf8;--b:#b5487a;--hz:#d4693a;--hz-soft:#fdf0e8}
+html,body{margin:0;padding:0}
+body{background:var(--paper)!important;color:var(--ink);font:17px/1.62 "Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif!important;overflow-x:hidden}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif}
+h2{color:var(--ink)}
+header.top{position:sticky;top:0;z-index:30;background:rgba(247,246,251,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.topin{max-width:980px;margin:0 auto;padding:.55rem 1rem .35rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.brand{font-family:Georgia,serif;font-weight:600;font-size:1.02rem;flex:1;min-width:180px;line-height:1.3}
+.brand .hzk{display:inline-block;font:700 .66rem/1 "Avenir Next",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:linear-gradient(90deg,#2b2350,var(--hz));border-radius:999px;padding:.28rem .6rem;margin-right:.4rem;vertical-align:2px}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:.84rem}
+.prog{font-size:.82rem;color:var(--muted);text-align:right;white-space:nowrap}
+nav.tabs{max-width:980px;margin:0 auto;display:flex;gap:.35rem;overflow-x:auto;padding:.1rem 1rem .6rem;scrollbar-width:thin}
+nav.tabs .tab-link{flex:0 0 auto;border:1px solid var(--line)!important;background:#fff!important;color:var(--ink)!important;border-radius:999px!important;padding:.32rem .8rem!important;font:400 .9rem/1.4 "Avenir Next",system-ui,sans-serif!important;cursor:pointer;white-space:nowrap}
+nav.tabs .tab-link.border-teal-600{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
+nav.tabs .tab-link.tab-done::after{color:#2f8a4c}
+nav.tabs .tab-link.border-teal-600.tab-done::after{color:#9be3b0}
+main.hzmain{max-width:980px;margin:0 auto;padding:1.4rem 1rem 3rem}
+main.hzmain h2{font-size:1.65rem!important}
+main.hzmain .card{border-color:var(--line)}
+.katex{font-size:1.06em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+input,select,button,textarea{font-family:inherit}
+@media print{header.top{position:static}}
+
+.hzr h3{font-size:1.15rem;margin:1.4rem 0 .4rem;font-weight:600}
+.hzr .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.8rem 1rem;margin:.5rem 0}
+.hzr-t{overflow-x:auto}.hzr-t table{width:100%;border-collapse:collapse}
+.hzr-t td{padding:.3rem .35rem;vertical-align:middle;font-size:.95rem}
+.hzr-t td:last-child{white-space:nowrap;font-size:.82rem}
+.hzr-ul{list-style:disc;padding-left:1.2rem;margin:.2rem 0}.hzr-ul li{margin:.25rem 0}
+@media(max-width:480px){.hzr-t td:nth-child(2){min-width:70px}.hzr-t td:nth-child(2) div{min-width:60px!important}}
+.codetab,table.tb,table.rp{display:block;overflow-x:auto;max-width:100%}
+</style>
+<style>
+  /* page utilities (from 5.1): used by this page's grids and notes (site palette) */
+  .p-2{padding:.5rem} .pr-3{padding-right:.75rem} .w-full{width:100%} .self-center{align-self:center}
+  .text-left{text-align:left} .text-right{text-align:right}
+  .border-b-2{border-bottom-style:solid;border-bottom-width:2px} .border-r-2{border-right-style:solid;border-right-width:2px}
+  .bg-emerald-50{background-color:#f1f3fb} .border-emerald-200{border-color:#c9d0ef} .border-emerald-600{border-color:#3b4fa8}
+  .text-green-800{color:#166534}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin"><a class="homebtn" href="../index.html#horizon" aria-label="Back to the Maths Atlas home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Home</a><div class="brand"><span class="hzk">Horizon</span>Chapter 5 · Basic algebra<small>Section 5.3 · Indices: the index laws with letters</small></div><div class="prog"><span id="prog-count">0</span> / <span id="prog-total">0</span> done</div></div><nav class="tabs" id="tabs"><button type="button" class="tab-link text-teal-700 border-b-4 border-teal-600 font-bold" data-tab="t1" onclick="openTab(event,'t1')">1. Product &amp; Quotient</button><button type="button" class="tab-link" data-tab="t2" onclick="openTab(event,'t2')">2. Powers of Powers</button><button type="button" class="tab-link" data-tab="t3" onclick="openTab(event,'t3')">3. Zero &amp; Negative</button><button type="button" class="tab-link" data-tab="t4" onclick="openTab(event,'t4')">4. All the Laws</button><button type="button" class="tab-link" data-tab="t5" onclick="openTab(event,'t5')">5. Proof &amp; Big Powers</button><button type="button" class="tab-link" data-tab="t6" onclick="openTab(event,'t6')">6. Homework</button><button type="button" class="tab-link" data-tab="t7" onclick="openTab(event,'t7')"><span id="t7-label">7. Learning Report</span></button></nav></header>
+<main class="hzmain">
+
+  <div id="t1" class="tab-content active">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 1: Multiplying and Dividing Powers of the Same Letter</h2>
+    <p class="text-slate-600 mb-5">In Section 2.1 you met index laws for <em>numbers</em>, such as $2^3\times2^4=2^7$. In Chapter 5 a letter stands for any number, so a law that is proved with a letter is true for <em>every</em> number at once. We will prove the laws by simply counting copies, then use them to simplify expressions that would otherwise be long. Everything in this lesson also gives you a quick way to check your work: put a small number in for the letter and see that both sides agree.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">Fold, then fold again</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: folding a strip of paper</div>
+      <p>Fold a long strip of paper in half three times. You get $2\times2\times2=2^3=8$ layers. Open it, and fold the same strip four more times from the start. Each fold doubles the layers again, so you now have $2^3\times2^4$ layers. But you folded $3+4=7$ times in all, so there are $2^7=128$ layers.</p>
+      <p class="mt-2">That is the whole idea. $a^3$ is <strong>three copies</strong> of $a$ multiplied; $a^4$ is <strong>four copies</strong>. Multiplying them together gives $3+4=7$ copies of $a$. This works whatever the number $a$ is: paper strips use $a=2$, but a growing bank balance might use $a=1.05$.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 14: the product law</div>
+      <p class="text-sm">For any number $a$ and positive whole numbers $m$ and $n$,
+      $$a^m\times a^n=a^{m+n}.$$
+      The bases must be the <strong>same</strong>, and you <strong>add</strong> the indices.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: a letter</p><p>$a^3\times a^4=a^7$. Here $m=3$, $n=4$.</p></div>
+        <div class="seg"><p class="et">Example 2: with numbers in front</p><p>$3x^2\times4x^5=3\times4\times x^2\times x^5=12x^7$. Multiply the numbers; add the indices of $x$.</p></div>
+        <div class="seg"><p class="et">Example 3: a letter on its own</p><p>$y\times y^6=y^1\times y^6=y^7$. A letter with no index secretly has index $1$.</p></div>
+        <div class="seg"><p class="et">Example 4: different letters do not combine</p><p>$a^2\times b^3$ stays as $a^2b^3$. There are two copies of $a$ and three copies of $b$: nothing to add.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Count the copies.</b> By the meaning of an index, $a^m=\underbrace{a\times a\times\cdots\times a}_{m\text{ copies}}$ and $a^n=\underbrace{a\times\cdots\times a}_{n\text{ copies}}$.</div>
+      <div class="ps"><b class="n">Join them.</b> Writing the two products side by side gives one long product of $m+n$ copies of $a$ (multiplication can be grouped any way we like). That product is $a^{m+n}$ by the meaning of an index. $\blacksquare$</div>
+      <div class="ps"><b class="n">Why the bases must match.</b> $a^2\times b^3=a\,a\,b\,b\,b$ contains two copies of $a$ and three of $b$, and no total count of one letter can be made from the other.</div>
+      </details>
+    </div>
+    <p class="text-sm font-bold text-slate-700 mb-2">Try it: the Copy Counter</p>
+    <div class="card mb-5"><div id="ef1"></div></div>
+
+    <div class="tech">
+      <div class="tt">Technique 34: multiply terms that have letters and numbers</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Multiply the <strong>numbers</strong> together first.</li>
+        <li>For each letter that appears in both terms, <strong>add</strong> its indices.</li>
+        <li>A letter that appears in only one term is copied across unchanged.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $2a^3b\times5ab^4$. Numbers: $2\times5=10$. Letter $a$: $3+1=4$. Letter $b$: $1+4=5$. Answer: $10a^4b^5$.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 35: a letter by itself has index 1</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Whenever a letter has no visible index, write the invisible $1$ on it while you work.</li>
+        <li>Remove the $1$ again in the answer: write $a$, not $a^1$.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $x^4\times x=x^4\times x^1=x^5$. A very common slip is to write $x^4\times x=x^4$.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Dividing: cancel the copies</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 2: undoing the folds</div>
+      <p>A strip has been folded $7$ times, so it has $2^7=128$ layers. You unfold it $3$ times. How many layers are left? The folding has been undone three times, leaving $7-3=4$ folds, and $2^4=16$ layers. In symbols, $2^7\div2^3=2^4$. Dividing by $2^3$ cancels three of the seven doublings.</p>
+      <p class="mt-2">Written as a fraction, $\dfrac{a^7}{a^3}=\dfrac{a\,a\,a\,a\,a\,a\,a}{a\,a\,a}$: each copy of $a$ on the bottom cancels one copy of $a$ on the top, leaving $7-3=4$ copies on top.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 15: the quotient law</div>
+      <p class="text-sm">For any number $a\neq0$ and positive whole numbers $m>n$,
+      $$a^m\div a^n=\frac{a^m}{a^n}=a^{m-n}.$$
+      The bases must be the <strong>same</strong>, and you <strong>subtract</strong> the indices (top minus bottom).</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1</p><p>$a^7\div a^3=a^4$.</p></div>
+        <div class="seg"><p class="et">Example 2: numbers cancel separately</p><p>$\dfrac{12a^8}{4a^3}=\dfrac{12}{4}\times\dfrac{a^8}{a^3}=3a^5$.</p></div>
+        <div class="seg"><p class="et">Example 3: several letters</p><p>$\dfrac{15m^7n^2}{5m^2n}=3m^5n$. Letter $m$: $7-2=5$. Letter $n$: $2-1=1$.</p></div>
+        <div class="seg"><p class="et">Example 4: why $a\neq0$</p><p>We cannot divide by $0$, so the law is only for letters that are not zero.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Set it up as a fraction.</b> $\dfrac{a^m}{a^n}=\dfrac{\overbrace{a\times\cdots\times a}^{m\text{ copies}}}{\underbrace{a\times\cdots\times a}_{n\text{ copies}}}$.</div>
+      <div class="ps"><b class="n">Cancel.</b> Since $m>n$, each of the $n$ copies below cancels with one copy above (dividing a number by itself gives $1$ when $a\neq0$). That leaves $m-n$ copies on top and none at the bottom, so the result is $a^{m-n}$. $\blacksquare$</div>
+      <div class="ps"><b class="n">A second proof.</b> By the product law, $a^{m-n}\times a^n=a^{(m-n)+n}=a^m$. So $a^{m-n}$ is the number which, multiplied by $a^n$, gives $a^m$: that is exactly what $a^m\div a^n$ means.</div>
+      </details>
+    </div>
+    <p class="text-sm font-bold text-slate-700 mb-2">Try it: the Monomial Simplifier</p>
+    <p class="text-sm text-slate-600 mb-2">Type a product or quotient. The tool shows how each letter&rsquo;s index is built up. (For now we use only the product and quotient laws; the other presets appear in the later steps.)</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-2 flex-wrap mb-2"><span>Expression:</span><input type="text" id="ms1-e" class="inp" style="max-width:22rem" value="12a^8b^2/(4a^3b)" oninput="msUpdate('ms1')" aria-label="expression to simplify"></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="msSet('ms1','a^3*a^4')">a^3*a^4</button><button class="btn-ghost" onclick="msSet('ms1','3x^2*4x^5')">3x^2*4x^5</button><button class="btn-ghost" onclick="msSet('ms1','2a^3b*5ab^4')">2a^3b*5ab^4</button><button class="btn-ghost" onclick="msSet('ms1','15m^7n^2/(5m^2n)')">15m^7n^2/(5m^2n)</button><button class="btn-ghost" onclick="msSet('ms1','x^2/x^5')">x^2/x^5</button></div>
+      <div id="ms1-out" class="text-sm space-y-1"></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 36: divide terms with letters and numbers</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Write the division as a fraction.</li>
+        <li>Cancel the <strong>numbers</strong> as you would in an ordinary fraction.</li>
+        <li>For each letter, subtract: <em>top index minus bottom index</em>.</li>
+        <li>If the bottom has the bigger index, do not panic: keep the letter on the bottom for now (Step 3 explains negative indices).</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $\dfrac{18x^5y^2}{6x^2y}$. Numbers: $18\div6=3$. Letter $x$: $5-2=3$. Letter $y$: $2-1=1$. Answer: $3x^3y$.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">3</span><h3 class="text-lg font-bold text-slate-800">Letters in the index (Extended)</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 3: a message that spreads</div>
+      <p>A rumour passes from each person to $2$ new people every hour. After $n$ hours the number of people told in the latest hour is $2^n$. If we do not yet know how many hours have passed, we keep the letter $n$. After $3$ more hours the new count is $2^n\times2^3=2^{n+3}$. The product law is unchanged, because it only ever used the idea &ldquo;add the numbers of copies&rdquo;, even when the number of copies is unknown.</p>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 37: same laws, letters as indices</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Treat an index such as $n$ or $2n$ exactly like a number: <strong>add</strong> when multiplying, <strong>subtract</strong> when dividing.</li>
+        <li>Put the new index in brackets: $x^{n+3}$, $a^{2n-1}$.</li>
+        <li>Check by trying a small whole number such as $n=2$.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $\dfrac{a^{2n}}{a^{n}}=a^{2n-n}=a^{n}$. <strong>Check</strong> with $n=2$: $\dfrac{a^4}{a^2}=a^2$. &#10003;</p></div>
+    </div>
+
+    <div class="tutor" data-stepper="t1"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t1"></div>
+  </div>
+
+  <div id="t2" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 2: Powers of Powers, and Powers of Products</h2>
+    <p class="text-slate-600 mb-5">So far each power stood alone. Now a power can be <em>raised to another power</em>, like $(a^3)^2$, or a whole product can be raised to a power, like $(2x)^3$. These come up whenever an area or a volume is built from a side that is itself a power. We will count copies again, using the product law from Step 1.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">A power of a power</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: pixels in a square photo</div>
+      <p>A square photo is $2^{8}$ pixels wide and $2^{8}$ pixels tall. The number of pixels is $2^8\times2^8=2^{16}$ by the product law. But &ldquo;two copies of $2^8$&rdquo; is also the way we write $(2^8)^2$. So $(2^8)^2=2^{16}=2^{8\times2}$.</p>
+      <p class="mt-2">Notice what happened: the indices were <strong>multiplied</strong>, not added. Raising to a power means repeating: $2^8$ repeated twice is $8$ doublings done two times over, and the row of $8$ copies is simply written out twice.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 16: the power of a power</div>
+      <p class="text-sm">For any number $a$ and positive whole numbers $m$ and $n$,
+      $$(a^m)^n=a^{mn}.$$
+      You <strong>multiply</strong> the two indices.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1</p><p>$(a^3)^4=a^{12}$, because $3\times4=12$.</p></div>
+        <div class="seg"><p class="et">Example 2: not the same as Step 1</p><p>$a^3\times a^4=a^7$ (add), but $(a^3)^4=a^{12}$ (multiply). Look carefully at whether there are two separate powers or one power inside brackets.</p></div>
+        <div class="seg"><p class="et">Example 3: a combined expression</p><p>$(x^2)^3\times x^4=x^6\times x^4=x^{10}$.</p></div>
+        <div class="seg"><p class="et">Example 4: a tower with a number</p><p>$(2^8)^2=2^{16}=65\,536$ pixels.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Write it out.</b> $(a^m)^n$ means $n$ copies of $a^m$ multiplied together: $a^m\times a^m\times\cdots\times a^m$ ($n$ factors).</div>
+      <div class="ps"><b class="n">Use the product law $n-1$ times.</b> Each factor contributes $m$ copies of $a$, so the total number of copies is $m+m+\cdots+m$ ($n$ times) $=m\times n$.</div>
+      <div class="ps"><b class="n">Conclusion.</b> So $(a^m)^n=a^{mn}$. $\blacksquare$</div>
+      <div class="ps"><b class="n">Picture.</b> Draw $n$ rows each with $m$ copies of $a$: a rectangle of $n\times m$ copies. The Copy Counter below draws this.</div>
+      </details>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">A power of a product or a quotient</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 2: a square plot and a cube</div>
+      <p>A square vegetable plot has sides of length $3x$ metres. Its area is $3x\times3x$. Rearranging the four factors, $3\times3\times x\times x=9x^2$. So $(3x)^2=9x^2$, <em>not</em> $3x^2$: the $3$ is squared as well as the $x$.</p>
+      <p class="mt-2">A cube of edge $2a$ has volume $(2a)^3=2a\times2a\times2a=2\times2\times2\times a\times a\times a=8a^3$. Every factor inside the brackets receives the power. The same is true for a fraction: a square photo frame of side $\dfrac{a}{b}$ has area $\left(\dfrac{a}{b}\right)^2=\dfrac{a^2}{b^2}$.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 17: a power of a product and of a quotient</div>
+      <p class="text-sm">For any numbers $a$ and $b$ and any positive whole number $n$,
+      $$(ab)^n=a^nb^n\qquad\text{and}\qquad\left(\frac{a}{b}\right)^n=\frac{a^n}{b^n}\quad(b\neq0).$$
+      Every factor inside the bracket gets the power.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1</p><p>$(2x^3)^4=2^4\times(x^3)^4=16x^{12}$. The number $2$ is raised to the power too.</p></div>
+        <div class="seg"><p class="et">Example 2: with several letters</p><p>$(3a^2b)^3=27a^6b^3$. Number: $3^3=27$. Letter $a$: $2\times3=6$. Letter $b$: $1\times3=3$.</p></div>
+        <div class="seg"><p class="et">Example 3: a quotient</p><p>$\left(\dfrac{2a}{b^2}\right)^3=\dfrac{8a^3}{b^6}$.</p></div>
+        <div class="seg"><p class="et">Example 4: a square of a sum is different</p><p>$(a+b)^2\ne a^2+b^2$. This theorem is only for <em>products</em> (and quotients), never for sums. Recall $(a+b)^2=a^2+2ab+b^2$ from Section 5.1.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">The product.</b> $(ab)^n=(ab)\times(ab)\times\cdots\times(ab)$ ($n$ factors). Multiplication can be done in any order, so we may collect all the $a$&rsquo;s together and all the $b$&rsquo;s together: $(a\times a\times\cdots\times a)\times(b\times b\times\cdots\times b)=a^nb^n$. $\blacksquare$</div>
+      <div class="ps"><b class="n">The quotient.</b> $\left(\dfrac ab\right)^n=\dfrac ab\times\cdots\times\dfrac ab$ ($n$ factors). Multiplying fractions multiplies the tops and the bottoms: $\dfrac{a\times\cdots\times a}{b\times\cdots\times b}=\dfrac{a^n}{b^n}$. $\blacksquare$</div>
+      <div class="ps"><b class="n">Why not for sums.</b> $(a+b)^2=(a+b)(a+b)$ has four products when expanded, including the middle terms $ab+ba$; the order trick above only reorders factors that are multiplied, not terms that are added.</div>
+      </details>
+    </div>
+    <p class="text-sm font-bold text-slate-700 mb-2">Try it: the Copy Counter, part 2</p>
+    <div class="card mb-5"><div id="ef2"></div></div>
+
+    <div class="tech">
+      <div class="tt">Technique 38: raise a bracket to a power, piece by piece</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Raise the <strong>number</strong> to the power (work it out).</li>
+        <li>For each letter, <strong>multiply</strong> its index by the outside power.</li>
+        <li>Check that nothing inside the bracket was left out.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $(3a^2b)^3$. Number: $3^3=27$. $a$: $2\times3=6$. $b$: $1\times3=3$. Answer: $27a^6b^3$.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 39: simplify a mixed expression in the right order</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>First remove every bracket that has a power on it (Theorems 16 and 17).</li>
+        <li>Then multiply and divide the pieces (Theorems 14 and 15).</li>
+        <li>The order of operations from Section 2.1 still rules: powers come before multiplication and division.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $\dfrac{(4x^3)^2}{(2x)^3}=\dfrac{16x^6}{8x^3}=2x^3$.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 40: three tempting mistakes</div>
+      <div class="bad-m mb-1">$(3x)^2=3x^2$ &mdash; <strong>wrong</strong>: the $3$ must be squared too, giving $9x^2$.</div>
+      <div class="bad-m mb-1">$(x^3)^2=x^5$ &mdash; <strong>wrong</strong>: brackets with a power outside mean <em>multiply</em>: $x^6$.</div>
+      <div class="bad-m mb-1">$(a+b)^2=a^2+b^2$ &mdash; <strong>wrong</strong>: the middle term $2ab$ is missing.</div>
+      <div class="good-m"><strong>Quick test:</strong> put in a small number. With $x=2$: $(3x)^2=36$, but $3x^2=12$. Different, so they cannot be equal.</div>
+    </div>
+    <p class="text-sm font-bold text-slate-700 mb-2 mt-5">Try it: the Monomial Simplifier with brackets</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-2 flex-wrap mb-2"><span>Expression:</span><input type="text" id="ms2-e" class="inp" style="max-width:22rem" value="(3a^2b)^3" oninput="msUpdate('ms2')" aria-label="expression to simplify"></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="msSet('ms2','(a^3)^4')">(a^3)^4</button><button class="btn-ghost" onclick="msSet('ms2','(2x^3)^4')">(2x^3)^4</button><button class="btn-ghost" onclick="msSet('ms2','(3a^2b)^3')">(3a^2b)^3</button><button class="btn-ghost" onclick="msSet('ms2','(4x^3)^2/(2x)^3')">(4x^3)^2/(2x)^3</button><button class="btn-ghost" onclick="msSet('ms2','(2a/b^2)^3')">(2a/b^2)^3</button></div>
+      <div id="ms2-out" class="text-sm space-y-1"></div>
+    </div>
+
+    <div class="tutor" data-stepper="t2"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t2"></div>
+  </div>
+
+  <div id="t3" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 3: Zero and Negative Indices</h2>
+    <p class="text-slate-600 mb-5">What could $a^0$ possibly mean? You cannot multiply $a$ by itself zero times, and you cannot multiply it by itself $-2$ times. So we do not <em>discover</em> the meaning: we <strong>choose</strong> it, in the only way that keeps the laws of Step 1 working. Mathematicians do this often. If a new idea has to live alongside old ideas, it must obey the old rules, and that decides what the new idea is.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">The pattern that wants to continue</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: the sheet of paper in every office</div>
+      <p>Paper in the A series is designed so that cutting a sheet in half gives the next size. The big sheet A0 has area exactly $1$ m$^2$. Cut it in half to get A1, with area $\tfrac12$ m$^2$. Cut again: A2 has area $\tfrac14$, then A3 has $\tfrac18$, then A4 (the common school size) has $\tfrac1{16}$ m$^2$.</p>
+      <p class="mt-2">The areas are $1,\ \tfrac12,\ \tfrac14,\ \tfrac18,\ \tfrac1{16},\dots$ and each is half the one before. In powers of $2$ the same list reads $2^0,\ 2^{-1},\ 2^{-2},\ 2^{-3},\ 2^{-4},\dots$ This only makes sense if we agree that $2^0=1$ and $2^{-1}=\tfrac12$. Use the sliders below to see the sheets to scale.</p>
+    </div>
+    <div class="card mb-5">
+      <label class="text-sm">Sheet size: <input type="range" id="ap-n" min="0" max="8" value="4" oninput="apUpdate()"> <b id="ap-nv">A4</b></label>
+      <div id="ap-out" class="text-sm mt-2"></div>
+    </div>
+    <p class="text-sm font-bold text-slate-700 mb-2">Try it: the Halving Staircase</p>
+    <div class="card mb-5"><div id="hs-out"></div></div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Why $a^0=1$</h3></div>
+    <div class="proof">
+      <div class="ph">Theorem 18: the zero index</div>
+      <p class="text-sm">For any number $a\ne0$,
+      $$a^0=1.$$</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1</p><p>$7^0=1$, $\ (-3)^0=1$, $\ \left(\tfrac25\right)^0=1$.</p></div>
+        <div class="seg"><p class="et">Example 2: an expression</p><p>$(5x^2y)^0=1$, because the whole bracket is raised to the power $0$.</p></div>
+        <div class="seg"><p class="et">Example 3: only the base gets the zero</p><p>$5x^0=5\times1=5$. Here the index $0$ belongs to $x$ alone.</p></div>
+        <div class="seg"><p class="et">Example 4: why it matters in sums</p><p>$3^0+4^0=1+1=2$, not $0$.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Divide a number by itself two ways.</b> Take any whole number $m$ and $a\ne0$. Then $a^m\div a^m=1$, because anything divided by itself is $1$.</div>
+      <div class="ps"><b class="n">Apply the quotient law (Theorem 15), which says to subtract the indices.</b> $a^m\div a^m=a^{m-m}=a^0$.</div>
+      <div class="ps"><b class="n">Compare.</b> The same quantity equals both $1$ and $a^0$, so $a^0=1$. $\blacksquare$</div>
+      <div class="ps"><b class="n">Why not simply define it as something else?</b> If $a^0$ were any number $z\ne1$, then the product law would break: $a^m\times a^0$ should equal $a^{m+0}=a^m$, which forces $a^0=1$ again.</div>
+      <div class="ps"><b class="n">What about $0^0$?</b> The argument divided by $a$, so it does not apply to $a=0$. We leave $0^0$ undefined at this level.</div>
+      </details>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">3</span><h3 class="text-lg font-bold text-slate-800">Why $a^{-n}=\dfrac{1}{a^n}$</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 2: units that go below one</div>
+      <p>The prefix <em>milli</em> means one thousandth, and a millimetre is $10^{-3}$ m. Since $10^3=1000$ is a thousand, the negative index $-3$ must mean &ldquo;one over $10^3$&rdquo;: $10^{-3}=\dfrac1{1000}=0.001$. A negative index does not make the answer negative; it takes the <strong>reciprocal</strong> (flips the number upside down).</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 19: the negative index</div>
+      <p class="text-sm">For any number $a\ne0$ and positive whole number $n$,
+      $$a^{-n}=\frac1{a^n}\qquad\text{and so}\qquad\left(\frac ab\right)^{-n}=\left(\frac ba\right)^n.$$
+      A negative index means <strong>reciprocal</strong>, not &ldquo;negative number&rdquo;.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: numbers</p><p>$2^{-3}=\dfrac1{2^3}=\dfrac18$ and $10^{-2}=\dfrac1{100}=0.01$. Both answers are positive.</p></div>
+        <div class="seg"><p class="et">Example 2: a fraction</p><p>$\left(\dfrac23\right)^{-2}=\left(\dfrac32\right)^2=\dfrac94$. Flip the fraction, then drop the minus from the index.</p></div>
+        <div class="seg"><p class="et">Example 3: a letter</p><p>$x^{-3}=\dfrac1{x^3}$ and $\dfrac1{y^{-4}}=y^4$.</p></div>
+        <div class="seg"><p class="et">Example 4: a number in front</p><p>$4x^{-2}=\dfrac4{x^2}$. The index $-2$ belongs to $x$ only, so the $4$ stays on top.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Use the product law.</b> $a^{-n}\times a^n=a^{-n+n}=a^0=1$ by Theorem 18.</div>
+      <div class="ps"><b class="n">Read what that says.</b> $a^{-n}$ is the number which, multiplied by $a^n$, gives $1$. That is the reciprocal of $a^n$, namely $\dfrac1{a^n}$. $\blacksquare$</div>
+      <div class="ps"><b class="n">The fraction version.</b> $\left(\dfrac ab\right)^{-n}=\dfrac1{\left(\frac ab\right)^n}=\dfrac1{\frac{a^n}{b^n}}=\dfrac{b^n}{a^n}=\left(\dfrac ba\right)^n$, using Theorem 17 and the rule that dividing by a fraction multiplies by its reciprocal.</div>
+      </details>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 41: evaluate a number with a negative index</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Write &ldquo;$1$ over&rdquo; the positive power: $a^{-n}=\dfrac1{a^n}$.</li>
+        <li>Work out the positive power on the bottom.</li>
+        <li>Check the sign: the answer is positive when the base is positive.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $5^{-2}=\dfrac1{5^2}=\dfrac1{25}=0.04$.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 42: flip the fraction</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>For $\left(\dfrac ab\right)^{-n}$, turn the fraction upside down.</li>
+        <li>Then the index becomes positive.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $\left(\dfrac34\right)^{-3}=\left(\dfrac43\right)^3=\dfrac{64}{27}$.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 43: move a letter across the fraction line</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>A factor with a negative index changes sides of the fraction line and its index changes sign.</li>
+        <li>Only the factor that carries the index moves: numbers in front stay where they are.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $\dfrac{3a^{-2}}{b^{-1}}=\dfrac{3b}{a^2}$. The letter $a$ moved down; the letter $b$ moved up; the $3$ stayed.</p></div>
+    </div>
+    <p class="text-sm font-bold text-slate-700 mb-2 mt-5">Try it: the Monomial Simplifier with zero and negative indices</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-2 flex-wrap mb-2"><span>Expression:</span><input type="text" id="ms3-e" class="inp" style="max-width:22rem" value="4x^-2" oninput="msUpdate('ms3')" aria-label="expression to simplify"></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="msSet('ms3','x^-3')">x^-3</button><button class="btn-ghost" onclick="msSet('ms3','4x^-2')">4x^-2</button><button class="btn-ghost" onclick="msSet('ms3','(3a)^-2')">(3a)^-2</button><button class="btn-ghost" onclick="msSet('ms3','3a^-2/b^-1')">3a^-2/b^-1</button><button class="btn-ghost" onclick="msSet('ms3','(2/3)^-2')">(2/3)^-2</button><button class="btn-ghost" onclick="msSet('ms3','5x^0')">5x^0</button></div>
+      <div id="ms3-out" class="text-sm space-y-1"></div>
+    </div>
+
+    <div class="tutor" data-stepper="t3"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t3"></div>
+  </div>
+
+  <div id="t4" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 4: All the Laws Together</h2>
+    <p class="text-slate-600 mb-5">We now own seven facts about indices. The surprise is that the laws of Steps 1 and 2 are <em>still true</em> when the indices are zero or negative: we chose the meaning of those indices to make that happen. That is a great saving, because you need only one set of rules, whatever sort of integer appears in the index.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">One set of rules for every integer index</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: copying a video</div>
+      <p>A video file is $2^{33}$ bytes. Your connection copies $2^{23}$ bytes every second, so the copying takes $2^{33}\div2^{23}=2^{33-23}=2^{10}=1024$ seconds. Turn it around: the time to copy <em>one byte</em> is $1\div2^{23}=2^{-23}$ seconds. The time for the whole file is then $2^{33}\times2^{-23}=2^{33+(-23)}=2^{10}$ seconds again. Dividing and multiplying by the negative index gave the same answer, which is just what the laws promise.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 20: the index laws hold for all integer indices</div>
+      <p class="text-sm">For any numbers $a,b\ne0$ and any <strong>integers</strong> $m,n$ (positive, zero or negative):</p>
+      <div class="overflow-x-auto"><table class="text-sm w-full my-2">
+        <thead><tr class="text-left text-slate-600"><th class="pr-3 py-1">Law</th><th class="pr-3">Rule</th><th>Example</th></tr></thead>
+        <tbody>
+        <tr class="border-t"><td class="pr-3 py-1">Product</td><td class="pr-3">$a^m\times a^n=a^{m+n}$</td><td>$x^5\times x^{-2}=x^3$</td></tr>
+        <tr class="border-t"><td class="pr-3 py-1">Quotient</td><td class="pr-3">$a^m\div a^n=a^{m-n}$</td><td>$x^2\div x^5=x^{-3}$</td></tr>
+        <tr class="border-t"><td class="pr-3 py-1">Power of a power</td><td class="pr-3">$(a^m)^n=a^{mn}$</td><td>$(x^{-2})^3=x^{-6}$</td></tr>
+        <tr class="border-t"><td class="pr-3 py-1">Power of a product</td><td class="pr-3">$(ab)^n=a^nb^n$</td><td>$(2x)^{-2}=2^{-2}x^{-2}=\tfrac1{4x^2}$</td></tr>
+        <tr class="border-t"><td class="pr-3 py-1">Power of a quotient</td><td class="pr-3">$\left(\tfrac ab\right)^n=\tfrac{a^n}{b^n}$</td><td>$\left(\tfrac x2\right)^{-1}=\tfrac2x$</td></tr>
+        <tr class="border-t"><td class="pr-3 py-1">Zero index</td><td class="pr-3">$a^0=1$</td><td>$(3x)^0=1$</td></tr>
+        <tr class="border-t"><td class="pr-3 py-1">Negative index</td><td class="pr-3">$a^{-n}=\tfrac1{a^n}$</td><td>$a^{-4}=\tfrac1{a^4}$</td></tr>
+        </tbody></table></div>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: one law, all kinds of index</p><p>$a^5\times a^{-5}=a^0=1$, which agrees with $a^5\times\dfrac1{a^5}=1$.</p></div>
+        <div class="seg"><p class="et">Example 2: a quotient with negative indices</p><p>$\dfrac{a^{-2}b^3}{ab^{-1}}=a^{-2-1}b^{3-(-1)}=a^{-3}b^4=\dfrac{b^4}{a^3}$.</p></div>
+        <div class="seg"><p class="et">Example 3: a bracket with a negative power</p><p>$(2x^{-1})^{-3}=2^{-3}x^3=\dfrac{x^3}8$.</p></div>
+        <div class="seg"><p class="et">Example 4: why we need the condition $a\ne0$</p><p>Every negative or zero index puts $a$ in a denominator or divides by it, so $a=0$ must be excluded.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Both indices positive.</b> These are Theorems 14 to 17.</div>
+      <div class="ps"><b class="n">Product law with a negative index.</b> Let $m,n>0$. Then $a^m\times a^{-n}=a^m\times\dfrac1{a^n}=\dfrac{a^m}{a^n}$. If $m>n$, this is $a^{m-n}$ by Theorem 15. If $m&lt;n$, cancelling $m$ copies leaves $\dfrac1{a^{n-m}}=a^{-(n-m)}=a^{m-n}$. If $m=n$, it is $1=a^0=a^{m-n}$. In every case the answer is $a^{m+(-n)}$. $\blacksquare$</div>
+      <div class="ps"><b class="n">Both indices negative.</b> $a^{-m}\times a^{-n}=\dfrac1{a^m}\times\dfrac1{a^n}=\dfrac1{a^{m+n}}=a^{-(m+n)}=a^{(-m)+(-n)}$.</div>
+      <div class="ps"><b class="n">The remaining laws.</b> The quotient law is the product law with the reciprocal: $a^m\div a^n=a^m\times a^{-n}=a^{m-n}$. Power of a power with a negative: $(a^m)^{-n}=\dfrac1{(a^m)^n}=\dfrac1{a^{mn}}=a^{-mn}$. Products and quotients follow the same pattern. The checking is routine, so we trust it and test it on examples.</div>
+      </details>
+    </div>
+    <p class="text-sm font-bold text-slate-700 mb-2">Try it: the Monomial Simplifier with everything</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-2 flex-wrap mb-2"><span>Expression:</span><input type="text" id="ms4-e" class="inp" style="max-width:22rem" value="(x^3y^-2)^2/(x*y^-5)" oninput="msUpdate('ms4')" aria-label="expression to simplify"></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="msSet('ms4','(x^3y^-2)^2')">(x^3y^-2)^2</button><button class="btn-ghost" onclick="msSet('ms4','a^-2b^3/(ab^-1)')">a^-2b^3/(ab^-1)</button><button class="btn-ghost" onclick="msSet('ms4','(2x^-1)^-3')">(2x^-1)^-3</button><button class="btn-ghost" onclick="msSet('ms4','(3a^2/b)^-2')">(3a^2/b)^-2</button><button class="btn-ghost" onclick="msSet('ms4','(4x^2)^-1*2x^3')">(4x^2)^-1*2x^3</button></div>
+      <div id="ms4-out" class="text-sm space-y-1"></div>
+    </div>
+
+    <div class="tech">
+      <div class="tt">Technique 44: the three-pass method</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li><strong>Pass 1, brackets:</strong> remove every bracket that has an index on it, giving each factor the index.</li>
+        <li><strong>Pass 2, collect:</strong> deal with the numbers, then each letter on its own: add indices when multiplying, subtract (top minus bottom) when dividing.</li>
+        <li><strong>Pass 3, tidy:</strong> if the question asks for positive indices, move every negative-index letter to the other side of the fraction line.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $\left(x^3y^{-2}\right)^2\div\left(xy^{-5}\right)$. Pass 1: $x^6y^{-4}\div xy^{-5}$. Pass 2: $x^{6-1}y^{-4-(-5)}=x^5y^{1}$. Pass 3: nothing negative left: $x^5y$.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 45: write numbers with the same base</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Break the bases into primes: $4=2^2$, $8=2^3$, $9=3^2$, $27=3^3$, $16=2^4$, $\tfrac12=2^{-1}$.</li>
+        <li>Use the power-of-a-power law to rewrite each part with the same base.</li>
+        <li>Then add or subtract the indices.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $4^3\times8^2=(2^2)^3\times(2^3)^2=2^6\times2^6=2^{12}$.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 46: negative power of a fraction or product</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Give the negative index to <em>every</em> factor inside the bracket, or flip the fraction first and then make the index positive.</li>
+        <li>Remember the number gets the index too: $(2x)^{-1}=2^{-1}x^{-1}=\dfrac1{2x}$.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $\left(\dfrac{3a^2}{b}\right)^{-2}=\left(\dfrac b{3a^2}\right)^2=\dfrac{b^2}{9a^4}$.</p></div>
+    </div>
+
+    <div class="tutor" data-stepper="t4"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t4"></div>
+  </div>
+
+  <div id="t5" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 5: Using Indices to Prove, Compare and Solve</h2>
+    <p class="text-slate-600 mb-5">The index laws are not only for tidying. With a letter in the index, they prove statements about <em>every</em> whole number at once, they let us compare numbers too big for any calculator, and they find hidden patterns. This step joins the index laws to factorising (Section 5.2): taking out the smallest power is just taking out a common factor.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">Proving with a letter in the index</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: the video that spreads</div>
+      <p>A video is shared so that each viewer sends it to $3$ new people. In round $n$ there are $3^n$ new viewers. In the next round there are $3^{n+1}=3\times3^n$ new viewers. So how many <em>more</em> new viewers are there in round $n+1$ than in round $n$? The difference is $3^{n+1}-3^n=3\times3^n-1\times3^n=2\times3^n$. We did not need to know which round we were in: the answer is true for <em>every</em> $n$, and it needs only one line.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 21: taking out the smallest power</div>
+      <p class="text-sm">For any number $a\ne0$ and integers $n$ and $k$,
+      $$a^{n+k}=a^n\times a^k,\qquad\text{so}\qquad p\,a^{n+k}+q\,a^n=a^n\left(p\,a^k+q\right).$$
+      Sums of powers with different indices can be factorised by taking out the <strong>smallest</strong> power.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1</p><p>$3^{n+1}-3^n=3^n(3-1)=2\times3^n$.</p></div>
+        <div class="seg"><p class="et">Example 2: a multiple of 9</p><p>$2^{n+3}+2^n=2^n(2^3+1)=9\times2^n$, which is a multiple of $9$ for every whole number $n\ge0$.</p></div>
+        <div class="seg"><p class="et">Example 3: with big numbers</p><p>$\dfrac{2^{2026}+2^{2024}}{2^{2025}-2^{2023}}=\dfrac{2^{2024}(4+1)}{2^{2023}(4-1)}=\dfrac{2\times5}{3}=\dfrac{10}3$. No calculator can hold these numbers, but the laws do not care.</p></div>
+        <div class="seg"><p class="et">Example 4: sums cannot be combined by adding indices</p><p>$2^3+2^4\ne2^7$. Adding indices only works for <em>products</em>.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">First statement.</b> Theorem 20 (product law for integers) gives $a^{n+k}=a^n\times a^k$ directly.</div>
+      <div class="ps"><b class="n">Second statement.</b> Substitute: $p\,a^{n+k}+q\,a^n=p\,a^k\,a^n+q\,a^n$. Now $a^n$ is a common factor of both terms (Theorem 6, Section 5.2), so this equals $a^n(p\,a^k+q)$. $\blacksquare$</div>
+      <div class="ps"><b class="n">Why the smallest power?</b> The smallest power divides all the others without leaving a negative index, so the bracket contains only positive indices. Taking out a larger power would work too but would make the bracket messy.</div>
+      </details>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 47: prove a statement about every whole number</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Rewrite each power using the product law so that it contains the <strong>same smallest power</strong>: $a^{n+3}=a^3\times a^n$.</li>
+        <li>Take that power out as a common factor.</li>
+        <li>Simplify the bracket. Name the multiple or the property you wanted.</li>
+        <li>Test with a small number such as $n=1$ to check that you did not slip.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> show that $5^{n+2}-5^n$ is a multiple of $24$. $5^{n+2}-5^n=5^n(5^2-1)=24\times5^n$. &#10003;</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Matching bases to find an unknown index</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 2: how many doublings?</div>
+      <p>A bacterial colony starts as one cell and doubles every hour. After how many hours is it $128$ cells? The doublings multiply: after $x$ hours there are $2^x$ cells, so we want $2^x=128$. Since $128=2^7$, we have $2^x=2^7$. The same base on both sides, so the indices must match: $x=7$. Notice the idea: make both sides a power of the <em>same</em> base, then compare indices. (Section 5.4 uses this to solve harder equations.)</p>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 48: match the bases, then match the indices</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Write both sides as powers of the same base (use primes: $128=2^7$, $81=3^4$, $\tfrac1{125}=5^{-3}$).</li>
+        <li>If $a^x=a^y$ with $a>1$, then $x=y$ (for $a=1$ or $a=0$ the idea fails, so we avoid them).</li>
+        <li>Solve the small equation for the unknown index, and check by substituting back.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $3^{x-1}=81$. Since $81=3^4$, we need $x-1=4$, so $x=5$. Check: $3^{5-1}=3^4=81$. &#10003;</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">3</span><h3 class="text-lg font-bold text-slate-800">Comparing numbers too big to calculate</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 3: which password space is bigger?</div>
+      <p>One password system allows $2^{300}$ possibilities; a second allows $3^{200}$. A calculator would show an overflow error for both. But $300=3\times100$ and $200=2\times100$, so $2^{300}=(2^3)^{100}=8^{100}$ and $3^{200}=(3^2)^{100}=9^{100}$. Now both have the same index $100$, and $9>8$, so $9^{100}>8^{100}$. The second system is bigger. The trick: <strong>give the two numbers the same index</strong>, using a common factor of the indices.</p>
+    </div>
+    <p class="text-sm font-bold text-slate-700 mb-2">Try it: the Power Comparer</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-2 flex-wrap mb-2">Compare
+        <input type="number" id="cmp-a" class="inp" style="max-width:5rem" value="2" oninput="cmpUpdate()" aria-label="first base"> to the power
+        <input type="number" id="cmp-b" class="inp" style="max-width:6rem" value="300" oninput="cmpUpdate()" aria-label="first index"> with
+        <input type="number" id="cmp-c" class="inp" style="max-width:5rem" value="3" oninput="cmpUpdate()" aria-label="second base"> to the power
+        <input type="number" id="cmp-d" class="inp" style="max-width:6rem" value="200" oninput="cmpUpdate()" aria-label="second index"></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="cmpSet(2,300,3,200)">2^300 or 3^200</button><button class="btn-ghost" onclick="cmpSet(5,40,2,90)">5^40 or 2^90</button><button class="btn-ghost" onclick="cmpSet(3,60,2,100)">3^60 or 2^100</button><button class="btn-ghost" onclick="cmpSet(7,12,5,18)">7^12 or 5^18</button></div>
+      <div id="cmp-out" class="text-sm space-y-1"></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 49: compare large powers</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Find the highest common factor $g$ of the two indices.</li>
+        <li>Write each power as $(\text{base}^{\text{index}\div g})^{g}$, using Theorem 16.</li>
+        <li>Work out the new bases, which are smaller numbers. With the same index $g$, the bigger base gives the bigger number.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $5^{40}$ or $2^{90}$? The HCF of $40$ and $90$ is $10$. $5^{40}=(5^4)^{10}=625^{10}$ and $2^{90}=(2^9)^{10}=512^{10}$. Since $625>512$, $5^{40}$ is bigger.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">4</span><h3 class="text-lg font-bold text-slate-800">Last-digit cycles</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 4: the pattern behind a huge power</div>
+      <p>What is the last digit of $3^{2026}$? Nobody will multiply $3$ by itself $2026$ times, but the last digits give a pattern: $3^1=3$, $3^2=9$, $3^3=27$ (ends in $7$), $3^4=81$ (ends in $1$), $3^5=243$ (ends in $3$ again). The last digit of each answer depends only on the last digit of the one before, so the cycle $3,9,7,1$ repeats forever. The same idea underlies the &ldquo;days of the week&rdquo; and clock arithmetic. (This links to the factors-and-last-digits work of Chapters 1 and 2.)</p>
+    </div>
+    <p class="text-sm font-bold text-slate-700 mb-2">Try it: the Last-Digit Cycle</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-2 flex-wrap mb-2">Base <input type="number" id="ld-b" class="inp" style="max-width:5rem" value="3" min="2" max="9" oninput="ldUpdate()" aria-label="base"> index <input type="number" id="ld-n" class="inp" style="max-width:8rem" value="2026" min="1" max="100000" oninput="ldUpdate()" aria-label="index"></div>
+      <div id="ld-out" class="text-sm space-y-1"></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 50: find the last digit of a huge power</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>List the last digits of the first few powers until the pattern returns; this gives the cycle and its length $L$.</li>
+        <li>Divide the index by $L$ and look at the <strong>remainder</strong> $r$ (use $r=L$ if the remainder is $0$).</li>
+        <li>The last digit is the $r$th digit of the cycle.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $2^{2026}$. The cycle is $2,4,8,6$ with $L=4$. $2026=4\times506+2$, so $r=2$ and the last digit is $4$.</p></div>
+    </div>
+
+    <div class="tutor" data-stepper="t5"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t5"></div>
+  </div>
+
+  <div id="t6" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Homework: Algebraic Indices</h2>
+    <p class="text-slate-600 mb-3">Three levels, from understanding to challenge, ending with competition-style puzzles that use the index laws. Each question gives you 3 attempts, then shows the full solution. When every question in this section is finished, your <strong>Learning Report</strong> unlocks in Tab 7.</p>
+    <div class="card mb-3 bg-emerald-50 border-emerald-200"><p class="text-sm text-slate-800" id="hw-score">Homework status: 0 correct, 0 revealed, 0 remaining</p></div>
+    <div id="ex-t6"></div>
+  </div>
+
+  <div id="t7" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Your Learning Report</h2>
+    <div id="report-root"></div>
+  </div>
+
+
+  </main>
+<footer class="shen-footer"><svg viewBox="0 0 100 100" role="img" aria-label="申 Shen Studio"><rect width="100" height="100" rx="12" fill="#B3261E"/><path d="M41.57 27.7V42.46H27.58V27.7ZM15.1 25.34V70.78H16.95C22.18 70.78 27.58 67.91 27.58 66.65V62.18H41.57V90H44.01C48.82 90 54.3 86.88 54.3 85.62V62.18H68.97V68.93H71.07C75.37 68.93 81.53 66.65 81.61 65.89V29.64C83.38 29.3 84.39 28.55 84.9 27.87L73.69 19.19L68.12 25.34H54.3V13.96C56.74 13.62 57.33 12.7 57.5 11.52L41.57 10V25.34H28.42L15.1 20.2ZM54.3 27.7H68.97V42.46H54.3ZM41.57 59.82H27.58V44.82H41.57ZM54.3 59.82V44.82H68.97V59.82Z" fill="#FFFFFF"/></svg><span><b>Shen Studio</b> · Designed by Mr. Shen</span></footer>
+<div class="shen-print-mark" aria-hidden="true"><svg viewBox="0 0 100 100" role="img" aria-label="申 Shen Studio"><rect width="100" height="100" rx="12" fill="#B3261E"/><path d="M41.57 27.7V42.46H27.58V27.7ZM15.1 25.34V70.78H16.95C22.18 70.78 27.58 67.91 27.58 66.65V62.18H41.57V90H44.01C48.82 90 54.3 86.88 54.3 85.62V62.18H68.97V68.93H71.07C75.37 68.93 81.53 66.65 81.61 65.89V29.64C83.38 29.3 84.39 28.55 84.9 27.87L73.69 19.19L68.12 25.34H54.3V13.96C56.74 13.62 57.33 12.7 57.5 11.52L41.57 10V25.34H28.42L15.1 20.2ZM54.3 27.7H68.97V42.46H54.3ZM41.57 59.82H27.58V44.82H41.57ZM54.3 59.82V44.82H68.97V59.82Z" fill="#FFFFFF"/></svg><span>Shen Studio</span></div>
+
+
+<script>
+
+/* ============ helpers ============ */
+const R = String.raw;
+function typeset(el){ try{ if(window.MathJax && MathJax.typesetPromise){ MathJax.typesetPromise(el?[el]:undefined).catch(()=>{}); } }catch(e){} }
+function sorter(a,b){ const na=Number(a), nb=Number(b); if(!isNaN(na)&&!isNaN(nb)) return na-nb; return String(a)<String(b)?-1:String(a)>String(b)?1:0; }
+function fm(n){ return n<0 ? '−'+(-n) : ''+n; }
+function fp(n){ return n<0 ? '(−'+(-n)+')' : ''+n; }
+function range(a,b){ const r=[]; for(let i=a;i<=b;i++) r.push(i); return r; }
+function fmtSet(arr){ return arr.length? '{ '+arr.join(', ')+' }' : '∅'; }
+function cleanNum(s){ return String(s).replace(/[−–—]/g,'-'); }
+function gcd(a,b){ while(b){ [a,b]=[b,a%b]; } return a; }
+function isPrime(n){ if(n<2) return false; for(let i=2;i*i<=n;i++) if(n%i===0) return false; return true; }
+function factorize(n){ const f={}; let d=2; while(d*d<=n){ while(n%d===0){ f[d]=(f[d]||0)+1; n/=d; } d++; } if(n>1) f[n]=(f[n]||0)+1; return f; }
+function indexForm(f){ const ks=Object.keys(f).map(Number).sort((a,b)=>a-b); return ks.map(p=>f[p]>1? p+'<sup>'+f[p]+'</sup>' : ''+p).join(' × ') || '1'; }
+function divisorsOf(n){ const r=[]; for(let d=1; d<=n; d++) if(n%d===0) r.push(d); return r; }
+function clampInt(v,lo,hi){ v=parseInt(v); if(isNaN(v)) return lo; return Math.max(lo,Math.min(hi,v)); }
+
+function openTab(evt, id){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-link').forEach(b=>{ b.classList.remove('text-teal-700','border-b-4','border-teal-600','font-bold'); b.classList.add('text-slate-500','font-semibold'); });
+  document.getElementById(id).classList.add('active');
+  const btn=document.querySelector('.tab-link[data-tab="'+id+'"]'); btn.classList.remove('text-slate-500','font-semibold'); btn.classList.add('text-teal-700','border-b-4','border-teal-600','font-bold');
+  if(id==='t7') buildReport();
+  typeset(document.getElementById(id)); window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ============ modular helpers ============ */
+
+function S(steps){ return '<ol class="list-decimal pl-5 space-y-1 text-sm text-slate-700">'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol>'; }
+const EX={};
+const P=(...ps)=>ps.map(p=>`<p>${p}</p>`).join('');
+
+/* ============ ALGEBRA ENGINE: parse, evaluate, preview, form checks ============ */
+function algNorm(s){ return String(s).replace(/[−–—]/g,'-').replace(/[×·∗]/g,'*').replace(/÷/g,'/').replace(/²/g,'^2').replace(/³/g,'^3').replace(/\s+/g,'').toLowerCase(); }
+function algParse(src){
+  const s=algNorm(src), T=[]; let i=0;
+  while(i<s.length){ const c=s[i];
+    if(/[0-9.]/.test(c)){ let j=i; while(j<s.length&&/[0-9.]/.test(s[j])) j++; const str=s.slice(i,j); if(!/^(\d+\.?\d*|\.\d+)$/.test(str)) throw new Error('number'); T.push({k:'n',v:parseFloat(str),s:str}); i=j; }
+    else if(/[a-z]/.test(c)){ T.push({k:'v',v:c}); i++; }
+    else if('+-*/^()'.indexOf(c)>=0){ T.push({k:'o',v:c}); i++; }
+    else throw new Error('char');
+  }
+  let p=0; const isO=v=>T[p]&&T[p].k==='o'&&T[p].v===v;
+  function atom(){ const t=T[p]; if(!t) throw new Error('end');
+    if(t.k==='n'){ p++; return {t:'num',v:t.v,s:t.s}; }
+    if(t.k==='v'){ p++; return {t:'var',v:t.v}; }
+    if(isO('(')){ p++; const x=expr(); if(!isO(')')) throw new Error('paren'); p++; return {t:'par',x}; }
+    throw new Error('atom'); }
+  function power(){ const b=atom(); if(isO('^')){ p++; let neg=false; if(isO('-')){ p++; neg=true; } let e=atom(); if(neg) e={t:'neg',x:e}; if(isO('^')) throw new Error('chain'); return {t:'pow',b,e}; } return b; }
+  function unary(){ if(isO('-')){ p++; return {t:'neg',x:unary()}; } if(isO('+')){ p++; return unary(); } return power(); }
+  function term(){ let n=unary();
+    for(;;){
+      if(isO('*')){ p++; n={t:'mul',a:n,b:unary(),im:false}; }
+      else if(isO('/')){ p++; n={t:'div',a:n,b:unary()}; }
+      else if(T[p]&&(T[p].k==='v'||isO('('))){ n={t:'mul',a:n,b:power(),im:true}; }
+      else if(T[p]&&T[p].k==='n') throw new Error('implicit-number');
+      else break; }
+    return n; }
+  function expr(){ const a=[term()]; while(isO('+')||isO('-')){ const o=T[p++].v; const t=term(); a.push(o==='-'?{t:'neg',x:t}:t); } return a.length===1?a[0]:{t:'sum',a}; }
+  if(!T.length) throw new Error('empty');
+  const r=expr(); if(p<T.length) throw new Error('extra'); return r;
+}
+function algTry(src){ try{ return {ok:true,ast:algParse(src)}; }catch(e){ return {ok:false,err:String(e.message||e)}; } }
+function algEval(n,env){
+  switch(n.t){
+    case 'num': return n.v; case 'var': return env[n.v]===undefined?NaN:env[n.v];
+    case 'neg': return -algEval(n.x,env); case 'par': return algEval(n.x,env);
+    case 'sum': return n.a.reduce((s,x)=>s+algEval(x,env),0);
+    case 'mul': return algEval(n.a,env)*algEval(n.b,env);
+    case 'div': return algEval(n.a,env)/algEval(n.b,env);
+    case 'pow': return Math.pow(algEval(n.b,env),algEval(n.e,env));
+  } return NaN; }
+function algVars(n,set){ set=set||new Set(); if(n.t==='var') set.add(n.v); ['x','a','b','e'].forEach(k=>{ if(n[k]&&typeof n[k]==='object'&&!Array.isArray(n[k])) algVars(n[k],set); }); if(n.t==='sum') n.a.forEach(x=>algVars(x,set)); return set; }
+function algVarList(n){ return [...algVars(n)].sort(); }
+let _algSeed=12345; function algRand(){ _algSeed=(_algSeed*1103515245+12345)&0x7fffffff; return _algSeed/0x7fffffff; }
+function algHasVarExp(n){ if(!n||typeof n!=='object') return false; if(n.t==='pow'&&algVars(n.e).size>0) return true;
+  if(n.t==='sum') return n.a.some(algHasVarExp); return ['x','a','b','e'].some(k=>n[k]&&typeof n[k]==='object'&&!Array.isArray(n[k])&&algHasVarExp(n[k])); }
+function algEquiv(a,b){
+  const vs=[...new Set([...algVars(a),...algVars(b)])]; let good=0; const posMode=algHasVarExp(a)||algHasVarExp(b);
+  for(let k=0;k<24;k++){ const env={}; vs.forEach(v=>{ if(posMode){ env[v]=0.6+Math.round(algRand()*40)/20; } else { env[v]=Math.round((algRand()*16-8)*4)/4+0.5*(k%3===0?0:0.37); if(Math.abs(env[v])<0.2) env[v]=1.3; } });
+    const x=algEval(a,env), y=algEval(b,env); if(!isFinite(x)||!isFinite(y)){ if(isFinite(x)!==isFinite(y)) return false; continue; }
+    if(Math.abs(x-y)>1e-7*Math.max(1,Math.abs(x),Math.abs(y))) return false; good++; }
+  return good>=6; }
+/* ---------- LaTeX ---------- */
+function algStrip(n){ while(n.t==='par') n=n.x; return n; }
+function algTex(n){
+  const par=x=>'\\left('+algTex(x)+'\\right)';
+  switch(n.t){
+    case 'num': return n.s.replace(/^\./,'0.');
+    case 'var': return n.v;
+    case 'par': return par(n.x);
+    case 'neg': return '-'+(n.x.t==='sum'?'\\left('+algTex(n.x)+'\\right)':algTex(n.x));
+    case 'sum': return n.a.map((x,i)=>{ if(x.t==='neg'){ const inner=algTex(x.x); return '-'+(x.x.t==='sum'?'\\left('+inner+'\\right)':inner); } return (i?'+':'')+algTex(x); }).join('');
+    case 'mul': { const L=n.a, R=n.b; const lt=L.t==='num'?'num':'o'; const rIsNum=algStrip(R).t==='num'&&R.t==='num';
+      const sep=(L.t==='num'&&R.t==='num')||(!n.im&&R.t==='num'&&L.t!=='num')? '\\times ':'';
+      const wrapL=(L.t==='neg'||L.t==='sum')?'\\left('+algTex(L)+'\\right)':algTex(L); const wrapR=(R.t==='neg'||R.t==='sum')?'\\left('+algTex(R)+'\\right)':algTex(R); return wrapL+sep+wrapR; }
+    case 'div': return '\\dfrac{'+algTex(algStrip(n.a))+'}{'+algTex(algStrip(n.b))+'}';
+    case 'pow': { const b=(n.b.t==='num'||n.b.t==='var'||n.b.t==='par')?algTex(n.b):'\\left('+algTex(n.b)+'\\right)'; return b+'^{'+algTex(algStrip(n.e))+'}'; }
+  } return ''; }
+function algPreviewTex(raw){
+  const r=algTry(raw); if(r.ok) return {ok:true,tex:algTex(r.ast)};
+  const m=algNorm(raw).match(/^(.*?)([+\-*\/^]+)$/);
+  if(m&&m[1]&&m[2].length===1){ const r2=algTry(m[1]); if(r2.ok){ const o=m[2]==='*'?'\\times':m[2]; return {ok:true,tex:algTex(r2.ast)+(o==='/'?'\\div':o)+'\\square'}; } }
+  return {ok:false,err:r.err}; }
+const _alp={};
+function algPreview(id){
+  const el=document.getElementById('prev-'+id), inp=document.getElementById('inp-'+id); if(!el||!inp) return;
+  let h='<span class="lab">Preview</span>';
+  if(inp.value.trim()==='') h+='<span class="msg">Your answer will appear here as you type, for example $3x^{2}-5x+2$ is typed as 3x^2-5x+2.</span>';
+  else { const r=algPreviewTex(inp.value);
+    if(!r.ok){ let why='This cannot be read yet.'; if(r.err==='implicit-number') why='A number can only come in front of a letter or bracket: write 3x, not x3 (use ^ for powers, as in x^3).'; else if(r.err==='paren') why='A bracket is not closed or opened properly.'; else if(r.err==='chain') why='Use brackets for a power of a power, for example (x^2)^3.'; h+='<span class="msg">'+why+'</span>'; }
+    else h+='<span class="text-lg">$'+r.tex+'$</span>'; }
+  el.innerHTML=h; clearTimeout(_alp[id]); _alp[id]=setTimeout(()=>typeset(el),120);
+}
+/* ---------- form check: expanded and simplified ---------- */
+function algMono(n){
+  switch(n.t){
+    case 'num': return {c:n.v,v:{},nn:n.v===1?0:1,lit1:n.v===1};
+    case 'var': return {c:1,v:{[n.v]:1},nn:0};
+    case 'neg': { const m=algMono(n.x); if(!m) return null; return {c:-m.c,v:m.v,nn:m.nn,lit1:m.lit1}; }
+    case 'pow': { if(n.b.t!=='var') return null; const e=n.e.t==='num'?n.e.v:null; if(e===null||e<2||Math.floor(e)!==e) return null; return {c:1,v:{[n.b.v]:e},nn:0}; }
+    case 'mul': { const a=algMono(n.a), b=algMono(n.b); if(!a||!b) return null; if(a.nn+b.nn>1) return {bad:'tidy'}; if(a.bad||b.bad) return {bad:'tidy'};
+      const v=Object.assign({},a.v); for(const k in b.v){ if(v[k]) return {bad:'tidy'}; v[k]=b.v[k]; } return {c:a.c*b.c,v,nn:a.nn+b.nn,lit1:a.lit1||b.lit1}; }
+    case 'div': { const a=algMono(n.a); const d=algStrip(n.b); if(!a||a.bad||d.t!=='num'||d.v===0) return null; if(a.nn>1) return {bad:'tidy'};
+      const num=a.c, den=d.v; if(Number.isInteger(num)&&Number.isInteger(den)){ const g=gcd(Math.abs(num),den); if(g>1) return {bad:'frac'}; } return {c:a.c/den,v:a.v,nn:1}; }
+  } return null; }
+function algSimple(ast){
+  let n=algStrip(ast); const terms=[]; const flat=x=>{ if(x.t==='sum') x.a.forEach(flat); else terms.push(x); }; flat(n);
+  const seen={}; let nconst=0;
+  for(const t of terms){ const m=algMono(t); if(!m) return {ok:false,msg:'There are still brackets, or a form that is not a single term. Expand and simplify fully.'};
+    if(m.bad==='frac') return {ok:false,msg:'A fraction in your answer can still be simplified.'}; if(m.bad) return {ok:false,msg:'Tidy the numbers: multiply numbers together and write each letter once (use powers like x^2).'};
+    if(m.lit1&&Object.keys(m.v).length) return {ok:false,msg:'Write x instead of 1x (a coefficient of 1 is not written).'};
+    if(m.c===0) return {ok:false,msg:'A term with coefficient 0 should be left out.'};
+    const key=Object.keys(m.v).sort().map(k=>k+m.v[k]).join(''); if(seen[key]) return {ok:false,msg:'Some like terms are not collected yet.'}; seen[key]=1; }
+  return {ok:true}; }
+/* ---------- polynomials (for widgets) ---------- */
+function polyAdd(a,b,s){ const r=Object.assign({},a); for(const k in b){ r[k]=(r[k]||0)+(s||1)*b[k]; if(Math.abs(r[k])<1e-12) delete r[k]; } return r; }
+function polyMul(a,b){ const r={}; for(const ka in a) for(const kb in b){ const m={}; const pa=ka?ka.split(','):[], pb=kb?kb.split(','):[]; [...pa,...pb].forEach(t=>{ const c=t[0], e=+t.slice(1); m[c]=(m[c]||0)+e; }); const key=Object.keys(m).sort().map(c=>c+m[c]).join(','); r[key]=(r[key]||0)+a[ka]*b[kb]; if(Math.abs(r[key])<1e-12) delete r[key]; } return r; }
+function polyFrom(n){
+  switch(n.t){
+    case 'num': return n.v===0?{}:{'':n.v}; case 'var': return {[n.v+'1']:1};
+    case 'par': return polyFrom(n.x); case 'neg': return polyAdd({},polyFrom(n.x),-1);
+    case 'sum': return n.a.reduce((s,x)=>polyAdd(s,polyFrom(x)),{});
+    case 'mul': return polyMul(polyFrom(n.a),polyFrom(n.b));
+    case 'div': { const d=algStrip(n.b); if(d.t!=='num') throw new Error('div'); const p=polyFrom(n.a), r={}; for(const k in p) r[k]=p[k]/d.v; return r; }
+    case 'pow': { const e=algStrip(n.e); if(e.t!=='num'||e.v<0||Math.floor(e.v)!==e.v) throw new Error('pow'); let r={'':1}; const b=polyFrom(n.b); for(let i=0;i<e.v;i++) r=polyMul(r,b); return r; }
+  } throw new Error('poly'); }
+function polyFmtNum(c){ if(Number.isInteger(c)) return String(c); for(let d=2;d<=60;d++){ const nm=c*d; if(Math.abs(nm-Math.round(nm))<1e-9) return '\\dfrac{'+Math.round(nm)+'}{'+d+'}'; } return String(Math.round(c*1e6)/1e6); }
+function polyTex(p){
+  const keys=Object.keys(p); if(!keys.length) return '0';
+  const deg=k=>k?k.split(',').reduce((s,t)=>s+(+t.slice(1)),0):0;
+  keys.sort((a,b)=>deg(b)-deg(a)||(a<b?-1:1));
+  return keys.map((k,i)=>{ const c=p[k]; const mono=k?k.split(',').map(t=>t[0]+(+t.slice(1)>1?'^{'+t.slice(1)+'}':'')).join(''):''; const ac=Math.abs(c);
+    let body= (ac===1&&mono)?mono:polyFmtNum(ac)+mono; if(!Number.isInteger(c)&&mono&&body.indexOf('dfrac')>=0) body=body; return (c<0?'-':(i?'+':''))+body; }).join(''); }
+function polyKeyTex(k){ return k?k.split(',').map(t=>t[0]+(+t.slice(1)>1?'^{'+t.slice(1)+'}':'')).join(''):'1'; }
+/* ============ 6.1b: factorising and algebraic-fraction checks ============ */
+function polyDeg(p){ let d=0; for(const k in p){ const e=k?k.split(',').reduce((s,t)=>s+(+t.slice(1)),0):0; if(e>d) d=e; } return d; }
+function polyIsInt(p){ return Object.values(p).every(c=>Math.abs(c-Math.round(c))<1e-9); }
+function polyContent(p){ let g=0; Object.values(p).forEach(c=>{ g=gcd(g,Math.abs(Math.round(c))); }); return g; }
+function polyLead(p){ const keys=Object.keys(p); const deg=k=>k?k.split(',').reduce((s,t)=>s+(+t.slice(1)),0):0; keys.sort((a,b)=>deg(b)-deg(a)||(a<b?-1:1)); return keys.length?p[keys[0]]:0; }
+function polyScale(p,s){ const r={}; for(const k in p) r[k]=p[k]*s; return r; }
+/* univariate helpers (variable v) */
+function polyUniVar(p){ const vs=new Set(); Object.keys(p).forEach(k=>k&&k.split(',').forEach(t=>vs.add(t[0]))); return vs.size===1?[...vs][0]:(vs.size===0?'x':null); }
+function polyToArr(p,v){ const a=[]; for(const k in p){ const e=k?+k.split(',')[0].slice(1):0; a[e]=p[k]; } for(let i=0;i<a.length;i++) if(a[i]===undefined) a[i]=0; return a; }
+function arrToPoly(a,v){ const p={}; a.forEach((c,e)=>{ if(Math.abs(c)>1e-12) p[e===0?'':v+e]=c; }); return p; }
+function divisorsPos(n){ n=Math.abs(n); const r=[]; for(let d=1;d<=n;d++) if(n%d===0) r.push(d); return r; }
+function arrFactorInt(a){ /* a: integer coefficients, low to high. returns list of primitive factor arrays (rational-root factors + leftover) */
+  const out=[]; a=a.slice(); while(a.length&&a[a.length-1]===0) a.pop();
+  while(a.length>2){
+    let found=false;
+    if(a[0]===0){ out.push([0,1]); a=a.slice(1); found=true; continue; }
+    const lead=a[a.length-1], c0=a[0], n=a.length-1;
+    for(const u of divisorsPos(c0)){ for(const v of divisorsPos(lead)){ for(const s of [1,-1]){
+      let val=0; for(let i=0;i<=n;i++) val+=a[i]*Math.pow(s*u,i)*Math.pow(v,n-i);
+      if(val===0){ /* factor (v x - s u): divide */
+        const q=[]; let rem=a.slice(); const dv=[-s*u,v];
+        for(let d=n; d>=1; d--){ const co=rem[d]/v; q[d-1]=co; rem[d]-=co*v; rem[d-1]-=co*(-s*u); }
+        if(Math.abs(rem[0])<1e-9 && q.every(x=>Math.abs(x-Math.round(x))<1e-9)){ out.push(dv); a=q.map(Math.round); found=true; } }
+      if(found) break; } if(found) break; } if(found) break; }
+    if(!found) break;
+  }
+  if(a.length>1 || (a.length===1&&a[0]!==1)) out.push(a); return out; }
+function polyFactorX(p){ /* returns {content, factors:[poly]} for univariate integer polys; null if not applicable */
+  const v=polyUniVar(p); if(v===null||!polyIsInt(p)) return null; let g=polyContent(p); if(g===0) return {content:0,factors:[]};
+  let a=polyToArr(polyScale(p,1/g),v); const fs=arrFactorInt(a); const sign=1;
+  return {content:g,v,factors:fs.map(f=>{ let q=f.slice(); const gg=q.reduce((s,c)=>gcd(s,Math.abs(c)),0)||1; q=q.map(c=>c/gg); if(q[q.length-1]<0) q=q.map(c=>-c); return arrToPoly(q,v); })}; }
+/* flatten a product expression into scalar + normalised factors */
+function facNorm(p){ /* normalise a factor polynomial: returns {tex,content,multi} */
+  const keys=Object.keys(p); if(keys.length===1){ return {mono:true}; }
+  const g=polyContent(p)||1; let q=polyScale(p,1/g); if(polyLead(q)<0) q=polyScale(q,-1); return {tex:polyTex(q),content:g,multi:true}; }
+function algFlat(n,out){
+  switch(n.t){
+    case 'par': return algFlat(n.x,out);
+    case 'neg': out.c*=-1; return algFlat(n.x,out);
+    case 'num': out.c*=n.v; return;
+    case 'mul': algFlat(n.a,out); algFlat(n.b,out); return;
+    case 'div': { const d=algStrip(n.b); if(d.t!=='num') throw new Error('frac'); out.c/=d.v; return algFlat(n.a,out); }
+    case 'pow': { const e=algStrip(n.e); if(e.t!=='num'||e.v<0||Math.floor(e.v)!==e.v) throw new Error('pow'); for(let i=0;i<e.v;i++) algFlat(n.b,out); return; }
+    case 'var': out.f.push({x:{[n.v+'1']:1}}); return;
+    default: out.f.push({p:polyFrom(n)}); }
+}
+function algFacList(ast){ const o={c:1,f:[]}; const n=algStrip(ast); if(n.t==='sum') throw new Error('sum'); algFlat(n,o); const list=[], bad=[];
+  o.f.forEach(x=>{ if(x.x){ list.push(Object.keys(x.x)[0][0]); return; } const p=x.p; const keys=Object.keys(p);
+    if(keys.length===0) return;
+    if(keys.length===1){ const k=keys[0]; if(k==='') return; k.split(',').forEach(t=>{ for(let i=0;i<+t.slice(1);i++) list.push(t[0]); }); return; }
+    const fn=facNorm(p); if(fn.content>1) bad.push(fn.tex); list.push(fn.tex); });
+  return {list:list.sort(),bad}; }
+function algFacCheck(ast,keyAst){
+  let s,k; try{ s=algFacList(ast); }catch(e){ if(e.message==='sum') return {ok:false,msg:'This is still a sum of terms. Write it as a product: brackets multiplied together.'}; return {ok:false,msg:'This cannot be read as a product of factors.'}; }
+  k=algFacList(keyAst);
+  if(s.bad.length) return {ok:false,msg:'A bracket still has a common number factor inside it. Take that out as well.'};
+  if(s.list.join('|')!==k.list.join('|')) return {ok:false,msg:'This is not fully factorised yet. Look for a common factor, or a bracket that can be factorised again (for example a difference of two squares).'};
+  return {ok:true}; }
+/* algebraic fraction: single fraction in lowest terms */
+function algNumDen(ast){ let n=ast, sign=1; for(;;){ if(n.t==='par') n=n.x; else if(n.t==='neg'){ sign*=-1; n=n.x; } else break; }
+  if(n.t==='div') return {N:n.a,D:n.b,sign}; return {N:n,D:{t:'num',v:1,s:'1'},sign}; }
+function algFracCheck(ast,keyAst){
+  const bad={ok:false,msg:'Write your answer as one fraction, with the numerator and the denominator each fully simplified (use brackets around the whole denominator, like 3/((x+1)(x+2))).'};
+  let s,k; try{ const a=algNumDen(ast), b=algNumDen(keyAst); s={N:polyFrom(a.N),D:polyFrom(a.D)}; k={N:polyFrom(b.N),D:polyFrom(b.D)}; }catch(e){ return bad; }
+  if(!polyIsInt(s.N)||!polyIsInt(s.D)) return bad;
+  if(polyDeg(s.N)!==polyDeg(k.N)||polyDeg(s.D)!==polyDeg(k.D)) return {ok:false,msg:'Your fraction has the right value but can still be simplified: cancel the common factor from the top and the bottom (factorise both first).'};
+  const g=gcd(polyContent(s.N),polyContent(s.D)); if(g>1) return {ok:false,msg:'The numbers in the numerator and denominator still have a common factor. Cancel it.'};
+  return {ok:true}; }
+/* ============ 6.2a: index-form checker and monomial collector ============ */
+function algFlatMulF(n,out){ n=n; if(n.t==='mul'){ algFlatMulF(n.a,out); algFlatMulF(n.b,out); } else out.push(n); return out; }
+function algIsNegExp(e){ e=algStrip(e); if(e.t==='neg') return true; if(e.t==='num') return false; return false; }
+function algIndSide(ast,opts){
+  let n=ast, neg=false; if(n.t==='neg'){ neg=true; n=n.x; }
+  const fs=algFlatMulF(n,[]); const coef=[]; const keys={}; let msg=null;
+  for(let f of fs){
+    if(f.t==='neg'){ if(!msg) msg='Put the minus sign only once, at the front.'; f=f.x; }
+    if(f.t==='par'){ return {msg:'There are still brackets to remove: apply the laws so that no bracket is raised to a power or multiplied out.'}; }
+    if(f.t==='div'){ return {msg:'Write your answer as one single fraction (or a single product), not a fraction inside a product.'}; }
+    if(f.t==='num'){ coef.push(f.v); continue; }
+    let key, ex=null;
+    if(f.t==='var'){ key=f.v; ex=1; }
+    else if(f.t==='pow'){
+      if(f.b.t==='par'||f.b.t==='pow') return {msg:'A bracket with a power on it is still there: give the power to every factor inside the bracket (and multiply the indices) so that no bracket remains.'};
+      if(f.b.t==='num'){ key='#'+f.b.v; } else if(f.b.t==='var'){ key=f.b.v; } else return {msg:'The answer is not in a simple form yet.'};
+      const e=algStrip(f.e); if(e.t==='num'){ ex=e.v; if(f.b.t==='num') return {msg:'Work out the number: a power of a number such as 2^3 should be written as its value.'}; if(ex===1) return {msg:'Write the power without the index 1 (write a, not a^1).'}; if(ex===0) return {msg:'A power with index 0 equals 1, so it should not appear.'}; }
+      else if(e.t==='neg'){ ex=-1; } else ex='sym';
+      if(ex==='sym'||ex===null){} 
+      if(ex===-1||(typeof ex==='number'&&ex<0)){ if(opts.pos) return {msg:'Give your answer with positive indices only: a negative index means the letter belongs on the other side of the fraction line.'}; }
+    } else return {msg:'The answer is not in a simple form yet.'};
+    if(keys[key]) return {msg:'The letter '+key.replace('#','')+' appears more than once: combine the powers of the same base into one power.'};
+    keys[key]=ex;
+  }
+  if(msg) return {msg};
+  if(coef.length>1) return {msg:'Multiply the numbers together to give a single number in front.'};
+  return {coef:coef.length?coef[0]:1,keys,neg,explicit:coef.length>0};
+}
+function algIndSplit(ast){
+  let n=algStrip(ast), num=n, den=null;
+  if(n.t==='neg'&&algStrip(n.x).t==='div'){ const d=algStrip(n.x); num={t:'neg',x:algStrip(d.a)}; den=algStrip(d.b); }
+  else if(n.t==='div'){ num=algStrip(n.a); den=algStrip(n.b); }
+  return {num,den}; }
+function algIndCheck(ast,opts,key){
+  opts=opts||{}; const {num,den}=algIndSplit(ast);
+  const A=algIndSide(num,opts); if(A.msg) return {ok:false,msg:A.msg};
+  let B=null;
+  if(den){ B=algIndSide(den,opts); if(B.msg) return {ok:false,msg:B.msg};
+    for(const k in A.keys) if(k in B.keys) return {ok:false,msg:'The letter '+k.replace('#','')+' appears on the top and on the bottom: cancel it using the quotient law.'};
+    if(Number.isInteger(A.coef)&&Number.isInteger(B.coef)&&gcd(Math.abs(A.coef),Math.abs(B.coef))>1) return {ok:false,msg:'The numbers in your fraction can still be cancelled.'};
+    if(B.coef<0||B.neg) return {ok:false,msg:'Keep any minus sign at the front of the fraction.'};
+    if(B.coef===1&&Object.keys(B.keys).length===0) return {ok:false,msg:'Dividing by 1 is not needed: write the top only.'}; }
+  if(key){ try{ const K=algIndSplit(key); const KA=algIndSide(K.num,{}), KB=K.den?algIndSide(K.den,{}):null;
+    const symK=new Set(); [KA,KB].forEach(S=>{ if(S&&S.keys) for(const k in S.keys) if(S.keys[k]==='sym') symK.add(k); });
+    for(const S of [A,B]) if(S) for(const k in S.keys) if(S.keys[k]==='sym'&&!symK.has(k)) return {ok:false,msg:'The index can be simplified further: collect the letters and numbers in the index.'}; }catch(e){} }
+  return {ok:true}; }
+/* ----- monomial collector for the simplifier widget ----- */
+function msFail(m){ const e=new Error(m); e.ms=true; return e; }
+function msMono(n){
+  switch(n.t){
+    case 'num': { if(!Number.isInteger(n.v)) throw msFail('Use whole numbers for the number part.'); return {n:n.v,d:1,L:{}}; }
+    case 'var': return {n:1,d:1,L:{[n.v]:[1]}};
+    case 'par': return msMono(n.x);
+    case 'neg': { const m=msMono(n.x); return {n:-m.n,d:m.d,L:m.L}; }
+    case 'mul': { const a=msMono(n.a), b=msMono(n.b); const L={}; [a.L,b.L].forEach(l=>{ for(const k in l) L[k]=(L[k]||[]).concat(l[k]); }); return {n:a.n*b.n,d:a.d*b.d,L}; }
+    case 'div': { const a=msMono(n.a), b=msMono(n.b); if(b.n===0) throw msFail('Cannot divide by zero.'); const L={}; for(const k in a.L) L[k]=(L[k]||[]).concat(a.L[k]); for(const k in b.L) L[k]=(L[k]||[]).concat(b.L[k].map(v=>-v)); return {n:a.n*b.d*(b.n<0?-1:1),d:a.d*Math.abs(b.n),L}; }
+    case 'pow': { const e=algStrip(n.e); let k; if(e.t==='num'&&Number.isInteger(e.v)) k=e.v; else if(e.t==='neg'&&algStrip(e.x).t==='num'&&Number.isInteger(algStrip(e.x).v)) k=-algStrip(e.x).v; else throw msFail('Use whole-number indices (for example 3 or -2).');
+      const m=msMono(n.b); if(k>12||k<-12) throw msFail('Keep indices between -12 and 12.'); const L={}; for(const c in m.L) L[c]=m.L[c].map(v=>v*k);
+      let nn=m.n, dd=m.d; if(k>=0){ nn=Math.pow(m.n,k); dd=Math.pow(m.d,k); } else { if(m.n===0) throw msFail('Cannot divide by zero.'); nn=Math.pow(m.d,-k)*(m.n<0&&(-k)%2?-1:1); dd=Math.pow(Math.abs(m.n),-k); }
+      return {n:nn,d:dd,L}; }
+    case 'sum': throw msFail('Type a single product or quotient (no + or - between terms).');
+  } throw msFail('This cannot be read.'); }
+function msTexTerm(c,e){ return c+(e===1?'':'^{'+e+'}'); }
+
+/* ============ 5.3 widgets ============ */
+function gv(id){ return Number(document.getElementById(id).value); }
+function sv(id){ return document.getElementById(id).value; }
+function bad(out,msg){ out.innerHTML='<p class="text-amber-700 font-semibold">'+msg+'</p>'; typeset(out); }
+function done(out){ typeset(out); }
+function sgnList(a){ return a.map((v,i)=> i===0 ? (v<0?'&minus;'+(-v):String(v)) : (v<0 ? '&minus; '+(-v) : '+ '+v)).join(' '); }
+
+/* ---- Monomial simplifier ---- */
+function msSet(p,s){ document.getElementById(p+'-e').value=s; msUpdate(p); }
+function msUpdate(p){
+  const out=document.getElementById(p+'-out'); const raw=sv(p+'-e');
+  const r=algTry(raw); if(!r.ok) return bad(out,'Type a product or quotient of terms, for example (2a^3b)^2/(4ab^3). Use ^ for powers and / for division.');
+  let m; try{ m=msMono(r.ast); }catch(e){ return bad(out, e.ms?e.message:'This cannot be read yet: check the brackets and the powers.'); }
+  if(m.n===0) { out.innerHTML='<p>The number part is $0$, so the whole expression equals $0$.</p>'; return done(out); }
+  const g=gcd(Math.abs(m.n),m.d); const cn=m.n/g, cd=m.d/g; const letters=Object.keys(m.L).sort();
+  let h='<table class="text-sm w-full"><thead><tr class="text-left text-slate-600"><th class="pr-3">Part</th><th class="pr-3">Working</th><th>Result</th></tr></thead><tbody>';
+  const hasNum = /\d/.test(raw.replace(/\^\s*-?\s*\d+/g,''));
+  h+='<tr><td class="pr-3">Numbers</td><td class="pr-3">'+(hasNum?'multiply, divide and reduce':'none typed: the number part is 1')+'</td><td>$'+(cd===1?cn:'\\dfrac{'+cn+'}{'+cd+'}')+'$</td></tr>';
+  const fin={}; letters.forEach(c=>{ const t=m.L[c]; const s=t.reduce((a,b)=>a+b,0); fin[c]=s;
+    h+='<tr><td class="pr-3">Letter $'+c+'$</td><td class="pr-3">'+sgnList(t)+'</td><td>$'+c+'$ has index $'+s+'$</td></tr>'; });
+  h+='</tbody></table>';
+  const top=[], bot=[]; const sign=cn<0?'-':'';
+  letters.forEach(c=>{ const e=fin[c]; if(e>0) top.push(c+(e===1?'':'^{'+e+'}')); else if(e<0) bot.push(c+(e===-1?'':'^{'+(-e)+'}')); });
+  const ac=Math.abs(cn); const topS=(ac!==1||top.length===0?String(ac):'')+top.join(''); const botS=(cd!==1?String(cd):'')+bot.join('');
+  const pos= botS===''?sign+topS : sign+'\\dfrac{'+topS+'}{'+botS+'}';
+  const negParts=letters.filter(c=>fin[c]!==0).map(c=>c+(fin[c]===1?'':'^{'+fin[c]+'}')).join('');
+  const negForm= (cd===1) ? sign+((ac!==1||negParts==='')?String(ac):'')+negParts : sign+'\\dfrac{'+ac+'}{'+cd+'}'+negParts;
+  h+='<p class="mt-2">With <strong>positive indices</strong>: $'+pos+'$</p>';
+  if(letters.some(c=>fin[c]<0)) h+='<p>With <strong>negative indices</strong> allowed: $'+negForm+'$</p>';
+  if(letters.some(c=>fin[c]===0)) h+='<p class="text-slate-600">A letter whose index is $0$ disappears, because $a^0=1$ (Step 3).</p>';
+  out.innerHTML=h; done(out);
+}
+
+/* ---- Factor chips: product, quotient, power of a power, power of a product ---- */
+function chips(n,cls,ch){ let s=''; for(let i=0;i<n;i++) s+='<span class="chip '+(cls||'')+'">'+(ch||'a')+'</span>'; return s; }
+function efInit(id,modes){
+  const el=document.getElementById(id); el.dataset.mode=modes[0];
+  const names={prod:'a^m &times; a^n',quot:'a^m &divide; a^n',pow:'(a^m)^n',prodpow:'(ab)^n'};
+  el.innerHTML='<div class="flex gap-2 flex-wrap mb-2" id="'+id+'-btns">'+modes.map(m=>'<button class="btn-ghost" data-m="'+m+'" onclick="efMode(\''+id+'\',\''+m+'\')">'+names[m]+'</button>').join('')+'</div>'
+   +'<div class="flex gap-4 flex-wrap items-center mb-2"><label class="text-sm">m = <input type="range" id="'+id+'-m" min="1" max="8" value="3" oninput="efUpdate(\''+id+'\')"> <b id="'+id+'-mv">3</b></label><label class="text-sm" id="'+id+'-nl">n = <input type="range" id="'+id+'-n" min="1" max="8" value="4" oninput="efUpdate(\''+id+'\')"> <b id="'+id+'-nv">4</b></label></div><div id="'+id+'-out" class="text-sm"></div>';
+  efUpdate(id);
+}
+function efMode(id,m){ document.getElementById(id).dataset.mode=m; efUpdate(id); }
+function efUpdate(id){
+  const el=document.getElementById(id), mode=el.dataset.mode; const m=gv(id+'-m'), n=gv(id+'-n'); const out=document.getElementById(id+'-out');
+  document.getElementById(id+'-mv').textContent=m; document.getElementById(id+'-nv').textContent=n;
+  document.querySelectorAll('#'+id+'-btns button').forEach(b=>{ b.style.outline = b.dataset.m===mode ? '2px solid #059669' : 'none'; });
+  let h='';
+  if(mode==='prod'){
+    h+='<p class="mb-1">$a^{'+m+'}$ is '+m+' copies of $a$ multiplied; $a^{'+n+'}$ is '+n+' copies.</p><div class="chiprow">'+chips(m,'')+'<span class="mx-1">&times;</span>'+chips(n,'b')+'</div><p class="mt-1">Put them side by side and count all the copies: <strong>'+m+' + '+n+' = '+(m+n)+'</strong>.</p><div class="chiprow">'+chips(m,'')+chips(n,'')+'</div>'
+     +'<p class="mt-1">$a^{'+m+'}\\times a^{'+n+'}=a^{'+(m+n)+'}$</p>';
+  } else if(mode==='quot'){
+    const c=Math.min(m,n); const pw=k=>k===1?'a':'a^{'+k+'}'; const top=chips(m-c,'')+chips(c,'x'); const bot=chips(n-c,'')+chips(c,'x');
+    h+='<p class="mb-1">Write $a^{'+m+'}\\div a^{'+n+'}$ as a fraction. Each copy on the bottom cancels one copy on top (struck chips).</p><div class="chiprow">'+top+'</div><div class="fline"></div><div class="chiprow">'+bot+'</div>';
+    if(m>n) h+='<p class="mt-1">'+(m-n)+(m-n===1?' copy is':' copies are')+' left on top: $a^{'+m+'}\\div a^{'+n+'}='+pw(m-n)+'$ (that is $'+m+'-'+n+'$).</p>';
+    else if(m===n) h+='<p class="mt-1">Everything cancels, leaving $1$. So $a^{'+m+'}\\div a^{'+n+'}=1$. (We will see why this equals $a^0$ in Step 3.)</p>';
+    else h+='<p class="mt-1">'+(n-m)+(n-m===1?' copy is':' copies are')+' left on the <em>bottom</em>: $\\dfrac{1}{'+pw(n-m)+'}$. The rule "top index minus bottom index" would give $a^{'+(m-n)+'}$, so a negative index must mean &ldquo;one over&rdquo;. We make this exact in Step 3.</p>';
+  } else if(mode==='pow'){
+    h+='<p class="mb-1">$(a^{'+m+'})^{'+n+'}$ means '+n+' copies of $a^{'+m+'}$ multiplied. Each row is one copy of $a^{'+m+'}$.</p>';
+    for(let i=0;i<n;i++) h+='<div class="chiprow">'+chips(m,i%2?'b':'')+'</div>';
+    h+='<p class="mt-1">'+n+' rows of '+m+' copies: <strong>'+n+' &times; '+m+' = '+(m*n)+'</strong> copies of $a$. So $(a^{'+m+'})^{'+n+'}=a^{'+(m*n)+'}$.</p>';
+  } else {
+    h+='<p class="mb-1">$(ab)^{'+n+'}$ means '+n+' copies of the pair $ab$ multiplied. Rearrange the copies (the order of multiplication does not matter).</p><div class="chiprow">';
+    for(let i=0;i<n;i++) h+='<span class="pair">'+chips(1,'')+chips(1,'b','b')+'</span>';
+    h+='</div><div class="chiprow">'+chips(n,'')+chips(n,'b','b')+'</div><p class="mt-1">'+n+' copies of $a$ and '+n+' copies of $b$: $(ab)^{'+n+'}=a^{'+n+'}b^{'+n+'}$.</p>';
+    document.getElementById(id+'-nl').style.visibility='visible';
+  }
+  document.getElementById(id+'-nl').style.visibility = 'visible';
+  out.innerHTML=h; done(out);
+}
+
+/* ---- Halving staircase ---- */
+let HS={b:2,top:5,shown:4};
+function hsInit(){ hsRender(); }
+function hsBase(b){ HS.b=b; HS.shown=4; hsRender(); }
+function hsMore(){ if(HS.shown<10) HS.shown++; hsRender(); }
+function hsReset(){ HS.shown=4; hsRender(); }
+function hsRender(){
+  const out=document.getElementById('hs-out'); const b=HS.b; let h='';
+  h+='<div class="flex gap-2 flex-wrap mb-2 items-center"><span class="text-sm">Base:</span>'+[2,3,5,10].map(x=>'<button class="btn-ghost" style="'+(x===b?'outline:2px solid #059669':'')+'" onclick="hsBase('+x+')">'+x+'</button>').join('')+'<button class="btn" onclick="hsMore()">Divide by '+b+' again</button><button class="btn-ghost" onclick="hsReset()">Reset</button></div>';
+  h+='<table class="text-sm w-full"><thead><tr class="text-left text-slate-600"><th class="pr-3">Power</th><th class="pr-3">Value</th><th>Decimal</th></tr></thead><tbody>';
+  for(let i=0;i<HS.shown;i++){ const k=HS.top-i; let val, dec;
+    if(k>=0){ val=String(Math.pow(b,k)); dec=val; } else { const dd=Math.pow(b,-k); val='\\dfrac{1}{'+dd+'}'; dec=(b===3)?'repeating':String(Number((1/dd).toPrecision(8))); }
+    const hl=(k===0)?' style="background:#ecfdf5;font-weight:700"':(k<0?' style="background:#fff7ed"':'');
+    h+='<tr'+hl+'><td class="pr-3">$'+b+'^{'+k+'}$</td><td class="pr-3">$'+val+'$</td><td>'+dec+'</td></tr>'; }
+  h+='</tbody></table>';
+  const lastk=HS.top-HS.shown+1;
+  if(lastk>=0) h+='<p class="mt-2 text-slate-700">Each step down divides by $'+b+'$. Predict the next row before you press the button.</p>';
+  else h+='<p class="mt-2 text-slate-700">The pattern did not stop at $'+b+'^0$. Dividing by $'+b+'$ again and again gives $'+b+'^{-1}=\\dfrac{1}{'+b+'}$, $'+b+'^{-2}=\\dfrac{1}{'+Math.pow(b,2)+'}$, and so on: a negative index means <strong>one over</strong> the positive power.</p>';
+  out.innerHTML=h; done(out);
+}
+
+/* ---- A-series paper ---- */
+const A_DIMS=[[841,1189],[594,841],[420,594],[297,420],[210,297],[148,210],[105,148],[74,105],[52,74]];
+function apUpdate(){
+  const n=gv('ap-n'); document.getElementById('ap-nv').textContent='A'+n; const out=document.getElementById('ap-out');
+  const H0=150; let svg='<svg viewBox="0 0 360 170" class="w-full" style="max-width:520px" role="img" aria-label="A-series sheets drawn to scale">'; let x=6;
+  for(let k=0;k<=8;k++){ const hh=H0/Math.pow(Math.SQRT2,k), ww=hh/Math.SQRT2; const sel=(k===n);
+    svg+='<rect x="'+x.toFixed(1)+'" y="'+(160-hh).toFixed(1)+'" width="'+ww.toFixed(1)+'" height="'+hh.toFixed(1)+'" fill="'+(sel?'#6ee7b7':'#f1f5f9')+'" stroke="'+(sel?'#047857':'#94a3b8')+'" stroke-width="'+(sel?2:1)+'"/><text x="'+(x+ww/2).toFixed(1)+'" y="168" font-size="8" text-anchor="middle" fill="#334155">A'+k+'</text>'; x+=ww+6; }
+  svg+='</svg>';
+  const area=Math.pow(2,-n); const cm2=10000/Math.pow(2,n); const d=A_DIMS[n]; const real=d[0]*d[1]/100;
+  const exp= n===0 ? '2^{0}=1' : '2^{-'+n+'}=\\dfrac{1}{'+Math.pow(2,n)+'}';
+  out.innerHTML=svg+'<p class="mt-1">Area of A'+n+' $='+exp+'$ m$^2$ $='+(Number(cm2.toPrecision(8)))+'$ cm$^2$.</p><p class="text-slate-600">The real sheet measures '+d[0]+' mm by '+d[1]+' mm, which is '+(Math.round(real*100)/100)+' cm$^2$ (the real sizes are rounded to whole millimetres).</p>'; done(out);
+}
+
+/* ---- Compare big powers ---- */
+function cmpUpdate(){
+  const out=document.getElementById('cmp-out'); const a=gv('cmp-a'), b=gv('cmp-b'), c=gv('cmp-c'), d=gv('cmp-d');
+  if(![a,b,c,d].every(v=>Number.isInteger(v)&&v>=2&&v<=400)||a>30||c>30) return bad(out,'Use whole numbers: bases from 2 to 30 and indices from 2 to 400.');
+  const g=gcd(b,d); const p=b/g, q=d/g;
+  let h='';
+  if(g===1){ const A=BigInt(a)**BigInt(b), C=BigInt(c)**BigInt(d); h+='<p>The indices $'+b+'$ and $'+d+'$ have no common factor, so we cannot match them neatly. Computing exactly: ';
+    h+= A>C ? '$'+a+'^{'+b+'}$ is bigger.</p>' : (A<C ? '$'+c+'^{'+d+'}$ is bigger.</p>' : 'they are equal.</p>'); }
+  else { const A=BigInt(a)**BigInt(p), C=BigInt(c)**BigInt(q);
+    h+='<p>The highest common factor of the indices is $'+g+'$. Write each index as $'+g+'\\times$ something:</p><p>$'+a+'^{'+b+'}=\\left('+a+'^{'+p+'}\\right)^{'+g+'}='+A+'^{'+g+'}$ and $'+c+'^{'+d+'}=\\left('+c+'^{'+q+'}\\right)^{'+g+'}='+C+'^{'+g+'}$.</p>';
+    h+='<p>Same index, so the bigger base wins: '+(A>C?'$'+a+'^{'+b+'}$ is bigger.':(A<C?'$'+c+'^{'+d+'}$ is bigger.':'they are equal.'))+'</p>'; }
+  out.innerHTML=h; done(out);
+}
+function cmpSet(a,b,c,d){ ['a','b','c','d'].forEach((k,i)=>{ document.getElementById('cmp-'+k).value=[a,b,c,d][i]; }); cmpUpdate(); }
+
+/* ---- Last digit cycles ---- */
+function ldUpdate(){
+  const out=document.getElementById('ld-out'); const b=gv('ld-b'), n=gv('ld-n');
+  if(!(Number.isInteger(b)&&b>=2&&b<=9&&Number.isInteger(n)&&n>=1&&n<=100000)) return bad(out,'Choose a base from 2 to 9 and an index from 1 to 100000.');
+  const seq=[]; let x=b%10; for(let i=0;i<24;i++){ seq.push(x); x=(x*b)%10; }
+  let per=1; for(let p=1;p<=12;p++){ let ok=true; for(let i=0;i+p<seq.length;i++) if(seq[i]!==seq[i+p]) ok=false; if(ok){ per=p; break; } }
+  let h='<div class="flex gap-1 flex-wrap mb-2">'+seq.slice(0,20).map((v,i)=>'<span class="chip '+((i%per===(n-1)%per)?'b':'')+'" title="'+b+'^'+(i+1)+'">'+v+'</span>').join('')+'</div>';
+  h+='<p>Last digits of $'+b+'^1,'+b+'^2,'+b+'^3,\\dots$ repeat in a cycle of length <strong>'+per+'</strong>: '+seq.slice(0,per).join(', ')+'.</p>';
+  const r=((n-1)%per); h+='<p>For $'+b+'^{'+n+'}$: the position in the cycle is determined by the remainder when $'+n+'$ is divided by '+per+', which is '+(n%per)+'. So the last digit is <strong>'+seq[r]+'</strong>.</p>';
+  out.innerHTML=h; done(out);
+}
+function initWidgets(){
+  ['ms1','ms2','ms3','ms4'].forEach(p=>msUpdate(p));
+  efInit('ef1',['prod','quot']); efInit('ef2',['pow','prodpow']); hsInit(); apUpdate(); cmpUpdate(); ldUpdate();
+}
+
+const CQ=R`<span class="qlabel">Competition question</span>`;
+const ALI=R`Type your answer using <kbd class="k">^</kbd> for powers, for example 3a^2b. <strong>Give it in simplest form:</strong> each letter written once, with a single number in front.`;
+const ALP=R`Type your answer using <kbd class="k">^</kbd> for powers and <kbd class="k">/</kbd> for a fraction line (put brackets around a whole top or bottom). <strong>Give it with positive indices only,</strong> as a single fraction in simplest form.`;
+const NUMF=R`Give an exact answer: a whole number, a decimal, or a fraction such as 9/4.`;
+EX.t1=[
+ { level:'A. Multiplying and dividing powers', id:'t1q1', type:'alg', form:'ind', q:R`Simplify $a^3\times a^4$. ${ALI}`, ans:'a^7',
+   sol:S([R`Both factors have the <em>same</em> base $a$, so the product law (Theorem 14) applies: add the indices.`,R`$3+4=7$, so $a^3\times a^4=\mathbf{a^7}$.`,R`<strong>Check</strong> with $a=2$: $2^3\times2^4=8\times16=128=2^7$. &#10003;`]) },
+ { id:'t1q2', type:'alg', form:'ind', q:R`Simplify $3x^2\times4x^5$. ${ALI}`, ans:'12x^7',
+   sol:S([R`Multiply the numbers: $3\times4=12$.`,R`Add the indices of $x$: $2+5=7$.`,R`$\mathbf{12x^7}$. (A common slip is $12x^{10}$, which multiplies the indices; only adding is correct when you multiply powers of the same letter.)`]) },
+ { id:'t1q3', type:'alg', form:'ind', q:R`Simplify $y\times y^6$. ${ALI}`, ans:'y^7',
+   sol:S([R`A letter on its own has an invisible index $1$: $y=y^1$.`,R`$y^1\times y^6=y^{1+6}=\mathbf{y^7}$.`,R`The mistake to avoid is $y\times y^6=y^6$ (forgetting the lone $y$).`]) },
+ { id:'t1q4', type:'mc', q:R`A student writes $x^5\times x^2=x^{10}$. Which sentence describes the error?`, opts:[R`They multiplied the indices instead of adding them.`,R`They should have added the bases.`,R`They should have subtracted the indices.`,R`There is no error.`], ans:0,
+   sol:S([R`Theorem 14 says that when you <em>multiply</em> powers of the same base, you <strong>add</strong> the indices: $x^5\times x^2=x^{5+2}=x^7$.`,R`The student computed $5\times2=10$. Multiplying indices is the rule for a power of a power, $(x^5)^2=x^{10}$, which is a different situation.`,R`<strong>Test with numbers:</strong> $2^5\times2^2=32\times4=128=2^7$, not $2^{10}=1024$.`]) },
+ { id:'t1q5', type:'alg', form:'ind', q:R`Simplify $12a^8\div4a^3$. ${ALI}`, ans:'3a^5',
+   sol:S([R`Write it as a fraction: $\dfrac{12a^8}{4a^3}$.`,R`Numbers: $12\div4=3$. Letter $a$: top index minus bottom index, $8-3=5$.`,R`$\mathbf{3a^5}$. Check with $a=2$: $12\times256\div(4\times8)=3072\div32=96=3\times32$. &#10003;`]) },
+ { id:'t1q6', type:'alg', form:'ind', q:R`Simplify $2a^3b\times5ab^4$. ${ALI}`, ans:'10a^4b^5',
+   sol:S([R`Numbers: $2\times5=10$.`,R`Letter $a$: $a^3\times a^1$ gives $3+1=4$. Letter $b$: $b^1\times b^4$ gives $1+4=5$.`,R`$\mathbf{10a^4b^5}$.`]) },
+ { id:'t1q7', type:'alg', form:'ind', q:R`Simplify $\dfrac{15m^7n^2}{5m^2n}$. ${ALI}`, ans:'3m^5n',
+   sol:S([R`Numbers: $15\div5=3$.`,R`Letter $m$: $7-2=5$. Letter $n$: $2-1=1$, and a letter with index $1$ is written without it.`,R`$\mathbf{3m^5n}$.`]) },
+ { level:'B. In context', id:'t1q8', type:'num', q:R`A strip of paper is folded in half $5$ times. Without unfolding it, it is then folded in half $6$ more times. How many layers does the strip have now? (Each fold doubles the layers.) ${NUMF}`, ans:2048,
+   sol:S([R`After the first $5$ folds there are $2^5$ layers. Each of the next $6$ folds doubles the number again, which multiplies by $2^6$ in total.`,R`Product law: $2^5\times2^6=2^{5+6}=2^{11}$.`,R`$2^{11}=2048$, so the strip has $\mathbf{2048}$ layers.`,R`(Folding $11$ times in one go also gives $2^{11}$: the answer does not depend on how you split the folds.)`]) },
+ { level:'C. Letters in the index and competition (Extended)', id:'t1q9', type:'alg', form:'ind', q:R`Simplify $\dfrac{x^{n+4}}{x^{n-1}}$, where $n$ is a whole number. ${ALI}`, ans:'x^5',
+   sol:S([R`Same base $x$, so subtract the indices (top minus bottom): $(n+4)-(n-1)$.`,R`Be careful with the minus sign in front of the bracket: $n+4-n+1=5$.`,R`$\mathbf{x^5}$. <strong>Check</strong> with $n=2$: $\dfrac{x^6}{x^1}=x^5$. &#10003;`]) },
+ { id:'t1q10', type:'num', q:R`${CQ} <strong>Matching Powers.</strong> For all non-zero numbers $a$, $a^m\times a^n=a^{12}$ and $a^m\div a^n=a^2$, where $m$ and $n$ are positive whole numbers. Find $m\times n$.`, ans:35,
+   sol:S([R`The product law gives $m+n=12$. The quotient law gives $m-n=2$.`,R`Add the two equations: $2m=14$, so $m=7$. Then $n=12-7=5$.`,R`Check: $a^7\times a^5=a^{12}$ and $a^7\div a^5=a^2$. &#10003;`,R`$m\times n=7\times5=\mathbf{35}$.`]) }
+];
+EX.t2=[
+ { level:'A. Power of a power and of a product', id:'t2q1', type:'alg', form:'ind', q:R`Simplify $(a^3)^4$. ${ALI}`, ans:'a^12',
+   sol:S([R`A power raised to a power: <strong>multiply</strong> the indices (Theorem 16).`,R`$3\times4=12$, so $(a^3)^4=\mathbf{a^{12}}$.`,R`(Not $a^7$: that would be $a^3\times a^4$.)`]) },
+ { id:'t2q2', type:'alg', form:'ind', q:R`Simplify $(2x^3)^4$. ${ALI}`, ans:'16x^12',
+   sol:S([R`Every factor in the bracket gets the power $4$ (Theorem 17).`,R`Number: $2^4=16$. Letter: $(x^3)^4=x^{12}$.`,R`$\mathbf{16x^{12}}$.`]) },
+ { id:'t2q3', type:'alg', form:'ind', q:R`Simplify $(3a^2b)^3$. ${ALI}`, ans:'27a^6b^3',
+   sol:S([R`Number: $3^3=27$.`,R`Letter $a$: $2\times3=6$. Letter $b$ (index $1$): $1\times3=3$.`,R`$\mathbf{27a^6b^3}$.`]) },
+ { id:'t2q4', type:'mc', q:R`Which expression is equal to $(5x)^2$?`, opts:[R`$5x^2$`,R`$10x$`,R`$25x^2$`,R`$25x$`], ans:2,
+   sol:S([R`$(5x)^2=5x\times5x=5\times5\times x\times x=25x^2$.`,R`The mistake $5x^2$ squares only the $x$. The mistake $10x$ doubles instead of squaring. The mistake $25x$ squares the $5$ but forgets to square the $x$.`,R`<strong>Test</strong> with $x=2$: $(5\times2)^2=100$. Then $5x^2=20$, $10x=20$ and $25x=50$, but $25x^2=100$. &#10003;`]) },
+ { id:'t2q5', type:'alg', form:'ind', q:R`Simplify $(x^2)^3\times x^4$. ${ALI}`, ans:'x^10',
+   sol:S([R`Brackets first (Theorem 16): $(x^2)^3=x^{2\times3}=x^6$.`,R`Then multiply (Theorem 14): $x^6\times x^4=x^{6+4}$.`,R`$\mathbf{x^{10}}$.`]) },
+ { id:'t2q6', type:'alg', form:'ind', q:R`Simplify $\left(\dfrac{2a}{b^2}\right)^3$. ${ALI} (A fraction is allowed here.)`, ans:'8a^3/b^6',
+   sol:S([R`A power of a quotient: raise the top and the bottom to the power $3$ (Theorem 17).`,R`Top: $(2a)^3=2^3a^3=8a^3$. Bottom: $(b^2)^3=b^6$.`,R`$\mathbf{\dfrac{8a^3}{b^6}}$.`]) },
+ { id:'t2q7', type:'alg', form:'ind', q:R`Simplify $\dfrac{(4x^3)^2}{(2x)^3}$. ${ALI}`, ans:'2x^3',
+   sol:S([R`Remove the brackets first. Top: $(4x^3)^2=16x^6$. Bottom: $(2x)^3=8x^3$.`,R`Divide: numbers $16\div8=2$; letter $x$: $6-3=3$.`,R`$\mathbf{2x^3}$.`]) },
+ { level:'B. In context', id:'t2q8', type:'alg', form:'ind', q:R`A cube-shaped box has edge length $2a^2$ cm. Write its volume in cm$^3$ in simplest form. ${ALI}`, ans:'8a^6',
+   sol:S([R`Volume of a cube $=(\text{edge})^3=(2a^2)^3$.`,R`Number: $2^3=8$. Letter: $(a^2)^3=a^6$.`,R`Volume $=\mathbf{8a^6}$ cm$^3$.`]) },
+ { id:'t2q9', type:'num', q:R`A square floor is covered with tiles: there are $2^4$ tiles along each side. How many tiles are used altogether? ${NUMF}`, ans:256,
+   sol:S([R`The number of tiles is (tiles per side) squared: $(2^4)^2$.`,R`Power of a power: $(2^4)^2=2^{4\times2}=2^8$.`,R`$2^8=256$ tiles.`,R`<strong>Check:</strong> $16\times16=256$. &#10003;`]) },
+ { level:'C. Competition question', id:'t2q10', type:'num', q:R`${CQ} <strong>Towers.</strong> A tower such as $a^{b^c}$ is evaluated from the top down, so $2^{3^2}=2^{9}$ (the top $3^2=9$ is worked out first). Find the value of $2^{3^2}-(2^3)^2$.`, ans:448,
+   sol:S([R`First term: the top is $3^2=9$, so $2^{3^2}=2^9=512$.`,R`Second term: a power of a power, $(2^3)^2=2^{3\times2}=2^6=64$.`,R`Difference: $512-64=\mathbf{448}$.`,R`The two look alike but differ hugely: $2^{(3^2)}$ is $2^9$, while $(2^3)^2$ is $2^6$.`]) }
+];
+EX.t3=[
+ { level:'A. Evaluating zero and negative indices', id:'t3q1', type:'num', q:R`Evaluate $7^0+2^0+(-5)^0$. ${NUMF}`, ans:3,
+   sol:S([R`Any non-zero number to the power $0$ equals $1$ (Theorem 18). That includes a negative base: $(-5)^0=1$.`,R`$1+1+1=\mathbf{3}$.`,R`(It is not $0$: the index $0$ does not make the number zero.)`]) },
+ { id:'t3q2', type:'num', q:R`Evaluate $2^{-3}$. ${NUMF}`, ans:0.125,
+   sol:S([R`A negative index means <strong>one over</strong> the positive power (Theorem 19): $2^{-3}=\dfrac1{2^3}$.`,R`$2^3=8$, so $2^{-3}=\dfrac18=\mathbf{0.125}$.`,R`The answer is positive: the minus sign in the index does not make the number negative.`]) },
+ { id:'t3q3', type:'num', q:R`Evaluate $\left(\dfrac23\right)^{-2}$. ${NUMF}`, ans:2.25,
+   sol:S([R`Flip the fraction and make the index positive (Technique 42): $\left(\dfrac23\right)^{-2}=\left(\dfrac32\right)^2$.`,R`Square the top and the bottom: $\dfrac{3^2}{2^2}=\dfrac94$.`,R`$\dfrac94=\mathbf{2.25}$.`]) },
+ { id:'t3q4', type:'mc', q:R`What is the value of $10^{-2}$?`, opts:[R`$0.01$`,R`$-100$`,R`$-20$`,R`$0.001$`], ans:0,
+   sol:S([R`$10^{-2}=\dfrac1{10^2}=\dfrac1{100}=0.01$.`,R`$-100$ and $-20$ wrongly make the answer negative. $0.001$ would be $10^{-3}$: two decimal places for index $-2$, three for $-3$.`,R`<strong>Pattern:</strong> $10^1=10$, $10^0=1$, $10^{-1}=0.1$, $10^{-2}=0.01$.`]) },
+ { level:'B. Writing with positive indices', id:'t3q5', type:'alg', form:'pos', q:R`Write $x^{-3}$ with a positive index. ${ALP}`, ans:'1/x^3',
+   sol:S([R`A negative index tells us to take the reciprocal: $x^{-3}=\dfrac1{x^3}$ (Theorem 19).`,R`Answer: $\mathbf{\dfrac1{x^3}}$.`,R`Check with $x=2$: $2^{-3}=0.125$ and $\dfrac18=0.125$. &#10003;`]) },
+ { id:'t3q6', type:'alg', form:'pos', q:R`Write $4x^{-2}$ with positive indices. ${ALP}`, ans:'4/x^2',
+   sol:S([R`The index $-2$ belongs to $x$ only, not to the $4$.`,R`Move the $x$ to the bottom and make its index positive: $4x^{-2}=4\times\dfrac1{x^2}=\dfrac4{x^2}$.`,R`$\mathbf{\dfrac4{x^2}}$. (Not $\dfrac1{4x^2}$: the $4$ stays on top.)`]) },
+ { id:'t3q7', type:'alg', form:'pos', q:R`Write $\dfrac1{5y^{-3}}$ with positive indices. ${ALP}`, ans:'y^3/5',
+   sol:S([R`The factor $y^{-3}$ is on the <em>bottom</em>. A negative index on the bottom moves to the top with a positive index (Technique 43): $\dfrac1{y^{-3}}=y^3$.`,R`The $5$ has no negative index, so it stays on the bottom.`,R`$\mathbf{\dfrac{y^3}5}$. Check with $y=2$: $\dfrac1{5\times2^{-3}}=\dfrac1{5/8}=\dfrac85$ and $\dfrac{2^3}5=\dfrac85$. &#10003;`]) },
+ { id:'t3q8', type:'alg', form:'pos', q:R`Write $(3a)^{-2}$ with a positive index. ${ALP}`, ans:'1/(9a^2)',
+   sol:S([R`The index applies to the whole bracket, so it applies to the $3$ as well as the $a$ (Theorem 17).`,R`$(3a)^{-2}=\dfrac1{(3a)^2}=\dfrac1{9a^2}$.`,R`$\mathbf{\dfrac1{9a^2}}$. (A common slip is $\dfrac1{3a^2}$.)`]) },
+ { level:'C. Context and competition', id:'t3q9', type:'num', q:R`The area of an A$n$ sheet of paper is $2^{-n}$ m$^2$. Find the area of an A5 sheet in cm$^2$. (Use $1$ m$^2=10\,000$ cm$^2$.) ${NUMF}`, ans:312.5,
+   sol:S([R`For A5, $n=5$: area $=2^{-5}=\dfrac1{2^5}=\dfrac1{32}$ m$^2$.`,R`Convert: $\dfrac{10\,000}{32}=312.5$ cm$^2$.`,R`$\mathbf{312.5}$ cm$^2$. (The real A5 is $14.8\times21.0=310.8$ cm$^2$ because real sizes are rounded to whole millimetres.)`]) },
+ { id:'t3q10', type:'num', q:R`${CQ} <strong>The Staircase.</strong> The list $81,\ 27,\ 9,\ 3,\ 1,\dots$ continues the same way: each number is the previous one divided by $3$. What is the $10$th number in the list? ${NUMF}`, ans:1/243,
+   sol:S([R`In powers of $3$: $81=3^4$, $27=3^3$, $9=3^2$, $3=3^1$, $1=3^0$. Each term has an index one less than the term before.`,R`The $k$th term is $3^{5-k}$. For $k=10$: $3^{5-10}=3^{-5}$.`,R`$3^{-5}=\dfrac1{3^5}=\mathbf{\dfrac1{243}}$.`,R`(Counting: terms $1$ to $5$ are $3^4,\dots,3^0$; terms $6$ to $10$ are $3^{-1},\dots,3^{-5}$.)`]) }
+];
+EX.t4=[
+ { level:'A. Simplify, giving positive indices', id:'t4q1', type:'alg', form:'pos', q:R`Simplify $\left(x^3y^{-2}\right)^2$. ${ALP}`, ans:'x^6/y^4',
+   sol:S([R`Pass 1, remove the bracket: $x^{3\times2}y^{-2\times2}=x^6y^{-4}$.`,R`Pass 3, move $y^{-4}$ to the bottom: $\dfrac{x^6}{y^4}$.`,R`$\mathbf{\dfrac{x^6}{y^4}}$. Check with $x=y=2$: $(8\times\tfrac14)^2=4$ and $\dfrac{64}{16}=4$. &#10003;`]) },
+ { id:'t4q2', type:'alg', form:'pos', q:R`Simplify $\dfrac{a^{-2}b^3}{ab^{-1}}$. ${ALP}`, ans:'b^4/a^3',
+   sol:S([R`Subtract the indices letter by letter (top minus bottom). Letter $a$: $-2-1=-3$. Letter $b$: $3-(-1)=4$.`,R`So the result is $a^{-3}b^4$.`,R`Positive indices: $\mathbf{\dfrac{b^4}{a^3}}$.`]) },
+ { id:'t4q3', type:'alg', form:'pos', q:R`Simplify $\dfrac{6x^5y^{-2}}{2x^2y^{-5}}$. ${ALP} (If the answer has no fraction line, write it as a product.)`, ans:'3x^3y^3',
+   sol:S([R`Numbers: $6\div2=3$.`,R`Letter $x$: $5-2=3$. Letter $y$: $-2-(-5)=-2+5=3$.`,R`$\mathbf{3x^3y^3}$.`]) },
+ { id:'t4q4', type:'alg', form:'pos', q:R`Simplify $\left(2x^{-1}\right)^{-3}$. ${ALP}`, ans:'x^3/8',
+   sol:S([R`Give the power $-3$ to each factor: number $2^{-3}=\dfrac18$. Letter $(x^{-1})^{-3}=x^{(-1)(-3)}=x^3$.`,R`Together: $\dfrac18x^3$.`,R`$\mathbf{\dfrac{x^3}8}$.`]) },
+ { id:'t4q5', type:'alg', form:'pos', q:R`Simplify $\left(\dfrac{3a^2}{b}\right)^{-2}$. ${ALP}`, ans:'b^2/(9a^4)',
+   sol:S([R`Flip the fraction, making the index positive (Technique 46): $\left(\dfrac b{3a^2}\right)^2$.`,R`Square the top and the bottom: $\dfrac{b^2}{9a^4}$.`,R`$\mathbf{\dfrac{b^2}{9a^4}}$.`]) },
+ { id:'t4q6', type:'alg', form:'pos', q:R`Simplify $(4x^2)^{-1}\times2x^3$. ${ALP}`, ans:'x/2',
+   sol:S([R`Pass 1: $(4x^2)^{-1}=\dfrac1{4x^2}$.`,R`Multiply: $\dfrac{2x^3}{4x^2}$. Numbers: $\dfrac24=\dfrac12$. Letter: $3-2=1$.`,R`$\mathbf{\dfrac x2}$.`]) },
+ { level:'B. Choosing and converting', id:'t4q7', type:'mc', q:R`Which of these is <strong>not</strong> equal to $8x^{-3}$?`, opts:[R`$\dfrac8{x^3}$`,R`$\left(\dfrac2x\right)^3$`,R`$\dfrac{1}{\;x^3\div8\;}$`,R`$\dfrac1{(8x)^3}$`], ans:3,
+   sol:S([R`$8x^{-3}=8\times\dfrac1{x^3}=\dfrac8{x^3}$. So option 1 is equal.`,R`$\left(\dfrac2x\right)^3=\dfrac{2^3}{x^3}=\dfrac8{x^3}$. Equal.`,R`$\dfrac1{x^3\div8}=\dfrac8{x^3}$, because dividing by $\dfrac{x^3}8$ multiplies by $\dfrac8{x^3}$. Equal.`,R`$\dfrac1{(8x)^3}=\dfrac1{512x^3}$: here the $8$ has also been cubed and put on the bottom. <strong>Not equal</strong> &mdash; this is the answer. (Test $x=1$: $8x^{-3}=8$, but this gives $\tfrac1{512}$.)`]) },
+ { id:'t4q8', type:'num', q:R`Write $4^3\times8^2$ as a power of $2$: it equals $2^k$. Find $k$. ${NUMF}`, ans:12,
+   sol:S([R`Rewrite each base: $4=2^2$ and $8=2^3$ (Technique 45).`,R`$4^3=(2^2)^3=2^6$ and $8^2=(2^3)^2=2^6$.`,R`Product: $2^6\times2^6=2^{12}$, so $k=\mathbf{12}$.`,R`Check: $4^3\times8^2=64\times64=4096=2^{12}$. &#10003;`]) },
+ { id:'t4q9', type:'num', q:R`Evaluate $\left(2^{-3}\times4^2\right)\div2^{-1}$. ${NUMF}`, ans:4,
+   sol:S([R`Common base: $4^2=(2^2)^2=2^4$.`,R`Inside the bracket: $2^{-3}\times2^4=2^{-3+4}=2^1$.`,R`Divide: $2^1\div2^{-1}=2^{1-(-1)}=2^2=\mathbf{4}$.`]) },
+ { level:'C. Competition question', id:'t4q10', type:'num', q:R`${CQ} <strong>Hidden Exponents.</strong> $a$ and $b$ are positive whole numbers with $\left(2^a\times3^b\right)^3=2^{12}\times3^{15}$. Find $a+b$.`, ans:9,
+   sol:S([R`Power of a product: $\left(2^a3^b\right)^3=2^{3a}\times3^{3b}$.`,R`Compare with $2^{12}\times3^{15}$. Since $2$ and $3$ are different primes, the indices must match: $3a=12$ and $3b=15$.`,R`So $a=4$ and $b=5$.`,R`$a+b=\mathbf{9}$. Check: $(2^4\times3^5)^3=(16\times243)^3=3888^3$ and $2^{12}3^{15}=4096\times14\,348\,907$; both equal $3888^3=58\,773\,123\,072$. &#10003;`]) }
+];
+EX.t5=[
+ { level:'A. Indices with letters (Extended)', id:'t5q1', type:'alg', form:'any', q:R`Simplify $2^{n+1}\times2^{n-1}$, giving your answer as a single power of $2$. Type it like 2^(3n+1). Brackets are needed around an index that has more than one symbol.`, ans:'2^(2n)',
+   sol:S([R`Same base $2$, so add the indices (Theorem 20): $(n+1)+(n-1)$.`,R`$n+1+n-1=2n$.`,R`$\mathbf{2^{2n}}$. <strong>Check</strong> with $n=3$: $2^4\times2^2=64=2^6$. &#10003;`]) },
+ { id:'t5q2', type:'num', q:R`$3^{n+1}-3^n=k\times3^n$ for every whole number $n$. Find $k$. ${NUMF}`, ans:2,
+   sol:S([R`Write $3^{n+1}=3\times3^n$ (product law).`,R`Then $3\times3^n-1\times3^n=(3-1)\times3^n$ (take out the common factor $3^n$, Theorem 21).`,R`So $k=\mathbf{2}$. Check with $n=1$: $3^2-3^1=6=2\times3^1$. &#10003;`]) },
+ { id:'t5q3', type:'num', q:R`$2^{n+3}+2^n=k\times2^n$ for every whole number $n$. Find $k$. ${NUMF}`, ans:9,
+   sol:S([R`Write $2^{n+3}=2^3\times2^n=8\times2^n$.`,R`Then $8\times2^n+1\times2^n=(8+1)\times2^n=9\times2^n$.`,R`$k=\mathbf{9}$. Check with $n=2$: $2^5+2^2=36=9\times4$. &#10003;`]) },
+ { id:'t5q4', type:'mc', q:R`Which is the simplest form of $\dfrac{5^{n+2}}{5^{n-1}}$?`, opts:[R`$5^3$`,R`$5^{2n+1}$`,R`$5^{n+1}$`,R`$5^{-3}$`], ans:0,
+   sol:S([R`Same base, so subtract the indices: $(n+2)-(n-1)=n+2-n+1=3$.`,R`The result is $5^3=125$, with no $n$ left at all.`,R`<strong>Check</strong> with $n=2$: $\dfrac{5^4}{5^1}=125=5^3$. &#10003;`]) },
+ { level:'B. Finding an unknown index (Extended)', id:'t5q5', type:'num', q:R`Solve $2^x=128$. ${NUMF}`, ans:7,
+   sol:S([R`Write the right side as a power of $2$: $128=2\times64=2^7$.`,R`Now $2^x=2^7$. The bases match, so the indices match.`,R`$x=\mathbf{7}$.`]) },
+ { id:'t5q6', type:'num', q:R`Solve $5^x=\dfrac1{125}$. ${NUMF}`, ans:-3,
+   sol:S([R`$125=5^3$, so $\dfrac1{125}=\dfrac1{5^3}=5^{-3}$ (Theorem 19).`,R`$5^x=5^{-3}$, so $x=\mathbf{-3}$.`,R`Check: $5^{-3}=\dfrac1{125}$. &#10003;`]) },
+ { id:'t5q7', type:'num', q:R`Given that $2^x=5$, find the value of $2^{x+3}$. ${NUMF}`, ans:40,
+   sol:S([R`We cannot find $x$ as a whole number, but we do not need it.`,R`$2^{x+3}=2^x\times2^3$ (product law).`,R`$=5\times8=\mathbf{40}$.`]) },
+ { level:'C. Competition questions', id:'t5q8', type:'mc', q:R`${CQ} <strong>Heavyweights.</strong> Which is larger, $4^{50}$ or $3^{75}$?`, opts:[R`$4^{50}$`,R`$3^{75}$`,R`They are equal.`], ans:1,
+   sol:S([R`The indices $50$ and $75$ have highest common factor $25$.`,R`$4^{50}=(4^2)^{25}=16^{25}$ and $3^{75}=(3^3)^{25}=27^{25}$.`,R`Same index $25$, and $27>16$, so $27^{25}>16^{25}$.`,R`Therefore $3^{75}$ is larger.`]) },
+ { id:'t5q9', type:'num', q:R`${CQ} <strong>Giant Ratio.</strong> Find the exact value of $\dfrac{3^{2027}-3^{2025}}{3^{2026}+3^{2024}}$. ${NUMF}`, ans:2.4,
+   sol:S([R`Take out the smallest power in the top and in the bottom (Technique 47). Top: $3^{2025}(3^2-1)=3^{2025}\times8$. Bottom: $3^{2024}(3^2+1)=3^{2024}\times10$.`,R`Divide: $\dfrac{8\times3^{2025}}{10\times3^{2024}}=\dfrac{8\times3}{10}=\dfrac{24}{10}$.`,R`$\dfrac{24}{10}=\dfrac{12}5=\mathbf{2.4}$.`]) },
+ { id:'t5q10', type:'num', q:R`${CQ} <strong>Last Digit.</strong> What is the last digit of $2^{2026}+3^{2026}$?`, ans:3,
+   sol:S([R`Last digits of powers of $2$ cycle $2,4,8,6$ (length $4$). Powers of $3$ cycle $3,9,7,1$ (length $4$).`,R`$2026=4\times506+2$, so the remainder is $2$: take the $2$nd digit of each cycle. $2^{2026}$ ends in $4$; $3^{2026}$ ends in $9$.`,R`$4+9=13$, which ends in $\mathbf{3}$.`]) }
+];
+EX.t6=[
+ { level:'Level 1: Understanding', id:'h1', type:'alg', form:'ind', q:R`Simplify $c^4\times c^7$. ${ALI}`, ans:'c^11',
+   sol:S([R`Same base, so add the indices: $4+7=11$.`,R`$\mathbf{c^{11}}$.`]) },
+ { id:'h2', type:'alg', form:'ind', q:R`Simplify $20k^9\div5k^4$. ${ALI}`, ans:'4k^5',
+   sol:S([R`Numbers: $20\div5=4$. Letter $k$: $9-4=5$.`,R`$\mathbf{4k^5}$.`]) },
+ { id:'h3', type:'alg', form:'ind', q:R`Simplify $(m^2)^5$. ${ALI}`, ans:'m^10',
+   sol:S([R`A power of a power: multiply the indices, $2\times5=10$.`,R`$\mathbf{m^{10}}$.`]) },
+ { id:'h4', type:'num', q:R`Evaluate $4^0+4^{-1}$. ${NUMF}`, ans:1.25,
+   sol:S([R`$4^0=1$ and $4^{-1}=\dfrac14$.`,R`$1+\dfrac14=\dfrac54=\mathbf{1.25}$.`]) },
+ { id:'h5', type:'alg', form:'pos', q:R`Write $5a^{-3}$ with a positive index. ${ALP}`, ans:'5/a^3',
+   sol:S([R`The index $-3$ belongs to $a$ only: $a^{-3}=\dfrac1{a^3}$.`,R`$5a^{-3}=\mathbf{\dfrac5{a^3}}$.`]) },
+ { id:'h6', type:'mc', q:R`Which of these equals $3^{-2}$?`, opts:[R`$\dfrac19$`,R`$-9$`,R`$-6$`,R`$\dfrac16$`], ans:0,
+   sol:S([R`$3^{-2}=\dfrac1{3^2}=\dfrac19$.`,R`The tempting wrong answers: $-9$ (making the answer negative), $-6$ (multiplying $3$ by $-2$), $\dfrac16$ (taking $\dfrac1{3\times2}$).`]) },
+ { level:'Level 2: Fluency and reasoning', id:'h7', type:'alg', form:'ind', q:R`Simplify $4p^3q\times3p^2q^5$. ${ALI}`, ans:'12p^5q^6',
+   sol:S([R`Numbers: $4\times3=12$. Letter $p$: $3+2=5$. Letter $q$: $1+5=6$.`,R`$\mathbf{12p^5q^6}$.`]) },
+ { id:'h8', type:'alg', form:'ind', q:R`Simplify $(5x^2y^3)^2$. ${ALI}`, ans:'25x^4y^6',
+   sol:S([R`Number: $5^2=25$. Letter $x$: $2\times2=4$. Letter $y$: $3\times2=6$.`,R`$\mathbf{25x^4y^6}$.`]) },
+ { id:'h9', type:'alg', form:'pos', q:R`Simplify $\dfrac{a^3b^{-2}}{a^{-1}b^3}$. ${ALP}`, ans:'a^4/b^5',
+   sol:S([R`Letter $a$: $3-(-1)=4$. Letter $b$: $-2-3=-5$.`,R`$a^4b^{-5}=\mathbf{\dfrac{a^4}{b^5}}$.`]) },
+ { id:'h10', type:'alg', form:'pos', q:R`Simplify $\left(\dfrac{2x}{3y^2}\right)^{-2}$. ${ALP}`, ans:'9y^4/(4x^2)',
+   sol:S([R`Flip the fraction and make the index positive: $\left(\dfrac{3y^2}{2x}\right)^2$.`,R`Square top and bottom: $\dfrac{9y^4}{4x^2}$.`,R`$\mathbf{\dfrac{9y^4}{4x^2}}$.`]) },
+ { id:'h11', type:'num', q:R`Evaluate $\left(\dfrac12\right)^{-5}$. ${NUMF}`, ans:32,
+   sol:S([R`Flip the fraction: $\left(\dfrac12\right)^{-5}=2^5$.`,R`$2^5=\mathbf{32}$.`]) },
+ { id:'h12', type:'num', q:R`$n$ is a whole number greater than $2$. Simplify $2^{n+3}\div2^{n-2}$ to a number. ${NUMF}`, ans:32,
+   sol:S([R`Subtract the indices: $(n+3)-(n-2)=n+3-n+2=5$.`,R`$2^5=\mathbf{32}$, whatever $n$ is.`]) },
+ { id:'h13', type:'num', q:R`Evaluate $9^2\times3^{-3}$. ${NUMF}`, ans:3,
+   sol:S([R`Write $9^2=(3^2)^2=3^4$.`,R`$3^4\times3^{-3}=3^{4-3}=3^1=\mathbf{3}$.`,R`Check: $81\times\dfrac1{27}=3$. &#10003;`]) },
+ { level:'Level 3: Challenge', id:'h14', type:'alg', form:'ind', q:R`Simplify $\dfrac{(2a^3)^3\times a^{-4}}{4a^2}$, giving your answer with a positive index. ${ALI}`, ans:'2a^3',
+   sol:S([R`Top: $(2a^3)^3=8a^9$. Times $a^{-4}$: $8a^{9-4}=8a^5$.`,R`Divide by $4a^2$: numbers $8\div4=2$; letter $a$: $5-2=3$.`,R`$\mathbf{2a^3}$.`]) },
+ { id:'h15', type:'num', q:R`A drive copies $2^{20}$ bytes each second. How many seconds does it need to copy a file of $2^{35}$ bytes? ${NUMF}`, ans:32768,
+   sol:S([R`Time $=\dfrac{2^{35}}{2^{20}}=2^{35-20}=2^{15}$.`,R`$2^{15}=\mathbf{32\,768}$ seconds.`]) },
+ { id:'h16', type:'num', q:R`Solve $4^x=\dfrac1{64}$. ${NUMF}`, ans:-3,
+   sol:S([R`$64=4^3$, so $\dfrac1{64}=4^{-3}$.`,R`$4^x=4^{-3}$, so $x=\mathbf{-3}$.`]) },
+ { id:'h17', type:'num', q:R`${CQ} <strong>Sevens.</strong> What is the last digit of $7^{2026}$?`, ans:9,
+   sol:S([R`Last digits of powers of $7$: $7,9,3,1$, then the cycle repeats (length $4$).`,R`$2026=4\times506+2$, remainder $2$: take the $2$nd digit.`,R`The last digit is $\mathbf{9}$.`]) },
+ { id:'h18', type:'num', q:R`${CQ} <strong>Reciprocal Squares.</strong> A number $x$ satisfies $x+x^{-1}=3$. Find the value of $x^2+x^{-2}$.`, ans:7,
+   sol:S([R`Square both sides: $\left(x+x^{-1}\right)^2=9$.`,R`Expand: $x^2+2\times x\times x^{-1}+x^{-2}=x^2+2+x^{-2}$, because $x\times x^{-1}=x^0=1$.`,R`So $x^2+x^{-2}+2=9$, and $x^2+x^{-2}=\mathbf{7}$.`]) }
+];
+const CONCEPTS={
+ pq:{label:'Product and quotient laws',tab:'t1',where:'Tab 1, Theorems 14 and 15 and Techniques 34 to 37',
+   tips:['When you <strong>multiply</strong> powers of the same letter, <em>add</em> the indices; when you <strong>divide</strong>, <em>subtract</em> (top minus bottom). Numbers in front are multiplied or divided separately.','A letter with no index has an invisible index $1$: $x\\times x^4=x^5$.','Check by putting a small number in for the letter, such as $2$.']},
+ pw:{label:'Powers of powers and of products',tab:'t2',where:'Tab 2, Theorems 16 and 17 and Techniques 38 to 40',
+   tips:['A power of a power: <strong>multiply</strong> the indices. A power of a product: give the power to <em>every</em> factor, including the number in front.','Look at the structure: two separate powers side by side means add or subtract; brackets with a power outside means multiply.','$(a+b)^2$ is never $a^2+b^2$; the shortcut works for products only.']},
+ zn:{label:'Zero and negative indices',tab:'t3',where:'Tab 3, Theorems 18 and 19 and Techniques 41 to 43',
+   tips:['$a^0=1$ for every non-zero $a$. A negative index means <strong>reciprocal</strong>: $a^{-n}=\\dfrac1{a^n}$. The answer is not made negative.','Only the factor that carries the negative index moves across the fraction line; numbers in front stay put.','For a fraction to a negative power, flip the fraction and make the index positive.']},
+ cb:{label:'Combining all the index laws',tab:'t4',where:'Tab 4, Theorem 20 and Techniques 44 to 46',
+   tips:['Use three passes: remove brackets, then collect each letter (numbers first), then tidy to positive indices if asked.','To compare or combine numbers such as $4$ and $8$, write them as powers of the same prime: $4=2^2$, $8=2^3$.','Be careful with signs when subtracting a negative index: $3-(-1)=4$.']},
+ pf:{label:'Letters in the index, proofs and big powers',tab:'t5',where:'Tab 5, Theorem 21 and Techniques 47 to 50',
+   tips:['To simplify or prove with $a^{n+k}$, write it as $a^n\\times a^k$ and <strong>take out the smallest power</strong> as a common factor.','To solve $a^x=a^y$, make both sides a power of the same base, then match the indices.','To compare huge powers, give them the same index using the highest common factor of the two indices. For last digits, find the cycle first.']}
+};
+const SKILLS={
+ U:{label:'Understand (definitions and properties)',tips:['Before choosing an answer, <strong>explain the idea in one full sentence</strong> in your own words, then match it to an option.']},
+ C:{label:'Compute (carry out a method)',tips:['Cover the worked example, redo it yourself, then compare line by line. <strong>Write every step</strong> rather than doing it in your head.']},
+ A:{label:'Apply (use it in a problem or context)',tips:['Underline what is <strong>given</strong> and what is <strong>asked</strong>, turn the story into a maths sentence, and only then calculate. Check that the answer makes sense in the story.']},
+ Rz:{label:'Reason (multi-step and challenge problems)',tips:['Break the problem into small steps. After each step ask &ldquo;what does this tell me?&rdquo; and test a small case before the big one.']}
+};
+const TAGS={
+ t1q1:['pq','C'],t1q2:['pq','C'],t1q3:['pq','C'],t1q4:['pq','U'],t1q5:['pq','C'],t1q6:['pq','C'],t1q7:['pq','C'],t1q8:['pq','A'],t1q9:['pq','Rz'],t1q10:['pq','Rz'],
+ t2q1:['pw','C'],t2q2:['pw','C'],t2q3:['pw','C'],t2q4:['pw','U'],t2q5:['pw','C'],t2q6:['pw','C'],t2q7:['pw','C'],t2q8:['pw','A'],t2q9:['pw','A'],t2q10:['pw','Rz'],
+ t3q1:['zn','C'],t3q2:['zn','C'],t3q3:['zn','C'],t3q4:['zn','U'],t3q5:['zn','C'],t3q6:['zn','C'],t3q7:['zn','C'],t3q8:['zn','C'],t3q9:['zn','A'],t3q10:['zn','Rz'],
+ t4q1:['cb','C'],t4q2:['cb','C'],t4q3:['cb','C'],t4q4:['cb','C'],t4q5:['cb','C'],t4q6:['cb','C'],t4q7:['cb','U'],t4q8:['cb','A'],t4q9:['cb','A'],t4q10:['cb','Rz'],
+ t5q1:['pf','C'],t5q2:['pf','C'],t5q3:['pf','C'],t5q4:['pf','U'],t5q5:['pf','C'],t5q6:['pf','C'],t5q7:['pf','A'],t5q8:['pf','Rz'],t5q9:['pf','Rz'],t5q10:['pf','Rz'],
+ h1:['pq','C'],h2:['pq','C'],h3:['pw','C'],h4:['zn','C'],h5:['zn','C'],h6:['zn','U'],h7:['pq','C'],h8:['pw','C'],h9:['cb','C'],h10:['cb','C'],h11:['zn','C'],h12:['pf','C'],h13:['cb','C'],h14:['cb','Rz'],h15:['cb','A'],h16:['pf','Rz'],h17:['pf','Rz'],h18:['zn','Rz']
+};
+const TAB_NAMES={t1:'Tab 1 Product and Quotient Laws',t2:'Tab 2 Powers of Powers and Products',t3:'Tab 3 Zero and Negative Indices',t4:'Tab 4 All the Laws Together',t5:'Tab 5 Proof, Comparing and Solving',t6:'Tab 6 Homework'};
+
+/* ============ EXERCISE ENGINE ============ */
+const EXMAP={}, ST={};
+const now=()=>Date.now()+(window.__skew||0);
+function normSet(s){
+  s=cleanNum(s).toLowerCase().trim();
+  if(/∅|empty|^\{\s*\}$/.test(s)) return '';
+  s=s.replace(/[{}\s]/g,''); const arr=s.split(',').filter(x=>x!==''); arr.sort(sorter); return arr.join(',');
+}
+function parseFact(s){
+  s=String(s).toLowerCase().replace(/[×x·\*]/g,'*').replace(/²/g,'^2').replace(/³/g,'^3').replace(/\s/g,'');
+  if(!s) return null; const m={};
+  for(const t of s.split('*')){ const mm=t.match(/^(\d+)(?:\^(\d+))?$/); if(!mm) return null; const p=+mm[1], k=mm[2]?+mm[2]:1; m[p]=(m[p]||0)+k; }
+  return m;
+}
+function sameFact(a,b){ const ka=Object.keys(a), kb=Object.keys(b); return ka.length===kb.length && ka.every(k=>a[k]===b[k]); }
+
+/* live LaTeX preview of a typed factorisation */
+function factToLatex(raw){
+  const s0=String(raw).trim(); if(!s0) return {state:'empty'};
+  let t=s0.toLowerCase().replace(/[×x·]/g,'*').replace(/²/g,'^2').replace(/³/g,'^3').replace(/\s/g,'');
+  const tm=t.match(/[*^]+$/); let dang='';
+  if(tm){ if(tm[0].length>1) return {state:'bad'}; dang=tm[0]; t=t.slice(0,-1); }
+  if(!t) return {state:'bad'};
+  const out=[], bases=[];
+  for(const p of t.split('*')){ const m=p.match(/^(\d+)(?:\^(\d+))?$/); if(!m) return {state:'bad'}; bases.push(+m[1]); out.push(m[2]!==undefined? m[1]+'^{'+m[2]+'}' : m[1]); }
+  if(dang==='^') out[out.length-1]+='^{\\square}';
+  let tex=out.join('\\times ');
+  if(dang==='*') tex+='\\times\\,\\square';
+  const notPrime=[...new Set(bases.filter(b=>!isPrime(b)))];
+  return {state:'ok',tex,notPrime};
+}
+const _pt={};
+function factPreview(id){
+  const el=document.getElementById('prev-'+id), inp=document.getElementById('inp-'+id); if(!el||!inp) return;
+  const r=factToLatex(inp.value); let h='<span class="lab">Preview</span>';
+  if(r.state==='empty') h+='<span class="msg">Your answer will appear here as you type, for example $2^3\\times3\\times5$.</span>';
+  else if(r.state==='bad') h+='<span class="msg">This cannot be read yet. Use numbers, <kbd class="k">^</kbd> and <kbd class="k">*</kbd> only.</span>';
+  else { h+='<span class="text-lg">$'+r.tex+'$</span>'; if(r.notPrime.length) h+='<span class="block text-xs text-amber-700 font-semibold mt-1">Not all factors are prime yet: '+r.notPrime.map(b=>'$'+b+'$').join(', ')+' can be split further.</span>'; }
+  el.innerHTML=h; clearTimeout(_pt[id]); _pt[id]=setTimeout(()=>typeset(el),120);
+}
+
+function exHTML(e,n){
+  let inp='';
+  const enter=`onkeydown="if(event.key==='Enter')checkEx('${e.id}')"`;
+  if(e.type==='num') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="Your answer" ${enter}>`;
+  else if(e.type==='set') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="e.g. 2, 3, 5" ${enter}><p class="text-xs text-slate-500 mt-1">Type the elements separated by commas.</p>`;
+  else if(e.type==='fact') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="Type your factorisation" oninput="factPreview('${e.id}')" ${enter}><p class="text-xs text-slate-500 mt-1">Use <kbd class="k">^</kbd> for a power and <kbd class="k">*</kbd> for $\\times$. Primes only.</p><div class="fprev" id="prev-${e.id}"></div>`;
+  else if(e.type==='alg') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="Type your answer" autocomplete="off" oninput="algPreview('${e.id}')" ${enter}><p class="text-xs text-slate-500 mt-1">Use <kbd class="k">^</kbd> for powers, <kbd class="k">/</kbd> for fractions and brackets where needed (3x, x^2, (x+1)(x-2)).</p><div class="fprev" id="prev-${e.id}"></div>`;
+  else if(e.type==='text') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="Your answer" ${enter}>`;
+  else if(e.type==='mc') inp=e.opts.map((o,i)=>`<button class="opt" id="opt-${e.id}-${i}" onclick="pickOpt('${e.id}',${i})">${o}</button>`).join('');
+  return `<div class="ex-card" id="card-${e.id}" onfocusin="markSeen('${e.id}')" onclick="markSeen('${e.id}')"><div class="flex items-start gap-3"><div class="qnum">${n}</div><div class="flex-1 min-w-0">
+    <div class="qtext text-slate-800 leading-relaxed">${e.q}</div>
+    <div class="mt-3">${inp}</div>
+    <div class="mt-3 flex items-center gap-3 flex-wrap"><button class="btn" id="btn-${e.id}" onclick="checkEx('${e.id}')">Check answer</button><span id="att-${e.id}" class="text-xs font-semibold text-slate-500">Attempts left: 3</span></div>
+    <div id="fb-${e.id}" class="mt-2 text-sm font-semibold"></div>
+    <div id="sol-${e.id}" class="hidden mt-3 sol-box"><h4 class="font-bold text-slate-800 mb-1" id="solh-${e.id}">Step-by-step solution</h4>${e.sol}</div>
+  </div></div></div>`;
+}
+function markSeen(id){ const st=ST[id]; if(st && !st.t0 && !st.done){ st.t0=st.last=now(); } }
+function mountEx(key){
+  const box=document.getElementById('ex-'+key); let h='', lv='', n=0;
+  EX[key].forEach(e=>{ if(e.level&&e.level!==lv){ lv=e.level; h+=`<div class="lvl">${lv}</div>`; } e.lv=lv; n++; e.no=n; h+=exHTML(e,n); });
+  box.innerHTML=h;
+  EX[key].forEach(e=>{ EXMAP[e.id]=e; ST[e.id]={tries:0,done:false,pick:null,tab:key,correct:false,t0:null,last:null,log:[]}; });
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting && (en.intersectionRatio>=0.15 || en.intersectionRect.height>=180)) markSeen(en.target.id.slice(5)); }),{threshold:[0.05,0.15,0.3,0.5]});
+    box.querySelectorAll('.ex-card').forEach(c=>io.observe(c));
+  }
+}
+function pickOpt(id,i){ const st=ST[id]; if(st.done) return; markSeen(id); st.pick=i; EXMAP[id].opts.forEach((_,k)=>document.getElementById(`opt-${id}-${k}`).classList.toggle('sel',k===i)); }
+function checkEx(id){
+  const e=EXMAP[id], st=ST[id]; if(st.done) return;
+  const fb=document.getElementById('fb-'+id); let correct=false, ansText=''; const warn=m=>{ fb.className='mt-2 text-sm font-semibold text-amber-700'; fb.textContent=m; };
+  if(e.type==='num'){
+    const raw=document.getElementById('inp-'+id).value; const v=cleanNum(raw).replace(/[, ]/g,''); let val=NaN; const fq=v.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/); if(fq) val=Number(fq[1])/Number(fq[2]); else if(v!=='') val=Number(v); if(v===''||isNaN(val)||!isFinite(val)) return warn('Type a number first (a decimal or a fraction such as 9/4).');
+    ansText=raw.trim(); correct=Math.abs(val-e.ans)<1e-9*Math.max(1,Math.abs(e.ans));
+  } else if(e.type==='alg'){
+    const raw=document.getElementById('inp-'+id).value; if(raw.trim()==='') return warn('Type your answer first.');
+    const r=algTry(raw); if(!r.ok) return warn(r.err==='implicit-number'?'A number goes in front of a letter: write 3x, not x3. This does not use up an attempt.':'This cannot be read yet (see the preview). This does not use up an attempt.');
+    const t=algParse(e.ans); const vs=algVarList(t).join(''), vr=algVarList(r.ast).join('');
+    if(vs!==vr && algVarList(r.ast).length>0 && !(algVarList(t).length===0)) { /* different letters: just wrong, but warn when letter missing entirely */ }
+    ansText=raw.trim(); correct=algEquiv(r.ast,t);
+    if(correct && e.form==='simp'){ const why=algSimple(r.ast); if(!why.ok) return warn('Your expression has the right value, but it is not in the required form yet: '+why.msg+' This does not use up an attempt.'); }
+    if(correct && e.form==='fac'){ const fc=algFacCheck(r.ast,t); if(!fc.ok) return warn(fc.msg+' This does not use up an attempt.'); }
+    if(correct && e.form==='frac'){ const fc=algFracCheck(r.ast,t); if(!fc.ok) return warn(fc.msg+' This does not use up an attempt.'); }
+    if(correct && (e.form==='ind'||e.form==='pos')){ const ic=algIndCheck(r.ast,{pos:e.form==='pos'},t); if(!ic.ok) return warn('Your answer has the right value, but it is not in the required form yet: '+ic.msg+' This does not use up an attempt.'); }
+  } else if(e.type==='set'){
+    const v=document.getElementById('inp-'+id).value; if(v.trim()==='') return warn('Type your answer first.'); ansText=v.trim(); correct=normSet(v)===normSet(e.ans);
+  } else if(e.type==='fact'){
+    const v=document.getElementById('inp-'+id).value; if(v.trim()==='') return warn('Type your answer first.');
+    const pf=parseFact(v); if(!pf) return warn('This cannot be read yet. Use numbers, ^ and * only (see the preview).');
+    ansText=v.trim(); correct = sameFact(pf, parseFact(e.ans)) && Object.keys(pf).every(k=>isPrime(+k));
+  } else if(e.type==='text'){
+    const v=document.getElementById('inp-'+id).value.toLowerCase().replace(/\s/g,''); if(v==='') return warn('Type your answer first.'); ansText=v; correct=e.ans.includes(v);
+  } else if(e.type==='mc'){
+    if(st.pick===null) return warn('Choose an option first.'); ansText=String(e.opts[st.pick]); correct=st.pick===e.ans;
+  }
+  const t=now(); if(!st.t0){ st.t0=st.last=t; }
+  st.log.push({dt:t-st.last, ans:ansText, ok:correct}); st.last=t;
+  st.tries++; const left=3-st.tries; document.getElementById('att-'+id).textContent='Attempts left: '+Math.max(left,0);
+  if(correct) finishEx(id,true); else if(left<=0) finishEx(id,false);
+  else { fb.className='mt-2 text-sm font-semibold text-red-700'; fb.textContent='Not quite. Try again: '+left+' attempt'+(left===1?'':'s')+' left.'; const c=document.getElementById('card-'+id); c.classList.add('bad'); setTimeout(()=>{ if(!st.done) c.classList.remove('bad'); },900); }
+}
+function finishEx(id,ok){
+  const e=EXMAP[id], st=ST[id]; st.done=true; st.correct=ok;
+  const card=document.getElementById('card-'+id), fb=document.getElementById('fb-'+id), sol=document.getElementById('sol-'+id);
+  card.classList.remove('bad'); if(ok) card.classList.add('ok');
+  fb.className='mt-2 text-sm font-bold '+(ok?'text-emerald-700':'text-red-700');
+  { const pts=ok?4-st.tries:0; fb.textContent= ok?`Correct! You earned ${pts} point${pts>1?'s':''} (correct on attempt ${st.tries} of 3).`:'All 3 attempts used: 0 points. Study the full solution below.'; }
+  sol.classList.remove('hidden'); if(!ok) sol.classList.add('fail');
+  document.getElementById('solh-'+id).textContent= ok?'Full solution (compare with your method)':'Full step-by-step solution';
+  document.getElementById('btn-'+id).disabled=true;
+  if(e.type==='mc') e.opts.forEach((_,k)=>{ const b=document.getElementById(`opt-${id}-${k}`); b.disabled=true; b.classList.remove('sel'); if(k===e.ans) b.classList.add('right'); else if(k===st.pick) b.classList.add('wrong'); });
+  else document.getElementById('inp-'+id).disabled=true;
+  typeset(sol); refreshProgress();
+}
+let reportUnlocked=false;
+function allDone(){ return Object.keys(EX).every(k=>EX[k].every(e=>ST[e.id]&&ST[e.id].done)); }
+function refreshProgress(){
+  let done=0,total=0;
+  Object.keys(EX).forEach(k=>{ let d=0; EX[k].forEach(e=>{ total++; if(ST[e.id]&&ST[e.id].done){done++;d++;} }); const b=document.querySelector('.tab-link[data-tab="'+k+'"]'); if(b) b.classList.toggle('tab-done',d===EX[k].length); });
+  document.getElementById('prog-count').textContent=done; document.getElementById('prog-total').textContent=total;
+  let c=0,r=0; EX.t6.forEach(e=>{ if(ST[e.id].done){ ST[e.id].correct?c++:r++; } });
+  document.getElementById('hw-score').textContent=`Homework status: ${c} correct, ${r} revealed after 3 attempts, ${EX.t6.length-c-r} remaining`;
+  const ready=allDone(); const lab=document.getElementById('t7-label');
+  if(lab) lab.textContent='7. Learning Report';
+  if(ready && !reportUnlocked){ reportUnlocked=true; showToast(); }
+  if(document.getElementById('t7').classList.contains('active')) buildReport();
+}
+function showToast(){
+  const t=document.createElement('div'); t.className='toast no-print'; t.id='report-toast';
+  t.innerHTML='<strong>All questions finished.</strong> Your Learning Report is ready.<div class="mt-2"><button class="btn" style="background:#fff;color:#1c2230" onclick="document.getElementById(\'report-toast\').remove();openTab(null,\'t7\')">View my report</button></div>';
+  document.body.appendChild(t);
+}
+
+/* ============ LEARNING REPORT ============ */
+const EFFORT={
+ flu:{label:'Secure',long:'Correct first time',cls:'b-flu',score:1},
+ per:{label:'Persistent',long:'Corrected with real thought between attempts',cls:'b-per',score:0.8},
+ gue:{label:'Guess-and-check',long:'Quick retries, close to guessing',cls:'b-gue',score:0.45},
+ rus:{label:'Rushed',long:'Used the attempts quickly to reach the solution',cls:'b-rus',score:0},
+ str:{label:'Needs support',long:'Real effort, but the idea is not secure yet',cls:'b-str',score:0.2}
+};
+function thrFor(e){
+  const base={mc:4,num:7,set:9,fact:10,text:5,alg:12}[e.type]||7; const tg=TAGS[e.id]||[]; let f=1;
+  if(tg[1]==='Rz') f=1.5; else if(tg[1]==='A') f=1.25;
+  if(/Level 2/.test(e.lv||'')) f*=1.2; if(/Level 3/.test(e.lv||'')) f*=1.5;
+  return base*f*1000;
+}
+function analyzeQ(e){
+  const st=ST[e.id], thr=thrFor(e), L=st.log, n=L.length, quick=L.map(a=>a.dt<thr);
+  const norm=a=>String(a).toLowerCase().replace(/\s/g,'');
+  const wrong=L.filter(a=>!a.ok); const repeated=wrong.length>1 && new Set(wrong.map(a=>norm(a.ans))).size<wrong.length;
+  let key;
+  if(st.correct){ if(n===1) key='flu'; else { const qr=quick.slice(1).filter(Boolean).length; key= qr===0?'per':'gue'; } }
+  else { const q=quick.filter(Boolean).length; key= q===n?'rus' : q>=2?'gue':'str'; }
+  const tg=TAGS[e.id]||['smart','C'];
+  return {id:e.id, tab:st.tab, no:e.no, concept:tg[0], skill:tg[1], n, ok:st.correct, key, repeated, score:EFFORT[key].score, pts:(st.correct?4-n:0), log:L, thr};
+}
+function aggregate(rows){
+  const n=rows.length; if(!n) return null;
+  const sum=f=>rows.reduce((a,r)=>a+f(r),0);
+  const first=rows.filter(r=>r.ok&&r.n===1).length, rev=rows.filter(r=>!r.ok).length;
+  const rush=rows.filter(r=>r.key==='rus'||r.key==='gue').length;
+  const pts=sum(r=>r.pts), score=pts/(3*n);
+  const status= score>=0.8?'sec': score>=0.5?'dev':'need';
+  const by=[0,1,2,3].map(p=>rows.filter(r=>r.pts===p).length);
+  return {n, first, rev, rush, att:sum(r=>r.n)/n, score, pts, max:3*n, by, status, habit: rush/n>=0.34, str: rows.filter(r=>r.key==='str').length};
+}
+const STAT={sec:['Secure','b-sec'],dev:['Developing','b-dev'],need:['Needs support','b-need']};
+function pct(x){ return Math.round(x*100)+'%'; }
+function secs(ms){ return (ms/1000).toFixed(ms<10000?1:0)+'s'; }
+/* ============ KNOWLEDGE MAP  ============ */
+const KM_NODES={
+ pq:[90,175,'Product and quotient laws'], pw:[290,70,'Powers of powers and products'], zn:[290,300,'Zero and negative indices'],
+ cb:[510,175,'All the laws together'], pf:[720,175,'Proof, big powers and index equations']
+};
+const KM_EDGES=[
+ ['pq','pw','A power of a power is the product law used again and again'],
+ ['pq','zn','Negative and zero indices are chosen so that the quotient law still works'],
+ ['pw','cb','Brackets with powers are removed before collecting letters'],
+ ['zn','cb','Negative indices must be handled in every combined expression'],
+ ['pw','zn','A negative power of a bracket gives a reciprocal'],
+ ['cb','pf','Letters in the index follow the same laws as numbers'],
+ ['pq','pf','Taking out the smallest power uses the product law backwards']
+];
+function kmWrap(s,n){ const w=s.split(' '), L=[]; let cur=''; w.forEach(x=>{ if((cur+' '+x).trim().length>n && cur){ L.push(cur); cur=x; } else cur=(cur+' '+x).trim(); }); if(cur) L.push(cur); return L; }
+function kmDownstream(c){ const out=new Set(), q=[c]; while(q.length){ const x=q.pop(); KM_EDGES.forEach(([a,b])=>{ if(a===x && !out.has(b)){ out.add(b); q.push(b); } }); } return [...out]; }
+function kmSupports(c){ const d=kmDownstream(c); if(!d.length) return ''; return `<p class="text-sm text-slate-700 mt-2"><strong>Why fix this first:</strong> this idea feeds ${d.map(x=>'<em>'+KM_NODES[x][2]+'</em>').join(', ')} on the knowledge map.</p>`; }
+function kmapHTML(agg){
+  const W=160, H=62;
+  const edge=(a,b)=>{
+    const [x1,y1]=KM_NODES[a], [x2,y2]=KM_NODES[b]; const dx=x2-x1, dy=y2-y1;
+    const t=Math.min((W/2)/Math.abs(dx||1e-9),(H/2)/Math.abs(dy||1e-9));
+    const sx=x1+dx*t, sy=y1+dy*t, ex=x2-dx*t-Math.sign(dx)*2, ey=y2-dy*t-Math.sign(dy)*2;
+    const risk=agg[a]&&agg[a].status==='need';
+    return `<line x1="${sx.toFixed(1)}" y1="${sy.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="${risk?'#dc2626':'#64748b'}" stroke-width="${risk?2.6:2}" ${risk?'stroke-dasharray="7 5"':''} marker-end="url(#${risk?'kmr':'kmg'})"><title>${KM_NODES[a][2]} leads to ${KM_NODES[b][2]}</title></line>`;
+  };
+  let svg=`<svg viewBox="0 0 1010 390" style="min-width:780px;width:100%" role="img" aria-label="Knowledge map: how the ideas of this section connect, coloured by your score"><defs><marker id="kmg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker><marker id="kmr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>`;
+  svg+=KM_EDGES.map(([a,b])=>edge(a,b)).join('');
+  Object.keys(KM_NODES).forEach(c=>{
+    const [x,y,label]=KM_NODES[c], g=agg[c]; const f=g?g.score:0, hue=Math.round(f*120);
+    const lines=kmWrap(label,19), total=lines.length+1, y0=y-(total*14)/2+11;
+    const stroke=g&&g.status==='need'?'#dc2626':`hsl(${hue},55%,32%)`;
+    svg+=`<g style="cursor:pointer" onclick="openTab(null,'${CONCEPTS[c].tab}')"><title>${CONCEPTS[c].label}: ${g?g.pts+' of '+g.max+' points':'no questions'}. Click to revisit ${CONCEPTS[c].where}.</title>
+      <rect x="${x-W/2}" y="${y-H/2}" width="${W}" height="${H}" rx="12" fill="hsl(${hue},70%,86%)" stroke="${stroke}" stroke-width="${g&&g.status==='need'?3.5:2}"/>`+
+      lines.map((l,i)=>`<text x="${x}" y="${y0+i*14}" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(${hue},60%,16%)" font-family="Inter,Arial,sans-serif">${l}</text>`).join('')+
+      `<text x="${x}" y="${y0+lines.length*14}" text-anchor="middle" font-size="12" font-weight="800" fill="hsl(${hue},65%,22%)" font-family="Inter,Arial,sans-serif">${g?pct(f)+' ('+g.pts+'/'+g.max+')':'-'}</text></g>`;
+  });
+  svg+='</svg>';
+  const weak=Object.keys(KM_NODES).filter(c=>agg[c]&&agg[c].status==='need');
+  const mid=Object.keys(KM_NODES).filter(c=>agg[c]&&agg[c].status==='dev');
+  let note='';
+  if(weak.length){
+    note=`<div class="warn text-sm text-slate-800 mb-3"><p class="font-bold">Where to start</p><p class="mt-1">The red dashed arrows leave a concept with a low score. Ideas further along those arrows are built on it, so improve the <strong>earliest</strong> red concept first: ${weak.map(c=>'<em>'+KM_NODES[c][2]+'</em>').join(', ')}.</p></div>`;
+  } else if(mid.length){
+    note=`<div class="key text-sm text-slate-800 mb-3"><strong>No concept is in the red.</strong> The amber-looking ones (${mid.map(c=>'<em>'+KM_NODES[c][2]+'</em>').join(', ')}) are the best place to gain more points.</div>`;
+  } else {
+    note=`<div class="key text-sm text-slate-800 mb-3"><strong>The whole network is green.</strong> Every idea is secure, and the ideas that depend on each other support each other.</div>`;
+  }
+  const legend=`<div class="flex items-center gap-2 flex-wrap text-xs text-slate-600 mb-2"><span>Node colour = your score:</span><span class="kmswatch" style="background:hsl(0,70%,86%)">low</span><span class="kmswatch" style="background:hsl(60,70%,86%)">middle</span><span class="kmswatch" style="background:hsl(120,70%,86%)">high</span><span>Arrow A &rarr; B means &ldquo;B builds on A&rdquo;. Click a concept to revisit it.</span></div>`;
+  const how=`<details class="mt-2"><summary class="cursor-pointer font-bold text-slate-800 text-sm">How the ideas connect</summary><ul class="list-disc pl-6 text-sm text-slate-700 mt-2 grid md:grid-cols-2 gap-x-6 gap-y-1">${KM_EDGES.map(([a,b,r])=>`<li><strong>${KM_NODES[a][2]} &rarr; ${KM_NODES[b][2]}:</strong> ${r}.</li>`).join('')}</ul></details>`;
+  return `<h3 class="text-lg font-bold text-slate-800 mt-2 mb-2">Your knowledge map</h3><p class="text-sm text-slate-600 mb-2">The ideas of this section form a network. Each box is a concept, coloured by how many points you earned on its questions. Arrows show which idea builds on which.</p>${legend}<div class="card mb-3 overflow-x-auto">${svg}</div>${note}${how}`;
+}
+/* ============ SCORE  ============ */
+function scoreHTML(rows,A){
+  const tot=rows.length, max=3*tot, st=STAT[A.status];
+  const cols=['#dc2626','#d97706','#0891b2','#059669'], labs=['0 points: not solved in 3 attempts','1 point: correct on attempt 3','2 points: correct on attempt 2','3 points: correct on attempt 1'];
+  let h=`<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">Your score</h3><div class="card mb-3">
+   <p class="text-sm text-slate-700 mb-3"><strong>How points work.</strong> Each question is worth up to <strong>3 points</strong>: <strong>3</strong> if you are correct on the first attempt, <strong>2</strong> on the second, <strong>1</strong> on the third, and <strong>0</strong> if all three attempts fail. Points show how securely you knew the idea. The effort check below shows <em>how</em> you worked.</p>
+   <div class="flex items-center gap-4 flex-wrap mb-3"><div class="rp-tile" style="min-width:13rem"><div class="v">${A.pts} / ${max}</div><div class="l">total points (${pct(A.score)})</div></div><div><span class="badge ${st[1]}">${st[0]}</span><div class="text-xs text-slate-600 mt-1">Secure from 80%, Developing from 50%</div></div></div>
+   <div class="rp-bar mb-2">${[3,2,1,0].filter(p=>A.by[p]).map(p=>`<div style="width:${A.by[p]/tot*100}%;background:${cols[p]}" title="${labs[p]}">${A.by[p]}</div>`).join('')}</div>
+   <div class="grid md:grid-cols-2 gap-x-6 gap-y-1 text-sm mb-3">${[3,2,1,0].map(p=>`<div><span class="pts p${p}">${p}</span> <strong>${A.by[p]}</strong> &nbsp;${labs[p].split(': ')[1]}</div>`).join('')}</div>
+   <table class="rp"><tr><th>Tab</th><th>Questions</th><th>Points</th><th>Score</th></tr>`;
+  Object.keys(EX).forEach(k=>{ const rs=rows.filter(r=>r.tab===k), p=rs.reduce((a,r)=>a+r.pts,0), m=3*rs.length, f=p/m, s=STAT[f>=0.8?'sec':f>=0.5?'dev':'need'];
+    h+=`<tr><td class="font-semibold">${TAB_NAMES[k]}</td><td>${rs.length}</td><td>${p} / ${m}</td><td>${pct(f)}<div class="meter mt-1"><div style="width:${f*100}%"></div></div></td></tr>`; });
+  return h+'</table></div>';
+}
+
+function reportPart(rows,title,note){
+  if(!rows.length) return `<h2 class="text-xl font-bold text-slate-800 mt-8 mb-2">${title}</h2><div class="card mb-3 text-slate-600">No questions finished in this part yet. ${note}</div>`;
+  const A=aggregate(rows), tot=rows.length;
+  const cnt={flu:0,per:0,gue:0,rus:0,str:0}; rows.forEach(r=>cnt[r.key]++);
+  const firstDt=rows.map(r=>r.log[0]?r.log[0].dt:0), avgThink=firstDt.reduce((a,b)=>a+b,0)/tot;
+  const habitShare=(cnt.rus+cnt.gue)/tot;
+  let h='';
+  h+=`<p class="text-slate-600 mb-4">This report is built automatically from what you did on the ${tot} questions you have finished in this part. It looks at <strong>what you got right</strong> and also at <strong>how you got there</strong>: how many attempts you used and whether each attempt showed real thinking. Timing is only a guide, so read the advice as suggestions, not a verdict.</p>`;
+  const concAggAll={}; Object.keys(CONCEPTS).forEach(c=>{ const rs=rows.filter(r=>r.concept===c); if(rs.length) concAggAll[c]=aggregate(rs); });
+  h+=kmapHTML(concAggAll);
+  h+=scoreHTML(rows,A);
+  h+='<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">At a glance</h3>';
+  h+=`<div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-5">
+    <div class="rp-tile"><div class="v">${tot}</div><div class="l">questions finished</div></div>
+    <div class="rp-tile"><div class="v">${pct(A.first/tot)}</div><div class="l">correct on the first attempt</div></div>
+    <div class="rp-tile"><div class="v">${A.att.toFixed(1)}</div><div class="l">average attempts per question</div></div>
+    <div class="rp-tile"><div class="v">${A.rev}</div><div class="l">solutions revealed after 3 attempts</div></div>
+    <div class="rp-tile"><div class="v">${secs(avgThink)}</div><div class="l">average thinking time before the first answer</div></div></div>`;
+  // effort
+  const order=['flu','per','gue','rus','str'], colors={flu:'#059669',per:'#0891b2',gue:'#d97706',rus:'#dc2626',str:'#7c3aed'};
+  h+=`<h3 class="text-lg font-bold text-slate-800 mb-2">1. Effort check: how you got your answers</h3><div class="card mb-3"><div class="rp-bar mb-3">${order.filter(k=>cnt[k]).map(k=>`<div style="width:${cnt[k]/tot*100}%;background:${colors[k]}" title="${EFFORT[k].label}">${cnt[k]}</div>`).join('')}</div>
+   <div class="grid md:grid-cols-2 gap-x-6 gap-y-1 text-sm">${order.map(k=>`<div><span class="badge ${EFFORT[k].cls}">${EFFORT[k].label}</span> <strong>${cnt[k]}</strong> &nbsp;${EFFORT[k].long}</div>`).join('')}</div></div>`;
+  if(habitShare>=0.2){
+    h+=`<div class="warn mb-4 text-sm text-slate-800"><p class="font-bold">Work habit to fix: slow down on retries</p><p class="mt-1">On ${cnt.rus+cnt.gue} of ${tot} questions (${pct(habitShare)}) your attempts came very quickly, one after another. The three attempts are there for <em>thinking</em>, not for trying the next answer. After a wrong answer, do this before you click again:</p>
+    <ol class="list-decimal pl-6 mt-1"><li>Re-read the question and underline what is asked.</li><li>Look back at the worked example in the tab and find the step you skipped.</li><li>Change something in your method, then answer.</li></ol></div>`;
+  } else if(cnt.rus+cnt.gue===0){
+    h+=`<div class="key mb-4 text-sm text-slate-800"><strong>Good work habits.</strong> You did not rush to a solution on any question. Where an answer was wrong, you took time between attempts.</div>`;
+  } else {
+    h+=`<div class="key mb-4 text-sm text-slate-800"><strong>Mostly steady.</strong> A few questions (${cnt.rus+cnt.gue}) had very quick retries. They are marked in the table below. Slow down on those and compare with the worked solution.</div>`;
+  }
+  // concept table
+  const concRows=Object.keys(CONCEPTS).map(c=>({c, rows:rows.filter(r=>r.concept===c)})).filter(x=>x.rows.length);
+  h+=`<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">2. Results by concept</h3><div class="card mb-3 overflow-x-auto"><table class="rp"><tr><th>Concept</th><th>Questions</th><th>Score</th><th>First attempt</th><th>Avg attempts</th><th>Effort flags</th><th>Understanding</th></tr>`;
+  const concAgg={};
+  concRows.forEach(({c,rows:rs})=>{ const g=aggregate(rs); concAgg[c]=g; const st=STAT[g.status];
+    h+=`<tr><td class="font-semibold">${CONCEPTS[c].label}</td><td>${g.n}</td><td>${g.pts} / ${g.max}<div class="meter mt-1"><div style="width:${g.score*100}%"></div></div></td><td>${g.first} of ${g.n}<div class="meter mt-1"><div style="width:${g.first/g.n*100}%"></div></div></td><td>${g.att.toFixed(1)}</td><td>${g.rush?`<span class="badge b-rus">${g.rush} quick</span>`:'<span class="text-slate-400">none</span>'}${g.str?` <span class="badge b-str">${g.str} struggled</span>`:''}</td><td><span class="badge ${st[1]}">${st[0]}</span></td></tr>`; });
+  h+='</table></div>';
+  // skills
+  h+=`<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">3. Results by skill</h3><div class="card mb-3 overflow-x-auto"><table class="rp"><tr><th>Skill</th><th>Questions</th><th>Score</th><th>First attempt</th><th>Avg attempts</th><th>Effort flags</th><th>Level</th></tr>`;
+  const skAgg={};
+  Object.keys(SKILLS).forEach(k=>{ const rs=rows.filter(r=>r.skill===k); if(!rs.length) return; const g=aggregate(rs); skAgg[k]=g; const st=STAT[g.status];
+    h+=`<tr><td class="font-semibold">${SKILLS[k].label}</td><td>${g.n}</td><td>${g.pts} / ${g.max}<div class="meter mt-1"><div style="width:${g.score*100}%"></div></div></td><td>${g.first} of ${g.n}<div class="meter mt-1"><div style="width:${g.first/g.n*100}%"></div></div></td><td>${g.att.toFixed(1)}</td><td>${g.rush?`<span class="badge b-rus">${g.rush} quick</span>`:'<span class="text-slate-400">none</span>'}</td><td><span class="badge ${st[1]}">${st[0]}</span></td></tr>`; });
+  h+='</table></div>';
+  // heat map
+  h+=`<p class="text-sm font-bold text-slate-700 mt-4 mb-1">Concept by skill (each cell: average score, number of questions)</p><div class="card mb-3 overflow-x-auto"><table class="rp heat"><tr><th>Concept</th>${Object.keys(SKILLS).map(k=>`<th>${SKILLS[k].label.split(' (')[0]}</th>`).join('')}</tr>`;
+  concRows.forEach(({c,rows:rs})=>{ h+=`<tr><td class="font-semibold">${CONCEPTS[c].label}</td>`+Object.keys(SKILLS).map(k=>{ const cell=rs.filter(r=>r.skill===k); if(!cell.length) return '<td class="h text-slate-300">&ndash;</td>'; const sc=cell.reduce((a,r)=>a+r.pts/3,0)/cell.length; const hue=Math.round(sc*120); return `<td class="h" style="background:hsl(${hue},70%,88%);color:hsl(${hue},60%,22%)">${Math.round(sc*100)}%<div class="text-xs font-semibold">${cell.length} q</div></td>`; }).join('')+'</tr>'; });
+  h+='</table></div>';
+  // study plan
+  const weak=concRows.map(x=>({c:x.c,g:concAgg[x.c]})).filter(x=>x.g.status!=='sec').sort((a,b)=>a.g.score-b.g.score);
+  h+=`<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">4. How to understand better: your study plan</h3>`;
+  if(!weak.length){
+    h+=`<div class="key text-sm text-slate-800 mb-3"><strong>Every concept looks secure.</strong> Next step: choose the skill with the lowest result in the table above and explain one solved <em>Reason</em> question aloud to a friend, step by step. Then try writing out the printable homework by hand.</div>`;
+  } else {
+    weak.forEach(({c,g})=>{ const cc=CONCEPTS[c], st=STAT[g.status];
+      h+=`<div class="card mb-3"><div class="flex items-center gap-2 flex-wrap mb-1"><span class="font-bold text-slate-800">${cc.label}</span><span class="badge ${st[1]}">${st[0]}</span><span class="text-xs text-slate-500">${g.first} of ${g.n} correct first time</span></div>`;
+      if(g.habit) h+=`<p class="text-sm text-amber-800 bg-amber-50 border-l-4 border-amber-400 rounded px-3 py-1 mb-2"><strong>First, slow down.</strong> Many attempts here were very quick, so the result may show haste more than a gap in understanding. Redo these questions carefully, writing each step.</p>`;
+      h+=`<ul class="list-disc pl-6 text-sm text-slate-700 space-y-1">${cc.tips.map(t=>`<li>${t}</li>`).join('')}</ul>
+        ${kmSupports(c)}<div class="mt-2 flex items-center gap-2 flex-wrap"><button class="btn-ghost" onclick="openTab(null,'${cc.tab}')">Revisit: ${cc.where}</button></div></div>`; });
+  }
+  const weakSk=Object.keys(skAgg).filter(k=>skAgg[k].status!=='sec');
+  if(weakSk.length){
+    h+=`<div class="card mb-3"><p class="font-bold text-slate-800 mb-1">Skill advice</p><ul class="list-disc pl-6 text-sm text-slate-700 space-y-1">${weakSk.map(k=>`<li><strong>${SKILLS[k].label}.</strong> ${SKILLS[k].tips[0]}</li>`).join('')}</ul></div>`;
+  }
+  // question table
+  h+=`<details class="mt-4"><summary class="cursor-pointer font-bold text-slate-800 text-lg">5. Question by question</summary><div class="card mt-2 overflow-x-auto"><table class="rp"><tr><th>Question</th><th>Concept</th><th>Skill</th><th>Attempts</th><th>Result</th><th>Points</th><th>Effort</th><th>Time before each attempt</th></tr>`;
+  rows.forEach(r=>{ const dots=r.log.map(a=>a.ok?'<span class="ok-t">&#10003;</span>':'<span class="bad-t">&#10007;</span>').join(' ');
+    h+=`<tr><td>${TAB_NAMES[r.tab].split(' ').slice(0,2).join(' ')} Q${r.no}</td><td>${CONCEPTS[r.concept].label}</td><td>${SKILLS[r.skill].label.split(' (')[0]}</td><td>${dots}</td><td>${r.ok?'Correct on attempt '+r.n:'Not solved (solution revealed)'}</td><td><span class="pts p${r.pts}">${r.pts} / 3</span></td><td><span class="badge ${EFFORT[r.key].cls}">${EFFORT[r.key].label}</span>${r.repeated?' <span class="text-xs text-slate-500">repeated the same wrong answer</span>':''}</td><td class="text-xs text-slate-600">${r.log.map(a=>secs(a.dt)).join(', ')}</td></tr>`; });
+  h+='</table></div></details>';
+  h+=``;
+  return `<h2 class="text-xl font-bold text-slate-800 mt-8 mb-2">${title}</h2><p class="text-sm text-slate-500 mb-3">${note}</p>`+h;
+}
+
+
+function isComp(e){ return /^C\. /.test(e.lv||'') || /^Level 3/.test(e.lv||'') || /Competition question/.test(e.q||''); }
+function buildReport(){
+  const root=document.getElementById('report-root');
+  const all=[]; Object.keys(EX).forEach(k=>EX[k].forEach(e=>{ if(ST[e.id]&&ST[e.id].done){ const r=analyzeQ(e); r.comp=isComp(Object.assign({tab:k},e)); all.push(r); } }));
+  const nCore=Object.keys(EX).reduce((n,k)=>n+EX[k].filter(e=>!isComp(Object.assign({tab:k},e))).length,0), nAll=Object.keys(EX).reduce((n,k)=>n+EX[k].length,0);
+  const core=all.filter(r=>!r.comp), comp=all.filter(r=>r.comp);
+  let h=`<div class="card mb-3"><p class="text-slate-700">Your report grows as you work. It is built from the questions you have <strong>finished</strong> (correct, or all 3 attempts used): how many attempts you used, whether you made a real effort on each try, and which ideas are secure. Finished so far: <strong>${all.length} of ${nAll}</strong>.</p>
+  <p class="text-slate-700 mt-2">It has two parts. <strong>Part A</strong> is the core knowledge of this section (Tabs 1 to 5 without the competition questions, and homework Levels 1 and 2). <strong>Part B</strong> is the competition side (every question marked &ldquo;Competition question&rdquo;, and homework Level 3). Your core result is not lowered by the competition questions.</p></div>`;
+  if(!all.length){ root.innerHTML=h+'<div class="card text-slate-600">Finish a few questions and come back: your report will start here.</div>'; return; }
+  h+=reportPart(core,'Part A · Core knowledge',`Tabs 1 to 5 without the competition questions, and homework Levels 1 and 2 (${core.length} of ${nCore} finished).`);
+  h+=reportPart(comp,'Part B · Competition thinking',`The competition questions of Tabs 1 to 5, and homework Level 3 (${comp.length} of ${nAll-nCore} finished). These questions go beyond the core: treat this part as a challenge.`);
+  h+=`<div class="mt-5 flex gap-2 flex-wrap no-print"><button class="btn" onclick="window.print()">Print or save this report</button><button class="btn-ghost" onclick="openTab(null,'t6')">Back to homework</button></div>`;
+  root.innerHTML=h; typeset(root);
+}
+
+window.addEventListener('DOMContentLoaded',()=>{
+  Object.keys(EX).forEach(mountEx);
+  Object.keys(EXMAP).forEach(id=>{ if(!TAGS[id]) console.error('missing tag for '+id); else if(!CONCEPTS[TAGS[id][0]]) console.error('bad concept '+id); });
+  Object.keys(TAGS).forEach(id=>{ if(!EXMAP[id]) console.error('tag without question '+id); });
+  initWidgets();
+  Object.keys(EX).forEach(k=>document.querySelectorAll('#ex-'+k+' .fprev').forEach(el=>{ const id=el.id.slice(5); algPreview(id); }));
+  refreshProgress(); buildReport(); typeset();
+});
+</script>
+<!-- table-scroll-fix --><style id="tblfix">.katex{position:relative}.tblwrap{position:relative;display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.tblwrap>table{display:table!important;overflow:visible!important;max-width:none!important}</style><script id="tblfix-js">(function(){function wrap(){document.querySelectorAll("table").forEach(function(t){var p=t.parentElement;if(!p||p.classList.contains("tblwrap"))return;var w=document.createElement("div");w.className="tblwrap";p.insertBefore(w,t);w.appendChild(t);});}function go(){wrap();new MutationObserver(wrap).observe(document.body,{childList:true,subtree:true});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();</script><!-- end table-scroll-fix -->
+<script id="hz-stepper-data">window.HZ_STEPPERS = {
+  t1: {
+    title: 'Simplify $\\dfrac{24p^6q^3}{8p^2q}$',
+    steps: [
+      { q: 'Start with the numbers. What is $24\\div8$?',
+        opts: [
+          ['$3$', true],
+          ['$16$', false, 'That is $24-8$. The numbers are divided, not subtracted.'],
+          ['$192$', false, 'That is $24\\times8$. On a fraction line the numbers are divided.']
+        ],
+        ok: 'The number part is $3$.' },
+      { q: 'Now the letter $p$: the top has $p^6$ and the bottom has $p^2$. What is $p^6\\div p^2$?',
+        opts: [
+          ['$p^4$', true],
+          ['$p^3$', false, 'Do not divide the indices. When dividing, subtract them: $6-2$.'],
+          ['$p^8$', false, 'Adding the indices is for multiplying. When dividing, subtract them.']
+        ],
+        ok: '$6-2=4$, so $p^4$.' },
+      { q: 'And the letter $q$: the top has $q^3$ and the bottom has $q$. What is $q^3\\div q$?',
+        opts: [
+          ['$q^2$', true],
+          ['$q^3$', false, 'The $q$ on the bottom still counts. A letter on its own has index $1$.'],
+          ['$q^4$', false, 'When dividing, subtract the indices: $3-1$.']
+        ],
+        ok: 'A letter on its own has index $1$, and $3-1=2$, so $q^2$.' },
+      { q: 'Put the three parts together. What is the answer?',
+        opts: [
+          ['$3p^4q^2$', true],
+          ['$3p^4q^3$', false, 'Use the $q$ part you just worked out: $q^3\\div q=q^2$.'],
+          ['$3p^3q^2$', false, 'Use the $p$ part you worked out: $p^6\\div p^2=p^4$.']
+        ],
+        ok: '$\\dfrac{24p^6q^3}{8p^2q}=3p^4q^2$.' },
+      { q: 'Check with $p=1$ and $q=2$. The question gives $\\dfrac{24\\times8}{8\\times2}=12$. What does $3p^4q^2$ give?',
+        opts: [
+          ['$12$', true],
+          ['$6$', false, '$q^2=2^2=4$, not $2$. So $3\\times1\\times4=12$.'],
+          ['$36$', false, '$p^4=1^4=1$ and $q^2=4$, so $3\\times1\\times4=12$.']
+        ],
+        ok: 'Both give $12$, so the answer is right.' }
+    ],
+    end: 'Done! <b>Method (Technique 36):</b> divide the numbers, then take each letter on its own and subtract its indices (top minus bottom). A letter with no index has index $1$. Check by putting in small numbers.'
+  },
+  t2: {
+    title: 'Simplify $(2m^4n)^3$',
+    steps: [
+      { q: 'The power $3$ goes to every factor in the bracket. What is the number part, $2^3$?',
+        opts: [
+          ['$8$', true],
+          ['$6$', false, '$2^3$ means $2\\times2\\times2$, not $2\\times3$.'],
+          ['$2$', false, 'The number in the bracket is raised to the power too.']
+        ],
+        ok: '$2^3=2\\times2\\times2=8$.' },
+      { q: 'Now the letter $m$. What is $(m^4)^3$?',
+        opts: [
+          ['$m^{12}$', true],
+          ['$m^7$', false, 'Adding the indices is for $m^4\\times m^3$. A power of a power multiplies them.'],
+          ['$m^{64}$', false, 'Multiply the indices, $4\\times3$. Do not work out $4^3$.']
+        ],
+        ok: '$4\\times3=12$, so $m^{12}$.' },
+      { q: 'And the letter $n$. What is $n^3$ here? (Inside the bracket $n$ has index $1$.)',
+        opts: [
+          ['$n^3$', true],
+          ['$n$', false, 'Every factor in the bracket is raised to the power, so $n$ becomes $n^3$.'],
+          ['$n^4$', false, 'Multiply the indices: $1\\times3=3$.']
+        ],
+        ok: '$1\\times3=3$, so $n^3$.' },
+      { q: 'Put the parts together. What is $(2m^4n)^3$?',
+        opts: [
+          ['$8m^{12}n^3$', true],
+          ['$2m^{12}n^3$', false, 'The $2$ must be cubed too: $2^3=8$.'],
+          ['$8m^{12}n$', false, 'The $n$ is inside the bracket, so it is cubed as well.']
+        ],
+        ok: '$(2m^4n)^3=8m^{12}n^3$.' },
+      { q: 'Check with $m=1$ and $n=2$. The question gives $(2\\times1\\times2)^3=64$. What does $8m^{12}n^3$ give?',
+        opts: [
+          ['$64$', true],
+          ['$16$', false, '$n^3=2^3=8$, not $2$. So $8\\times1\\times8=64$.'],
+          ['$48$', false, '$n^3=2\\times2\\times2=8$, not $2\\times3$.']
+        ],
+        ok: 'Both give $64$, so the answer is right.' }
+    ],
+    end: 'Done! <b>Method (Technique 38):</b> give the outside power to every factor in the bracket: raise the number to the power, and multiply each letter\'s index by the power. Check with small numbers.'
+  },
+  t3: {
+    title: 'Evaluate $\\left(\\dfrac25\\right)^{-3}$',
+    steps: [
+      { q: 'What does the minus sign in the index tell you to do first?',
+        opts: [
+          ['Flip the fraction: $\\left(\\dfrac52\\right)^{3}$', true],
+          ['Make it negative: $-\\left(\\dfrac25\\right)^{3}$', false, 'A negative index does not make the number negative. It means "one over", so flip the fraction.'],
+          ['Ignore it: $\\left(\\dfrac25\\right)^{3}$', false, 'The minus sign matters. It means "one over", so the fraction flips.']
+        ],
+        ok: '$\\left(\\dfrac25\\right)^{-3}=\\left(\\dfrac52\\right)^{3}$. Now the index is positive.' },
+      { q: 'Cube the top: what is $5^3$?',
+        opts: [
+          ['$125$', true],
+          ['$15$', false, '$5^3$ means $5\\times5\\times5$, not $5\\times3$.'],
+          ['$25$', false, 'That is $5^2$. We need three $5$s: $5\\times5\\times5$.']
+        ],
+        ok: '$5^3=125$.' },
+      { q: 'Cube the bottom: what is $2^3$?',
+        opts: [
+          ['$8$', true],
+          ['$6$', false, '$2^3$ means $2\\times2\\times2$, not $2\\times3$.'],
+          ['$9$', false, 'That is $3^2$. We need $2\\times2\\times2$.']
+        ],
+        ok: '$2^3=8$.' },
+      { q: 'So what is $\\left(\\dfrac25\\right)^{-3}$?',
+        opts: [
+          ['$\\dfrac{125}8$', true],
+          ['$-\\dfrac{125}8$', false, 'A negative index never makes a positive number negative.'],
+          ['$\\dfrac8{125}$', false, 'That is $\\left(\\dfrac25\\right)^{3}$: the fraction was not flipped.']
+        ],
+        ok: '$\\left(\\dfrac25\\right)^{-3}=\\dfrac{125}8$.' },
+      { q: 'Check: $\\left(\\dfrac25\\right)^{3}\\times\\left(\\dfrac25\\right)^{-3}=\\left(\\dfrac25\\right)^{0}$. What is $\\dfrac8{125}\\times\\dfrac{125}8$?',
+        opts: [
+          ['$1$', true],
+          ['$0$', false, 'Anything (not zero) to the power $0$ is $1$, and $\\dfrac8{125}\\times\\dfrac{125}8=1$.'],
+          ['$\\dfrac{64}{15625}$', false, 'That is $\\dfrac8{125}\\times\\dfrac8{125}$. Multiply by the flipped fraction $\\dfrac{125}8$.']
+        ],
+        ok: 'The product is $1=\\left(\\dfrac25\\right)^{0}$, so the answer fits the index laws.' }
+    ],
+    end: 'Done! <b>Method (Technique 42):</b> a negative index on a fraction means flip the fraction and make the index positive. Then raise the top and the bottom to the power. The answer is never negative because of the minus sign.'
+  },
+  t4: {
+    title: 'Simplify $\\dfrac{(2a^{-2}b)^3}{4ab^5}$ with positive indices',
+    steps: [
+      { q: 'Pass 1, brackets: what is $(2a^{-2}b)^3$?',
+        opts: [
+          ['$8a^{-6}b^3$', true],
+          ['$2a^{-6}b^3$', false, 'The $2$ is inside the bracket, so it is cubed too: $2^3=8$.'],
+          ['$8ab^3$', false, 'That adds $-2+3$. A power of a power multiplies: $-2\\times3=-6$.']
+        ],
+        ok: 'Now we have $\\dfrac{8a^{-6}b^3}{4ab^5}$.' },
+      { q: 'Pass 2, collect. The numbers first: what is $8\\div4$?',
+        opts: [
+          ['$2$', true],
+          ['$4$', false, 'That is $8-4$. On a fraction line the numbers are divided.'],
+          ['$32$', false, 'That is $8\\times4$. The $4$ is on the bottom, so divide.']
+        ],
+        ok: 'The number part is $2$.' },
+      { q: 'Now $a$: the top has $a^{-6}$ and the bottom has $a$. What is $a^{-6}\\div a^{1}$?',
+        opts: [
+          ['$a^{-7}$', true],
+          ['$a^{-5}$', false, 'That adds the indices. Dividing subtracts: $-6-1=-7$.'],
+          ['$a^{6}$', false, 'Top minus bottom: $-6-1=-7$. The minus sign on $-6$ does not disappear.']
+        ],
+        ok: '$-6-1=-7$, so $a^{-7}$.' },
+      { q: 'And $b$: the top has $b^3$ and the bottom has $b^5$. What is $b^3\\div b^5$?',
+        opts: [
+          ['$b^{-2}$', true],
+          ['$b^{2}$', false, 'Always top minus bottom: $3-5=-2$, not $5-3$.'],
+          ['$b^{8}$', false, 'Adding the indices is for multiplying. Dividing subtracts.']
+        ],
+        ok: '$3-5=-2$, so $b^{-2}$. After Pass 2 we have $2a^{-7}b^{-2}$.' },
+      { q: 'Pass 3, tidy: write $2a^{-7}b^{-2}$ with positive indices.',
+        opts: [
+          ['$\\dfrac2{a^7b^2}$', true],
+          ['$\\dfrac1{2a^7b^2}$', false, 'The $2$ has no negative index, so it stays on top. Only $a$ and $b$ move.'],
+          ['$2a^7b^2$', false, 'You cannot just drop the minus signs. A negative index moves the letter to the bottom.']
+        ],
+        ok: '$\\dfrac{(2a^{-2}b)^3}{4ab^5}=\\dfrac2{a^7b^2}$.' }
+    ],
+    end: 'Done! <b>Method (Technique 44):</b> Pass 1, remove the brackets by giving every factor the index. Pass 2, divide the numbers and subtract each letter\'s indices (top minus bottom). Pass 3, move every negative-index letter to the other side of the fraction line.'
+  },
+  t5: {
+    title: 'Solve $\\left(\\dfrac14\\right)^x=8^2$',
+    steps: [
+      { q: 'Both sides must be powers of the same base. Which base works for both $\\dfrac14$ and $8$?',
+        opts: [
+          ['$2$', true],
+          ['$4$', false, '$8$ is not a whole-number power of $4$. Try a smaller base.'],
+          ['$8$', false, '$\\dfrac14$ is not a whole-number power of $8$. Try a smaller base.']
+        ],
+        ok: '$4=2^2$ and $8=2^3$, so base $2$ works.' },
+      { q: 'Write $\\dfrac14$ as a power of $2$.',
+        opts: [
+          ['$2^{-2}$', true],
+          ['$2^{2}$', false, '$2^2=4$, not $\\dfrac14$. "One over" needs a negative index.'],
+          ['$-2^{2}$', false, '$-2^2=-4$, which is negative. "One over" needs a negative index: $2^{-2}$.']
+        ],
+        ok: '$\\dfrac14=\\dfrac1{2^2}=2^{-2}$.' },
+      { q: 'So the left side is $\\left(2^{-2}\\right)^x$. Which single power of $2$ is it?',
+        opts: [
+          ['$2^{-2x}$', true],
+          ['$2^{x-2}$', false, 'A power of a power multiplies the indices, it does not add them.'],
+          ['$2^{2x}$', false, 'Multiply $-2\\times x$: the minus sign stays.']
+        ],
+        ok: '$\\left(2^{-2}\\right)^x=2^{-2x}$.' },
+      { q: 'Now the right side: write $8^2$ as a power of $2$.',
+        opts: [
+          ['$2^6$', true],
+          ['$2^5$', false, '$8^2=(2^3)^2$: multiply the indices, $3\\times2=6$.'],
+          ['$2^9$', false, '$(2^3)^2$ multiplies $3\\times2$. It is not $3^2$.']
+        ],
+        ok: '$8^2=(2^3)^2=2^6$.' },
+      { q: 'Now $2^{-2x}=2^6$. The bases match, so the indices match: $-2x=6$. What is $x$?',
+        opts: [
+          ['$x=-3$', true],
+          ['$x=3$', false, 'Divide $6$ by $-2$: the answer is negative.'],
+          ['$x=4$', false, 'That is $6-2$. Solve $-2x=6$ by dividing both sides by $-2$.']
+        ],
+        ok: '$x=6\\div(-2)=-3$.' },
+      { q: 'Check: what is $\\left(\\dfrac14\\right)^{-3}$?',
+        opts: [
+          ['$64$', true],
+          ['$-64$', false, 'A negative index flips the fraction; it does not make the number negative.'],
+          ['$\\dfrac1{64}$', false, 'That is $\\left(\\dfrac14\\right)^{3}$. The negative index flips the fraction.']
+        ],
+        ok: '$\\left(\\dfrac14\\right)^{-3}=4^3=64=8^2$. So $x=-3$ is right.' }
+    ],
+    end: 'Done! <b>Method (Technique 48):</b> write both sides as powers of the same base (use a negative index for "one over"), simplify each side to one power, then set the indices equal and solve. Check by putting the answer back in.'
+  }
+};
+</script>
+<!-- hz-stepper engine --><style id="hz-stepper-css">
+.tutor{border:2px solid #3b4fa8;border-radius:18px;background:#fff;padding:1rem;margin:1.25rem 0}
+.tutor .who{font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#3b4fa8;margin-bottom:.15rem}
+.tutor .ttl{font-weight:700;color:#1c2230;margin-bottom:.4rem}
+.tutor .tq{font-size:1.05rem;margin:.5rem 0 .7rem;line-height:1.6}
+.tutor .tbtns{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.4rem}
+.tutor .tbtns button{background:#fff;color:#1c2230;border:2px solid #c9d0ef;border-radius:.5rem;padding:.4rem .9rem;font-weight:600;cursor:pointer}
+.tutor .tbtns button:hover{border-color:#3b4fa8;background:#eef0fa}
+.tutor .tbtns button:disabled{opacity:.45;color:#64748b;text-decoration:line-through;cursor:default}
+.tutor .tbtns button.primary{background:#3b4fa8;color:#fff;border-color:#3b4fa8}
+.tutor .tfb{border-radius:10px;padding:.5rem .8rem;margin:.4rem 0;font-size:.95rem}
+.tutor .tfb.ok{background:#e5f4ea;color:#24683b}.tutor .tfb.no{background:#fdecea;color:#9b2c2c}
+.tutor .dots{display:flex;gap:5px;margin:.3rem 0}.tutor .dots i{width:22px;height:6px;border-radius:3px;background:#dcd8e6}.tutor .dots i.on{background:#3b4fa8}
+</style><script id="hz-stepper-js">
+(function(){
+function tex(el){try{if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]);}catch(e){}}
+function run(box,S){var i=0,fb='',ok=true,solved=false;
+ function render(){var h='<div class="who">Let\'s do it together</div><div class="ttl">'+S.title+'</div>';
+  if(i>=S.steps.length){box.innerHTML=h+'<div class="tfb ok">'+S.end+'</div><div class="tbtns"><button type="button" data-again>Do it again</button></div>';
+   box.querySelector('[data-again]').onclick=function(){i=0;fb='';solved=false;render();};tex(box);return;}
+  var st=S.steps[i];h+='<div class="dots">'+S.steps.map(function(_,j){return '<i class="'+(j<=i?'on':'')+'"></i>';}).join('')+'</div>';
+  if(st.vis)h+='<div style="margin:.4rem 0">'+st.vis+'</div>';
+  h+='<div class="tq">'+st.q+'</div>';if(fb)h+='<div class="tfb '+(ok?'ok':'no')+'">'+fb+'</div>';
+  if(!solved){var n=st.opts.length,k=(i*2+1)%n;h+='<div class="tbtns">'+st.opts.map(function(_,j){return (j+k)%n;}).map(function(j){return '<button type="button" data-j="'+j+'"'+(st._off&&st._off[j]?' disabled':'')+'>'+st.opts[j][0]+'</button>';}).join('')+'</div>';}
+  else h+='<div class="tbtns"><button type="button" class="primary" data-next>'+(i<S.steps.length-1?'Next →':'Finish ✓')+'</button></div>';
+  box.innerHTML=h;
+  box.querySelectorAll('[data-j]').forEach(function(b){b.onclick=function(){var j=+b.dataset.j,o=st.opts[j];
+   if(o[1]){fb=st.ok;ok=true;solved=true;st._off=null;}else{fb=o[2]||'Not quite. Have another look.';ok=false;st._off=st._off||{};st._off[j]=1;}render();};});
+  var nx=box.querySelector('[data-next]');if(nx)nx.onclick=function(){i++;fb='';solved=false;render();};
+  tex(box);}
+ render();}
+function go(){var D=window.HZ_STEPPERS||{};document.querySelectorAll('.tutor[data-stepper]').forEach(function(box){var S=D[box.dataset.stepper];if(S)run(box,S);});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+</script><!-- end hz-stepper engine -->
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4572b9e5c4984cd3a0d53765770f398c"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
