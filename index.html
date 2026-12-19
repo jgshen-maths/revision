@@ -245,15 +245,17 @@ const HORIZON = {
     {n:4, name:'Real numbers', tag:'Numbers that are not fractions: irrational numbers and surds, then very large and very small numbers, and how accurate a measurement can be.',
      sections:[
       {n:'4.1', title:'Irrational numbers and surds', d:'Why the square root of 2 is not a fraction, the families of numbers, simplifying and estimating surds, surd arithmetic and rationalising the denominator.', href:'horizon/4-1-irrationals.html', tags:['5 steps','Competition questions','Learning report']},
-      {n:'4.2', title:'Standard form', d:'Writing very large and very small numbers with powers of ten, multiplying and dividing, comparing and adding, reasoning with huge powers and counting digits.', href:'horizon/4-2-standard-form.html', tags:['5 steps','Competition questions','Learning report']}
-     ]}
+      {n:'4.2', title:'Standard form', d:'Writing very large and very small numbers with powers of ten, multiplying and dividing, comparing and adding, reasoning with huge powers and counting digits.', href:'horizon/4-2-standard-form.html', tags:['5 steps','Competition questions','Learning report']},
+      {n:'4.3', title:'Accuracy and bounds', d:'Limits of accuracy and error intervals, combining and intersecting intervals, bounds of sums, differences, products and quotients, and how accurate an answer can honestly be.', href:'horizon/4-3-accuracy-bounds.html', tags:['5 steps','Competition questions','Learning report']}
+     ],
+     gate:{title:'HORIZON GATE', sub:'The Scale of Everything', d:'A lift ride down sixty-two powers of ten, from the observable universe to the Planck length, then the numbers with no fraction, the rounding errors that crashed markets and rockets, and the measurements at the limit. A reading journey, no exercises.', href:'horizon/gate-4.html'}}
   ],
-  next:'More of Chapter 4 is on the horizon.'
+  next:'Chapter 5 is on the horizon.'
 };
 function horizonScene(){
   let st='';const R=(a,b)=>a+Math.random()*(b-a);
   for(let i=0;i<38;i++)st+=`<circle class="${i%3?'':'hz-tw'}" style="animation-delay:${R(0,3).toFixed(1)}s" cx="${R(0,1000).toFixed(0)}" cy="${R(0,150).toFixed(0)}" r="${R(.6,1.7).toFixed(1)}" fill="#fff" opacity="${R(.4,.95).toFixed(2)}"/>`;
-  const mk=(x,y,r,lit,lab)=>`<circle cx="${x}" cy="${y}" r="${r+6}" fill="${lit?'#ffd58a':'#fff'}" opacity="${lit?.25:.08}"/><circle cx="${x}" cy="${y}" r="${r}" fill="${lit?'#ffd58a':'#8a86a8'}"/>`+(lab?`<text x="${x+r+10}" y="${y+5}" font-size="15" fill="${lit?'#ffe3a1':'#b9b3cf'}" font-family="Georgia,serif">${lab}</text>`:'');
+  const mk=(x,y,r,lit,lab,dy=0)=>`<circle cx="${x}" cy="${y}" r="${r+6}" fill="${lit?'#ffd58a':'#fff'}" opacity="${lit?.25:.08}"/><circle cx="${x}" cy="${y}" r="${r}" fill="${lit?'#ffd58a':'#8a86a8'}"/>`+(lab?`<text x="${x+r+10}" y="${y+5+dy}" font-size="15" fill="${lit?'#ffe3a1':'#b9b3cf'}" font-family="Georgia,serif"${dy?' stroke="#2a2348" stroke-width="3" stroke-opacity=".75" paint-order="stroke"':''}>${lab}</text>`:'');
   return `<svg viewBox="0 0 1000 340" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
   <defs><linearGradient id="hzsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17143a"/><stop offset=".45" stop-color="#4a3270"/><stop offset=".78" stop-color="#c8664a"/><stop offset="1" stop-color="#f5b56c"/></linearGradient>
   <radialGradient id="hzsun"><stop offset="0" stop-color="#fff3c9"/><stop offset=".45" stop-color="#ffc977"/><stop offset="1" stop-color="#ff9a5a" stop-opacity="0"/></radialGradient>
@@ -265,7 +267,7 @@ function horizonScene(){
   <path d="M 330,340 C 450,314 520,292 575,272 S 610,254 620,250" fill="none" stroke="#f4c95d" stroke-opacity=".35" stroke-width="26" stroke-linecap="round"/>
   <path d="M 330,340 C 450,314 520,292 575,272 S 610,254 620,250" fill="none" stroke="#ffe3a1" stroke-width="2" stroke-dasharray="10 9"/>
   <line x1="0" y1="250" x2="1000" y2="250" stroke="#ffd58a" stroke-opacity=".6"/>
-  ${mk(470,312,8,true,'Chapter 1')}${mk(548,284,6,true,'Chapter 2')}${mk(598,262,4.5,true,'Chapter 3')}${mk(613,254,2.5,false,'')}
+  ${mk(470,312,8,true,'Chapter 1')}${mk(548,284,6,true,'Chapter 2')}${mk(598,262,4.5,true,'Chapter 3')}${mk(611,256,3.5,true,'Chapter 4',-16)}${mk(618,251.5,2,false,'')}
   </svg>`;
 }
 function renderHorizon(){

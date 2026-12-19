@@ -38,6 +38,8 @@ Chapter 3 · Percentages and Proportion, in `horizon/`:
 Chapter 4 · Real numbers, in `horizon/`:
 - `4-1-irrationals.html`: 4.1 Irrational numbers and surds
 - `4-2-standard-form.html`: 4.2 Standard form
+- `4-3-accuracy-bounds.html`: 4.3 Accuracy and bounds
+- `gate-4.html`: Horizon Gate IV: The Scale of Everything
 
 Horizon sections are listed in `HORIZON` in `index.html`, not in `RESOURCES`.
 
