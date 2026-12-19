@@ -1046,7 +1046,7 @@ input,select,button,textarea{font-family:inherit}
         <div class="seg"><p class="et">Example 4: sum of four consecutive</p><p>$n+(n+1)+(n+2)+(n+3)=4n+6=2(2n+3)$: always even, but never a multiple of $4$.</p></div>
       </div>
       <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
-      <div class="ps"><b class="n">Division with remainder (Chapter 1).</b> Every integer $N$ can be written $N=2q+r$ with $r=0$ or $1$. If $r=0$, then $N=2q$ is even. If $r=1$, then $N=2q+1$ is odd. Call $q$ by the name $n$.</div>
+      <div class="ps"><b class="n">Division with remainder (Section 1.3).</b> Every integer $N$ can be written $N=2q+r$ with $r=0$ or $1$. If $r=0$, then $N=2q$ is even. If $r=1$, then $N=2q+1$ is odd. Call $q$ by the name $n$.</div>
       <div class="ps"><b class="n">General remainder form.</b> The same division, $N=mq+r$ with $0\le r\lt m$, gives the third bullet.</div>
       <div class="ps"><b class="n">Consecutive integers.</b> The integer after $n$ is $n+1$, by the definition of successor; repeating gives $n+2$, and so on. If we call the middle one $n$, the one before is $n-1$. $\blacksquare$</div>
       <div class="ps"><b class="n">Why a new letter for each number.</b> If two numbers are both odd, they are $2a+1$ and $2b+1$ with $a$ and $b$ possibly different. Using $2n+1$ for both would wrongly force them to be equal.</div>
@@ -1916,10 +1916,10 @@ function buildReport(){
   const nCore=Object.keys(EX).reduce((n,k)=>n+EX[k].filter(e=>!isComp(Object.assign({tab:k},e))).length,0), nAll=Object.keys(EX).reduce((n,k)=>n+EX[k].length,0);
   const core=all.filter(r=>!r.comp), comp=all.filter(r=>r.comp);
   let h=`<div class="card mb-3"><p class="text-slate-700">Your report grows as you work. It is built from the questions you have <strong>finished</strong> (correct, or all 3 attempts used): how many attempts you used, whether you made a real effort on each try, and which ideas are secure. Finished so far: <strong>${all.length} of ${nAll}</strong>.</p>
-  <p class="text-slate-700 mt-2">It has two parts. <strong>Part A</strong> is the core knowledge of this section (levels A and B of Tabs 1 to 5 without the competition questions, and homework Levels 1 and 2). <strong>Part B</strong> is the competition side (level C of each tab, every question marked &ldquo;Competition question&rdquo;, and homework Level 3). Your core result is not lowered by the competition questions.</p></div>`;
+  <p class="text-slate-700 mt-2">It has two parts. <strong>Part A</strong> is the core knowledge of this section (Tabs 1 to 5 without the competition questions, and homework Levels 1 and 2). <strong>Part B</strong> is the competition side (every question marked &ldquo;Competition question&rdquo;, and homework Level 3). Your core result is not lowered by the competition questions.</p></div>`;
   if(!all.length){ root.innerHTML=h+'<div class="card text-slate-600">Finish a few questions and come back: your report will start here.</div>'; return; }
-  h+=reportPart(core,'Part A · Core knowledge',`Levels A and B of Tabs 1 to 5, and homework Levels 1 and 2 (${core.length} of ${nCore} finished).`);
-  h+=reportPart(comp,'Part B · Competition thinking',`Level C of each tab, and homework Level 3 (${comp.length} of ${nAll-nCore} finished). These questions go beyond the core: treat this part as a challenge.`);
+  h+=reportPart(core,'Part A · Core knowledge',`Tabs 1 to 5 without the competition questions, and homework Levels 1 and 2 (${core.length} of ${nCore} finished).`);
+  h+=reportPart(comp,'Part B · Competition thinking',`The competition questions of Tabs 1 to 5, and homework Level 3 (${comp.length} of ${nAll-nCore} finished). These questions go beyond the core: treat this part as a challenge.`);
   h+=`<div class="mt-5 flex gap-2 flex-wrap no-print"><button class="btn" onclick="window.print()">Print or save this report</button><button class="btn-ghost" onclick="openTab(null,'t6')">Back to homework</button></div>`;
   root.innerHTML=h; typeset(root);
 }
