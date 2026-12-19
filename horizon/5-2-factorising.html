@@ -1,0 +1,2212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style id="tw">/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
+@layer properties;
+@layer theme, base, components, utilities;
+@layer theme {
+  :root, :host {
+    --font-sans: "Avenir Next","Segoe UI",system-ui,sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+    --color-red-700: oklch(50.5% 0.213 27.518);
+    --color-amber-50: oklch(98.7% 0.022 95.277);
+    --color-amber-400: oklch(82.8% 0.189 84.429);
+    --color-amber-700: oklch(55.5% 0.163 48.998);
+    --color-amber-800: oklch(47.3% 0.137 46.201);
+    --color-emerald-700: oklch(50.8% 0.118 165.612);
+    --color-teal-50: #f1f3fb;
+    --color-teal-200: #c9d0ef;
+    --color-teal-600: #3b4fa8;
+    --color-teal-700: #33449a;
+    --color-slate-100: oklch(96.8% 0.007 247.896);
+    --color-slate-300: oklch(86.9% 0.022 252.894);
+    --color-slate-400: oklch(70.4% 0.04 256.788);
+    --color-slate-500: oklch(55.4% 0.046 257.417);
+    --color-slate-600: oklch(44.6% 0.043 257.281);
+    --color-slate-700: oklch(37.2% 0.044 257.287);
+    --color-slate-800: oklch(27.9% 0.041 260.031);
+    --spacing: 0.25rem;
+    --text-xs: 0.75rem;
+    --text-xs--line-height: calc(1 / 0.75);
+    --text-sm: 0.875rem;
+    --text-sm--line-height: calc(1.25 / 0.875);
+    --text-lg: 1.125rem;
+    --text-lg--line-height: calc(1.75 / 1.125);
+    --text-xl: 1.25rem;
+    --text-xl--line-height: calc(1.75 / 1.25);
+    --text-2xl: 1.5rem;
+    --text-2xl--line-height: calc(2 / 1.5);
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --leading-relaxed: 1.625;
+    --radius-lg: 0.5rem;
+    --ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --default-font-family: var(--font-sans);
+    --default-mono-font-family: var(--font-mono);
+  }
+}
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+  html, :host {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    font-family: var(--default-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji');
+    font-feature-settings: var(--default-font-feature-settings, normal);
+    font-variation-settings: var(--default-font-variation-settings, normal);
+    -webkit-tap-highlight-color: transparent;
+  }
+  hr {
+    height: 0;
+    color: inherit;
+    border-top-width: 1px;
+  }
+  abbr:where([title]) {
+    -webkit-text-decoration: underline dotted;
+    text-decoration: underline dotted;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  a {
+    color: inherit;
+    -webkit-text-decoration: inherit;
+    text-decoration: inherit;
+  }
+  b, strong {
+    font-weight: bolder;
+  }
+  code, kbd, samp, pre {
+    font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace);
+    font-feature-settings: var(--default-mono-font-feature-settings, normal);
+    font-variation-settings: var(--default-mono-font-variation-settings, normal);
+    font-size: 1em;
+  }
+  small {
+    font-size: 80%;
+  }
+  sub, sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+  sub {
+    bottom: -0.25em;
+  }
+  sup {
+    top: -0.5em;
+  }
+  table {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+  :-moz-focusring:where(:not(iframe)) {
+    outline: auto;
+  }
+  progress {
+    vertical-align: baseline;
+  }
+  summary {
+    display: list-item;
+  }
+  ol, ul, menu {
+    list-style: none;
+  }
+  img, svg, video, canvas, audio, iframe, embed, object {
+    display: block;
+    vertical-align: middle;
+  }
+  img, video {
+    max-width: 100%;
+    height: auto;
+  }
+  button, input, select, optgroup, textarea, ::file-selector-button {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+  :where(select:is([multiple], [size])) optgroup {
+    font-weight: bolder;
+  }
+  :where(select:is([multiple], [size])) optgroup option {
+    padding-inline-start: 20px;
+  }
+  ::file-selector-button {
+    margin-inline-end: 4px;
+  }
+  ::placeholder {
+    opacity: 1;
+  }
+  @supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
+    ::placeholder {
+      color: currentcolor;
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, currentcolor 50%, transparent);
+      }
+    }
+  }
+  textarea {
+    resize: vertical;
+  }
+  ::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+  ::-webkit-date-and-time-value {
+    min-height: 1lh;
+    text-align: inherit;
+  }
+  ::-webkit-datetime-edit {
+    display: inline-flex;
+  }
+  ::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+  }
+  ::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field {
+    padding-block: 0;
+  }
+  ::-webkit-calendar-picker-indicator {
+    line-height: 1;
+  }
+  :-moz-ui-invalid {
+    box-shadow: none;
+  }
+  button, input:where([type='button'], [type='reset'], [type='submit']), ::file-selector-button {
+    appearance: button;
+  }
+  ::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
+    height: auto;
+  }
+  [hidden]:where(:not([hidden='until-found'])) {
+    display: none !important;
+  }
+}
+@layer utilities {
+  .mt-1 {
+    margin-top: var(--spacing);
+  }
+  .mt-2 {
+    margin-top: calc(var(--spacing) * 2);
+  }
+  .mt-3 {
+    margin-top: calc(var(--spacing) * 3);
+  }
+  .mt-4 {
+    margin-top: calc(var(--spacing) * 4);
+  }
+  .mt-5 {
+    margin-top: calc(var(--spacing) * 5);
+  }
+  .mt-6 {
+    margin-top: calc(var(--spacing) * 6);
+  }
+  .mt-8 {
+    margin-top: calc(var(--spacing) * 8);
+  }
+  .mb-1 {
+    margin-bottom: var(--spacing);
+  }
+  .mb-2 {
+    margin-bottom: calc(var(--spacing) * 2);
+  }
+  .mb-3 {
+    margin-bottom: calc(var(--spacing) * 3);
+  }
+  .mb-4 {
+    margin-bottom: calc(var(--spacing) * 4);
+  }
+  .mb-5 {
+    margin-bottom: calc(var(--spacing) * 5);
+  }
+  .block {
+    display: block;
+  }
+  .flex {
+    display: flex;
+  }
+  .grid {
+    display: grid;
+  }
+  .hidden {
+    display: none;
+  }
+  .inline-block {
+    display: inline-block;
+  }
+  .table {
+    display: table;
+  }
+  .min-w-0 {
+    min-width: 0px;
+  }
+  .flex-1 {
+    flex: 1;
+  }
+  .border-collapse {
+    border-collapse: collapse;
+  }
+  .cursor-pointer {
+    cursor: pointer;
+  }
+  .list-decimal {
+    list-style-type: decimal;
+  }
+  .list-disc {
+    list-style-type: disc;
+  }
+  .grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .flex-wrap {
+    flex-wrap: wrap;
+  }
+  .items-center {
+    align-items: center;
+  }
+  .items-start {
+    align-items: flex-start;
+  }
+  .gap-2 {
+    gap: calc(var(--spacing) * 2);
+  }
+  .gap-3 {
+    gap: calc(var(--spacing) * 3);
+  }
+  .gap-4 {
+    gap: calc(var(--spacing) * 4);
+  }
+  :where(.space-y-1 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(var(--spacing) * var(--tw-space-y-reverse));
+    margin-block-end: calc(var(--spacing) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  .gap-x-6 {
+    column-gap: calc(var(--spacing) * 6);
+  }
+  .gap-y-1 {
+    row-gap: var(--spacing);
+  }
+  .overflow-x-auto {
+    overflow-x: auto;
+  }
+  .rounded {
+    border-radius: 0.25rem;
+  }
+  .rounded-lg {
+    border-radius: var(--radius-lg);
+  }
+  .border {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
+  .border-b-4 {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 4px;
+  }
+  .border-l-4 {
+    border-left-style: var(--tw-border-style);
+    border-left-width: 4px;
+  }
+  .border-amber-400 {
+    border-color: var(--color-amber-400);
+  }
+  .border-teal-200 {
+    border-color: var(--color-teal-200);
+  }
+  .border-teal-600 {
+    border-color: var(--color-teal-600);
+  }
+  .bg-amber-50 {
+    background-color: var(--color-amber-50);
+  }
+  .bg-slate-100 {
+    background-color: var(--color-slate-100);
+  }
+  .bg-teal-50 {
+    background-color: var(--color-teal-50);
+  }
+  .p-3 {
+    padding: calc(var(--spacing) * 3);
+  }
+  .px-2 {
+    padding-inline: calc(var(--spacing) * 2);
+  }
+  .px-3 {
+    padding-inline: calc(var(--spacing) * 3);
+  }
+  .py-1 {
+    padding-block: var(--spacing);
+  }
+  .pl-5 {
+    padding-left: calc(var(--spacing) * 5);
+  }
+  .pl-6 {
+    padding-left: calc(var(--spacing) * 6);
+  }
+  .text-center {
+    text-align: center;
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+  .text-2xl {
+    font-size: var(--text-2xl);
+    line-height: var(--tw-leading, var(--text-2xl--line-height));
+  }
+  .text-lg {
+    font-size: var(--text-lg);
+    line-height: var(--tw-leading, var(--text-lg--line-height));
+  }
+  .text-sm {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+  .text-xl {
+    font-size: var(--text-xl);
+    line-height: var(--tw-leading, var(--text-xl--line-height));
+  }
+  .text-xs {
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+  }
+  .leading-relaxed {
+    --tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
+  }
+  .font-bold {
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+  }
+  .font-semibold {
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+  }
+  .text-amber-700 {
+    color: var(--color-amber-700);
+  }
+  .text-amber-800 {
+    color: var(--color-amber-800);
+  }
+  .text-emerald-700 {
+    color: var(--color-emerald-700);
+  }
+  .text-red-700 {
+    color: var(--color-red-700);
+  }
+  .text-slate-300 {
+    color: var(--color-slate-300);
+  }
+  .text-slate-400 {
+    color: var(--color-slate-400);
+  }
+  .text-slate-500 {
+    color: var(--color-slate-500);
+  }
+  .text-slate-600 {
+    color: var(--color-slate-600);
+  }
+  .text-slate-700 {
+    color: var(--color-slate-700);
+  }
+  .text-slate-800 {
+    color: var(--color-slate-800);
+  }
+  .text-teal-700 {
+    color: var(--color-teal-700);
+  }
+  .overline {
+    text-decoration-line: overline;
+  }
+  .underline {
+    text-decoration-line: underline;
+  }
+  .ease-out {
+    --tw-ease: var(--ease-out);
+    transition-timing-function: var(--ease-out);
+  }
+  @media (width >= 48rem) {
+    .md\:grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .md\:grid-cols-5 {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+}
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ease {
+  syntax: "*";
+  inherits: false;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-space-y-reverse: 0;
+      --tw-border-style: solid;
+      --tw-leading: initial;
+      --tw-font-weight: initial;
+      --tw-ease: initial;
+    }
+  }
+}
+</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Horizon · Section 5.2 · Factorising</title>
+<style>
+  body { font-family: 'Inter', system-ui, sans-serif; background-color: #f1f5f9; color: #0f172a; overflow-x: hidden; }
+  .tab-content { display: none; animation: fadeIn 0.4s ease-out; }
+  .tab-content.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; background: transparent; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; height: 20px; width: 20px; border-radius: 50%; background: #059669; cursor: pointer; margin-top: -8px; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+  input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 6px; cursor: pointer; background: #cbd5e1; border-radius: 3px; }
+  .btn { background:#059669; color:#fff; font-weight:700; padding:.45rem 1rem; border-radius:.4rem; font-size:.875rem; transition:.15s; box-shadow:0 1px 2px rgba(0,0,0,.15); }
+  .btn:hover { background:#047857; } .btn:disabled { background:#94a3b8; cursor:not-allowed; }
+  .btn-ghost { background:#fff; color:#047857; border:2px solid #a7f3d0; font-weight:700; padding:.3rem .75rem; border-radius:.4rem; font-size:.8rem; transition:.15s; }
+  .btn-ghost:hover { background:#ecfdf5; border-color:#059669; } .btn-ghost.on { background:#059669; color:#fff; border-color:#059669; }
+  .card { background:#fff; border:1px solid #e2e8f0; border-radius:.75rem; padding:1.25rem; }
+  .key { background:#ecfdf5; border-left:5px solid #059669; border-radius:.5rem; padding:1rem 1.25rem; }
+  .warn { background:#fffbeb; border-left:5px solid #f59e0b; border-radius:.5rem; padding:1rem 1.25rem; }
+  .step-badge { display:inline-flex; align-items:center; justify-content:center; width:1.75rem; height:1.75rem; border-radius:9999px; background:#059669; color:#fff; font-weight:800; font-size:.85rem; flex-shrink:0; }
+  .ex-card { background:#fff; border:1px solid #cbd5e1; border-radius:.75rem; padding:1.1rem 1.25rem; margin-bottom:1rem; }
+  .ex-card.ok { border-color:#34d399; background:#f0fdf4; } .ex-card.bad { border-color:#fca5a5; background:#fef2f2; }
+  .qnum { width:2rem; height:2rem; border-radius:.5rem; background:#064e3b; color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .inp { border:2px solid #cbd5e1; border-radius:.4rem; padding:.45rem .7rem; font-family: ui-monospace, monospace; font-weight:700; width:100%; max-width:22rem; }
+  .inp:focus { outline:none; border-color:#059669; box-shadow:0 0 0 3px #a7f3d0; }
+  .opt { display:block; width:100%; text-align:left; border:2px solid #cbd5e1; background:#fff; border-radius:.5rem; padding:.5rem .8rem; margin-bottom:.4rem; font-size:.9rem; transition:.15s; }
+  .opt:hover { border-color:#059669; background:#ecfdf5; } .opt.sel { border-color:#059669; background:#d1fae5; font-weight:700; }
+  .opt.right { border-color:#10b981; background:#d1fae5; } .opt.wrong { border-color:#ef4444; background:#fee2e2; }
+  .chip { display:inline-flex; align-items:center; justify-content:center; min-width:2.6rem; height:2.4rem; padding:0 .5rem; border:2px solid #cbd5e1; border-radius:.5rem; background:#fff; font-weight:700; cursor:pointer; transition:.15s; user-select:none; }
+  .chip:hover { border-color:#059669; background:#ecfdf5; transform:translateY(-2px); }
+  .chip.selA { background:#a7f3d0; border-color:#059669; color:#064e3b; } .chip.selB { background:#fde68a; border-color:#d97706; color:#78350f; }
+  .chip.pos { background:#ecfeff; border-color:#22d3ee; color:#155e75; } .chip.neg { background:#fff1f2; border-color:#fb7185; color:#9f1239; }
+  .chip.pick { outline:4px solid #f59e0b; }
+  .chip.static { cursor:default; } .chip.static:hover { transform:none; }
+  .sol-box { background:#f0fdf4; border:1px solid #bbf7d0; border-radius:.6rem; padding:1rem 1.2rem; } .sol-box.fail { background:#fff7ed; border-color:#fed7aa; }
+  .lvl { background:#064e3b; color:#fff; border-radius:.6rem; padding:.6rem 1rem; font-weight:800; margin:1.5rem 0 .8rem; }
+  .tab-done::after { content:" ✓"; color:#10b981; }
+  .ok-t { color:#047857; font-weight:700; } .bad-t { color:#b91c1c; font-weight:700; }
+  table.tb { border-collapse:collapse; font-size:.85rem; } table.tb th, table.tb td { border:1px solid #cbd5e1; padding:.35rem .6rem; text-align:center; }
+  table.tb th { background:#ecfdf5; }
+  .tech { background:#fff; border:1px solid #a7f3d0; border-left:6px solid #059669; border-radius:.6rem; padding:1rem 1.2rem; margin-bottom:1rem; }
+  .tech .tt { font-weight:800; color:#047857; margin-bottom:.35rem; }
+  .eg { background:#f8fafc; border:1px dashed #94a3b8; border-radius:.5rem; padding:.6rem .9rem; margin-top:.5rem; font-size:.9rem; }
+  .turn { display:inline-block; background:#fef3c7; color:#92400e; font-weight:800; font-size:.72rem; padding:.1rem .5rem; border-radius:9999px; margin-bottom:.4rem; }
+  .chip.sm { min-width:2.1rem; height:2rem; font-size:.8rem; padding:0 .3rem; }
+  .chip.prime { background:#a7f3d0; border-color:#059669; color:#064e3b; }
+  .chip.struck { background:#f1f5f9; color:#94a3b8; text-decoration:line-through; border-color:#e2e8f0; }
+  .chip.one { background:#fee2e2; border-color:#f87171; color:#991b1b; }
+  .chip.oddd { background:#fef3c7; border-color:#f59e0b; color:#78350f; }
+  .dot { width:1.15rem; height:1.15rem; border-radius:9999px; background:#10b981; display:inline-block; }
+  .dot.b { background:#f59e0b; }
+  sup { font-size:.7em; }
+
+  /* ---- additions ---- */
+  .qtext p { margin:.4rem 0; } .qtext p:first-child { margin-top:0; } .qtext p:last-child { margin-bottom:0; }
+  .qtext ul { list-style:disc; padding-left:1.4rem; margin:.4rem 0; } .qtext li { margin:.15rem 0; }
+  .qlabel { display:inline-block; background:#d1fae5; color:#064e3b; font-weight:800; font-size:.78rem; letter-spacing:.02em; padding:.1rem .65rem; border-radius:9999px; }
+  .hint { background:#fffbeb; border-left:4px solid #f59e0b; padding:.4rem .75rem; border-radius:.35rem; font-size:.88rem; color:#78350f; }
+  .codetab { margin:.2rem 0 .5rem; } .codetab td, .codetab th { min-width:2.1rem; padding:.2rem .35rem; }
+  .codetab th { background:#d1fae5; }
+  mjx-container[display="true"] { overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .fprev { margin-top:.55rem; border:2px dashed #6ee7b7; background:#ecfdf5; border-radius:.5rem; padding:.4rem .8rem; min-height:3rem; max-width:34rem; }
+  .fprev .lab { font-size:.68rem; font-weight:800; color:#047857; text-transform:uppercase; letter-spacing:.05em; display:block; }
+  .fprev .msg { font-size:.85rem; color:#475569; }
+  kbd.k { background:#f1f5f9; border:1px solid #94a3b8; border-bottom-width:3px; border-radius:.3rem; padding:0 .4rem; font-family:ui-monospace,monospace; font-weight:700; font-size:.85em; }
+  .proof { background:#fff; border:2px solid #047857; border-radius:.75rem; padding:1.1rem 1.3rem; margin-bottom:1.2rem; }
+  .proof .ph { font-weight:800; color:#047857; font-size:1.05rem; margin-bottom:.4rem; }
+  .proof .ps { margin:.7rem 0; padding-left:.9rem; border-left:4px solid #a7f3d0; font-size:.92rem; color:#1e293b; }
+  .proof .ps b.n { color:#047857; }
+  .rp-tile { background:#f8fafc; border:1px solid #cbd5e1; border-radius:.6rem; padding:.7rem .9rem; text-align:center; }
+  .rp-tile .v { font-size:1.6rem; font-weight:800; color:#064e3b; } .rp-tile .l { font-size:.72rem; color:#475569; font-weight:700; }
+  .badge { display:inline-block; font-size:.72rem; font-weight:800; padding:.1rem .55rem; border-radius:9999px; white-space:nowrap; }
+  .b-sec { background:#d1fae5; color:#065f46; } .b-dev { background:#fef3c7; color:#92400e; } .b-need { background:#fee2e2; color:#991b1b; }
+  .b-flu { background:#d1fae5; color:#065f46; } .b-per { background:#cffafe; color:#155e75; } .b-gue { background:#fef3c7; color:#92400e; } .b-rus { background:#fee2e2; color:#991b1b; } .b-str { background:#ede9fe; color:#5b21b6; }
+  .rp-bar { display:flex; height:1.6rem; border-radius:.4rem; overflow:hidden; border:1px solid #cbd5e1; }
+  .rp-bar div { display:flex; align-items:center; justify-content:center; font-size:.72rem; font-weight:800; color:#fff; }
+  .meter { height:.6rem; background:#e2e8f0; border-radius:9999px; overflow:hidden; min-width:6rem; } .meter > div { height:100%; background:#059669; }
+  table.rp { border-collapse:collapse; width:100%; font-size:.84rem; } table.rp th, table.rp td { border-bottom:1px solid #e2e8f0; padding:.45rem .5rem; text-align:left; vertical-align:top; }
+  table.rp th { background:#ecfdf5; font-size:.75rem; text-transform:uppercase; letter-spacing:.03em; color:#047857; }
+  .heat td.h { text-align:center; font-weight:800; border-radius:.3rem; }
+  .toast { position:fixed; right:1rem; bottom:1rem; background:#064e3b; color:#fff; padding:.8rem 1.1rem; border-radius:.6rem; box-shadow:0 6px 18px rgba(0,0,0,.3); z-index:50; max-width:20rem; font-size:.9rem; }
+  @media print { body { background:#fff; } .toast, .tab-link, .no-print { display:none !important; } }
+
+  /* ---- additions ---- */
+  .chip.struck-lite { opacity:.55; }
+  select.inp { background:#fff; }
+  /* ---- additions: examples, proof drawers, scenes, scoring, map ---- */
+  .seeit { background:#fffbeb; border:2px solid #fcd34d; border-radius:.6rem; padding:.7rem 1rem; margin:.7rem 0; }
+  .seeit .sh { font-weight:800; color:#92400e; font-size:.95rem; margin-bottom:.35rem; }
+  .seg { margin:.55rem 0; padding:.1rem 0 .1rem .8rem; border-left:4px solid #f59e0b; font-size:.9rem; color:#1e293b; }
+  .seg .et { font-weight:800; color:#78350f; margin-bottom:.15rem; } .seg p { margin:.25rem 0; }
+  details.pf { border:1px dashed #6ee7b7; border-radius:.5rem; background:#f8fafc; padding:.45rem .8rem; margin:.6rem 0 .2rem; }
+  details.pf > summary { cursor:pointer; font-weight:800; color:#047857; font-size:.92rem; }
+  details.pf[open] > summary { margin-bottom:.4rem; }
+  .scene { border:2px solid #cbd5e1; border-radius:.75rem; padding:.9rem 1.15rem; margin-bottom:1rem; background:#fff; font-size:.92rem; color:#1e293b; }
+  .scene.bad { border-color:#fca5a5; background:#fef2f2; } .scene.good { border-color:#6ee7b7; background:#ecfdf5; }
+  .scene .sh { font-weight:800; color:#047857; font-size:.78rem; text-transform:uppercase; letter-spacing:.05em; margin-bottom:.4rem; }
+  .scene.bad .sh { color:#b91c1c; } .scene .ask { margin-top:.7rem; background:#fffbeb; border-left:4px solid #f59e0b; padding:.45rem .75rem; border-radius:.35rem; }
+  .machine { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.8rem; background:#0f172a; color:#a7f3d0; border-radius:.45rem; padding:.45rem .75rem; margin:.5rem 0; overflow-x:auto; }
+  .mono { font-family:ui-monospace,Menlo,Consolas,monospace; font-weight:700; background:#e2e8f0; padding:0 .3rem; border-radius:.25rem; }
+  .pts { display:inline-block; min-width:2.6rem; text-align:center; font-weight:800; font-size:.75rem; padding:.1rem .45rem; border-radius:9999px; color:#fff; }
+  .pts.p3 { background:#059669; } .pts.p2 { background:#0891b2; } .pts.p1 { background:#d97706; } .pts.p0 { background:#dc2626; }
+  .kmswatch { padding:.05rem .6rem; border-radius:9999px; border:1px solid #94a3b8; font-weight:700; }
+
+  .qlabel { display:inline-block; background:#4f46e5; color:#fff; font-weight:800; font-size:.7rem; letter-spacing:.04em; text-transform:uppercase; border-radius:.35rem; padding:.1rem .5rem; margin-bottom:.35rem; }
+  .good-m { color:#166534; background:#f0fdf4; border-left:4px solid #22c55e; padding:.3rem .6rem; border-radius:.25rem; }
+  .bad-m { color:#7c2d12; background:#fff7ed; border-left:4px solid #f97316; padding:.3rem .6rem; border-radius:.25rem; }
+  .mono { font-family:ui-monospace,Menlo,Consolas,monospace; background:#f1f5f9; border-radius:.25rem; padding:0 .25rem; }
+  @media (max-width:480px){ .card .inp{max-width:100% !important; width:100%; box-sizing:border-box;} }
+  .hint { font-size:.75rem; color:#64748b; margin-top:.25rem; }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+/* MathJax-compatible shim: the lesson code calls MathJax.typesetPromise; we render with KaTeX */
+window.MathJax={typesetPromise:function(els){try{(els&&els.length?els:[document.body]).forEach(function(e){if(e&&window.renderMathInElement)renderMathInElement(e,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}],throwOnError:false,ignoredClasses:['nomath']})})}catch(err){}return Promise.resolve()}};
+</script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%20role%3D%22img%22%20aria-label%3D%22%E7%94%B3%20Shen%20Studio%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2212%22%20fill%3D%22%23B3261E%22/%3E%3Cpath%20d%3D%22M41.57%2027.7V42.46H27.58V27.7ZM15.1%2025.34V70.78H16.95C22.18%2070.78%2027.58%2067.91%2027.58%2066.65V62.18H41.57V90H44.01C48.82%2090%2054.3%2086.88%2054.3%2085.62V62.18H68.97V68.93H71.07C75.37%2068.93%2081.53%2066.65%2081.61%2065.89V29.64C83.38%2029.3%2084.39%2028.55%2084.9%2027.87L73.69%2019.19L68.12%2025.34H54.3V13.96C56.74%2013.62%2057.33%2012.7%2057.5%2011.52L41.57%2010V25.34H28.42L15.1%2020.2ZM54.3%2027.7H68.97V42.46H54.3ZM41.57%2059.82H27.58V44.82H41.57ZM54.3%2059.82V44.82H68.97V59.82Z%22%20fill%3D%22%23FFFFFF%22/%3E%3C/svg%3E">
+<style id="shen-brand">
+.shen-footer{display:flex;align-items:center;justify-content:center;gap:8px;padding:18px 12px 26px;font:500 13px/1.3 Inter,"Helvetica Neue",Arial,sans-serif;color:#6B6458;letter-spacing:.03em;text-align:center}
+.shen-footer svg{width:20px;height:20px;flex-shrink:0}
+.shen-footer b{font-weight:600;color:#1A1A1A}
+.shen-print-mark{display:none}
+@media print{.shen-footer{display:none!important}
+.shen-print-mark{display:flex!important;position:fixed;right:0;bottom:0;align-items:center;gap:1.5mm;font:500 7.5pt/1 Inter,Arial,sans-serif;color:#555;opacity:.75;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.shen-print-mark svg{width:4mm;height:4mm}}
+</style>
+<style id="home-link">
+.homebtn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--line,#ddd);border-radius:999px;background:#fff;color:var(--ink,#1c2230);text-decoration:none;font:600 .88rem/1 Inter,system-ui,sans-serif;white-space:nowrap;flex-shrink:0}
+.homebtn:hover{background:#f1eff6}
+.homebtn svg{width:16px;height:16px}
+@media print{.homebtn{display:none!important}}
+</style>
+<style id="hz">/* ===== Horizon lessons on the Maths Atlas theme ===== */
+:root{--ink:#1c2230;--muted:#5b6475;--paper:#f7f6fb;--line:#e2e0ea;--a:#3b4fa8;--a-soft:#e8ebf8;--b:#b5487a;--hz:#d4693a;--hz-soft:#fdf0e8}
+html,body{margin:0;padding:0}
+body{background:var(--paper)!important;color:var(--ink);font:17px/1.62 "Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif!important;overflow-x:hidden}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif}
+h2{color:var(--ink)}
+header.top{position:sticky;top:0;z-index:30;background:rgba(247,246,251,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.topin{max-width:980px;margin:0 auto;padding:.55rem 1rem .35rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.brand{font-family:Georgia,serif;font-weight:600;font-size:1.02rem;flex:1;min-width:180px;line-height:1.3}
+.brand .hzk{display:inline-block;font:700 .66rem/1 "Avenir Next",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:linear-gradient(90deg,#2b2350,var(--hz));border-radius:999px;padding:.28rem .6rem;margin-right:.4rem;vertical-align:2px}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:.84rem}
+.prog{font-size:.82rem;color:var(--muted);text-align:right;white-space:nowrap}
+nav.tabs{max-width:980px;margin:0 auto;display:flex;gap:.35rem;overflow-x:auto;padding:.1rem 1rem .6rem;scrollbar-width:thin}
+nav.tabs .tab-link{flex:0 0 auto;border:1px solid var(--line)!important;background:#fff!important;color:var(--ink)!important;border-radius:999px!important;padding:.32rem .8rem!important;font:400 .9rem/1.4 "Avenir Next",system-ui,sans-serif!important;cursor:pointer;white-space:nowrap}
+nav.tabs .tab-link.border-teal-600{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
+nav.tabs .tab-link.tab-done::after{color:#2f8a4c}
+nav.tabs .tab-link.border-teal-600.tab-done::after{color:#9be3b0}
+main.hzmain{max-width:980px;margin:0 auto;padding:1.4rem 1rem 3rem}
+main.hzmain h2{font-size:1.65rem!important}
+main.hzmain .card{border-color:var(--line)}
+.katex{font-size:1.06em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+input,select,button,textarea{font-family:inherit}
+@media print{header.top{position:static}}
+
+.hzr h3{font-size:1.15rem;margin:1.4rem 0 .4rem;font-weight:600}
+.hzr .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.8rem 1rem;margin:.5rem 0}
+.hzr-t{overflow-x:auto}.hzr-t table{width:100%;border-collapse:collapse}
+.hzr-t td{padding:.3rem .35rem;vertical-align:middle;font-size:.95rem}
+.hzr-t td:last-child{white-space:nowrap;font-size:.82rem}
+.hzr-ul{list-style:disc;padding-left:1.2rem;margin:.2rem 0}.hzr-ul li{margin:.25rem 0}
+@media(max-width:480px){.hzr-t td:nth-child(2){min-width:70px}.hzr-t td:nth-child(2) div{min-width:60px!important}}
+.codetab,table.tb,table.rp{display:block;overflow-x:auto;max-width:100%}
+</style>
+<style>
+  /* page utilities (from 5.1): used by this page's grids and notes (site palette) */
+  .p-2{padding:.5rem} .pr-3{padding-right:.75rem} .w-full{width:100%} .self-center{align-self:center}
+  .text-left{text-align:left} .text-right{text-align:right}
+  .border-b-2{border-bottom-style:solid;border-bottom-width:2px} .border-r-2{border-right-style:solid;border-right-width:2px}
+  .bg-emerald-50{background-color:#f1f3fb} .border-emerald-200{border-color:#c9d0ef} .border-emerald-600{border-color:#3b4fa8}
+  .text-green-800{color:#166534}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin"><a class="homebtn" href="../index.html#horizon" aria-label="Back to the Maths Atlas home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Home</a><div class="brand"><span class="hzk">Horizon</span>Chapter 5 · Basic algebra<small>Section 5.2 · Factorising: common factors, quadratics and algebraic fractions</small></div><div class="prog"><span id="prog-count">0</span> / <span id="prog-total">0</span> done</div></div><nav class="tabs" id="tabs"><button type="button" class="tab-link text-teal-700 border-b-4 border-teal-600 font-bold" data-tab="t1" onclick="openTab(event,'t1')">1. Common Factors</button><button type="button" class="tab-link" data-tab="t2" onclick="openTab(event,'t2')">2. Grouping &amp; Squares</button><button type="button" class="tab-link" data-tab="t3" onclick="openTab(event,'t3')">3. Quadratics</button><button type="button" class="tab-link" data-tab="t4" onclick="openTab(event,'t4')">4. Harder Quadratics</button><button type="button" class="tab-link" data-tab="t5" onclick="openTab(event,'t5')">5. Algebraic Fractions</button><button type="button" class="tab-link" data-tab="t6" onclick="openTab(event,'t6')">6. Homework</button><button type="button" class="tab-link" data-tab="t7" onclick="openTab(event,'t7')"><span id="t7-label">7. Learning Report</span></button></nav></header>
+<main class="hzmain">
+
+  <div id="t1" class="tab-content active">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 1: Factorising Is Expanding Backwards</h2>
+    <p class="text-slate-600 mb-5">In Section 5.1 we multiplied brackets out. Now we run the film in reverse. <strong>To factorise</strong> an expression means to write it as a <em>product</em>: brackets multiplied together. Why would we want that? A product is easy to use: it tells us when an expression is zero, it lets fractions cancel, and it reveals hidden structure in numbers. Everything in this lesson is the distributive law read from right to left.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">A floor with a common side</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: the tiler&rsquo;s plan</div>
+      <p>A tiler has to lay two rectangular areas side by side. One is $6$ m by $x$ m, the other is $6$ m by $2.5$ m. Together the area is $6x+15$ m$^2$. But the tiler notices that both rectangles have a side of length $3$: she can cut the tiles for a rectangle $3$ m wide whose length is $2x+5$, because $6x+15=3(2x+5)$. Same floor, but now one measurement ($3$ m) tells the whole story.</p>
+      <p class="mt-2">Finding the <strong>common side</strong> is exactly what <strong>taking out a common factor</strong> means. The biggest such side is the <strong>highest common factor</strong> (HCF) of the terms: the largest number that divides every coefficient, with each letter to the lowest power that appears in every term.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 6: taking out the highest common factor</div>
+      <p class="text-sm">If $h$ divides every term of $ha+hb+hc+\cdots$, then
+      $$ha+hb+hc+\cdots=h(a+b+c+\cdots).$$
+      If $h$ is the <strong>highest</strong> common factor, the bracket has <strong>no further common factor</strong>, and the expression is then <em>fully</em> factorised at this stage.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: numbers only</p><p>$6x+15=3(2x+5)$. The HCF of $6$ and $15$ is $3$.</p></div>
+        <div class="seg"><p class="et">Example 2: letters too</p><p>$12a^2-8a=4a(3a-2)$. The HCF is $4a$: the number $4$ and one $a$ (the lower power of $a$).</p></div>
+        <div class="seg"><p class="et">Example 3: a negative common factor</p><p>$-5x-15=-5(x+3)$. Taking out the negative flips every sign inside.</p></div>
+        <div class="seg"><p class="et">Example 4: in arithmetic</p><p>$17\times36+17\times64=17(36+64)=1700$.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">The first statement.</b> By the distributive law (Theorem 2 of Section 5.1), $h(a+b+c+\cdots)=ha+hb+hc+\cdots$. An equation can be read from either side, so $ha+hb+hc+\cdots=h(a+b+c+\cdots)$.</div>
+      <div class="ps"><b class="n">Why the bracket has nothing left in common if $h$ is the highest.</b> Suppose the bracket terms $a,b,c,\dots$ still shared a factor $k>1$. Then each $a=ka'$, $b=kb'$, and so on, and the original terms would all be divisible by $hk$, which is larger than $h$. That contradicts $h$ being the highest common factor. $\blacksquare$</div>
+      <div class="ps"><b class="n">Why the HCF uses the <em>lowest</em> power of a letter.</b> A factor must divide <em>every</em> term. $x^2$ and $x$: the largest power of $x$ dividing both is $x^1$, the lower one.</div>
+      </details>
+    </div>
+    <p class="text-sm font-bold text-slate-700 mb-2">Try it: the HCF Finder</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-2 flex-wrap mb-2"><span>Expression:</span><input type="text" id="hf-e" class="inp" style="max-width:22rem" value="15x^2y-10xy^2" oninput="hfUpdate()" aria-label="expression to factorise"></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="hfSet('6x+15')">6x+15</button><button class="btn-ghost" onclick="hfSet('12a^2-8a')">12a^2-8a</button><button class="btn-ghost" onclick="hfSet('-5x-15')">-5x-15</button><button class="btn-ghost" onclick="hfSet('15x^2y-10xy^2')">15x^2y-10xy^2</button><button class="btn-ghost" onclick="hfSet('8x^2+12x')">8x^2+12x</button></div>
+      <div id="hf-out" class="text-sm space-y-1"></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 18: take out the HCF</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Write each term in pieces (numbers and letters): $15x^2y=3\times5\times x\times x\times y$.</li>
+        <li>The HCF is the biggest number dividing every coefficient, times each letter at its <strong>lowest</strong> power.</li>
+        <li>Divide each term by the HCF to find what goes inside the bracket.</li>
+        <li>Check: expand. You must get the original back, and the bracket must have no common factor left.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $15x^2y-10xy^2$. HCF $=5xy$. $15x^2y\div5xy=3x$ and $10xy^2\div5xy=2y$. So $5xy(3x-2y)$.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 19: factorise numbers cleverly</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>If a number repeats in a sum of products, take it out: $ab+ac=a(b+c)$.</li>
+        <li>Make the bracket something easy ($100$, $10$, $1000$).</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $8.7\times4.5+8.7\times5.5=8.7(4.5+5.5)=8.7\times10=87$.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">A whole bracket as the common factor</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 2: the same bracket twice</div>
+      <p>Suppose you are asked to solve $(x-2013)(x-2012)-(x-2012)(x-2011)=0$. If you expand it, you meet numbers like $2013\times2012$. But look: both products contain the bracket $(x-2012)$. Replace that bracket by a single letter, $B$. The equation is $(x-2013)B-B(x-2011)=0$, that is $B\big[(x-2013)-(x-2011)\big]=0$. Inside the square bracket the big numbers cancel: $x-2013-x+2011=-2$. So $-2B=0$, so $B=0$ and $x=2012$. No big arithmetic at all.</p>
+      <p class="mt-2">The lesson: <strong>a bracket is just a number in a coat.</strong> If it is a common factor, take it out like any other factor.</p>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 20: treat a repeated bracket as a single letter</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Spot a bracket that appears in every part. Call it $B$ in your head.</li>
+        <li>Take $B$ out; what is left forms the other bracket.</li>
+        <li>Simplify inside the new bracket, carefully, including signs.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $(x+1)^2-3(x+1)=(x+1)(x+1)-3(x+1)=(x+1)\big[(x+1)-3\big]=(x+1)(x-2)$.</p></div>
+    </div>
+
+    <div class="tutor" data-stepper="t1"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t1"></div>
+  </div>
+
+  <div id="t2" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 2: Grouping and the Difference of Two Squares</h2>
+    <p class="text-slate-600 mb-5">Some expressions have no common factor to take out, but they hide one. Two big ideas: <strong>grouping</strong> (finding a common bracket after splitting into pairs) and the <strong>difference of two squares</strong>, which is the special product $(a-b)(a+b)$ from Section 5.1 run backwards.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">Grouping: four terms, two pairs</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: the school hall seating</div>
+      <p>A hall has $a$ rows of $x$ chairs and $a$ rows of $y$ chairs on the left, and $b$ rows of $x$ chairs and $b$ rows of $y$ chairs on the right: $ax+ay+bx+by$ chairs. Count another way. Altogether the hall has $(a+b)$ rows, and each row has $(x+y)$ chairs (the $x$ chairs and the $y$ chairs). The total is $(a+b)(x+y)$. Two ways of counting the same chairs, so $ax+ay+bx+by=(a+b)(x+y)$.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 7: factorising by grouping</div>
+      <p class="text-sm">For all numbers $a,b,x,y$:
+      $$ax+ay+bx+by=(a+b)(x+y).$$
+      To factorise four terms, group them in two pairs so that each pair has a common factor, take it out, and look for a <strong>common bracket</strong>.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: letters</p><p>$ax+ay+bx+by=a(x+y)+b(x+y)=(a+b)(x+y)$.</p></div>
+        <div class="seg"><p class="et">Example 2: with numbers</p><p>$ab-3a+2b-6=a(b-3)+2(b-3)=(a+2)(b-3)$. The pair $2b-6$ gives $2(b-3)$.</p></div>
+        <div class="seg"><p class="et">Example 3: a hidden $1$</p><p>$2x^2+6x+x+3=2x(x+3)+1(x+3)=(2x+1)(x+3)$. The last pair $x+3$ is $1\times(x+3)$.</p></div>
+        <div class="seg"><p class="et">Example 4: a clever puzzle</p><p>$a\oplus b=ab+a+b$. Then $ab+a+b+1=a(b+1)+1(b+1)=(a+1)(b+1)$, so $a\oplus b+1=(a+1)(b+1)$.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Group the first pair and the second pair.</b> $(ax+ay)+(bx+by)$ (associative law).</div>
+      <div class="ps"><b class="n">Theorem 6 on each pair.</b> $ax+ay=a(x+y)$ and $bx+by=b(x+y)$. So the sum is $a(x+y)+b(x+y)$.</div>
+      <div class="ps"><b class="n">Theorem 6 again.</b> The bracket $(x+y)$ is a common factor of both parts: $a(x+y)+b(x+y)=(a+b)(x+y)$. $\blacksquare$</div>
+      <div class="ps"><b class="n">If the brackets do not match,</b> change the order of the terms (commutative law) or re-pair; if no pairing gives a common bracket, the expression may not factorise this way.</div>
+      </details>
+    </div>
+    <p class="text-sm font-bold text-slate-700 mb-2">Try it: the Grouping Machine</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-2 flex-wrap mb-2"><span>Build $(p+q)(r+s)$ with</span><input type="text" id="gp-p" class="inp" style="max-width:5rem" value="a" oninput="gpUpdate()" aria-label="p"><span>+</span><input type="text" id="gp-q" class="inp" style="max-width:5rem" value="2" oninput="gpUpdate()" aria-label="q"><span>times</span><input type="text" id="gp-r" class="inp" style="max-width:5rem" value="b" oninput="gpUpdate()" aria-label="r"><span>+</span><input type="text" id="gp-s" class="inp" style="max-width:5rem" value="-3" oninput="gpUpdate()" aria-label="s"></div>
+      <p class="text-xs text-slate-500 mb-2">The machine expands the product into four terms, then runs the grouping steps backwards.</p>
+      <div id="gp-out" class="text-sm space-y-1"></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 21: factorise four terms by grouping</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Split into two pairs. Take out the common factor of each pair (write a $1$ if needed).</li>
+        <li>If the two brackets are identical, take the bracket out: $\text{(coefficient)}\times\text{(bracket)}$.</li>
+        <li>If they are not identical, reorder the four terms and try again.</li>
+        <li>Check by expanding with the box method.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $xy+3x-2y-6=x(y+3)-2(y+3)=(x-2)(y+3)$. Note: the second pair $-2y-6$ needs the common factor $-2$ (a negative), so both signs flip.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">The difference of two squares</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 2: a mental-arithmetic trick</div>
+      <p>How would you work out $52^2-48^2$ without a calculator? Square each ($2704-2304$) and subtract: possible but slow. Or notice a pattern: it is a difference of two squares, so it equals $(52-48)(52+48)=4\times100=400$. The pattern works for <em>every</em> pair of numbers, as you proved in Section 5.1: $(a-b)(a+b)=a^2-b^2$. Run it backwards and it becomes a factorising tool.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 8: factorising a difference of two squares</div>
+      <p class="text-sm">For all numbers $a,b$:
+      $$a^2-b^2=(a-b)(a+b).$$
+      An expression of the form (square) $-$ (square) always factorises this way. The sum of two squares, $a^2+b^2$, does <strong>not</strong> factorise with real numbers.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: letters</p><p>$x^2-49=(x-7)(x+7)$.</p></div>
+        <div class="seg"><p class="et">Example 2: with coefficients</p><p>$9x^2-4=(3x)^2-2^2=(3x-2)(3x+2)$ and $25a^2-16b^2=(5a-4b)(5a+4b)$.</p></div>
+        <div class="seg"><p class="et">Example 3: common factor first</p><p>$18x^2-50=2(9x^2-25)=2(3x-5)(3x+5)$.</p></div>
+        <div class="seg"><p class="et">Example 4: repeat it</p><p>$x^4-16=(x^2-4)(x^2+4)=(x-2)(x+2)(x^2+4)$. The factor $x^2+4$ cannot be split further.</p></div>
+        <div class="seg"><p class="et">Example 5: a big number</p><p>$2^{48}-1=(2^{24}-1)(2^{24}+1)$, and $2^{24}-1=(2^{12}-1)(2^{12}+1)$, $2^{12}-1=(2^6-1)(2^6+1)=63\times65$. So $63$ and $65$ divide $2^{48}-1$.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Expand the right side.</b> By Theorem 3 of Section 5.1, $(a-b)(a+b)=a^2+ab-ba-b^2$.</div>
+      <div class="ps"><b class="n">The middle terms cancel</b> because $ba=ab$, so $+ab-ba=0$. This leaves $a^2-b^2$. $\blacksquare$</div>
+      <div class="ps"><b class="n">Area proof.</b> Cut a square of side $b$ out of the corner of a square of side $a$. The L-shaped remainder has area $a^2-b^2$. Cut the L along the line shown and rearrange the two pieces into a rectangle $(a-b)$ tall and $(a+b)$ wide: its area is $(a-b)(a+b)$.</div>
+      <div class="ps"><b class="n">Why $a^2+b^2$ does not factorise.</b> Suppose $a^2+b^2=(a+mb)(a+nb)$ for some real numbers $m,n$. Expanding gives $a^2+(m+n)ab+mnb^2$. Matching terms needs $m+n=0$ and $mn=1$. Then $n=-m$ and $mn=-m^2=1$, which is impossible because a square is never negative.</div>
+      </details>
+    </div>
+    <p class="text-sm font-bold text-slate-700 mb-2">Try it: the Difference-of-Squares Factoriser</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-2 flex-wrap mb-2"><span>$A^2-B^2$ with $A=$</span><input type="text" id="ds-a" class="inp" style="max-width:8rem" value="3x" oninput="dsUpdate()" aria-label="A"><span>and $B=$</span><input type="text" id="ds-b" class="inp" style="max-width:8rem" value="5" oninput="dsUpdate()" aria-label="B"></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="dsSet('x','7')">x, 7</button><button class="btn-ghost" onclick="dsSet('3x','5')">3x, 5</button><button class="btn-ghost" onclick="dsSet('5a','4b')">5a, 4b</button><button class="btn-ghost" onclick="dsSet('x^2','4')">x^2, 4</button></div>
+      <div id="ds-out" class="text-sm space-y-1"></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 22: recognise and factorise a difference of two squares</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li><strong>Take out any common factor first</strong> ($18x^2-50$ becomes $2(9x^2-25)$).</li>
+        <li>Check: two terms, a <strong>minus</strong> sign, and each term a perfect square (take the square root of the number and halve the powers).</li>
+        <li>Write $(A-B)(A+B)$.</li>
+        <li>Look at each bracket: can it be factorised again?</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $12x^2-27=3(4x^2-9)=3(2x-3)(2x+3)$.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 23: use differences of squares for numbers and for proof</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>A difference of two big squares: $A^2-B^2=(A-B)(A+B)$.</li>
+        <li>A big power minus $1$: factorise repeatedly to find divisors.</li>
+        <li>In a problem with $c+a$ given and a right-angled triangle, $c^2-a^2=(c-a)(c+a)$ links the sides: that is how the <em>Third Side</em> problem yields a perfect square.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $99^2-1=98\times100=9800$.</p></div>
+    </div>
+
+    <div class="tutor" data-stepper="t2"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t2"></div>
+  </div>
+
+  <div id="t3" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 3: Factorising $x^2+bx+c$, and Solving with Factors</h2>
+    <p class="text-slate-600 mb-5">In Section 5.1 the garden extension gave $(x+3)(x+5)=x^2+8x+15$. If the landscaper is handed only the area $x^2+8x+15$, how can she find the two sides? We must run the double-bracket expansion backwards. And once an expression is factorised, a remarkable thing happens: we can see exactly when it is zero.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">Reversing the double bracket</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: finding the sides from the area</div>
+      <p>A rectangle has area $x^2+8x+15$. Cut it into four pieces as in the area model: a square $x^2$, two strips and a corner. The corner area is $15$, so the sides of the corner multiply to $15$. The two strips, $px$ and $qx$, add up to $8x$. So we need two numbers $p$ and $q$ with <strong>product $15$ and sum $8$</strong>. Try the factor pairs of $15$: $1\times15$ (sum $16$), $3\times5$ (sum $8$ &#10003;). The sides are $(x+3)$ and $(x+5)$.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 9: factorising $x^2+bx+c$</div>
+      <p class="text-sm">
+      $$(x+p)(x+q)=x^2+(p+q)x+pq .$$
+      So if $x^2+bx+c$ can be written as $(x+p)(x+q)$ with whole numbers, then $p+q=b$ and $pq=c$. Conversely, whole numbers $p,q$ with $p+q=b$ and $pq=c$ give $x^2+bx+c=(x+p)(x+q)$. If no such pair exists, the quadratic does not factorise over the whole numbers.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: positive $b$ and $c$</p><p>$x^2+7x+12$: pairs for $12$ are $(1,12),(2,6),(3,4)$ with sums $13,8,7$. So $(x+3)(x+4)$.</p></div>
+        <div class="seg"><p class="et">Example 2: negative $b$, positive $c$</p><p>$x^2-9x+20$: both numbers negative. $(-4)+(-5)=-9$ and $(-4)(-5)=20$. So $(x-4)(x-5)$.</p></div>
+        <div class="seg"><p class="et">Example 3: negative $c$</p><p>$x^2+2x-15$: opposite signs. $(-3)+5=2$ and $(-3)(5)=-15$. So $(x-3)(x+5)$.</p></div>
+        <div class="seg"><p class="et">Example 4: special cases</p><p>$x^2-10x+25=(x-5)^2$ (perfect square, $p=q$), and $x^2-49=(x-7)(x+7)$ (here $b=0$, $p=-q$): both are covered by the same theorem.</p></div>
+        <div class="seg"><p class="et">Example 5: no answer</p><p>$x^2+3x+4$: pairs for $4$ are $(1,4),(2,2)$ and negatives, with sums $\pm5,\pm4$. None is $3$: it does not factorise.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Expand with the box method.</b> $(x+p)(x+q)=x^2+qx+px+pq=x^2+(p+q)x+pq$ (Theorem 3 of Section 5.1, then collect the like terms $qx$ and $px$).</div>
+      <div class="ps"><b class="n">Compare with $x^2+bx+c$.</b> Two expressions that are equal for every $x$ must have equal coefficients; so $p+q=b$ and $pq=c$.</div>
+      <div class="ps"><b class="n">Why the converse.</b> If you find numbers with $p+q=b$ and $pq=c$, substitute them into the first line: $(x+p)(x+q)=x^2+bx+c$. $\blacksquare$</div>
+      <div class="ps"><b class="n">Sign rules.</b> If $c>0$, then $p$ and $q$ have the <em>same</em> sign (a positive product), the sign of $b$. If $c<0$, they have <em>opposite</em> signs, and the one with the larger size has the sign of $b$.</div>
+      </details>
+    </div>
+    <p class="text-sm font-bold text-slate-700 mb-2">Try it: the Factor-Pair Finder</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-2 flex-wrap mb-2"><span>$x^2+$</span><input type="number" id="fp-b" class="inp" style="max-width:6rem" value="2" step="1" oninput="fpUpdate()" aria-label="b"><span>$x+$</span><input type="number" id="fp-c" class="inp" style="max-width:6rem" value="-15" step="1" oninput="fpUpdate()" aria-label="c"></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="fpSet(7,12)">x&sup2;+7x+12</button><button class="btn-ghost" onclick="fpSet(-9,20)">x&sup2;&minus;9x+20</button><button class="btn-ghost" onclick="fpSet(2,-15)">x&sup2;+2x&minus;15</button><button class="btn-ghost" onclick="fpSet(-1,-12)">x&sup2;&minus;x&minus;12</button><button class="btn-ghost" onclick="fpSet(3,4)">x&sup2;+3x+4</button></div>
+      <div id="fp-out" class="text-sm space-y-1"></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 24: the sum and product search</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Write down $b$ (the sum wanted) and $c$ (the product wanted).</li>
+        <li>List the factor pairs of $|c|$ systematically, smallest first. Use the sign rules to decide the signs.</li>
+        <li>Add each pair until the sum is $b$. If none works, the quadratic does not factorise with whole numbers.</li>
+        <li>Write $(x+p)(x+q)$ and check by expanding.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $x^2-x-12$: $c=-12$ so opposite signs; $b=-1$ so the bigger number is negative. Pairs: $(1,-12)$: $-11$; $(2,-6)$: $-4$; $(3,-4)$: $-1$ &#10003;. Result $(x+3)(x-4)$.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 25: always take out a common factor first</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Look for a common factor of all three terms, such as in $3x^2+18x+24$.</li>
+        <li>Take it out, then factorise the quadratic inside the bracket.</li>
+        <li>Keep the common factor in front in your final answer.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $3x^2+18x+24=3(x^2+6x+8)=3(x+2)(x+4)$.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Why a product equal to zero is special</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 2: the sock drawer</div>
+      <p>A drawer contains $20$ black socks and $n$ white socks. The chance of a white sock is $\dfrac{n}{20+n}$, and we are told it is $\dfrac1n$. Setting these equal gives $n^2=20+n$, so $n^2-n-20=0$. A quadratic with a $0$ on one side! Factorise: $(n-5)(n+4)=0$. Now a product is $0$. When can a product of two numbers be zero? Only when <em>one of them is zero</em>. So $n-5=0$ or $n+4=0$, giving $n=5$ or $n=-4$. A number of socks cannot be negative, so $n=5$.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 10: the null factor law</div>
+      <p class="text-sm">For any numbers $A$ and $B$:
+      $$AB=0\quad\Longleftrightarrow\quad A=0\ \text{ or }\ B=0 .$$
+      So to solve $(x-p)(x-q)=0$, set each bracket equal to $0$: the solutions are $x=p$ and $x=q$.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: solving</p><p>$x^2-3x-10=0\Rightarrow(x-5)(x+2)=0\Rightarrow x=5$ or $x=-2$.</p></div>
+        <div class="seg"><p class="et">Example 2: a common factor</p><p>$x^2=5x\Rightarrow x^2-5x=0\Rightarrow x(x-5)=0\Rightarrow x=0$ or $5$. (Dividing by $x$ would lose the solution $0$.)</p></div>
+        <div class="seg"><p class="et">Example 3: three factors</p><p>$x^3=4x\Rightarrow x(x-2)(x+2)=0\Rightarrow x=0,2,-2$.</p></div>
+        <div class="seg"><p class="et">Example 4: why a product equal to $12$ is not enough</p><p>$(x-3)(x-4)=12$ does <em>not</em> mean $x-3=12$ or $x-4=12$. The law needs the other side to be $0$.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">&ldquo;If&rdquo;.</b> If $A=0$, then $AB=0\cdot B=0$ (anything times $0$ is $0$). Likewise if $B=0$.</div>
+      <div class="ps"><b class="n">&ldquo;Only if&rdquo;.</b> Suppose $AB=0$ and $A\ne0$. Then $A$ has a reciprocal $\dfrac1A$ (Section 2.3). Multiply both sides by it: $\dfrac1A\cdot AB=\dfrac1A\cdot0$, so $B=0$. So if $A$ is not zero, $B$ must be. $\blacksquare$</div>
+      <div class="ps"><b class="n">Why it fails for $12$.</b> The proof used that the right side is $0$ when multiplying by $\dfrac1A$.</div>
+      </details>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 26: solve a quadratic by factorising</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Move every term to one side so the other side is exactly $0$.</li>
+        <li>Factorise the expression completely.</li>
+        <li>Set each factor equal to $0$ and solve each little equation.</li>
+        <li>Check the solutions in the original equation, and discard any that do not fit the story (a negative number of socks).</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $x^2+6x=-8$: move: $x^2+6x+8=0$, $(x+2)(x+4)=0$, so $x=-2$ or $x=-4$.</p></div>
+    </div>
+
+    <div class="tutor" data-stepper="t3"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t3"></div>
+  </div>
+
+  <div id="t4" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 4: Harder Quadratics $ax^2+bx+c$, and Using Factors in Problems</h2>
+    <p class="text-slate-600 mb-5">When the $x^2$ has a coefficient other than $1$, the two brackets look like $(px+q)(rx+s)$ and there are more possibilities to sort out. We use the area model to see which numbers must match, then a reliable method (the <strong>split-and-group</strong> method) that always finds the answer. This step is part of the Cambridge Extended list.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">What the box must contain</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: a rectangular patio</div>
+      <p>A patio has area $6x^2+x-2$. Its sides are $(px+q)$ and $(rx+s)$. Draw the box: the corner pieces are $pr\,x^2$ and $qs$, and the two side pieces are $ps\,x$ and $qr\,x$. So we need $pr=6$, $qs=-2$, and the side pieces to add to $+1x$. The side pieces are the key: call them $m=ps$ and $n=qr$. Then $m+n=b$ and $mn=pqrs=(pr)(qs)=a\times c$. So <strong>$m$ and $n$ are two numbers with sum $b$ and product $ac$</strong>. For $6x^2+x-2$: $ac=-12$ and $b=1$, so $m,n=4,-3$.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 11: the split-and-group method</div>
+      <p class="text-sm">Suppose $ax^2+bx+c=(px+q)(rx+s)$. Then
+      $$pr=a,\quad qs=c,\quad ps+qr=b .$$
+      The two &ldquo;side pieces&rdquo; $m=ps$ and $n=qr$ satisfy $m+n=b$ and $mn=ac$. Conversely, if whole numbers $m,n$ have $m+n=b$ and $mn=ac$, then splitting $bx$ as $mx+nx$ and grouping factorises the quadratic.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1</p><p>$2x^2+7x+3$: $ac=6$, $b=7$; $m,n=1,6$. Split: $2x^2+x+6x+3=x(2x+1)+3(2x+1)=(x+3)(2x+1)$.</p></div>
+        <div class="seg"><p class="et">Example 2: negative $c$</p><p>$6x^2+x-2$: $ac=-12$, $b=1$; $m,n=4,-3$. $6x^2+4x-3x-2=2x(3x+2)-1(3x+2)=(2x-1)(3x+2)$.</p></div>
+        <div class="seg"><p class="et">Example 3: perfect square</p><p>$4x^2-20x+25$: $ac=100$, $b=-20$; $m,n=-10,-10$. $4x^2-10x-10x+25=2x(2x-5)-5(2x-5)=(2x-5)^2$.</p></div>
+        <div class="seg"><p class="et">Example 4: not possible</p><p>$2x^2+x+3$: $ac=6$, $b=1$. Pairs for $6$: $(1,6),(2,3)$ and negatives, sums $\pm7,\pm5$. None is $1$: no whole-number factorisation.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Expand the product.</b> $(px+q)(rx+s)=pr\,x^2+(ps+qr)x+qs$. Matching coefficients gives $pr=a$, $qs=c$, $ps+qr=b$.</div>
+      <div class="ps"><b class="n">The product of the side pieces.</b> $mn=(ps)(qr)=(pr)(qs)=ac$, and $m+n=b$.</div>
+      <div class="ps"><b class="n">Why the pair is unique.</b> Two numbers with a given sum $b$ and product $ac$ are the two solutions of $t^2-bt+ac=0$, so there is only one such pair (in either order). So if the quadratic factorises at all, the pair we find by search <em>is</em> $\{ps,\ qr\}$.</div>
+      <div class="ps"><b class="n">Why grouping then works.</b> Split: $ax^2+mx+nx+c$ with $m=ps$ and $n=qr$ and use $a=pr$, $c=qs$: $pr\,x^2+ps\,x+qr\,x+qs=px(rx+s)+q(rx+s)=(px+q)(rx+s)$. $\blacksquare$</div>
+      </details>
+    </div>
+    <p class="text-sm font-bold text-slate-700 mb-2">Try it: the Split-and-Group Stepper</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-2 flex-wrap mb-2"><span>$a=$</span><input type="number" id="ac-a" class="inp" style="max-width:5rem" value="6" step="1" oninput="acUpdate()" aria-label="a"><span>$b=$</span><input type="number" id="ac-b" class="inp" style="max-width:5rem" value="1" step="1" oninput="acUpdate()" aria-label="b"><span>$c=$</span><input type="number" id="ac-c" class="inp" style="max-width:5rem" value="-2" step="1" oninput="acUpdate()" aria-label="c"></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="acSet(2,7,3)">2x&sup2;+7x+3</button><button class="btn-ghost" onclick="acSet(6,1,-2)">6x&sup2;+x&minus;2</button><button class="btn-ghost" onclick="acSet(3,-10,8)">3x&sup2;&minus;10x+8</button><button class="btn-ghost" onclick="acSet(4,-20,25)">4x&sup2;&minus;20x+25</button><button class="btn-ghost" onclick="acSet(2,1,3)">2x&sup2;+x+3</button></div>
+      <div id="ac-out" class="text-sm space-y-1"></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 27: split and group</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Take out any common factor of all three terms first.</li>
+        <li>Work out $a\times c$. Find two numbers with that product and sum $b$ (use the sign rules).</li>
+        <li>Rewrite $bx$ as the two terms $mx+nx$.</li>
+        <li>Group in pairs, take out a common factor from each pair (write a $1$ or a $-1$ if needed), and then take out the common bracket.</li>
+        <li>Check with the box method.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $3x^2-10x+8$: $ac=24$, $b=-10$, pair $-4,-6$. $3x^2-4x-6x+8=x(3x-4)-2(3x-4)=(x-2)(3x-4)$.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 28: solve $ax^2+bx+c=0$ using factors</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Factorise with Technique 27. 2. Set each bracket to $0$ (Theorem 10). 3. Solve each small equation; fractions are fine.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $2x^2+x-6=0$: $(2x-3)(x+2)=0$, so $x=\tfrac32$ or $x=-2$.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Factors in puzzles: ages, powers and divisors</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 2: Mary&rsquo;s birthday</div>
+      <p>Mary multiplies her age in years on her last birthday by her age now in complete months. She gets $1800$. If she is $y$ years old and $r$ whole months past her birthday ($0\le r\le11$), her age in months is $12y+r$, so $y(12y+r)=1800$. Since $r\le11$, the product is between $12y^2$ and $12y^2+11y$, so $12y^2\le1800$, giving $y\le12$; and $12y^2+11y\ge1800$ eliminates $y\le11$. Only $y=12$ works, with $r=6$. The key idea: <strong>a product of two whole numbers, one of which is bounded</strong>, can be pinned down by sizes.</p>
+      <p class="mt-2">Powers give equations that factorise even when they look hard. &ldquo;The square of a positive number is twice its cube&rdquo; gives $n^2=2n^3$, so $n^2(1-2n)=0$ and $n=\tfrac12$ (the other solution $n=0$ is not positive). Two clues about one number give two equations; the answer is the <em>common</em> solution.</p>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 29: turn a clue into an equation, factorise and test</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Name the unknown and write each clue as an equation.</li>
+        <li>Make one side $0$ and factorise completely. Do not divide by the letter.</li>
+        <li>List all solutions, then reject any that break a condition (positive, whole, a probability).</li>
+        <li>If there are two clues, keep only the solutions that satisfy both.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> Clue 1: $x^2=x+12$ gives $x=4$ or $-3$. Clue 2: $x^3=9x$ gives $x=0,3,-3$. Both: $x=-3$.</p></div>
+    </div>
+
+    <div class="tutor" data-stepper="t4"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t4"></div>
+  </div>
+
+  <div id="t5" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 5: Algebraic Fractions</h2>
+    <p class="text-slate-600 mb-5">An <strong>algebraic fraction</strong> is a fraction with letters in the numerator, the denominator, or both. This is where factorising earns its keep: cancelling needs factors. Everything we proved about ordinary fractions in Chapter 2 still works, because a letter is just a number we have not met yet. (This step is on the Cambridge Extended list.)</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">Cancelling factors, never terms</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: speed from a formula</div>
+      <p>A cyclist travels $(x^2-9)$ km in $(x+3)$ hours. Her speed is $\dfrac{x^2-9}{x+3}$ km/h. Substitute $x=7$: $\dfrac{40}{10}=4$. Substitute $x=5$: $\dfrac{16}{8}=2$. A pattern: it is $x-3$. Why? Factorise the top: $x^2-9=(x-3)(x+3)$. The factor $(x+3)$ is in the numerator and in the denominator, so it cancels: speed $=x-3$.</p>
+      <p class="mt-2">Now a warning. Is $\dfrac{x+3}{3}$ equal to $x$? Test $x=3$: the left side is $\dfrac63=2$, but the right side is $3$. No! You may not cancel the $3$ in the denominator against the $3$ in $x+3$, because it is only <em>one term</em> of the numerator. Cancelling needs a <strong>factor of the whole numerator</strong> and of the <strong>whole denominator</strong>.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 12: cancelling a common factor</div>
+      <p class="text-sm">For numbers $a,b,c$ with $b\ne0$ and $c\ne0$:
+      $$\frac{ac}{bc}=\frac ab .$$
+      A common <strong>factor</strong> of the whole numerator and the whole denominator can be cancelled, provided it is not zero. An algebraic fraction is in <strong>simplest form</strong> when the numerator and the denominator have no common factor other than $1$.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: a common factor in numbers</p><p>$\dfrac{4x+8}{6}=\dfrac{4(x+2)}{6}=\dfrac{2(x+2)}{3}$.</p></div>
+        <div class="seg"><p class="et">Example 2: factorise first</p><p>$\dfrac{x^2-9}{x^2+3x}=\dfrac{(x-3)(x+3)}{x(x+3)}=\dfrac{x-3}{x}$.</p></div>
+        <div class="seg"><p class="et">Example 3: quadratics</p><p>$\dfrac{x^2+5x+6}{x^2-4}=\dfrac{(x+2)(x+3)}{(x-2)(x+2)}=\dfrac{x+3}{x-2}$.</p></div>
+        <div class="seg"><p class="et">Example 4: what you must not do</p><p>$\dfrac{x+4}{x+6}\ne\dfrac46$ (test $x=2$: $\dfrac68=0.75$ but $\dfrac46\approx0.67$).</p></div>
+        <div class="seg"><p class="et">Example 5: the condition</p><p>$\dfrac{x^2-9}{x+3}=x-3$ only for $x\ne-3$, because at $x=-3$ the original has $0$ in the denominator and is undefined.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">From Section 2.2.</b> Two fractions are equal when their cross-products agree: $\dfrac pq=\dfrac rs$ exactly when $ps=qr$ (with $q,s\ne0$).</div>
+      <div class="ps"><b class="n">Apply it.</b> Take $\dfrac{ac}{bc}$ and $\dfrac ab$: the cross-products are $ac\cdot b$ and $bc\cdot a$. They are equal because $acb=bca$ (commutative law). So the fractions are equal. $\blacksquare$</div>
+      <div class="ps"><b class="n">Why terms cannot be cancelled.</b> $\dfrac{x+3}{3}$ is $\dfrac{x}{3}+1$, not $x$. A sum $x+3$ has no factor $3$ unless $x$ itself is a multiple of $3$.</div>
+      </details>
+    </div>
+    <p class="text-sm font-bold text-slate-700 mb-2">Try it: the Fraction Simplifier</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-2 flex-wrap mb-2"><span>Numerator:</span><input type="text" id="af-n" class="inp" style="max-width:12rem" value="x^2+5x+6" oninput="afUpdate()" aria-label="numerator"><span>Denominator:</span><input type="text" id="af-d" class="inp" style="max-width:12rem" value="x^2-4" oninput="afUpdate()" aria-label="denominator"></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="afSet('x^2-9','x^2+3x')">(x&sup2;&minus;9)/(x&sup2;+3x)</button><button class="btn-ghost" onclick="afSet('x^2+5x+6','x^2-4')">(x&sup2;+5x+6)/(x&sup2;&minus;4)</button><button class="btn-ghost" onclick="afSet('2x^2-8','x^2-x-6')">(2x&sup2;&minus;8)/(x&sup2;&minus;x&minus;6)</button><button class="btn-ghost" onclick="afSet('x+3','3')">(x+3)/3</button></div>
+      <div id="af-out" class="text-sm space-y-1"></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 30: simplify an algebraic fraction</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li><strong>Factorise</strong> the numerator and the denominator completely (common factor, difference of two squares, quadratic).</li>
+        <li>Cancel factors that appear in <strong>both</strong> the top and the bottom.</li>
+        <li>Write what is left. Test with a small value of $x$ in the original and the answer.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $\dfrac{2x^2-8}{x^2-x-6}=\dfrac{2(x-2)(x+2)}{(x-3)(x+2)}=\dfrac{2(x-2)}{x-3}$.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Multiplying, dividing, adding and subtracting</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 2: two pipes and a tank</div>
+      <p>One pipe fills a tank in $x+1$ hours and another in $x+2$ hours. In one hour the first fills $\dfrac1{x+1}$ of the tank and the second $\dfrac1{x+2}$. Together they fill $\dfrac1{x+1}+\dfrac1{x+2}$ of the tank per hour. To add fractions we need a common denominator, just as for $\dfrac12+\dfrac13$ in Section 2.3. Here it is $(x+1)(x+2)$: $\dfrac{(x+2)+(x+1)}{(x+1)(x+2)}=\dfrac{2x+3}{(x+1)(x+2)}$. With $x=1$: $\dfrac12+\dfrac13=\dfrac56$ and the formula gives $\dfrac{5}{6}$. &#10003;</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 13: the four operations on fractions</div>
+      <p class="text-sm">For numbers $a,b,c,d$ with $b,d\ne0$ (and $c\ne0$ in the division):
+      $$\frac ab\times\frac cd=\frac{ac}{bd},\qquad \frac ab\div\frac cd=\frac ab\times\frac dc,\qquad \frac ab\pm\frac cd=\frac{ad\pm bc}{bd}.$$</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: multiplying</p><p>$\dfrac{x^2-1}{2x}\times\dfrac{4x}{x+1}=\dfrac{(x-1)(x+1)\cdot4x}{2x(x+1)}=2(x-1)$.</p></div>
+        <div class="seg"><p class="et">Example 2: dividing</p><p>$\dfrac{x-3}{x-1}\div\dfrac{x-3}{x+1}=\dfrac{x-3}{x-1}\times\dfrac{x+1}{x-3}=\dfrac{x+1}{x-1}$.</p></div>
+        <div class="seg"><p class="et">Example 3: adding</p><p>$\dfrac{x+1}2+\dfrac{x-1}3=\dfrac{3(x+1)+2(x-1)}{6}=\dfrac{5x+1}6$.</p></div>
+        <div class="seg"><p class="et">Example 4: subtracting (watch the minus)</p><p>$\dfrac3{x-2}-\dfrac2{x+1}=\dfrac{3(x+1)-2(x-2)}{(x-2)(x+1)}=\dfrac{x+7}{(x-2)(x+1)}$.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Multiplication.</b> $\dfrac ab\times\dfrac cd$ means $a\cdot\dfrac1b\cdot c\cdot\dfrac1d$. Reorder with the commutative law: $ac\cdot\dfrac1b\cdot\dfrac1d=\dfrac{ac}{bd}$ since $\dfrac1b\cdot\dfrac1d=\dfrac1{bd}$.</div>
+      <div class="ps"><b class="n">Division.</b> Dividing by $\dfrac cd$ is multiplying by its reciprocal $\dfrac dc$, because $\dfrac cd\cdot\dfrac dc=1$ (the inverse operator).</div>
+      <div class="ps"><b class="n">Addition.</b> Give both fractions the denominator $bd$ using Theorem 12 backwards: $\dfrac ab=\dfrac{ad}{bd}$ and $\dfrac cd=\dfrac{bc}{bd}$. Then $\dfrac{ad}{bd}+\dfrac{bc}{bd}=\dfrac{ad+bc}{bd}$, because $ad$ and $bc$ are counts of the same sized pieces $\dfrac1{bd}$. Subtraction is the same with a minus. $\blacksquare$</div>
+      </details>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 31: multiply and divide algebraic fractions</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Change a division into a multiplication by the reciprocal (flip the second fraction).</li>
+        <li>Factorise every numerator and denominator.</li>
+        <li>Cancel common factors across the whole product, then multiply what is left.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $\dfrac{x^2-2x-3}{x^2-1}\div\dfrac{x-3}{x+1}=\dfrac{(x-3)(x+1)}{(x-1)(x+1)}\times\dfrac{x+1}{x-3}=\dfrac{x+1}{x-1}$.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 32: add and subtract algebraic fractions</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Factorise the denominators. The common denominator contains every factor once (at its highest power).</li>
+        <li>Multiply the top and bottom of each fraction by the factor it is missing. Put brackets around a numerator that is multiplied, especially after a minus sign.</li>
+        <li>Combine the numerators, simplify, then see if the answer can be cancelled.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $\dfrac2{x-3}+\dfrac1x=\dfrac{2x+(x-3)}{x(x-3)}=\dfrac{3x-3}{x(x-3)}$.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">3</span><h3 class="text-lg font-bold text-slate-800">Fractions of unknowns</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 3: fractions as operators</div>
+      <p>&ldquo;Two thirds of five sixths of $X$&rdquo; is the operator $\tfrac23$ applied to the operator $\tfrac56$ applied to $X$: $\tfrac23\times\tfrac56X=\tfrac5{9}X$. If that equals three quarters of four fifths of $Y$, which is $\tfrac35Y$, then $\tfrac59X=\tfrac35Y$ and $\dfrac XY=\dfrac35\times\dfrac95=\dfrac{27}{25}$. We never needed $X$ or $Y$.</p>
+      <p class="mt-2">When angles or amounts are described as fractions of each other, write every unknown in terms of <em>one</em> letter. If $B=\tfrac34C$ and $B=1\tfrac12A$, then $C=\tfrac43B$ and $A=\tfrac23B$, so the angle sum $A+B+C=180^\circ$ becomes $\tfrac23B+B+\tfrac43B=3B=180^\circ$.</p>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 33: one letter and a common denominator</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Choose the letter for the quantity that all the others are described by.</li>
+        <li>Write each other quantity as a fraction of it: if $a=2b$ then $b=\tfrac a2$.</li>
+        <li>Add the fractions with Technique 32, solve, and check that the numbers satisfy every clue.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> Four numbers add to $400$; the first is twice the second, three times the third and four times the fourth. With the first as $a$: $a+\tfrac a2+\tfrac a3+\tfrac a4=\tfrac{25a}{12}=400$, so $a=192$.</p></div>
+    </div>
+
+    <div class="tutor" data-stepper="t5"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t5"></div>
+  </div>
+
+  <div id="t6" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Homework: Factorising and Algebraic Fractions</h2>
+    <p class="text-slate-600 mb-3">Three levels, from understanding to challenge, ending with competition-style puzzles that use factorising. Each question gives you 3 attempts, then shows the full solution. When every question in this section is finished, your <strong>Learning Report</strong> unlocks in Tab 7.</p>
+    <div class="card mb-3 bg-emerald-50 border-emerald-200"><p class="text-sm text-slate-800" id="hw-score">Homework status: 0 correct, 0 revealed, 0 remaining</p></div>
+    <div id="ex-t6"></div>
+  </div>
+
+  <div id="t7" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Your Learning Report</h2>
+    <div id="report-root"></div>
+  </div>
+
+
+  </main>
+<footer class="shen-footer"><svg viewBox="0 0 100 100" role="img" aria-label="申 Shen Studio"><rect width="100" height="100" rx="12" fill="#B3261E"/><path d="M41.57 27.7V42.46H27.58V27.7ZM15.1 25.34V70.78H16.95C22.18 70.78 27.58 67.91 27.58 66.65V62.18H41.57V90H44.01C48.82 90 54.3 86.88 54.3 85.62V62.18H68.97V68.93H71.07C75.37 68.93 81.53 66.65 81.61 65.89V29.64C83.38 29.3 84.39 28.55 84.9 27.87L73.69 19.19L68.12 25.34H54.3V13.96C56.74 13.62 57.33 12.7 57.5 11.52L41.57 10V25.34H28.42L15.1 20.2ZM54.3 27.7H68.97V42.46H54.3ZM41.57 59.82H27.58V44.82H41.57ZM54.3 59.82V44.82H68.97V59.82Z" fill="#FFFFFF"/></svg><span><b>Shen Studio</b> · Designed by Mr. Shen</span></footer>
+<div class="shen-print-mark" aria-hidden="true"><svg viewBox="0 0 100 100" role="img" aria-label="申 Shen Studio"><rect width="100" height="100" rx="12" fill="#B3261E"/><path d="M41.57 27.7V42.46H27.58V27.7ZM15.1 25.34V70.78H16.95C22.18 70.78 27.58 67.91 27.58 66.65V62.18H41.57V90H44.01C48.82 90 54.3 86.88 54.3 85.62V62.18H68.97V68.93H71.07C75.37 68.93 81.53 66.65 81.61 65.89V29.64C83.38 29.3 84.39 28.55 84.9 27.87L73.69 19.19L68.12 25.34H54.3V13.96C56.74 13.62 57.33 12.7 57.5 11.52L41.57 10V25.34H28.42L15.1 20.2ZM54.3 27.7H68.97V42.46H54.3ZM41.57 59.82H27.58V44.82H41.57ZM54.3 59.82V44.82H68.97V59.82Z" fill="#FFFFFF"/></svg><span>Shen Studio</span></div>
+
+
+<script>
+
+/* ============ helpers ============ */
+const R = String.raw;
+function typeset(el){ try{ if(window.MathJax && MathJax.typesetPromise){ MathJax.typesetPromise(el?[el]:undefined).catch(()=>{}); } }catch(e){} }
+function sorter(a,b){ const na=Number(a), nb=Number(b); if(!isNaN(na)&&!isNaN(nb)) return na-nb; return String(a)<String(b)?-1:String(a)>String(b)?1:0; }
+function fm(n){ return n<0 ? '−'+(-n) : ''+n; }
+function fp(n){ return n<0 ? '(−'+(-n)+')' : ''+n; }
+function range(a,b){ const r=[]; for(let i=a;i<=b;i++) r.push(i); return r; }
+function fmtSet(arr){ return arr.length? '{ '+arr.join(', ')+' }' : '∅'; }
+function cleanNum(s){ return String(s).replace(/[−–—]/g,'-'); }
+function gcd(a,b){ while(b){ [a,b]=[b,a%b]; } return a; }
+function isPrime(n){ if(n<2) return false; for(let i=2;i*i<=n;i++) if(n%i===0) return false; return true; }
+function factorize(n){ const f={}; let d=2; while(d*d<=n){ while(n%d===0){ f[d]=(f[d]||0)+1; n/=d; } d++; } if(n>1) f[n]=(f[n]||0)+1; return f; }
+function indexForm(f){ const ks=Object.keys(f).map(Number).sort((a,b)=>a-b); return ks.map(p=>f[p]>1? p+'<sup>'+f[p]+'</sup>' : ''+p).join(' × ') || '1'; }
+function divisorsOf(n){ const r=[]; for(let d=1; d<=n; d++) if(n%d===0) r.push(d); return r; }
+function clampInt(v,lo,hi){ v=parseInt(v); if(isNaN(v)) return lo; return Math.max(lo,Math.min(hi,v)); }
+
+function openTab(evt, id){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-link').forEach(b=>{ b.classList.remove('text-teal-700','border-b-4','border-teal-600','font-bold'); b.classList.add('text-slate-500','font-semibold'); });
+  document.getElementById(id).classList.add('active');
+  const btn=document.querySelector('.tab-link[data-tab="'+id+'"]'); btn.classList.remove('text-slate-500','font-semibold'); btn.classList.add('text-teal-700','border-b-4','border-teal-600','font-bold');
+  if(id==='t7') buildReport();
+  typeset(document.getElementById(id)); window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ============ modular helpers ============ */
+
+function S(steps){ return '<ol class="list-decimal pl-5 space-y-1 text-sm text-slate-700">'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol>'; }
+const EX={};
+const P=(...ps)=>ps.map(p=>`<p>${p}</p>`).join('');
+
+/* ============ ALGEBRA ENGINE: parse, evaluate, preview, form checks ============ */
+function algNorm(s){ return String(s).replace(/[−–—]/g,'-').replace(/[×·∗]/g,'*').replace(/÷/g,'/').replace(/²/g,'^2').replace(/³/g,'^3').replace(/\s+/g,'').toLowerCase(); }
+function algParse(src){
+  const s=algNorm(src), T=[]; let i=0;
+  while(i<s.length){ const c=s[i];
+    if(/[0-9.]/.test(c)){ let j=i; while(j<s.length&&/[0-9.]/.test(s[j])) j++; const str=s.slice(i,j); if(!/^(\d+\.?\d*|\.\d+)$/.test(str)) throw new Error('number'); T.push({k:'n',v:parseFloat(str),s:str}); i=j; }
+    else if(/[a-z]/.test(c)){ T.push({k:'v',v:c}); i++; }
+    else if('+-*/^()'.indexOf(c)>=0){ T.push({k:'o',v:c}); i++; }
+    else throw new Error('char');
+  }
+  let p=0; const isO=v=>T[p]&&T[p].k==='o'&&T[p].v===v;
+  function atom(){ const t=T[p]; if(!t) throw new Error('end');
+    if(t.k==='n'){ p++; return {t:'num',v:t.v,s:t.s}; }
+    if(t.k==='v'){ p++; return {t:'var',v:t.v}; }
+    if(isO('(')){ p++; const x=expr(); if(!isO(')')) throw new Error('paren'); p++; return {t:'par',x}; }
+    throw new Error('atom'); }
+  function power(){ const b=atom(); if(isO('^')){ p++; let neg=false; if(isO('-')){ p++; neg=true; } let e=atom(); if(neg) e={t:'neg',x:e}; if(isO('^')) throw new Error('chain'); return {t:'pow',b,e}; } return b; }
+  function unary(){ if(isO('-')){ p++; return {t:'neg',x:unary()}; } if(isO('+')){ p++; return unary(); } return power(); }
+  function term(){ let n=unary();
+    for(;;){
+      if(isO('*')){ p++; n={t:'mul',a:n,b:unary(),im:false}; }
+      else if(isO('/')){ p++; n={t:'div',a:n,b:unary()}; }
+      else if(T[p]&&(T[p].k==='v'||isO('('))){ n={t:'mul',a:n,b:power(),im:true}; }
+      else if(T[p]&&T[p].k==='n') throw new Error('implicit-number');
+      else break; }
+    return n; }
+  function expr(){ const a=[term()]; while(isO('+')||isO('-')){ const o=T[p++].v; const t=term(); a.push(o==='-'?{t:'neg',x:t}:t); } return a.length===1?a[0]:{t:'sum',a}; }
+  if(!T.length) throw new Error('empty');
+  const r=expr(); if(p<T.length) throw new Error('extra'); return r;
+}
+function algTry(src){ try{ return {ok:true,ast:algParse(src)}; }catch(e){ return {ok:false,err:String(e.message||e)}; } }
+function algEval(n,env){
+  switch(n.t){
+    case 'num': return n.v; case 'var': return env[n.v]===undefined?NaN:env[n.v];
+    case 'neg': return -algEval(n.x,env); case 'par': return algEval(n.x,env);
+    case 'sum': return n.a.reduce((s,x)=>s+algEval(x,env),0);
+    case 'mul': return algEval(n.a,env)*algEval(n.b,env);
+    case 'div': return algEval(n.a,env)/algEval(n.b,env);
+    case 'pow': return Math.pow(algEval(n.b,env),algEval(n.e,env));
+  } return NaN; }
+function algVars(n,set){ set=set||new Set(); if(n.t==='var') set.add(n.v); ['x','a','b','e'].forEach(k=>{ if(n[k]&&typeof n[k]==='object'&&!Array.isArray(n[k])) algVars(n[k],set); }); if(n.t==='sum') n.a.forEach(x=>algVars(x,set)); return set; }
+function algVarList(n){ return [...algVars(n)].sort(); }
+let _algSeed=12345; function algRand(){ _algSeed=(_algSeed*1103515245+12345)&0x7fffffff; return _algSeed/0x7fffffff; }
+function algEquiv(a,b){
+  const vs=[...new Set([...algVars(a),...algVars(b)])]; let good=0;
+  for(let k=0;k<24;k++){ const env={}; vs.forEach(v=>{ env[v]=Math.round((algRand()*16-8)*4)/4+0.5*(k%3===0?0:0.37); if(Math.abs(env[v])<0.2) env[v]=1.3; });
+    const x=algEval(a,env), y=algEval(b,env); if(!isFinite(x)||!isFinite(y)){ if(isFinite(x)!==isFinite(y)) return false; continue; }
+    if(Math.abs(x-y)>1e-7*Math.max(1,Math.abs(x),Math.abs(y))) return false; good++; }
+  return good>=6; }
+/* ---------- LaTeX ---------- */
+function algStrip(n){ while(n.t==='par') n=n.x; return n; }
+function algTex(n){
+  const par=x=>'\\left('+algTex(x)+'\\right)';
+  switch(n.t){
+    case 'num': return n.s.replace(/^\./,'0.');
+    case 'var': return n.v;
+    case 'par': return par(n.x);
+    case 'neg': return '-'+(n.x.t==='sum'?'\\left('+algTex(n.x)+'\\right)':algTex(n.x));
+    case 'sum': return n.a.map((x,i)=>{ if(x.t==='neg'){ const inner=algTex(x.x); return '-'+(x.x.t==='sum'?'\\left('+inner+'\\right)':inner); } return (i?'+':'')+algTex(x); }).join('');
+    case 'mul': { const L=n.a, R=n.b; const lt=L.t==='num'?'num':'o'; const rIsNum=algStrip(R).t==='num'&&R.t==='num';
+      const sep=(L.t==='num'&&R.t==='num')||(!n.im&&R.t==='num'&&L.t!=='num')? '\\times ':'';
+      const wrapL=(L.t==='neg'||L.t==='sum')?'\\left('+algTex(L)+'\\right)':algTex(L); const wrapR=(R.t==='neg'||R.t==='sum')?'\\left('+algTex(R)+'\\right)':algTex(R); return wrapL+sep+wrapR; }
+    case 'div': return '\\dfrac{'+algTex(algStrip(n.a))+'}{'+algTex(algStrip(n.b))+'}';
+    case 'pow': { const b=(n.b.t==='num'||n.b.t==='var'||n.b.t==='par')?algTex(n.b):'\\left('+algTex(n.b)+'\\right)'; return b+'^{'+algTex(algStrip(n.e))+'}'; }
+  } return ''; }
+function algPreviewTex(raw){
+  const r=algTry(raw); if(r.ok) return {ok:true,tex:algTex(r.ast)};
+  const m=algNorm(raw).match(/^(.*?)([+\-*\/^]+)$/);
+  if(m&&m[1]&&m[2].length===1){ const r2=algTry(m[1]); if(r2.ok){ const o=m[2]==='*'?'\\times':m[2]; return {ok:true,tex:algTex(r2.ast)+(o==='/'?'\\div':o)+'\\square'}; } }
+  return {ok:false,err:r.err}; }
+const _alp={};
+function algPreview(id){
+  const el=document.getElementById('prev-'+id), inp=document.getElementById('inp-'+id); if(!el||!inp) return;
+  let h='<span class="lab">Preview</span>';
+  if(inp.value.trim()==='') h+='<span class="msg">Your answer will appear here as you type, for example $3x^{2}-5x+2$ is typed as 3x^2-5x+2.</span>';
+  else { const r=algPreviewTex(inp.value);
+    if(!r.ok){ let why='This cannot be read yet.'; if(r.err==='implicit-number') why='A number can only come in front of a letter or bracket: write 3x, not x3 (use ^ for powers, as in x^3).'; else if(r.err==='paren') why='A bracket is not closed or opened properly.'; else if(r.err==='chain') why='Use brackets for a power of a power, for example (x^2)^3.'; h+='<span class="msg">'+why+'</span>'; }
+    else h+='<span class="text-lg">$'+r.tex+'$</span>'; }
+  el.innerHTML=h; clearTimeout(_alp[id]); _alp[id]=setTimeout(()=>typeset(el),120);
+}
+/* ---------- form check: expanded and simplified ---------- */
+function algMono(n){
+  switch(n.t){
+    case 'num': return {c:n.v,v:{},nn:n.v===1?0:1,lit1:n.v===1};
+    case 'var': return {c:1,v:{[n.v]:1},nn:0};
+    case 'neg': { const m=algMono(n.x); if(!m) return null; return {c:-m.c,v:m.v,nn:m.nn,lit1:m.lit1}; }
+    case 'pow': { if(n.b.t!=='var') return null; const e=n.e.t==='num'?n.e.v:null; if(e===null||e<2||Math.floor(e)!==e) return null; return {c:1,v:{[n.b.v]:e},nn:0}; }
+    case 'mul': { const a=algMono(n.a), b=algMono(n.b); if(!a||!b) return null; if(a.nn+b.nn>1) return {bad:'tidy'}; if(a.bad||b.bad) return {bad:'tidy'};
+      const v=Object.assign({},a.v); for(const k in b.v){ if(v[k]) return {bad:'tidy'}; v[k]=b.v[k]; } return {c:a.c*b.c,v,nn:a.nn+b.nn,lit1:a.lit1||b.lit1}; }
+    case 'div': { const a=algMono(n.a); const d=algStrip(n.b); if(!a||a.bad||d.t!=='num'||d.v===0) return null; if(a.nn>1) return {bad:'tidy'};
+      const num=a.c, den=d.v; if(Number.isInteger(num)&&Number.isInteger(den)){ const g=gcd(Math.abs(num),den); if(g>1) return {bad:'frac'}; } return {c:a.c/den,v:a.v,nn:1}; }
+  } return null; }
+function algSimple(ast){
+  let n=algStrip(ast); const terms=[]; const flat=x=>{ if(x.t==='sum') x.a.forEach(flat); else terms.push(x); }; flat(n);
+  const seen={}; let nconst=0;
+  for(const t of terms){ const m=algMono(t); if(!m) return {ok:false,msg:'There are still brackets, or a form that is not a single term. Expand and simplify fully.'};
+    if(m.bad==='frac') return {ok:false,msg:'A fraction in your answer can still be simplified.'}; if(m.bad) return {ok:false,msg:'Tidy the numbers: multiply numbers together and write each letter once (use powers like x^2).'};
+    if(m.lit1&&Object.keys(m.v).length) return {ok:false,msg:'Write x instead of 1x (a coefficient of 1 is not written).'};
+    if(m.c===0) return {ok:false,msg:'A term with coefficient 0 should be left out.'};
+    const key=Object.keys(m.v).sort().map(k=>k+m.v[k]).join(''); if(seen[key]) return {ok:false,msg:'Some like terms are not collected yet.'}; seen[key]=1; }
+  return {ok:true}; }
+/* ---------- polynomials (for widgets) ---------- */
+function polyAdd(a,b,s){ const r=Object.assign({},a); for(const k in b){ r[k]=(r[k]||0)+(s||1)*b[k]; if(Math.abs(r[k])<1e-12) delete r[k]; } return r; }
+function polyMul(a,b){ const r={}; for(const ka in a) for(const kb in b){ const m={}; const pa=ka?ka.split(','):[], pb=kb?kb.split(','):[]; [...pa,...pb].forEach(t=>{ const c=t[0], e=+t.slice(1); m[c]=(m[c]||0)+e; }); const key=Object.keys(m).sort().map(c=>c+m[c]).join(','); r[key]=(r[key]||0)+a[ka]*b[kb]; if(Math.abs(r[key])<1e-12) delete r[key]; } return r; }
+function polyFrom(n){
+  switch(n.t){
+    case 'num': return n.v===0?{}:{'':n.v}; case 'var': return {[n.v+'1']:1};
+    case 'par': return polyFrom(n.x); case 'neg': return polyAdd({},polyFrom(n.x),-1);
+    case 'sum': return n.a.reduce((s,x)=>polyAdd(s,polyFrom(x)),{});
+    case 'mul': return polyMul(polyFrom(n.a),polyFrom(n.b));
+    case 'div': { const d=algStrip(n.b); if(d.t!=='num') throw new Error('div'); const p=polyFrom(n.a), r={}; for(const k in p) r[k]=p[k]/d.v; return r; }
+    case 'pow': { const e=algStrip(n.e); if(e.t!=='num'||e.v<0||Math.floor(e.v)!==e.v) throw new Error('pow'); let r={'':1}; const b=polyFrom(n.b); for(let i=0;i<e.v;i++) r=polyMul(r,b); return r; }
+  } throw new Error('poly'); }
+function polyFmtNum(c){ if(Number.isInteger(c)) return String(c); for(let d=2;d<=60;d++){ const nm=c*d; if(Math.abs(nm-Math.round(nm))<1e-9) return '\\dfrac{'+Math.round(nm)+'}{'+d+'}'; } return String(Math.round(c*1e6)/1e6); }
+function polyTex(p){
+  const keys=Object.keys(p); if(!keys.length) return '0';
+  const deg=k=>k?k.split(',').reduce((s,t)=>s+(+t.slice(1)),0):0;
+  keys.sort((a,b)=>deg(b)-deg(a)||(a<b?-1:1));
+  return keys.map((k,i)=>{ const c=p[k]; const mono=k?k.split(',').map(t=>t[0]+(+t.slice(1)>1?'^{'+t.slice(1)+'}':'')).join(''):''; const ac=Math.abs(c);
+    let body= (ac===1&&mono)?mono:polyFmtNum(ac)+mono; if(!Number.isInteger(c)&&mono&&body.indexOf('dfrac')>=0) body=body; return (c<0?'-':(i?'+':''))+body; }).join(''); }
+function polyKeyTex(k){ return k?k.split(',').map(t=>t[0]+(+t.slice(1)>1?'^{'+t.slice(1)+'}':'')).join(''):'1'; }
+/* ============ 6.1b: factorising and algebraic-fraction checks ============ */
+function polyDeg(p){ let d=0; for(const k in p){ const e=k?k.split(',').reduce((s,t)=>s+(+t.slice(1)),0):0; if(e>d) d=e; } return d; }
+function polyIsInt(p){ return Object.values(p).every(c=>Math.abs(c-Math.round(c))<1e-9); }
+function polyContent(p){ let g=0; Object.values(p).forEach(c=>{ g=gcd(g,Math.abs(Math.round(c))); }); return g; }
+function polyLead(p){ const keys=Object.keys(p); const deg=k=>k?k.split(',').reduce((s,t)=>s+(+t.slice(1)),0):0; keys.sort((a,b)=>deg(b)-deg(a)||(a<b?-1:1)); return keys.length?p[keys[0]]:0; }
+function polyScale(p,s){ const r={}; for(const k in p) r[k]=p[k]*s; return r; }
+/* univariate helpers (variable v) */
+function polyUniVar(p){ const vs=new Set(); Object.keys(p).forEach(k=>k&&k.split(',').forEach(t=>vs.add(t[0]))); return vs.size===1?[...vs][0]:(vs.size===0?'x':null); }
+function polyToArr(p,v){ const a=[]; for(const k in p){ const e=k?+k.split(',')[0].slice(1):0; a[e]=p[k]; } for(let i=0;i<a.length;i++) if(a[i]===undefined) a[i]=0; return a; }
+function arrToPoly(a,v){ const p={}; a.forEach((c,e)=>{ if(Math.abs(c)>1e-12) p[e===0?'':v+e]=c; }); return p; }
+function divisorsPos(n){ n=Math.abs(n); const r=[]; for(let d=1;d<=n;d++) if(n%d===0) r.push(d); return r; }
+function arrFactorInt(a){ /* a: integer coefficients, low to high. returns list of primitive factor arrays (rational-root factors + leftover) */
+  const out=[]; a=a.slice(); while(a.length&&a[a.length-1]===0) a.pop();
+  while(a.length>2){
+    let found=false;
+    if(a[0]===0){ out.push([0,1]); a=a.slice(1); found=true; continue; }
+    const lead=a[a.length-1], c0=a[0], n=a.length-1;
+    for(const u of divisorsPos(c0)){ for(const v of divisorsPos(lead)){ for(const s of [1,-1]){
+      let val=0; for(let i=0;i<=n;i++) val+=a[i]*Math.pow(s*u,i)*Math.pow(v,n-i);
+      if(val===0){ /* factor (v x - s u): divide */
+        const q=[]; let rem=a.slice(); const dv=[-s*u,v];
+        for(let d=n; d>=1; d--){ const co=rem[d]/v; q[d-1]=co; rem[d]-=co*v; rem[d-1]-=co*(-s*u); }
+        if(Math.abs(rem[0])<1e-9 && q.every(x=>Math.abs(x-Math.round(x))<1e-9)){ out.push(dv); a=q.map(Math.round); found=true; } }
+      if(found) break; } if(found) break; } if(found) break; }
+    if(!found) break;
+  }
+  if(a.length>1 || (a.length===1&&a[0]!==1)) out.push(a); return out; }
+function polyFactorX(p){ /* returns {content, factors:[poly]} for univariate integer polys; null if not applicable */
+  const v=polyUniVar(p); if(v===null||!polyIsInt(p)) return null; let g=polyContent(p); if(g===0) return {content:0,factors:[]};
+  let a=polyToArr(polyScale(p,1/g),v); const fs=arrFactorInt(a); const sign=1;
+  return {content:g,v,factors:fs.map(f=>{ let q=f.slice(); const gg=q.reduce((s,c)=>gcd(s,Math.abs(c)),0)||1; q=q.map(c=>c/gg); if(q[q.length-1]<0) q=q.map(c=>-c); return arrToPoly(q,v); })}; }
+/* flatten a product expression into scalar + normalised factors */
+function facNorm(p){ /* normalise a factor polynomial: returns {tex,content,multi} */
+  const keys=Object.keys(p); if(keys.length===1){ return {mono:true}; }
+  const g=polyContent(p)||1; let q=polyScale(p,1/g); if(polyLead(q)<0) q=polyScale(q,-1); return {tex:polyTex(q),content:g,multi:true}; }
+function algFlat(n,out){
+  switch(n.t){
+    case 'par': return algFlat(n.x,out);
+    case 'neg': out.c*=-1; return algFlat(n.x,out);
+    case 'num': out.c*=n.v; return;
+    case 'mul': algFlat(n.a,out); algFlat(n.b,out); return;
+    case 'div': { const d=algStrip(n.b); if(d.t!=='num') throw new Error('frac'); out.c/=d.v; return algFlat(n.a,out); }
+    case 'pow': { const e=algStrip(n.e); if(e.t!=='num'||e.v<0||Math.floor(e.v)!==e.v) throw new Error('pow'); for(let i=0;i<e.v;i++) algFlat(n.b,out); return; }
+    case 'var': out.f.push({x:{[n.v+'1']:1}}); return;
+    default: out.f.push({p:polyFrom(n)}); }
+}
+function algFacList(ast){ const o={c:1,f:[]}; const n=algStrip(ast); if(n.t==='sum') throw new Error('sum'); algFlat(n,o); const list=[], bad=[];
+  o.f.forEach(x=>{ if(x.x){ list.push(Object.keys(x.x)[0][0]); return; } const p=x.p; const keys=Object.keys(p);
+    if(keys.length===0) return;
+    if(keys.length===1){ const k=keys[0]; if(k==='') return; k.split(',').forEach(t=>{ for(let i=0;i<+t.slice(1);i++) list.push(t[0]); }); return; }
+    const fn=facNorm(p); if(fn.content>1) bad.push(fn.tex); list.push(fn.tex); });
+  return {list:list.sort(),bad}; }
+function algFacCheck(ast,keyAst){
+  let s,k; try{ s=algFacList(ast); }catch(e){ if(e.message==='sum') return {ok:false,msg:'This is still a sum of terms. Write it as a product: brackets multiplied together.'}; return {ok:false,msg:'This cannot be read as a product of factors.'}; }
+  k=algFacList(keyAst);
+  if(s.bad.length) return {ok:false,msg:'A bracket still has a common number factor inside it. Take that out as well.'};
+  if(s.list.join('|')!==k.list.join('|')) return {ok:false,msg:'This is not fully factorised yet. Look for a common factor, or a bracket that can be factorised again (for example a difference of two squares).'};
+  return {ok:true}; }
+/* algebraic fraction: single fraction in lowest terms */
+function algNumDen(ast){ let n=ast, sign=1; for(;;){ if(n.t==='par') n=n.x; else if(n.t==='neg'){ sign*=-1; n=n.x; } else break; }
+  if(n.t==='div') return {N:n.a,D:n.b,sign}; return {N:n,D:{t:'num',v:1,s:'1'},sign}; }
+function algFracCheck(ast,keyAst){
+  const bad={ok:false,msg:'Write your answer as one fraction, with the numerator and the denominator each fully simplified (use brackets around the whole denominator, like 3/((x+1)(x+2))).'};
+  let s,k; try{ const a=algNumDen(ast), b=algNumDen(keyAst); s={N:polyFrom(a.N),D:polyFrom(a.D)}; k={N:polyFrom(b.N),D:polyFrom(b.D)}; }catch(e){ return bad; }
+  if(!polyIsInt(s.N)||!polyIsInt(s.D)) return bad;
+  if(polyDeg(s.N)!==polyDeg(k.N)||polyDeg(s.D)!==polyDeg(k.D)) return {ok:false,msg:'Your fraction has the right value but can still be simplified: cancel the common factor from the top and the bottom (factorise both first).'};
+  const g=gcd(polyContent(s.N),polyContent(s.D)); if(g>1) return {ok:false,msg:'The numbers in the numerator and denominator still have a common factor. Cancel it.'};
+  return {ok:true}; }
+
+/* ============ 5.2 widgets ============ */
+function gv(id){ return Number(document.getElementById(id).value); }
+function sv(id){ return document.getElementById(id).value; }
+function bad(out,msg){ out.innerHTML='<p class="text-amber-700 font-semibold">'+msg+'</p>'; typeset(out); }
+function done(out){ typeset(out); }
+function fmtN(x){ return String(Number(x.toPrecision(10))); }
+function termsOf(ast){ let n=algStrip(ast); return n.t==='sum' ? n.a : [n]; }
+function termPolys(raw){ const r=algTry(raw); if(!r.ok) return null; try{ return termsOf(r.ast).map(t=>polyFrom(t)); }catch(e){ return null; } }
+function polyOf(raw){ const r=algTry(raw); if(!r.ok) return null; try{ return polyFrom(r.ast); }catch(e){ return null; } }
+function keyMap(k){ const m={}; if(k) k.split(',').forEach(t=>{ m[t[0]]=+t.slice(1); }); return m; }
+function mapKey(m){ return Object.keys(m).filter(c=>m[c]>0).sort().map(c=>c+m[c]).join(','); }
+function bra(p){ const ks=Object.keys(p); return (ks.length>1)?'\\left('+polyTex(p)+'\\right)':polyTex(p); }
+function facTex(f){ return Object.keys(f).length>1?'\\left('+polyTex(f)+'\\right)':polyTex(f); }
+
+/* ---- HCF finder ---- */
+function hfSet(s){ document.getElementById('hf-e').value=s; hfUpdate(); }
+function hfUpdate(){
+  const out=document.getElementById('hf-out'); const tp=termPolys(sv('hf-e')); if(!tp||tp.length<2||tp.some(p=>Object.keys(p).length!==1)) return bad(out,'Type two or more terms joined by + or - (each term a single piece like 6x or 15x^2y).');
+  const info=tp.map(p=>{ const k=Object.keys(p)[0]; return {c:p[k],m:keyMap(k)}; });
+  if(info.some(t=>!Number.isInteger(t.c))) return bad(out,'Use whole-number coefficients.');
+  let g=0; info.forEach(t=>{ g=gcd(g,Math.abs(t.c)); }); const allNeg=info.every(t=>t.c<0); const sgn=allNeg?-1:1;
+  const letters=Object.keys(info[0].m).filter(c=>info.every(t=>t.m[c])); const hm={}; letters.forEach(c=>{ hm[c]=Math.min(...info.map(t=>t.m[c])); });
+  const hp={}; hp[mapKey(hm)]=g*sgn; const hcfTex=polyTex(hp);
+  let h='<table class="text-sm"><thead><tr class="text-left text-slate-600"><th class="pr-3">Term</th><th class="pr-3">Coefficient</th><th>Letters</th></tr></thead><tbody>';
+  tp.forEach((p,i)=>{ const k=Object.keys(p)[0]; h+='<tr><td class="pr-3">$'+polyTex(p)+'$</td><td class="pr-3">$'+p[k]+'$</td><td>$'+(k?polyKeyTex(k):'1')+'$</td></tr>'; }); h+='</tbody></table>';
+  h+='<p class="mt-1">Biggest number dividing all the coefficients: $'+g+'$'+(allNeg?' (all terms negative, so we take out $-'+g+'$)':'')+'.</p><p>Letters in every term, at their lowest power: $'+(letters.length?letters.map(c=>c+(hm[c]>1?'^{'+hm[c]+'}':'')).join(''):'\\text{none}')+'$.</p>';
+  if(g*1===1&&!letters.length&&!allNeg){ h+='<p class="bad-m">The HCF is $1$: no common factor to take out.</p>'; out.innerHTML=h; return done(out); }
+  const q={}; tp.forEach((p,i)=>{ const t=info[i]; const nm={}; Object.keys(t.m).forEach(c=>{ const e=t.m[c]-(hm[c]||0); if(e>0) nm[c]=e; }); const key=mapKey(nm); q[key]=(q[key]||0)+t.c/(g*sgn); });
+  h+='<p class="font-semibold text-green-800">HCF $='+hcfTex+'$. Result: $'+hcfTex+'\\left('+polyTex(q)+'\\right)$</p>';
+  const back=polyMul(hp,q), orig=tp.reduce((s,p)=>polyAdd(s,p),{}); h+='<p class="text-xs text-slate-600">Check by expanding: $'+polyTex(back)+'$ '+(polyTex(back)===polyTex(orig)?'&#10003; (matches the original)':'&#10007;')+'</p>';
+  out.innerHTML=h; done(out);
+}
+
+/* ---- Grouping machine ---- */
+function gpUpdate(){
+  const out=document.getElementById('gp-out'); const p=polyOf(sv('gp-p')),q=polyOf(sv('gp-q')),r=polyOf(sv('gp-r')),s=polyOf(sv('gp-s'));
+  if(!p||!q||!r||!s||[p,q,r,s].some(x=>Object.keys(x).length!==1)) return bad(out,'Each box needs a single term such as a, 2, -3 or 2x.');
+  const pr=polyMul(p,r),ps=polyMul(p,s),qr=polyMul(q,r),qs=polyMul(q,s); const ex=[pr,ps,qr,qs]; const exTex=ex.map((t,i)=>(i&&Object.values(t)[0]>0?'+':'')+polyTex(t)).join('');
+  const tot=ex.reduce((a,b)=>polyAdd(a,b),{});
+  let h='<p>Expand $('+polyTex(p)+(Object.values(q)[0]<0?'':'+')+polyTex(q)+')('+polyTex(r)+(Object.values(s)[0]<0?'':'+')+polyTex(s)+')$ to get four terms: $'+exTex+'$ &nbsp;(simplified: $'+polyTex(tot)+'$)</p>';
+  h+='<p class="mt-1"><strong>Now factorise the four terms by grouping:</strong></p><ol class="list-decimal pl-6"><li>Pair them: $('+polyTex(pr)+(Object.values(ps)[0]<0?'':'+')+polyTex(ps)+')+('+polyTex(qr)+(Object.values(qs)[0]<0?'':'+')+polyTex(qs)+')$</li>';
+  h+='<li>Take out a common factor from each pair: $'+bra(p)+'('+polyTex(r)+(Object.values(s)[0]<0?'':'+')+polyTex(s)+')+'+bra(q)+'('+polyTex(r)+(Object.values(s)[0]<0?'':'+')+polyTex(s)+')$</li>';
+  h+='<li>The bracket $('+polyTex(r)+(Object.values(s)[0]<0?'':'+')+polyTex(s)+')$ is common: $\\left('+polyTex(p)+(Object.values(q)[0]<0?'':'+')+polyTex(q)+'\\right)\\left('+polyTex(r)+(Object.values(s)[0]<0?'':'+')+polyTex(s)+'\\right)$</li></ol>';
+  out.innerHTML=h; done(out);
+}
+
+/* ---- Difference of two squares ---- */
+function dsSet(a,b){ document.getElementById('ds-a').value=a; document.getElementById('ds-b').value=b; dsUpdate(); }
+function dsUpdate(){
+  const out=document.getElementById('ds-out'); const A=polyOf(sv('ds-a')),B=polyOf(sv('ds-b')); if(!A||!B||[A,B].some(x=>Object.keys(x).length!==1)) return bad(out,'Each box needs a single term such as x, 3x, 5a or 7.');
+  const A2=polyMul(A,A),B2=polyMul(B,B),diff=polyAdd(A2,B2,-1); const am=polyAdd(A,B,-1), ap=polyAdd(A,B,1);
+  let h='<p>$A^2-B^2=('+polyTex(A)+')^2-('+polyTex(B)+')^2='+polyTex(diff)+'$</p><p class="font-semibold text-green-800">Factorised: $'+polyTex(diff)+'=\\left('+polyTex(am)+'\\right)\\left('+polyTex(ap)+'\\right)$</p>';
+  const exp=polyMul(am,ap); h+='<p class="text-xs text-slate-600">Check by expanding: $'+polyTex(exp)+'$ '+(polyTex(exp)===polyTex(diff)?'&#10003;':'&#10007;')+' (the middle terms cancel).</p>';
+  out.innerHTML=h; done(out);
+}
+
+/* ---- Factor-pair finder ---- */
+function fpSet(b,c){ document.getElementById('fp-b').value=b; document.getElementById('fp-c').value=c; fpUpdate(); }
+function fpUpdate(){
+  const out=document.getElementById('fp-out'); const b=gv('fp-b'), c=gv('fp-c'); if(!Number.isInteger(b)||!Number.isInteger(c)||c===0||Math.abs(c)>500) return bad(out,'Use whole numbers, with c not zero and at most 500 in size.');
+  const pairs=[]; for(let p=-Math.abs(c);p<=Math.abs(c);p++){ if(p===0||c%p!==0) continue; const q=c/p; if(p<=q) pairs.push([p,q]); }
+  let h='<p>Need two numbers with <strong>product '+c+'</strong> and <strong>sum '+b+'</strong>.</p><table class="text-sm"><thead><tr class="text-left text-slate-600"><th class="pr-3">Pair</th><th class="pr-3">Product</th><th>Sum</th></tr></thead><tbody>';
+  let win=null; pairs.forEach(([p,q])=>{ const ok=(p+q===b); if(ok) win=[p,q]; h+='<tr'+(ok?' class="font-bold text-green-800"':'')+'><td class="pr-3">$'+p+',\\ '+q+'$</td><td class="pr-3">$'+(p*q)+'$</td><td>$'+(p+q)+'$'+(ok?' &#10003;':'')+'</td></tr>'; }); h+='</tbody></table>';
+  if(win){ const [p,q]=win; const f=(n)=>n===0?'x':'x'+(n>0?'+':'-')+Math.abs(n); h+='<p class="font-semibold text-green-800">$x^2'+(b>=0?'+':'-')+(Math.abs(b)===1?'':Math.abs(b))+'x'+(c>=0?'+':'-')+Math.abs(c)+'=('+f(p)+')('+f(q)+')$</p>'; }
+  else h+='<p class="bad-m">No pair has sum '+b+'. So this quadratic does <strong>not</strong> factorise with whole numbers.</p>';
+  out.innerHTML=h; done(out);
+}
+
+/* ---- Split-and-group stepper ---- */
+function acSet(a,b,c){ document.getElementById('ac-a').value=a; document.getElementById('ac-b').value=b; document.getElementById('ac-c').value=c; acUpdate(); }
+function acTerm(c,v){ if(c===0) return ''; const s=c<0?'-':'+'; const a=Math.abs(c); return s+((a===1&&v)?'':a)+v; }
+function acPoly(a,b){ let s=(a===1?'':(a===-1?'-':a))+'x'; if(b!==0) s+=(b>0?'+':'-')+Math.abs(b); return s; }
+function acUpdate(){
+  const out=document.getElementById('ac-out'); const a=gv('ac-a'),b=gv('ac-b'),c=gv('ac-c'); if(![a,b,c].every(Number.isInteger)||a===0||c===0||Math.abs(a*c)>400) return bad(out,'Use whole numbers: a and c not zero, and a times c at most 400 in size.');
+  const ac=a*c; let m=null,n=null; for(let u=-Math.abs(ac);u<=Math.abs(ac);u++){ if(u===0||ac%u!==0) continue; const v=ac/u; if(u+v===b){ m=u; n=v; break; } }
+  let h='<p>$ac='+a+'\\times'+(c<0?'('+c+')':c)+'='+ac+'$ and $b='+b+'$. Find two numbers with product $'+ac+'$ and sum $'+b+'$.</p>';
+  if(m===null) return out.innerHTML=h+'<p class="bad-m">No pair of whole numbers works, so $'+a+'x^2'+acTerm(b,'x')+acTerm(c,'')+'$ does <strong>not</strong> factorise with whole numbers.</p>', done(out);
+  let ok=false;
+  for(const [mm,nn] of [[m,n],[n,m]]){ const g1=gcd(Math.abs(a),Math.abs(mm)); const a1=a/g1, m1=mm/g1; const g2=nn/a1; if(Number.isInteger(g2)&&g2!==0&&Math.abs(g2*m1-c)<1e-9){
+    h+='<p>The pair is $'+mm+'$ and $'+nn+'$. Split the middle term: $'+a+'x^2'+acTerm(mm,'x')+acTerm(nn,'x')+acTerm(c,'')+'$</p>';
+    h+='<p>Group: $('+a+'x^2'+acTerm(mm,'x')+')+('+(nn<0?'-':'')+Math.abs(nn)+'x'+acTerm(c,'')+')='+(g1===1?'':g1)+'x('+acPoly(a1,m1)+')'+(g2<0?'-':'+')+(Math.abs(g2)===1?'1':Math.abs(g2))+'('+acPoly(a1,m1)+')$</p>';
+    h+='<p class="font-semibold text-green-800">Common bracket: $('+acPoly(g1,g2)+')('+acPoly(a1,m1)+')$</p>';
+    const p1=arrToPoly([g2,g1],'x'),p2=arrToPoly([m1,a1],'x'); const e=polyMul(p1,p2); h+='<p class="text-xs text-slate-600">Check by expanding: $'+polyTex(e)+'$ &#10003;</p>'; ok=true; break; } }
+  if(!ok) h+='<p>The pair is $'+m+'$ and $'+n+'$, but the grouping needs a reordered split; try swapping the two middle terms.</p>';
+  out.innerHTML=h; done(out);
+}
+
+/* ---- Fraction simplifier ---- */
+function afSet(n,d){ document.getElementById('af-n').value=n; document.getElementById('af-d').value=d; afUpdate(); }
+function afFactors(p){ const r=polyFactorX(p); if(!r) return null; const fs=[]; r.factors.forEach(f=>{ const ks=Object.keys(f); if(ks.length===1&&ks[0]==='x1'){ fs.push({t:'x',p:f}); } else fs.push({t:polyTex(f),p:f}); }); return {c:r.content,f:fs}; }
+function afProd(c,fs){ let s=''; if(c!==1||fs.length===0) s+=(c===1?'1':(c===-1?'-1':c)); const single=(fs.length===1&&c===1); fs.forEach(f=>{ s+=(f.t==='x'||single?f.t:'\\left('+f.t+'\\right)'); }); return s||'1'; }
+function afUpdate(){
+  const out=document.getElementById('af-out'); const N=polyOf(sv('af-n')),D=polyOf(sv('af-d')); if(!N||!D) return bad(out,'Type a polynomial on the top and on the bottom (one letter, x).');
+  const fN=afFactors(N), fD=afFactors(D); if(!fN||!fD||!Object.keys(N).length||!Object.keys(D).length) return bad(out,'Use whole-number coefficients and one letter, x.');
+  let h='<p>Top: $'+polyTex(N)+'='+afProd(fN.c,fN.f)+'$</p><p>Bottom: $'+polyTex(D)+'='+afProd(fD.c,fD.f)+'$</p>';
+  const topF=fN.f.slice(), botF=fD.f.slice(), cancelled=[];
+  for(let i=topF.length-1;i>=0;i--){ const j=botF.findIndex(f=>f.t===topF[i].t); if(j>=0){ cancelled.push(topF[i].t); topF.splice(i,1); botF.splice(j,1); } }
+  const g=gcd(Math.abs(fN.c),Math.abs(fD.c)); let cN=fN.c/g, cD=fD.c/g; if(cD<0){ cN=-cN; cD=-cD; }
+  h+='<p>Common factors: '+(cancelled.length||g>1?cancelled.map(t=>'$'+(t==='x'?'x':'('+t+')')+'$').concat(g>1?['$'+g+'$']:[]).join(', '):'none')+'.</p>';
+  h+='<p class="font-semibold text-green-800">Simplest form: $\\dfrac{'+afProd(cN,topF)+'}{'+afProd(cD,botF)+'}$</p>';
+  if(!cancelled.length&&g===1) h+='<p class="bad-m">Nothing cancels, so this fraction is already in simplest form. (Do not cancel single terms.)</p>';
+  const xs=[1,2,4]; const ev=(p,x)=>Object.keys(p).reduce((s,k)=>s+p[k]*Math.pow(x,k?+k.slice(1):0),0); const t=xs.find(x=>ev(D,x)!==0); if(t!==undefined) { const sn=cN*topF.reduce((s,f)=>s*(f.t==='x'?t:ev(f.p,t)),1), sd=cD*botF.reduce((s,f)=>s*(f.t==='x'?t:ev(f.p,t)),1); const same=ev(N,t)*sd===ev(D,t)*sn; h+='<p class="text-xs text-slate-600">Check at $x='+t+'$: original $\\dfrac{'+ev(N,t)+'}{'+ev(D,t)+'}$, simplified $\\dfrac{'+sn+'}{'+sd+'}$ '+(same?'(equal values) &#10003;':'&#10007;')+'</p>'; }
+  out.innerHTML=h; done(out);
+}
+function initWidgets(){ hfUpdate(); gpUpdate(); dsUpdate(); fpUpdate(); acUpdate(); afUpdate(); }
+
+const CQ=R`<span class="qlabel">Competition question</span>`;
+const ALF=R`Type with brackets, for example 3x(x+2)(x-2); use <kbd class="k">^</kbd> for powers. <strong>Give it fully factorised.</strong>`;
+const ALQ=R`Type a single fraction such as (x+1)/(x-2); put brackets around the <em>whole</em> numerator and the <em>whole</em> denominator. <strong>Give it in simplest form.</strong>`;
+EX.t1=[
+ { level:'A. Taking out the highest common factor', id:'t1q1', type:'alg', form:'fac', q:R`Factorise $6x+15$. ${ALF}`, ans:'3(2x+5)',
+   sol:S([R`List what each term is made of: $6x=2\times3\times x$ and $15=3\times5$.`,R`The only thing in <em>both</em> is $3$, so the highest common factor (HCF) is $3$.`,R`Divide each term by $3$: $6x\div3=2x$ and $15\div3=5$. Write $3(2x+5)$.`,R`<strong>Check by expanding:</strong> $3\times2x+3\times5=6x+15$. &#10003;`]) },
+ { id:'t1q2', type:'alg', form:'fac', q:R`Factorise $12a^2-8a$. ${ALF}`, ans:'4a(3a-2)',
+   sol:S([R`Numbers: the HCF of $12$ and $8$ is $4$. Letters: $a^2$ and $a$ share one $a$ (take the <em>lower</em> power).`,R`So the HCF is $4a$. Divide: $12a^2\div4a=3a$ and $8a\div4a=2$.`,R`$\mathbf{4a(3a-2)}$. Check: $4a\cdot3a-4a\cdot2=12a^2-8a$. &#10003;`,R`(Writing $2(6a^2-4a)$ or $4(3a^2-2a)$ is a start, but not <em>fully</em> factorised: the bracket still has a common factor.)`]) },
+ { id:'t1q3', type:'alg', form:'fac', q:R`Factorise $-5x-15$. ${ALF}`, ans:'-5(x+3)',
+   sol:S([R`Both terms are negative, so we can take out a <strong>negative</strong> common factor. The HCF of $5$ and $15$ is $5$, so use $-5$.`,R`$-5x\div(-5)=x$ and $-15\div(-5)=+3$.`,R`$\mathbf{-5(x+3)}$. Check: $-5\cdot x+(-5)\cdot3=-5x-15$. &#10003;`,R`(The form $5(-x-3)$ is also correct, but $-5(x+3)$ is neater because the bracket starts with a positive term.)`]) },
+ { id:'t1q4', type:'alg', form:'fac', q:R`Factorise $15x^2y-10xy^2$. ${ALF}`, ans:'5xy(3x-2y)',
+   sol:S([R`Numbers: HCF of $15$ and $10$ is $5$. Letter $x$: $x^2$ and $x$, take $x$. Letter $y$: $y$ and $y^2$, take $y$.`,R`HCF $=5xy$. Divide: $15x^2y\div5xy=3x$ and $10xy^2\div5xy=2y$.`,R`$\mathbf{5xy(3x-2y)}$. Check: $5xy\cdot3x=15x^2y$ and $5xy\cdot2y=10xy^2$. &#10003;`]) },
+ { id:'t1q5', type:'mc', q:R`Which of these is the <strong>fully factorised</strong> form of $8x^2+12x$?`, opts:[R`$2(4x^2+6x)$`,R`$4x(2x+3)$`,R`$4(2x^2+3x)$`,R`$x(8x+12)$`], ans:1,
+   sol:S([R`The HCF of $8x^2$ and $12x$ is $4x$ (number $4$, and one $x$).`,R`The other three choices are correct factorisations but each leaves a common factor inside the bracket: $2(4x^2+6x)$ still has $2x$ inside; $4(2x^2+3x)$ still has $x$; $x(8x+12)$ still has $4$.`,R`<strong>Test:</strong> after factorising, the bracket should have no common factor left. $4x(2x+3)$ passes.`]) },
+ { id:'t1q6', type:'num', q:R`Use factorising to work out $17\times36+17\times64$ without long multiplication.`, ans:1700,
+   sol:S([R`$17$ is a common factor of both products: $17\times36+17\times64=17(36+64)$.`,R`$36+64=100$, so the value is $17\times100=\mathbf{1700}$.`,R`This is the distributive law from Tab 3 of Section 5.1, read backwards.`]) },
+ { level:'B. A bracket can be the common factor', id:'t1q7', type:'alg', form:'fac', q:R`Factorise $x(x+4)+3(x+4)$. ${ALF}`, ans:'(x+3)(x+4)',
+   sol:S([R`Both parts contain the bracket $(x+4)$. Treat that whole bracket as <em>one</em> number, say $B$: the expression is $xB+3B$.`,R`$xB+3B=(x+3)B$. Put $B=(x+4)$ back: $\mathbf{(x+3)(x+4)}$.`,R`Check: $(x+3)(x+4)=x^2+7x+12$ and $x(x+4)+3(x+4)=x^2+4x+3x+12$. &#10003;`]) },
+ { id:'t1q8', type:'alg', form:'fac', q:R`Factorise $2a(a-1)-5(a-1)$. ${ALF}`, ans:'(2a-5)(a-1)',
+   sol:S([R`The common factor is the bracket $(a-1)$.`,R`$2a(a-1)-5(a-1)=(2a-5)(a-1)$. Take care: the sign belongs to the $5$, so the first bracket is $2a-5$.`,R`Check at $a=3$: left $=6\times2-5\times2=2$; right $=(1)(2)=2$. &#10003;`]) },
+ { id:'t1q9', type:'alg', form:'fac', q:R`Factorise $(x+1)^2-3(x+1)$. ${ALF}`, ans:'(x+1)(x-2)',
+   sol:S([R`Write $(x+1)^2=(x+1)(x+1)$. The common factor is $(x+1)$.`,R`$(x+1)\big[(x+1)-3\big]$. Inside the square bracket simplify: $x+1-3=x-2$.`,R`$\mathbf{(x+1)(x-2)}$. Check at $x=4$: left $=25-15=10$; right $=5\times2=10$. &#10003;`]) },
+ { level:'C. Competition question', id:'t1q10', type:'num', q:R`${CQ} <strong>Thousands of X.</strong> Solve the equation $(x-2013)(x-2012)-(x-2012)(x-2011)=0$.`, ans:2012,
+   sol:S([R`Do <em>not</em> expand: the numbers are large. Look for a common factor. Both products contain $(x-2012)$.`,R`$(x-2012)\big[(x-2013)-(x-2011)\big]=0$. Inside: $x-2013-x+2011=-2$.`,R`So $-2(x-2012)=0$, and $x-2012=0$, giving $x=\mathbf{2012}$.`,R`<strong>Check:</strong> at $x=2012$ both products contain a factor $0$. &#10003;`]) }
+];
+EX.t2=[
+ { level:'A. Factorising by grouping', id:'t2q1', type:'alg', form:'fac', q:R`Factorise $ax+ay+bx+by$ by grouping. ${ALF}`, ans:'(a+b)(x+y)',
+   sol:S([R`Group in pairs that share a factor: $(ax+ay)+(bx+by)$.`,R`Take out the common factor of each pair: $a(x+y)+b(x+y)$.`,R`Now $(x+y)$ is a common bracket: $(a+b)(x+y)$.`,R`<strong>Check:</strong> expanding $(a+b)(x+y)$ gives $ax+ay+bx+by$. &#10003;`]) },
+ { id:'t2q2', type:'alg', form:'fac', q:R`Factorise $2x^2+6x+x+3$ by grouping. ${ALF}`, ans:'(2x+1)(x+3)',
+   sol:S([R`First pair: $2x^2+6x=2x(x+3)$. Second pair: $x+3=1\times(x+3)$. <em>Write the $1$</em>, it is easy to forget.`,R`So the expression is $2x(x+3)+1(x+3)=(2x+1)(x+3)$.`,R`Check: $(2x+1)(x+3)=2x^2+6x+x+3$. &#10003;`]) },
+ { level:'B. The difference of two squares', id:'t2q3', type:'alg', form:'fac', q:R`Factorise $x^2-49$. ${ALF}`, ans:'(x-7)(x+7)',
+   sol:S([R`$x^2$ is a square and $49=7^2$ is a square, and there is a minus between them: a <strong>difference of two squares</strong>.`,R`$a^2-b^2=(a-b)(a+b)$ with $a=x$, $b=7$.`,R`$\mathbf{(x-7)(x+7)}$. Check: the middle terms $+7x$ and $-7x$ cancel, leaving $x^2-49$. &#10003;`]) },
+ { id:'t2q4', type:'alg', form:'fac', q:R`Factorise $9x^2-4$. ${ALF}`, ans:'(3x-2)(3x+2)',
+   sol:S([R`$9x^2=(3x)^2$ and $4=2^2$. So $a=3x$ and $b=2$.`,R`$(3x-2)(3x+2)$.`,R`Check: $(3x)^2-2^2=9x^2-4$. &#10003;`]) },
+ { id:'t2q5', type:'alg', form:'fac', q:R`Factorise $18x^2-50$. ${ALF}`, ans:'2(3x-5)(3x+5)',
+   sol:S([R`Neither $18$ nor $50$ is a square, but they have a common factor $2$. <strong>Always take out common factors first.</strong>`,R`$18x^2-50=2(9x^2-25)$.`,R`Now $9x^2-25=(3x)^2-5^2=(3x-5)(3x+5)$.`,R`$\mathbf{2(3x-5)(3x+5)}$.`]) },
+ { id:'t2q6', type:'alg', form:'fac', q:R`Factorise $25a^2-16b^2$. ${ALF}`, ans:'(5a-4b)(5a+4b)',
+   sol:S([R`$25a^2=(5a)^2$ and $16b^2=(4b)^2$.`,R`$(5a-4b)(5a+4b)$.`,R`Check: $25a^2+20ab-20ab-16b^2=25a^2-16b^2$. &#10003;`]) },
+ { id:'t2q7', type:'num', q:R`Without a calculator, work out $52^2-48^2$.`, ans:400,
+   sol:S([R`Difference of two squares with $a=52$ and $b=48$: $52^2-48^2=(52-48)(52+48)$.`,R`$=4\times100=\mathbf{400}$.`,R`Check: $2704-2304=400$. &#10003;`]) },
+ { level:'C. Competition questions', id:'t2q8', type:'num', q:R`${CQ} <strong>Symbol.</strong> We define $a\oplus b=ab+a+b$. If $3\oplus5=2\oplus x$, what is the value of $x$?`, ans:7,
+   sol:S([R`Work out the left side: $3\oplus5=15+3+5=23$.`,R`The right side: $2\oplus x=2x+2+x=3x+2$. So $3x+2=23$ and $x=7$.`,R`<strong>The clever way (grouping):</strong> $ab+a+b+1=(a+1)(b+1)$. So $a\oplus b+1=(a+1)(b+1)$. Then $3\oplus5=2\oplus x$ means $4\times6=3\times(x+1)$, so $x+1=8$ and $x=\mathbf{7}$.`]) },
+ { id:'t2q9', type:'num', q:R`${CQ} <strong>Find the Factor.</strong> $2^{48}-1$ is divisible by two whole numbers between $60$ and $70$. Find the smaller of these.`, ans:63,
+   sol:S([R`$2^{48}=(2^{24})^2$ and $1=1^2$, so $2^{48}-1=(2^{24}-1)(2^{24}+1)$.`,R`Keep going: $2^{24}-1=(2^{12}-1)(2^{12}+1)$ and $2^{12}-1=(2^6-1)(2^6+1)=63\times65$.`,R`So $2^{48}-1=63\times65\times(2^{12}+1)(2^{24}+1)$: both $63$ and $65$ divide it. They lie between $60$ and $70$.`,R`The smaller is $\mathbf{63}$.`]) },
+ { id:'t2q10', type:'set', q:R`${CQ} <strong>Third Side.</strong> The lengths of the sides of a right-angled triangle are all integers. The sum of the lengths of the hypotenuse and one of the other sides is $49$. What are the three possible lengths for the <em>third</em> side? Type the three lengths separated by commas.`, ans:'7,21,35',
+   sol:S([R`Let the hypotenuse be $c$, the side in the sum be $a$ and the third side be $b$. Then $c+a=49$ and $a^2+b^2=c^2$.`,R`$b^2=c^2-a^2=(c-a)(c+a)=49(c-a)$.`,R`So $49(c-a)$ must be a perfect square, so $c-a$ must be a perfect square. Also $c-a$ and $c+a=49$ have the same parity (both odd), so $c-a$ is an odd square less than $49$: $1,\ 9,\ 25$.`,R`$c-a=1$: $b^2=49$, $b=7$ (triangle $7,24,25$). $c-a=9$: $b^2=441$, $b=21$ ($21,20,29$). $c-a=25$: $b^2=1225$, $b=35$ ($35,12,37$).`,R`The third side is $\mathbf{7,\ 21}$ or $\mathbf{35}$.`]) }
+];
+EX.t3=[
+ { level:'A. Factorising $x^2+bx+c$', id:'t3q1', type:'alg', form:'fac', q:R`Factorise $x^2+7x+12$. ${ALF}`, ans:'(x+3)(x+4)',
+   sol:S([R`We want $(x+p)(x+q)=x^2+(p+q)x+pq$. So find two numbers with <strong>product $12$</strong> and <strong>sum $7$</strong>.`,R`Pairs with product $12$: $1,12$ (sum $13$); $2,6$ (sum $8$); $3,4$ (sum $7$). &#10003;`,R`$\mathbf{(x+3)(x+4)}$. Check with the box method: $x^2+4x+3x+12$. &#10003;`]) },
+ { id:'t3q2', type:'alg', form:'fac', q:R`Factorise $x^2-9x+20$. ${ALF}`, ans:'(x-4)(x-5)',
+   sol:S([R`Product $+20$ means the two numbers have the <em>same</em> sign; the sum $-9$ is negative, so both are negative.`,R`Pairs: $(-1,-20)$ sum $-21$; $(-2,-10)$ sum $-12$; $(-4,-5)$ sum $-9$. &#10003;`,R`$\mathbf{(x-4)(x-5)}$.`]) },
+ { id:'t3q3', type:'alg', form:'fac', q:R`Factorise $x^2+2x-15$. ${ALF}`, ans:'(x-3)(x+5)',
+   sol:S([R`Product $-15$: the two numbers have <em>opposite</em> signs. Sum $+2$: the larger one is positive.`,R`Pairs: $(-1,15)$ sum $14$; $(-3,5)$ sum $2$. &#10003;`,R`$\mathbf{(x-3)(x+5)}$. Check: $x^2+5x-3x-15=x^2+2x-15$. &#10003;`]) },
+ { id:'t3q4', type:'alg', form:'fac', q:R`Factorise $x^2-x-12$. ${ALF}`, ans:'(x-4)(x+3)',
+   sol:S([R`Product $-12$ (opposite signs), sum $-1$ (the larger number is negative).`,R`Pairs: $(1,-12)$ sum $-11$; $(2,-6)$ sum $-4$; $(3,-4)$ sum $-1$. &#10003;`,R`$\mathbf{(x-4)(x+3)}$.`]) },
+ { id:'t3q5', type:'alg', form:'fac', q:R`Factorise $x^2-10x+25$. ${ALF}`, ans:'(x-5)^2',
+   sol:S([R`Product $25$, sum $-10$: the pair is $-5,-5$.`,R`$(x-5)(x-5)=\mathbf{(x-5)^2}$, a <strong>perfect square</strong>: this is $(a-b)^2=a^2-2ab+b^2$ from Section 5.1 with $a=x,\ b=5$.`]) },
+ { id:'t3q6', type:'alg', form:'fac', q:R`Factorise $3x^2+18x+24$. ${ALF}`, ans:'3(x+2)(x+4)',
+   sol:S([R`First take out the common factor $3$: $3(x^2+6x+8)$.`,R`Inside: product $8$, sum $6$: the pair is $2,4$.`,R`$\mathbf{3(x+2)(x+4)}$.`]) },
+ { id:'t3q7', type:'mc', q:R`Which of these quadratics <strong>cannot</strong> be factorised using whole numbers?`, opts:[R`$x^2+5x+6$`,R`$x^2+x-6$`,R`$x^2+3x+4$`,R`$x^2-5x+4$`], ans:2,
+   sol:S([R`For $x^2+3x+4$ we need two whole numbers with product $4$ and sum $3$. The pairs with product $4$ are $(1,4)$, $(2,2)$ and the negatives: sums $5$, $4$, $-5$, $-4$. None gives $3$.`,R`The others work: $(x+2)(x+3)$, $(x+3)(x-2)$, $(x-1)(x-4)$.`,R`Listing all the pairs is the proof that no whole-number factorisation exists.`]) },
+ { level:'B. Factorised form gives the solutions', id:'t3q8', type:'set', q:R`Solve $x^2-3x-10=0$. Type the solutions separated by commas.`, ans:'5,-2',
+   sol:S([R`Factorise: product $-10$, sum $-3$: the pair is $-5,2$. So $(x-5)(x+2)=0$.`,R`<strong>Null factor law:</strong> if two numbers multiply to $0$, one of them is $0$. So $x-5=0$ or $x+2=0$.`,R`$x=\mathbf{5}$ or $x=\mathbf{-2}$. Check $x=-2$: $4+6-10=0$. &#10003;`]) },
+ { id:'t3q9', type:'num', q:R`${CQ} <strong>Black and White Socks.</strong> There are $20$ black socks and $n$ white socks in a drawer. When a sock is taken from the drawer, the probability that it is white is $\dfrac1n$. What is the value of $n$?`, ans:5,
+   sol:S([R`The probability of white is $\dfrac{n}{20+n}$. We are told it equals $\dfrac1n$.`,R`$\dfrac n{20+n}=\dfrac1n$. Multiply both sides by $n(20+n)$: $n^2=20+n$.`,R`Rearrange: $n^2-n-20=0$. Factorise: product $-20$, sum $-1$, pair $-5,4$. $(n-5)(n+4)=0$.`,R`$n=5$ or $n=-4$. A number of socks cannot be negative, so $n=\mathbf{5}$. Check: $\dfrac5{25}=\dfrac15$. &#10003;`]) },
+ { id:'t3q10', type:'set', q:R`Solve $x^2=5x$. Type the solutions separated by commas. (Be careful: do not divide both sides by $x$.)`, ans:'0,5',
+   sol:S([R`Move everything to one side: $x^2-5x=0$.`,R`Factorise by taking out the common factor $x$: $x(x-5)=0$.`,R`So $x=0$ or $x=5$. Both work: $0=0$ and $25=25$.`,R`<strong>Warning:</strong> dividing both sides by $x$ would give only $x=5$ and would lose the solution $x=0$. Never divide by a letter that could be $0$; factorise instead.`]) }
+];
+EX.t4=[
+ { level:'A. Factorising $ax^2+bx+c$ (Extended)', id:'t4q1', type:'alg', form:'fac', q:R`Factorise $2x^2+7x+3$. ${ALF}`, ans:'(2x+1)(x+3)',
+   sol:S([R`$a\times c=2\times3=6$. Find two numbers with product $6$ and sum $7$: $1$ and $6$.`,R`Split the middle term: $2x^2+x+6x+3$.`,R`Group: $x(2x+1)+3(2x+1)=(x+3)(2x+1)$.`,R`$\mathbf{(2x+1)(x+3)}$.`]) },
+ { id:'t4q2', type:'alg', form:'fac', q:R`Factorise $3x^2-10x+8$. ${ALF}`, ans:'(3x-4)(x-2)',
+   sol:S([R`$ac=24$. Product $24$, sum $-10$: both negative, the pair $-4,-6$.`,R`Split: $3x^2-4x-6x+8$.`,R`Group: $x(3x-4)-2(3x-4)=(x-2)(3x-4)$.`,R`$\mathbf{(3x-4)(x-2)}$. Check: $3x^2-6x-4x+8$. &#10003;`]) },
+ { id:'t4q3', type:'alg', form:'fac', q:R`Factorise $6x^2+x-2$. ${ALF}`, ans:'(2x-1)(3x+2)',
+   sol:S([R`$ac=-12$. Product $-12$, sum $+1$: the pair is $4$ and $-3$.`,R`Split: $6x^2+4x-3x-2$.`,R`Group: $2x(3x+2)-1(3x+2)=(2x-1)(3x+2)$.`,R`$\mathbf{(2x-1)(3x+2)}$.`]) },
+ { id:'t4q4', type:'alg', form:'fac', q:R`Factorise $4x^2-20x+25$. ${ALF}`, ans:'(2x-5)^2',
+   sol:S([R`$4x^2=(2x)^2$ and $25=5^2$, and the middle term is $-2\times2x\times5=-20x$. It is a perfect square.`,R`$\mathbf{(2x-5)^2}$.`]) },
+ { id:'t4q5', type:'alg', form:'fac', q:R`Factorise $12x^2-27$. ${ALF}`, ans:'3(2x-3)(2x+3)',
+   sol:S([R`Take out the common factor $3$: $3(4x^2-9)$.`,R`$4x^2-9=(2x)^2-3^2=(2x-3)(2x+3)$.`,R`$\mathbf{3(2x-3)(2x+3)}$.`]) },
+ { id:'t4q6', type:'alg', form:'fac', q:R`Factorise $2x^2-x-10$. ${ALF}`, ans:'(2x-5)(x+2)',
+   sol:S([R`$ac=-20$. Product $-20$, sum $-1$: the pair is $-5$ and $4$.`,R`Split: $2x^2-5x+4x-10=x(2x-5)+2(2x-5)$.`,R`$\mathbf{(2x-5)(x+2)}$.`]) },
+ { level:'B. Using factors to solve problems', id:'t4q7', type:'num', q:R`Solve $2x^2+x-6=0$ and give the <strong>positive</strong> solution.`, ans:1.5,
+   sol:S([R`$ac=-12$, sum $+1$: the pair is $4,-3$. $2x^2+4x-3x-6=2x(x+2)-3(x+2)=(2x-3)(x+2)$.`,R`$(2x-3)(x+2)=0$ gives $x=\tfrac32$ or $x=-2$.`,R`The positive solution is $x=\mathbf{1.5}$. Check: $2(2.25)+1.5-6=0$. &#10003;`]) },
+ { id:'t4q8', type:'num', q:R`${CQ} <strong>Months and Years.</strong> The product of Mary&rsquo;s age in years on her last birthday and her age now in complete months is $1800$. How old was Mary on her last birthday?`, ans:12,
+   sol:S([R`Let her age on her last birthday be $y$ years. Her age now in complete months is $12y+r$, where $r$ is the number of whole months since the birthday: $0\le r\le11$.`,R`So $y(12y+r)=1800$. Then $12y^2\le1800$, so $y^2\le150$ and $y\le12$. Also $12y^2+11y\ge1800$.`,R`$y=12$: $12(144+r)=1800$, so $144+r=150$ and $r=6$, which is allowed. $y=11$: $12(11)^2+11\times11=1573<1800$, too small, so smaller ages fail too.`,R`Mary was $\mathbf{12}$ on her last birthday (and is $12$ years $6$ months old).`]) },
+ { id:'t4q9', type:'num', q:R`${CQ} <strong>Square and Cube.</strong> The square of a positive number is twice as big as the cube of that number. What is the number?`, ans:0.5,
+   sol:S([R`Let the number be $n$. Then $n^2=2n^3$.`,R`Move to one side and factorise: $2n^3-n^2=0$, so $n^2(2n-1)=0$.`,R`Null factor law: $n^2=0$ (so $n=0$, not positive) or $2n-1=0$, so $n=\tfrac12$.`,R`The number is $\mathbf{0.5}$. Check: $n^2=0.25$ and $2n^3=2\times0.125=0.25$. &#10003;`]) },
+ { id:'t4q10', type:'num', q:R`${CQ} <strong>Relative Powers.</strong> The square of a number is $12$ more than the number itself. The cube of the number is $9$ times the number. What is the number?`, ans:-3,
+   sol:S([R`First clue: $x^2=x+12$, so $x^2-x-12=0$, and $(x-4)(x+3)=0$: $x=4$ or $x=-3$.`,R`Second clue: $x^3=9x$, so $x^3-9x=0$, $x(x^2-9)=0$, $x(x-3)(x+3)=0$: $x=0,\ 3$ or $-3$.`,R`The number must satisfy <strong>both</strong> clues: the common solution is $x=\mathbf{-3}$.`,R`Check: $(-3)^2=9=-3+12$ &#10003; and $(-3)^3=-27=9\times(-3)$ &#10003;.`]) }
+];
+EX.t5=[
+ { level:'A. Simplifying algebraic fractions (Extended)', id:'t5q1', type:'alg', form:'frac', q:R`Simplify $\dfrac{4x+8}{6}$. ${ALQ}`, ans:'(2x+4)/3',
+   sol:S([R`Factorise the numerator: $4x+8=4(x+2)$. So the fraction is $\dfrac{4(x+2)}{6}$.`,R`Cancel the common <strong>factor</strong> $2$ of $4$ and $6$: $\dfrac{2(x+2)}{3}$.`,R`$\mathbf{\dfrac{2x+4}{3}}$ (or $\dfrac{2(x+2)}3$). Do not cancel the $2$ against only one term of $2x+4$: the whole numerator must be divisible by it.`]) },
+ { id:'t5q2', type:'alg', form:'frac', q:R`Simplify $\dfrac{x^2-9}{x^2+3x}$. ${ALQ}`, ans:'(x-3)/x',
+   sol:S([R`Factorise top and bottom first. Top: difference of two squares, $(x-3)(x+3)$. Bottom: common factor, $x(x+3)$.`,R`$\dfrac{(x-3)(x+3)}{x(x+3)}$. Cancel the common factor $(x+3)$ (valid for $x\ne-3$).`,R`$\mathbf{\dfrac{x-3}{x}}$. Check at $x=3$: original $\dfrac{0}{18}=0$; answer $\dfrac03=0$. At $x=1$: $\dfrac{-8}{4}=-2$ and $\dfrac{-2}{1}=-2$. &#10003;`]) },
+ { id:'t5q3', type:'alg', form:'frac', q:R`Simplify $\dfrac{x^2+5x+6}{x^2-4}$. ${ALQ}`, ans:'(x+3)/(x-2)',
+   sol:S([R`Top: product $6$, sum $5$: $(x+2)(x+3)$. Bottom: $(x-2)(x+2)$.`,R`$\dfrac{(x+2)(x+3)}{(x-2)(x+2)}$. Cancel $(x+2)$.`,R`$\mathbf{\dfrac{x+3}{x-2}}$.`]) },
+ { id:'t5q4', type:'mc', q:R`Which of these cancellations is <strong>valid</strong>?`, opts:[R`$\dfrac{x+3}{3}=x$`,R`$\dfrac{x^2+2x}{x}=x+2$`,R`$\dfrac{a+b}{a+c}=\dfrac bc$`,R`$\dfrac{x+4}{x+6}=\dfrac46$`], ans:1,
+   sol:S([R`Only a <strong>factor</strong> of the <em>whole</em> numerator and the <em>whole</em> denominator can be cancelled, never a single term.`,R`$\dfrac{x^2+2x}{x}=\dfrac{x(x+2)}{x}=x+2$: the factor $x$ is cancelled. Valid.`,R`The others cancel terms. Test $x=3$ in the first: $\dfrac{6}{3}=2$ but $x=3$. Test $x=2$ in the last: $\dfrac68=0.75$ but $\dfrac46\approx0.67$.`]) },
+ { level:'B. Operations with algebraic fractions (Extended)', id:'t5q5', type:'alg', form:'frac', q:R`Simplify $\dfrac{x^2-1}{2x}\times\dfrac{4x}{x+1}$. ${ALQ}`, ans:'2x-2',
+   sol:S([R`Factorise: $x^2-1=(x-1)(x+1)$. The product is $\dfrac{(x-1)(x+1)}{2x}\times\dfrac{4x}{x+1}$.`,R`Cancel $(x+1)$ and cancel $x$; $\dfrac42=2$.`,R`What is left is $2(x-1)$, so $\mathbf{2x-2}$.`]) },
+ { id:'t5q6', type:'alg', form:'frac', q:R`Write $\dfrac1{x+1}+\dfrac1{x+2}$ as a single fraction. ${ALQ}`, ans:'(2x+3)/((x+1)(x+2))',
+   sol:S([R`The common denominator is $(x+1)(x+2)$ (the denominators share no factor).`,R`$\dfrac{1(x+2)}{(x+1)(x+2)}+\dfrac{1(x+1)}{(x+1)(x+2)}=\dfrac{(x+2)+(x+1)}{(x+1)(x+2)}$.`,R`$\mathbf{\dfrac{2x+3}{(x+1)(x+2)}}$. Check at $x=1$: $\dfrac12+\dfrac13=\dfrac56$ and $\dfrac{5}{2\times3}=\dfrac56$. &#10003;`]) },
+ { id:'t5q7', type:'alg', form:'frac', q:R`Write $\dfrac3{x-2}-\dfrac2{x+1}$ as a single fraction. ${ALQ}`, ans:'(x+7)/((x-2)(x+1))',
+   sol:S([R`Common denominator $(x-2)(x+1)$.`,R`$\dfrac{3(x+1)-2(x-2)}{(x-2)(x+1)}$. Careful with the minus: $-2(x-2)=-2x+4$.`,R`Numerator: $3x+3-2x+4=x+7$. So $\mathbf{\dfrac{x+7}{(x-2)(x+1)}}$.`,R`Check at $x=3$: $\dfrac31-\dfrac24=3-0.5=2.5$, and $\dfrac{3+7}{(1)(4)}=\dfrac{10}{4}=2.5$. &#10003;`]) },
+ { level:'C. Competition questions', id:'t5q8', type:'alg', form:'frac', q:R`${CQ} <strong>Fractions of Fractions.</strong> Two thirds of five sixths of a number $X$ is the same as three quarters of four fifths of a number $Y$. What is the value of $\dfrac XY$ as a fraction in its lowest terms? Type it like 27/25.`, ans:'27/25',
+   sol:S([R`"Of" means multiply (an operator applied to a number). $\dfrac23\times\dfrac56X=\dfrac34\times\dfrac45Y$.`,R`Simplify each side: $\dfrac{10}{18}X=\dfrac59X$ and $\dfrac{12}{20}Y=\dfrac35Y$. So $\dfrac59X=\dfrac35Y$.`,R`Divide both sides by $Y$ and by $\dfrac59$: $\dfrac XY=\dfrac35\times\dfrac95=\dfrac{27}{25}$.`,R`$\mathbf{\dfrac{27}{25}}$, already in lowest terms because $27=3^3$ and $25=5^2$ share no prime.`]) },
+ { id:'t5q9', type:'num', q:R`${CQ} <strong>Relative Angles.</strong> In triangle $ABC$, angle $B$ is $\dfrac34$ of the size of angle $C$ and $1\dfrac12$ times the size of angle $A$. What is the size in degrees of angle $B$?`, ans:60,
+   sol:S([R`Write everything in terms of $B$. $B=\tfrac34C$, so $C=\tfrac43B$. $B=\tfrac32A$, so $A=\tfrac23B$.`,R`Angles of a triangle: $A+B+C=180$, so $\tfrac23B+B+\tfrac43B=180$.`,R`Add the fractions: $\tfrac23+\tfrac33+\tfrac43=\tfrac93=3$. So $3B=180$ and $B=\mathbf{60}$.`,R`Check: $A=40$, $C=80$, $40+60+80=180$; $60=\tfrac34\times80$ &#10003; and $60=1.5\times40$ &#10003;.`]) },
+ { id:'t5q10', type:'num', q:R`${CQ} <strong>Adding to 400.</strong> Four whole numbers add up to $400$. The first number is equal to twice the second, three times the third and four times the fourth. What is the first number?`, ans:192,
+   sol:S([R`Let the first number be $a$. Then second $=\dfrac a2$, third $=\dfrac a3$, fourth $=\dfrac a4$.`,R`Sum: $a+\dfrac a2+\dfrac a3+\dfrac a4=400$. The common denominator is $12$: $\dfrac{12a+6a+4a+3a}{12}=\dfrac{25a}{12}$.`,R`$\dfrac{25a}{12}=400$, so $a=400\times\dfrac{12}{25}=16\times12=\mathbf{192}$.`,R`The numbers are $192,\ 96,\ 64,\ 48$ and they do add to $400$. &#10003;`]) }
+];
+EX.t6=[
+ { level:'Level 1: Understanding', id:'h1', type:'alg', form:'fac', q:R`Factorise $10x-25$. ${ALF}`, ans:'5(2x-5)',
+   sol:S([R`HCF of $10$ and $25$ is $5$.`,R`$\mathbf{5(2x-5)}$. Check: $10x-25$. &#10003;`]) },
+ { id:'h2', type:'alg', form:'fac', q:R`Factorise $6a^2b+9ab^2$. ${ALF}`, ans:'3ab(2a+3b)',
+   sol:S([R`HCF: number $3$, one $a$, one $b$: $3ab$.`,R`$6a^2b\div3ab=2a$ and $9ab^2\div3ab=3b$.`,R`$\mathbf{3ab(2a+3b)}$.`]) },
+ { id:'h3', type:'alg', form:'fac', q:R`Factorise $x^2-64$. ${ALF}`, ans:'(x-8)(x+8)',
+   sol:S([R`A difference of two squares: $x^2-8^2$.`,R`$\mathbf{(x-8)(x+8)}$.`]) },
+ { id:'h4', type:'alg', form:'fac', q:R`Factorise $x^2+9x+20$. ${ALF}`, ans:'(x+4)(x+5)',
+   sol:S([R`Product $20$, sum $9$: $4$ and $5$.`,R`$\mathbf{(x+4)(x+5)}$.`]) },
+ { id:'h5', type:'alg', form:'fac', q:R`Factorise $ab-3a+2b-6$ by grouping. ${ALF}`, ans:'(a+2)(b-3)',
+   sol:S([R`Group: $a(b-3)+2(b-3)$. The second pair: $2b-6=2(b-3)$.`,R`$\mathbf{(a+2)(b-3)}$.`]) },
+ { id:'h6', type:'mc', q:R`Which of these is a <strong>difference of two squares</strong>?`, opts:[R`$x^2+25$`,R`$x^2-25$`,R`$x^2-10x+25$`,R`$x^2-5$`], ans:1,
+   sol:S([R`A difference of two squares has <em>two</em> perfect squares with a <em>minus</em> between them.`,R`$x^2+25$: a plus sign. $x^2-10x+25$: three terms (a perfect square trinomial). $x^2-5$: $5$ is not a perfect square (not with whole numbers).`,R`$x^2-25=(x-5)(x+5)$.`]) },
+ { level:'Level 2: Fluency and reasoning', id:'h7', type:'alg', form:'fac', q:R`Factorise $2x^2-32$. ${ALF}`, ans:'2(x-4)(x+4)',
+   sol:S([R`Common factor $2$: $2(x^2-16)$.`,R`$x^2-16=(x-4)(x+4)$. So $\mathbf{2(x-4)(x+4)}$.`]) },
+ { id:'h8', type:'alg', form:'fac', q:R`Factorise $x^2-3x-28$. ${ALF}`, ans:'(x-7)(x+4)',
+   sol:S([R`Product $-28$, sum $-3$: pair $-7$ and $4$.`,R`$\mathbf{(x-7)(x+4)}$.`]) },
+ { id:'h9', type:'alg', form:'fac', q:R`Factorise $2x^2+5x-12$. ${ALF}`, ans:'(2x-3)(x+4)',
+   sol:S([R`$ac=-24$, sum $5$: pair $8$ and $-3$.`,R`$2x^2+8x-3x-12=2x(x+4)-3(x+4)$.`,R`$\mathbf{(2x-3)(x+4)}$.`]) },
+ { id:'h10', type:'alg', form:'fac', q:R`Factorise $3x^2-12x+12$. ${ALF}`, ans:'3(x-2)^2',
+   sol:S([R`Common factor $3$: $3(x^2-4x+4)$.`,R`Inside: product $4$, sum $-4$: pair $-2,-2$. So $(x-2)^2$.`,R`$\mathbf{3(x-2)^2}$.`]) },
+ { id:'h11', type:'alg', form:'frac', q:R`Simplify $\dfrac{x^2-x-6}{x^2-9}$. ${ALQ}`, ans:'(x+2)/(x+3)',
+   sol:S([R`Top: product $-6$, sum $-1$: $(x-3)(x+2)$. Bottom: $(x-3)(x+3)$.`,R`Cancel $(x-3)$: $\mathbf{\dfrac{x+2}{x+3}}$.`]) },
+ { id:'h12', type:'alg', form:'frac', q:R`Write $\dfrac2{x-3}+\dfrac1x$ as a single fraction. ${ALQ}`, ans:'(3x-3)/(x(x-3))',
+   sol:S([R`Common denominator $x(x-3)$.`,R`$\dfrac{2x+(x-3)}{x(x-3)}=\dfrac{3x-3}{x(x-3)}$.`,R`$\mathbf{\dfrac{3x-3}{x(x-3)}}$. (The top is $3(x-1)$, which shares no factor with the bottom.)`]) },
+ { id:'h13', type:'set', q:R`Solve $x^2-7x+12=0$. Type the solutions separated by commas.`, ans:'3,4',
+   sol:S([R`Product $12$, sum $-7$: $-3$ and $-4$. $(x-3)(x-4)=0$.`,R`$x=\mathbf{3}$ or $x=\mathbf{4}$.`]) },
+ { level:'Level 3: Challenge', id:'h14', type:'alg', form:'fac', q:R`Factorise $x^4-81$ completely. ${ALF}`, ans:'(x-3)(x+3)(x^2+9)',
+   sol:S([R`$x^4-81=(x^2)^2-9^2=(x^2-9)(x^2+9)$.`,R`$x^2-9$ is again a difference of two squares: $(x-3)(x+3)$.`,R`$x^2+9$ has a plus sign and cannot be factorised with real numbers. So $\mathbf{(x-3)(x+3)(x^2+9)}$.`]) },
+ { id:'h15', type:'num', q:R`If $a+b=12$ and $a^2-b^2=60$, what is the value of $a-b$?`, ans:5,
+   sol:S([R`$a^2-b^2=(a-b)(a+b)$.`,R`So $60=(a-b)\times12$, giving $a-b=\mathbf{5}$. (Then $a=8.5$ and $b=3.5$; they are not needed.)`]) },
+ { id:'h16', type:'set', q:R`Solve $x^3=4x$. Type all the solutions separated by commas.`, ans:'0,2,-2',
+   sol:S([R`$x^3-4x=0$, so $x(x^2-4)=0$, so $x(x-2)(x+2)=0$.`,R`$x=\mathbf{0},\ \mathbf{2}$ or $\mathbf{-2}$. Dividing by $x$ at the start would lose $x=0$.`]) },
+ { id:'h17', type:'num', q:R`${CQ} <strong>Clever Fraction.</strong> Without a calculator, find the value of $\dfrac{2017^2-4}{2019}$.`, ans:2015,
+   sol:S([R`$2017^2-4=2017^2-2^2=(2017-2)(2017+2)=2015\times2019$.`,R`So the fraction is $\dfrac{2015\times2019}{2019}=\mathbf{2015}$ after cancelling the common factor $2019$.`]) },
+ { id:'h18', type:'alg', form:'frac', q:R`Simplify $\dfrac{x^2-2x-3}{x^2-1}\div\dfrac{x-3}{x+1}$. ${ALQ}`, ans:'(x+1)/(x-1)',
+   sol:S([R`Factorise: $x^2-2x-3=(x-3)(x+1)$ and $x^2-1=(x-1)(x+1)$. The first fraction simplifies to $\dfrac{x-3}{x-1}$.`,R`Dividing by a fraction means multiplying by its reciprocal: $\dfrac{x-3}{x-1}\times\dfrac{x+1}{x-3}$.`,R`Cancel $(x-3)$: $\mathbf{\dfrac{x+1}{x-1}}$.`]) }
+];
+const CONCEPTS={
+ cf:{label:'Taking out common factors',tab:'t1',where:'Tab 1, Theorem 6 and Techniques 18 to 20',
+   tips:['Factorising is expanding <strong>backwards</strong>. Find the HCF: the biggest number that divides every coefficient, and each letter to its <em>lowest</em> power. Always check by expanding.','After you factorise, look inside the bracket: if it still has a common factor, you have not finished.','A whole bracket can be a common factor too: treat it as one letter.']},
+ sq:{label:'Grouping and the difference of two squares',tab:'t2',where:'Tab 2, Theorems 7 and 8 and Techniques 21 to 23',
+   tips:['Two squares with a <strong>minus</strong> between them factorise as $(a-b)(a+b)$. Take out any common factor first, as in $18x^2-50=2(9x^2-25)$.','For four terms, group in pairs and take out a common factor from each pair; a common bracket should appear. Write a $1$ if a pair has no visible factor.']},
+ qd:{label:'Factorising $x^2+bx+c$ and the null factor law',tab:'t3',where:'Tab 3, Theorems 9 and 10 and Techniques 24 to 26',
+   tips:['Find two numbers with product $c$ and sum $b$. List the factor pairs of $c$ in order and add each pair: the sign rules (same signs when $c>0$, opposite when $c<0$) cut the list down.','To solve, move everything to one side so the other side is $0$, factorise, then set each bracket equal to $0$. Never divide by a letter.']},
+ qe:{label:'Factorising $ax^2+bx+c$ and solving with factors',tab:'t4',where:'Tab 4, Theorem 11 and Techniques 27 to 29',
+   tips:['Multiply $a\\times c$. Find two numbers with that product and with sum $b$. Split the middle term with them, then group.','Always check by expanding with the box method: the four cells must add up to the original.']},
+ af:{label:'Algebraic fractions',tab:'t5',where:'Tab 5, Theorems 12 and 13 and Techniques 30 to 33',
+   tips:['Factorise the top and bottom <strong>before</strong> cancelling, and cancel only a factor that is in the <em>whole</em> numerator and the <em>whole</em> denominator.','To add or subtract, make the denominators the same by multiplying top and bottom by the missing factor, then combine the tops and simplify.','When the question turns into a fraction of an unknown, write every quantity using one letter.']}
+};
+const SKILLS={
+ U:{label:'Understand (definitions and properties)',tips:['Before choosing an answer, <strong>explain the idea in one full sentence</strong> in your own words, then match it to an option.']},
+ C:{label:'Compute (carry out a method)',tips:['Cover the worked example, redo it yourself, then compare line by line. <strong>Write every step</strong> rather than doing it in your head.']},
+ A:{label:'Apply (use it in a problem or context)',tips:['Underline what is <strong>given</strong> and what is <strong>asked</strong>, turn the story into a maths sentence, and only then calculate. Check that the answer makes sense in the story.']},
+ Rz:{label:'Reason (multi-step and challenge problems)',tips:['Break the problem into small steps. After each step ask &ldquo;what does this tell me?&rdquo; and test a small case before the big one.']}
+};
+const TAGS={
+ t1q1:['cf','C'],t1q2:['cf','C'],t1q3:['cf','C'],t1q4:['cf','C'],t1q5:['cf','U'],t1q6:['cf','A'],t1q7:['cf','C'],t1q8:['cf','C'],t1q9:['cf','Rz'],t1q10:['cf','Rz'],
+ t2q1:['sq','C'],t2q2:['sq','C'],t2q3:['sq','C'],t2q4:['sq','C'],t2q5:['sq','C'],t2q6:['sq','C'],t2q7:['sq','A'],t2q8:['sq','Rz'],t2q9:['sq','Rz'],t2q10:['sq','Rz'],
+ t3q1:['qd','C'],t3q2:['qd','C'],t3q3:['qd','C'],t3q4:['qd','C'],t3q5:['qd','C'],t3q6:['qd','C'],t3q7:['qd','U'],t3q8:['qd','A'],t3q9:['qd','Rz'],t3q10:['qd','U'],
+ t4q1:['qe','C'],t4q2:['qe','C'],t4q3:['qe','C'],t4q4:['qe','C'],t4q5:['qe','C'],t4q6:['qe','C'],t4q7:['qe','A'],t4q8:['qe','Rz'],t4q9:['qe','Rz'],t4q10:['qe','Rz'],
+ t5q1:['af','C'],t5q2:['af','C'],t5q3:['af','C'],t5q4:['af','U'],t5q5:['af','C'],t5q6:['af','C'],t5q7:['af','C'],t5q8:['af','Rz'],t5q9:['af','Rz'],t5q10:['af','Rz'],
+ h1:['cf','C'],h2:['cf','C'],h3:['sq','C'],h4:['qd','C'],h5:['sq','C'],h6:['sq','U'],h7:['sq','C'],h8:['qd','C'],h9:['qe','C'],h10:['qd','C'],h11:['af','C'],h12:['af','C'],h13:['qd','A'],h14:['sq','Rz'],h15:['sq','A'],h16:['qd','Rz'],h17:['sq','Rz'],h18:['af','Rz']
+};
+const TAB_NAMES={t1:'Tab 1 Common Factors',t2:'Tab 2 Grouping and Difference of Squares',t3:'Tab 3 Quadratics x^2+bx+c',t4:'Tab 4 Harder Quadratics and Solving',t5:'Tab 5 Algebraic Fractions',t6:'Tab 6 Homework'};
+
+/* ============ EXERCISE ENGINE ============ */
+const EXMAP={}, ST={};
+const now=()=>Date.now()+(window.__skew||0);
+function normSet(s){
+  s=cleanNum(s).toLowerCase().trim();
+  if(/∅|empty|^\{\s*\}$/.test(s)) return '';
+  s=s.replace(/[{}\s]/g,''); const arr=s.split(',').filter(x=>x!==''); arr.sort(sorter); return arr.join(',');
+}
+function parseFact(s){
+  s=String(s).toLowerCase().replace(/[×x·\*]/g,'*').replace(/²/g,'^2').replace(/³/g,'^3').replace(/\s/g,'');
+  if(!s) return null; const m={};
+  for(const t of s.split('*')){ const mm=t.match(/^(\d+)(?:\^(\d+))?$/); if(!mm) return null; const p=+mm[1], k=mm[2]?+mm[2]:1; m[p]=(m[p]||0)+k; }
+  return m;
+}
+function sameFact(a,b){ const ka=Object.keys(a), kb=Object.keys(b); return ka.length===kb.length && ka.every(k=>a[k]===b[k]); }
+
+/* live LaTeX preview of a typed factorisation */
+function factToLatex(raw){
+  const s0=String(raw).trim(); if(!s0) return {state:'empty'};
+  let t=s0.toLowerCase().replace(/[×x·]/g,'*').replace(/²/g,'^2').replace(/³/g,'^3').replace(/\s/g,'');
+  const tm=t.match(/[*^]+$/); let dang='';
+  if(tm){ if(tm[0].length>1) return {state:'bad'}; dang=tm[0]; t=t.slice(0,-1); }
+  if(!t) return {state:'bad'};
+  const out=[], bases=[];
+  for(const p of t.split('*')){ const m=p.match(/^(\d+)(?:\^(\d+))?$/); if(!m) return {state:'bad'}; bases.push(+m[1]); out.push(m[2]!==undefined? m[1]+'^{'+m[2]+'}' : m[1]); }
+  if(dang==='^') out[out.length-1]+='^{\\square}';
+  let tex=out.join('\\times ');
+  if(dang==='*') tex+='\\times\\,\\square';
+  const notPrime=[...new Set(bases.filter(b=>!isPrime(b)))];
+  return {state:'ok',tex,notPrime};
+}
+const _pt={};
+function factPreview(id){
+  const el=document.getElementById('prev-'+id), inp=document.getElementById('inp-'+id); if(!el||!inp) return;
+  const r=factToLatex(inp.value); let h='<span class="lab">Preview</span>';
+  if(r.state==='empty') h+='<span class="msg">Your answer will appear here as you type, for example $2^3\\times3\\times5$.</span>';
+  else if(r.state==='bad') h+='<span class="msg">This cannot be read yet. Use numbers, <kbd class="k">^</kbd> and <kbd class="k">*</kbd> only.</span>';
+  else { h+='<span class="text-lg">$'+r.tex+'$</span>'; if(r.notPrime.length) h+='<span class="block text-xs text-amber-700 font-semibold mt-1">Not all factors are prime yet: '+r.notPrime.map(b=>'$'+b+'$').join(', ')+' can be split further.</span>'; }
+  el.innerHTML=h; clearTimeout(_pt[id]); _pt[id]=setTimeout(()=>typeset(el),120);
+}
+
+function exHTML(e,n){
+  let inp='';
+  const enter=`onkeydown="if(event.key==='Enter')checkEx('${e.id}')"`;
+  if(e.type==='num') inp=`<input type="text" inputmode="decimal" class="inp" id="inp-${e.id}" placeholder="Your answer" ${enter}>`;
+  else if(e.type==='set') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="e.g. 2, 3, 5" ${enter}><p class="text-xs text-slate-500 mt-1">Type the elements separated by commas.</p>`;
+  else if(e.type==='fact') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="Type your factorisation" oninput="factPreview('${e.id}')" ${enter}><p class="text-xs text-slate-500 mt-1">Use <kbd class="k">^</kbd> for a power and <kbd class="k">*</kbd> for $\\times$. Primes only.</p><div class="fprev" id="prev-${e.id}"></div>`;
+  else if(e.type==='alg') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="Type your answer" autocomplete="off" oninput="algPreview('${e.id}')" ${enter}><p class="text-xs text-slate-500 mt-1">Use <kbd class="k">^</kbd> for powers, <kbd class="k">/</kbd> for fractions and brackets where needed (3x, x^2, (x+1)(x-2)).</p><div class="fprev" id="prev-${e.id}"></div>`;
+  else if(e.type==='text') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="Your answer" ${enter}>`;
+  else if(e.type==='mc') inp=e.opts.map((o,i)=>`<button class="opt" id="opt-${e.id}-${i}" onclick="pickOpt('${e.id}',${i})">${o}</button>`).join('');
+  return `<div class="ex-card" id="card-${e.id}" onfocusin="markSeen('${e.id}')" onclick="markSeen('${e.id}')"><div class="flex items-start gap-3"><div class="qnum">${n}</div><div class="flex-1 min-w-0">
+    <div class="qtext text-slate-800 leading-relaxed">${e.q}</div>
+    <div class="mt-3">${inp}</div>
+    <div class="mt-3 flex items-center gap-3 flex-wrap"><button class="btn" id="btn-${e.id}" onclick="checkEx('${e.id}')">Check answer</button><span id="att-${e.id}" class="text-xs font-semibold text-slate-500">Attempts left: 3</span></div>
+    <div id="fb-${e.id}" class="mt-2 text-sm font-semibold"></div>
+    <div id="sol-${e.id}" class="hidden mt-3 sol-box"><h4 class="font-bold text-slate-800 mb-1" id="solh-${e.id}">Step-by-step solution</h4>${e.sol}</div>
+  </div></div></div>`;
+}
+function markSeen(id){ const st=ST[id]; if(st && !st.t0 && !st.done){ st.t0=st.last=now(); } }
+function mountEx(key){
+  const box=document.getElementById('ex-'+key); let h='', lv='', n=0;
+  EX[key].forEach(e=>{ if(e.level&&e.level!==lv){ lv=e.level; h+=`<div class="lvl">${lv}</div>`; } e.lv=lv; n++; e.no=n; h+=exHTML(e,n); });
+  box.innerHTML=h;
+  EX[key].forEach(e=>{ EXMAP[e.id]=e; ST[e.id]={tries:0,done:false,pick:null,tab:key,correct:false,t0:null,last:null,log:[]}; });
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting && (en.intersectionRatio>=0.15 || en.intersectionRect.height>=180)) markSeen(en.target.id.slice(5)); }),{threshold:[0.05,0.15,0.3,0.5]});
+    box.querySelectorAll('.ex-card').forEach(c=>io.observe(c));
+  }
+}
+function pickOpt(id,i){ const st=ST[id]; if(st.done) return; markSeen(id); st.pick=i; EXMAP[id].opts.forEach((_,k)=>document.getElementById(`opt-${id}-${k}`).classList.toggle('sel',k===i)); }
+function checkEx(id){
+  const e=EXMAP[id], st=ST[id]; if(st.done) return;
+  const fb=document.getElementById('fb-'+id); let correct=false, ansText=''; const warn=m=>{ fb.className='mt-2 text-sm font-semibold text-amber-700'; fb.textContent=m; };
+  if(e.type==='num'){
+    const raw=document.getElementById('inp-'+id).value; const v=cleanNum(raw).replace(/[, ]/g,''); if(v===''||isNaN(Number(v))) return warn('Type a number first.');
+    ansText=raw.trim(); correct=Math.abs(Number(v)-e.ans)<1e-9;
+  } else if(e.type==='alg'){
+    const raw=document.getElementById('inp-'+id).value; if(raw.trim()==='') return warn('Type your answer first.');
+    const r=algTry(raw); if(!r.ok) return warn(r.err==='implicit-number'?'A number goes in front of a letter: write 3x, not x3. This does not use up an attempt.':'This cannot be read yet (see the preview). This does not use up an attempt.');
+    const t=algParse(e.ans); const vs=algVarList(t).join(''), vr=algVarList(r.ast).join('');
+    if(vs!==vr && algVarList(r.ast).length>0 && !(algVarList(t).length===0)) { /* different letters: just wrong, but warn when letter missing entirely */ }
+    ansText=raw.trim(); correct=algEquiv(r.ast,t);
+    if(correct && e.form==='simp'){ const why=algSimple(r.ast); if(!why.ok) return warn('Your expression has the right value, but it is not in the required form yet: '+why.msg+' This does not use up an attempt.'); }
+    if(correct && e.form==='fac'){ const fc=algFacCheck(r.ast,t); if(!fc.ok) return warn(fc.msg+' This does not use up an attempt.'); }
+    if(correct && e.form==='frac'){ const fc=algFracCheck(r.ast,t); if(!fc.ok) return warn(fc.msg+' This does not use up an attempt.'); }
+  } else if(e.type==='set'){
+    const v=document.getElementById('inp-'+id).value; if(v.trim()==='') return warn('Type your answer first.'); ansText=v.trim(); correct=normSet(v)===normSet(e.ans);
+  } else if(e.type==='fact'){
+    const v=document.getElementById('inp-'+id).value; if(v.trim()==='') return warn('Type your answer first.');
+    const pf=parseFact(v); if(!pf) return warn('This cannot be read yet. Use numbers, ^ and * only (see the preview).');
+    ansText=v.trim(); correct = sameFact(pf, parseFact(e.ans)) && Object.keys(pf).every(k=>isPrime(+k));
+  } else if(e.type==='text'){
+    const v=document.getElementById('inp-'+id).value.toLowerCase().replace(/\s/g,''); if(v==='') return warn('Type your answer first.'); ansText=v; correct=e.ans.includes(v);
+  } else if(e.type==='mc'){
+    if(st.pick===null) return warn('Choose an option first.'); ansText=String(e.opts[st.pick]); correct=st.pick===e.ans;
+  }
+  const t=now(); if(!st.t0){ st.t0=st.last=t; }
+  st.log.push({dt:t-st.last, ans:ansText, ok:correct}); st.last=t;
+  st.tries++; const left=3-st.tries; document.getElementById('att-'+id).textContent='Attempts left: '+Math.max(left,0);
+  if(correct) finishEx(id,true); else if(left<=0) finishEx(id,false);
+  else { fb.className='mt-2 text-sm font-semibold text-red-700'; fb.textContent='Not quite. Try again: '+left+' attempt'+(left===1?'':'s')+' left.'; const c=document.getElementById('card-'+id); c.classList.add('bad'); setTimeout(()=>{ if(!st.done) c.classList.remove('bad'); },900); }
+}
+function finishEx(id,ok){
+  const e=EXMAP[id], st=ST[id]; st.done=true; st.correct=ok;
+  const card=document.getElementById('card-'+id), fb=document.getElementById('fb-'+id), sol=document.getElementById('sol-'+id);
+  card.classList.remove('bad'); if(ok) card.classList.add('ok');
+  fb.className='mt-2 text-sm font-bold '+(ok?'text-emerald-700':'text-red-700');
+  { const pts=ok?4-st.tries:0; fb.textContent= ok?`Correct! You earned ${pts} point${pts>1?'s':''} (correct on attempt ${st.tries} of 3).`:'All 3 attempts used: 0 points. Study the full solution below.'; }
+  sol.classList.remove('hidden'); if(!ok) sol.classList.add('fail');
+  document.getElementById('solh-'+id).textContent= ok?'Full solution (compare with your method)':'Full step-by-step solution';
+  document.getElementById('btn-'+id).disabled=true;
+  if(e.type==='mc') e.opts.forEach((_,k)=>{ const b=document.getElementById(`opt-${id}-${k}`); b.disabled=true; b.classList.remove('sel'); if(k===e.ans) b.classList.add('right'); else if(k===st.pick) b.classList.add('wrong'); });
+  else document.getElementById('inp-'+id).disabled=true;
+  typeset(sol); refreshProgress();
+}
+let reportUnlocked=false;
+function allDone(){ return Object.keys(EX).every(k=>EX[k].every(e=>ST[e.id]&&ST[e.id].done)); }
+function refreshProgress(){
+  let done=0,total=0;
+  Object.keys(EX).forEach(k=>{ let d=0; EX[k].forEach(e=>{ total++; if(ST[e.id]&&ST[e.id].done){done++;d++;} }); const b=document.querySelector('.tab-link[data-tab="'+k+'"]'); if(b) b.classList.toggle('tab-done',d===EX[k].length); });
+  document.getElementById('prog-count').textContent=done; document.getElementById('prog-total').textContent=total;
+  let c=0,r=0; EX.t6.forEach(e=>{ if(ST[e.id].done){ ST[e.id].correct?c++:r++; } });
+  document.getElementById('hw-score').textContent=`Homework status: ${c} correct, ${r} revealed after 3 attempts, ${EX.t6.length-c-r} remaining`;
+  const ready=allDone(); const lab=document.getElementById('t7-label');
+  if(lab) lab.textContent='7. Learning Report';
+  if(ready && !reportUnlocked){ reportUnlocked=true; showToast(); }
+  if(document.getElementById('t7').classList.contains('active')) buildReport();
+}
+function showToast(){
+  const t=document.createElement('div'); t.className='toast no-print'; t.id='report-toast';
+  t.innerHTML='<strong>All questions finished.</strong> Your Learning Report is ready.<div class="mt-2"><button class="btn" style="background:#fff;color:#1c2230" onclick="document.getElementById(\'report-toast\').remove();openTab(null,\'t7\')">View my report</button></div>';
+  document.body.appendChild(t);
+}
+
+/* ============ LEARNING REPORT ============ */
+const EFFORT={
+ flu:{label:'Secure',long:'Correct first time',cls:'b-flu',score:1},
+ per:{label:'Persistent',long:'Corrected with real thought between attempts',cls:'b-per',score:0.8},
+ gue:{label:'Guess-and-check',long:'Quick retries, close to guessing',cls:'b-gue',score:0.45},
+ rus:{label:'Rushed',long:'Used the attempts quickly to reach the solution',cls:'b-rus',score:0},
+ str:{label:'Needs support',long:'Real effort, but the idea is not secure yet',cls:'b-str',score:0.2}
+};
+function thrFor(e){
+  const base={mc:4,num:7,set:9,fact:10,text:5,alg:12}[e.type]||7; const tg=TAGS[e.id]||[]; let f=1;
+  if(tg[1]==='Rz') f=1.5; else if(tg[1]==='A') f=1.25;
+  if(/Level 2/.test(e.lv||'')) f*=1.2; if(/Level 3/.test(e.lv||'')) f*=1.5;
+  return base*f*1000;
+}
+function analyzeQ(e){
+  const st=ST[e.id], thr=thrFor(e), L=st.log, n=L.length, quick=L.map(a=>a.dt<thr);
+  const norm=a=>String(a).toLowerCase().replace(/\s/g,'');
+  const wrong=L.filter(a=>!a.ok); const repeated=wrong.length>1 && new Set(wrong.map(a=>norm(a.ans))).size<wrong.length;
+  let key;
+  if(st.correct){ if(n===1) key='flu'; else { const qr=quick.slice(1).filter(Boolean).length; key= qr===0?'per':'gue'; } }
+  else { const q=quick.filter(Boolean).length; key= q===n?'rus' : q>=2?'gue':'str'; }
+  const tg=TAGS[e.id]||['smart','C'];
+  return {id:e.id, tab:st.tab, no:e.no, concept:tg[0], skill:tg[1], n, ok:st.correct, key, repeated, score:EFFORT[key].score, pts:(st.correct?4-n:0), log:L, thr};
+}
+function aggregate(rows){
+  const n=rows.length; if(!n) return null;
+  const sum=f=>rows.reduce((a,r)=>a+f(r),0);
+  const first=rows.filter(r=>r.ok&&r.n===1).length, rev=rows.filter(r=>!r.ok).length;
+  const rush=rows.filter(r=>r.key==='rus'||r.key==='gue').length;
+  const pts=sum(r=>r.pts), score=pts/(3*n);
+  const status= score>=0.8?'sec': score>=0.5?'dev':'need';
+  const by=[0,1,2,3].map(p=>rows.filter(r=>r.pts===p).length);
+  return {n, first, rev, rush, att:sum(r=>r.n)/n, score, pts, max:3*n, by, status, habit: rush/n>=0.34, str: rows.filter(r=>r.key==='str').length};
+}
+const STAT={sec:['Secure','b-sec'],dev:['Developing','b-dev'],need:['Needs support','b-need']};
+function pct(x){ return Math.round(x*100)+'%'; }
+function secs(ms){ return (ms/1000).toFixed(ms<10000?1:0)+'s'; }
+/* ============ KNOWLEDGE MAP  ============ */
+const KM_NODES={
+ cf:[90,175,'Common factors'], sq:[290,70,'Grouping and difference of squares'], qd:[290,300,'Factorising x squared plus bx plus c'],
+ qe:[510,175,'Harder quadratics and solving'], af:[720,175,'Algebraic fractions']
+};
+const KM_EDGES=[
+ ['cf','sq','Grouping is a common factor taken out twice, and squares often need one first'],
+ ['cf','qd','A common factor is taken out before factorising a quadratic'],
+ ['sq','qd','A difference of two squares is a quadratic with no middle term'],
+ ['qd','qe','The sum-and-product search becomes split-and-group when a is not 1'],
+ ['sq','af','Factorised tops and bottoms are what let fractions cancel'],
+ ['qd','af','Quadratic factors appear in the numerators and denominators'],
+ ['qe','af','Harder quadratics also need factorising before cancelling'],
+ ['cf','af','Cancelling is taking out and removing a common factor']
+];
+function kmWrap(s,n){ const w=s.split(' '), L=[]; let cur=''; w.forEach(x=>{ if((cur+' '+x).trim().length>n && cur){ L.push(cur); cur=x; } else cur=(cur+' '+x).trim(); }); if(cur) L.push(cur); return L; }
+function kmDownstream(c){ const out=new Set(), q=[c]; while(q.length){ const x=q.pop(); KM_EDGES.forEach(([a,b])=>{ if(a===x && !out.has(b)){ out.add(b); q.push(b); } }); } return [...out]; }
+function kmSupports(c){ const d=kmDownstream(c); if(!d.length) return ''; return `<p class="text-sm text-slate-700 mt-2"><strong>Why fix this first:</strong> this idea feeds ${d.map(x=>'<em>'+KM_NODES[x][2]+'</em>').join(', ')} on the knowledge map.</p>`; }
+function kmapHTML(agg){
+  const W=160, H=62;
+  const edge=(a,b)=>{
+    const [x1,y1]=KM_NODES[a], [x2,y2]=KM_NODES[b]; const dx=x2-x1, dy=y2-y1;
+    const t=Math.min((W/2)/Math.abs(dx||1e-9),(H/2)/Math.abs(dy||1e-9));
+    const sx=x1+dx*t, sy=y1+dy*t, ex=x2-dx*t-Math.sign(dx)*2, ey=y2-dy*t-Math.sign(dy)*2;
+    const risk=agg[a]&&agg[a].status==='need';
+    return `<line x1="${sx.toFixed(1)}" y1="${sy.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="${risk?'#dc2626':'#64748b'}" stroke-width="${risk?2.6:2}" ${risk?'stroke-dasharray="7 5"':''} marker-end="url(#${risk?'kmr':'kmg'})"><title>${KM_NODES[a][2]} leads to ${KM_NODES[b][2]}</title></line>`;
+  };
+  let svg=`<svg viewBox="0 0 1010 390" style="min-width:780px;width:100%" role="img" aria-label="Knowledge map: how the ideas of this section connect, coloured by your score"><defs><marker id="kmg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker><marker id="kmr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>`;
+  svg+=KM_EDGES.map(([a,b])=>edge(a,b)).join('');
+  Object.keys(KM_NODES).forEach(c=>{
+    const [x,y,label]=KM_NODES[c], g=agg[c]; const f=g?g.score:0, hue=Math.round(f*120);
+    const lines=kmWrap(label,19), total=lines.length+1, y0=y-(total*14)/2+11;
+    const stroke=g&&g.status==='need'?'#dc2626':`hsl(${hue},55%,32%)`;
+    svg+=`<g style="cursor:pointer" onclick="openTab(null,'${CONCEPTS[c].tab}')"><title>${CONCEPTS[c].label}: ${g?g.pts+' of '+g.max+' points':'no questions'}. Click to revisit ${CONCEPTS[c].where}.</title>
+      <rect x="${x-W/2}" y="${y-H/2}" width="${W}" height="${H}" rx="12" fill="hsl(${hue},70%,86%)" stroke="${stroke}" stroke-width="${g&&g.status==='need'?3.5:2}"/>`+
+      lines.map((l,i)=>`<text x="${x}" y="${y0+i*14}" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(${hue},60%,16%)" font-family="Inter,Arial,sans-serif">${l}</text>`).join('')+
+      `<text x="${x}" y="${y0+lines.length*14}" text-anchor="middle" font-size="12" font-weight="800" fill="hsl(${hue},65%,22%)" font-family="Inter,Arial,sans-serif">${g?pct(f)+' ('+g.pts+'/'+g.max+')':'-'}</text></g>`;
+  });
+  svg+='</svg>';
+  const weak=Object.keys(KM_NODES).filter(c=>agg[c]&&agg[c].status==='need');
+  const mid=Object.keys(KM_NODES).filter(c=>agg[c]&&agg[c].status==='dev');
+  let note='';
+  if(weak.length){
+    note=`<div class="warn text-sm text-slate-800 mb-3"><p class="font-bold">Where to start</p><p class="mt-1">The red dashed arrows leave a concept with a low score. Ideas further along those arrows are built on it, so improve the <strong>earliest</strong> red concept first: ${weak.map(c=>'<em>'+KM_NODES[c][2]+'</em>').join(', ')}.</p></div>`;
+  } else if(mid.length){
+    note=`<div class="key text-sm text-slate-800 mb-3"><strong>No concept is in the red.</strong> The amber-looking ones (${mid.map(c=>'<em>'+KM_NODES[c][2]+'</em>').join(', ')}) are the best place to gain more points.</div>`;
+  } else {
+    note=`<div class="key text-sm text-slate-800 mb-3"><strong>The whole network is green.</strong> Every idea is secure, and the ideas that depend on each other support each other.</div>`;
+  }
+  const legend=`<div class="flex items-center gap-2 flex-wrap text-xs text-slate-600 mb-2"><span>Node colour = your score:</span><span class="kmswatch" style="background:hsl(0,70%,86%)">low</span><span class="kmswatch" style="background:hsl(60,70%,86%)">middle</span><span class="kmswatch" style="background:hsl(120,70%,86%)">high</span><span>Arrow A &rarr; B means &ldquo;B builds on A&rdquo;. Click a concept to revisit it.</span></div>`;
+  const how=`<details class="mt-2"><summary class="cursor-pointer font-bold text-slate-800 text-sm">How the ideas connect</summary><ul class="list-disc pl-6 text-sm text-slate-700 mt-2 grid md:grid-cols-2 gap-x-6 gap-y-1">${KM_EDGES.map(([a,b,r])=>`<li><strong>${KM_NODES[a][2]} &rarr; ${KM_NODES[b][2]}:</strong> ${r}.</li>`).join('')}</ul></details>`;
+  return `<h3 class="text-lg font-bold text-slate-800 mt-2 mb-2">Your knowledge map</h3><p class="text-sm text-slate-600 mb-2">The ideas of this section form a network. Each box is a concept, coloured by how many points you earned on its questions. Arrows show which idea builds on which.</p>${legend}<div class="card mb-3 overflow-x-auto">${svg}</div>${note}${how}`;
+}
+/* ============ SCORE  ============ */
+function scoreHTML(rows,A){
+  const tot=rows.length, max=3*tot, st=STAT[A.status];
+  const cols=['#dc2626','#d97706','#0891b2','#059669'], labs=['0 points: not solved in 3 attempts','1 point: correct on attempt 3','2 points: correct on attempt 2','3 points: correct on attempt 1'];
+  let h=`<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">Your score</h3><div class="card mb-3">
+   <p class="text-sm text-slate-700 mb-3"><strong>How points work.</strong> Each question is worth up to <strong>3 points</strong>: <strong>3</strong> if you are correct on the first attempt, <strong>2</strong> on the second, <strong>1</strong> on the third, and <strong>0</strong> if all three attempts fail. Points show how securely you knew the idea. The effort check below shows <em>how</em> you worked.</p>
+   <div class="flex items-center gap-4 flex-wrap mb-3"><div class="rp-tile" style="min-width:13rem"><div class="v">${A.pts} / ${max}</div><div class="l">total points (${pct(A.score)})</div></div><div><span class="badge ${st[1]}">${st[0]}</span><div class="text-xs text-slate-600 mt-1">Secure from 80%, Developing from 50%</div></div></div>
+   <div class="rp-bar mb-2">${[3,2,1,0].filter(p=>A.by[p]).map(p=>`<div style="width:${A.by[p]/tot*100}%;background:${cols[p]}" title="${labs[p]}">${A.by[p]}</div>`).join('')}</div>
+   <div class="grid md:grid-cols-2 gap-x-6 gap-y-1 text-sm mb-3">${[3,2,1,0].map(p=>`<div><span class="pts p${p}">${p}</span> <strong>${A.by[p]}</strong> &nbsp;${labs[p].split(': ')[1]}</div>`).join('')}</div>
+   <table class="rp"><tr><th>Tab</th><th>Questions</th><th>Points</th><th>Score</th></tr>`;
+  Object.keys(EX).forEach(k=>{ const rs=rows.filter(r=>r.tab===k), p=rs.reduce((a,r)=>a+r.pts,0), m=3*rs.length, f=p/m, s=STAT[f>=0.8?'sec':f>=0.5?'dev':'need'];
+    h+=`<tr><td class="font-semibold">${TAB_NAMES[k]}</td><td>${rs.length}</td><td>${p} / ${m}</td><td>${pct(f)}<div class="meter mt-1"><div style="width:${f*100}%"></div></div></td></tr>`; });
+  return h+'</table></div>';
+}
+
+function reportPart(rows,title,note){
+  if(!rows.length) return `<h2 class="text-xl font-bold text-slate-800 mt-8 mb-2">${title}</h2><div class="card mb-3 text-slate-600">No questions finished in this part yet. ${note}</div>`;
+  const A=aggregate(rows), tot=rows.length;
+  const cnt={flu:0,per:0,gue:0,rus:0,str:0}; rows.forEach(r=>cnt[r.key]++);
+  const firstDt=rows.map(r=>r.log[0]?r.log[0].dt:0), avgThink=firstDt.reduce((a,b)=>a+b,0)/tot;
+  const habitShare=(cnt.rus+cnt.gue)/tot;
+  let h='';
+  h+=`<p class="text-slate-600 mb-4">This report is built automatically from what you did on the ${tot} questions you have finished in this part. It looks at <strong>what you got right</strong> and also at <strong>how you got there</strong>: how many attempts you used and whether each attempt showed real thinking. Timing is only a guide, so read the advice as suggestions, not a verdict.</p>`;
+  const concAggAll={}; Object.keys(CONCEPTS).forEach(c=>{ const rs=rows.filter(r=>r.concept===c); if(rs.length) concAggAll[c]=aggregate(rs); });
+  h+=kmapHTML(concAggAll);
+  h+=scoreHTML(rows,A);
+  h+='<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">At a glance</h3>';
+  h+=`<div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-5">
+    <div class="rp-tile"><div class="v">${tot}</div><div class="l">questions finished</div></div>
+    <div class="rp-tile"><div class="v">${pct(A.first/tot)}</div><div class="l">correct on the first attempt</div></div>
+    <div class="rp-tile"><div class="v">${A.att.toFixed(1)}</div><div class="l">average attempts per question</div></div>
+    <div class="rp-tile"><div class="v">${A.rev}</div><div class="l">solutions revealed after 3 attempts</div></div>
+    <div class="rp-tile"><div class="v">${secs(avgThink)}</div><div class="l">average thinking time before the first answer</div></div></div>`;
+  // effort
+  const order=['flu','per','gue','rus','str'], colors={flu:'#059669',per:'#0891b2',gue:'#d97706',rus:'#dc2626',str:'#7c3aed'};
+  h+=`<h3 class="text-lg font-bold text-slate-800 mb-2">1. Effort check: how you got your answers</h3><div class="card mb-3"><div class="rp-bar mb-3">${order.filter(k=>cnt[k]).map(k=>`<div style="width:${cnt[k]/tot*100}%;background:${colors[k]}" title="${EFFORT[k].label}">${cnt[k]}</div>`).join('')}</div>
+   <div class="grid md:grid-cols-2 gap-x-6 gap-y-1 text-sm">${order.map(k=>`<div><span class="badge ${EFFORT[k].cls}">${EFFORT[k].label}</span> <strong>${cnt[k]}</strong> &nbsp;${EFFORT[k].long}</div>`).join('')}</div></div>`;
+  if(habitShare>=0.2){
+    h+=`<div class="warn mb-4 text-sm text-slate-800"><p class="font-bold">Work habit to fix: slow down on retries</p><p class="mt-1">On ${cnt.rus+cnt.gue} of ${tot} questions (${pct(habitShare)}) your attempts came very quickly, one after another. The three attempts are there for <em>thinking</em>, not for trying the next answer. After a wrong answer, do this before you click again:</p>
+    <ol class="list-decimal pl-6 mt-1"><li>Re-read the question and underline what is asked.</li><li>Look back at the worked example in the tab and find the step you skipped.</li><li>Change something in your method, then answer.</li></ol></div>`;
+  } else if(cnt.rus+cnt.gue===0){
+    h+=`<div class="key mb-4 text-sm text-slate-800"><strong>Good work habits.</strong> You did not rush to a solution on any question. Where an answer was wrong, you took time between attempts.</div>`;
+  } else {
+    h+=`<div class="key mb-4 text-sm text-slate-800"><strong>Mostly steady.</strong> A few questions (${cnt.rus+cnt.gue}) had very quick retries. They are marked in the table below. Slow down on those and compare with the worked solution.</div>`;
+  }
+  // concept table
+  const concRows=Object.keys(CONCEPTS).map(c=>({c, rows:rows.filter(r=>r.concept===c)})).filter(x=>x.rows.length);
+  h+=`<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">2. Results by concept</h3><div class="card mb-3 overflow-x-auto"><table class="rp"><tr><th>Concept</th><th>Questions</th><th>Score</th><th>First attempt</th><th>Avg attempts</th><th>Effort flags</th><th>Understanding</th></tr>`;
+  const concAgg={};
+  concRows.forEach(({c,rows:rs})=>{ const g=aggregate(rs); concAgg[c]=g; const st=STAT[g.status];
+    h+=`<tr><td class="font-semibold">${CONCEPTS[c].label}</td><td>${g.n}</td><td>${g.pts} / ${g.max}<div class="meter mt-1"><div style="width:${g.score*100}%"></div></div></td><td>${g.first} of ${g.n}<div class="meter mt-1"><div style="width:${g.first/g.n*100}%"></div></div></td><td>${g.att.toFixed(1)}</td><td>${g.rush?`<span class="badge b-rus">${g.rush} quick</span>`:'<span class="text-slate-400">none</span>'}${g.str?` <span class="badge b-str">${g.str} struggled</span>`:''}</td><td><span class="badge ${st[1]}">${st[0]}</span></td></tr>`; });
+  h+='</table></div>';
+  // skills
+  h+=`<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">3. Results by skill</h3><div class="card mb-3 overflow-x-auto"><table class="rp"><tr><th>Skill</th><th>Questions</th><th>Score</th><th>First attempt</th><th>Avg attempts</th><th>Effort flags</th><th>Level</th></tr>`;
+  const skAgg={};
+  Object.keys(SKILLS).forEach(k=>{ const rs=rows.filter(r=>r.skill===k); if(!rs.length) return; const g=aggregate(rs); skAgg[k]=g; const st=STAT[g.status];
+    h+=`<tr><td class="font-semibold">${SKILLS[k].label}</td><td>${g.n}</td><td>${g.pts} / ${g.max}<div class="meter mt-1"><div style="width:${g.score*100}%"></div></div></td><td>${g.first} of ${g.n}<div class="meter mt-1"><div style="width:${g.first/g.n*100}%"></div></div></td><td>${g.att.toFixed(1)}</td><td>${g.rush?`<span class="badge b-rus">${g.rush} quick</span>`:'<span class="text-slate-400">none</span>'}</td><td><span class="badge ${st[1]}">${st[0]}</span></td></tr>`; });
+  h+='</table></div>';
+  // heat map
+  h+=`<p class="text-sm font-bold text-slate-700 mt-4 mb-1">Concept by skill (each cell: average score, number of questions)</p><div class="card mb-3 overflow-x-auto"><table class="rp heat"><tr><th>Concept</th>${Object.keys(SKILLS).map(k=>`<th>${SKILLS[k].label.split(' (')[0]}</th>`).join('')}</tr>`;
+  concRows.forEach(({c,rows:rs})=>{ h+=`<tr><td class="font-semibold">${CONCEPTS[c].label}</td>`+Object.keys(SKILLS).map(k=>{ const cell=rs.filter(r=>r.skill===k); if(!cell.length) return '<td class="h text-slate-300">&ndash;</td>'; const sc=cell.reduce((a,r)=>a+r.pts/3,0)/cell.length; const hue=Math.round(sc*120); return `<td class="h" style="background:hsl(${hue},70%,88%);color:hsl(${hue},60%,22%)">${Math.round(sc*100)}%<div class="text-xs font-semibold">${cell.length} q</div></td>`; }).join('')+'</tr>'; });
+  h+='</table></div>';
+  // study plan
+  const weak=concRows.map(x=>({c:x.c,g:concAgg[x.c]})).filter(x=>x.g.status!=='sec').sort((a,b)=>a.g.score-b.g.score);
+  h+=`<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">4. How to understand better: your study plan</h3>`;
+  if(!weak.length){
+    h+=`<div class="key text-sm text-slate-800 mb-3"><strong>Every concept looks secure.</strong> Next step: choose the skill with the lowest result in the table above and explain one solved <em>Reason</em> question aloud to a friend, step by step. Then try writing out the printable homework by hand.</div>`;
+  } else {
+    weak.forEach(({c,g})=>{ const cc=CONCEPTS[c], st=STAT[g.status];
+      h+=`<div class="card mb-3"><div class="flex items-center gap-2 flex-wrap mb-1"><span class="font-bold text-slate-800">${cc.label}</span><span class="badge ${st[1]}">${st[0]}</span><span class="text-xs text-slate-500">${g.first} of ${g.n} correct first time</span></div>`;
+      if(g.habit) h+=`<p class="text-sm text-amber-800 bg-amber-50 border-l-4 border-amber-400 rounded px-3 py-1 mb-2"><strong>First, slow down.</strong> Many attempts here were very quick, so the result may show haste more than a gap in understanding. Redo these questions carefully, writing each step.</p>`;
+      h+=`<ul class="list-disc pl-6 text-sm text-slate-700 space-y-1">${cc.tips.map(t=>`<li>${t}</li>`).join('')}</ul>
+        ${kmSupports(c)}<div class="mt-2 flex items-center gap-2 flex-wrap"><button class="btn-ghost" onclick="openTab(null,'${cc.tab}')">Revisit: ${cc.where}</button></div></div>`; });
+  }
+  const weakSk=Object.keys(skAgg).filter(k=>skAgg[k].status!=='sec');
+  if(weakSk.length){
+    h+=`<div class="card mb-3"><p class="font-bold text-slate-800 mb-1">Skill advice</p><ul class="list-disc pl-6 text-sm text-slate-700 space-y-1">${weakSk.map(k=>`<li><strong>${SKILLS[k].label}.</strong> ${SKILLS[k].tips[0]}</li>`).join('')}</ul></div>`;
+  }
+  // question table
+  h+=`<details class="mt-4"><summary class="cursor-pointer font-bold text-slate-800 text-lg">5. Question by question</summary><div class="card mt-2 overflow-x-auto"><table class="rp"><tr><th>Question</th><th>Concept</th><th>Skill</th><th>Attempts</th><th>Result</th><th>Points</th><th>Effort</th><th>Time before each attempt</th></tr>`;
+  rows.forEach(r=>{ const dots=r.log.map(a=>a.ok?'<span class="ok-t">&#10003;</span>':'<span class="bad-t">&#10007;</span>').join(' ');
+    h+=`<tr><td>${TAB_NAMES[r.tab].split(' ').slice(0,2).join(' ')} Q${r.no}</td><td>${CONCEPTS[r.concept].label}</td><td>${SKILLS[r.skill].label.split(' (')[0]}</td><td>${dots}</td><td>${r.ok?'Correct on attempt '+r.n:'Not solved (solution revealed)'}</td><td><span class="pts p${r.pts}">${r.pts} / 3</span></td><td><span class="badge ${EFFORT[r.key].cls}">${EFFORT[r.key].label}</span>${r.repeated?' <span class="text-xs text-slate-500">repeated the same wrong answer</span>':''}</td><td class="text-xs text-slate-600">${r.log.map(a=>secs(a.dt)).join(', ')}</td></tr>`; });
+  h+='</table></div></details>';
+  h+=``;
+  return `<h2 class="text-xl font-bold text-slate-800 mt-8 mb-2">${title}</h2><p class="text-sm text-slate-500 mb-3">${note}</p>`+h;
+}
+
+
+function isComp(e){ return /^C\. /.test(e.lv||'') || /^Level 3/.test(e.lv||'') || /Competition question/.test(e.q||''); }
+function buildReport(){
+  const root=document.getElementById('report-root');
+  const all=[]; Object.keys(EX).forEach(k=>EX[k].forEach(e=>{ if(ST[e.id]&&ST[e.id].done){ const r=analyzeQ(e); r.comp=isComp(Object.assign({tab:k},e)); all.push(r); } }));
+  const nCore=Object.keys(EX).reduce((n,k)=>n+EX[k].filter(e=>!isComp(Object.assign({tab:k},e))).length,0), nAll=Object.keys(EX).reduce((n,k)=>n+EX[k].length,0);
+  const core=all.filter(r=>!r.comp), comp=all.filter(r=>r.comp);
+  let h=`<div class="card mb-3"><p class="text-slate-700">Your report grows as you work. It is built from the questions you have <strong>finished</strong> (correct, or all 3 attempts used): how many attempts you used, whether you made a real effort on each try, and which ideas are secure. Finished so far: <strong>${all.length} of ${nAll}</strong>.</p>
+  <p class="text-slate-700 mt-2">It has two parts. <strong>Part A</strong> is the core knowledge of this section (Tabs 1 to 5 without the competition questions, and homework Levels 1 and 2). <strong>Part B</strong> is the competition side (every question marked &ldquo;Competition question&rdquo;, and homework Level 3). Your core result is not lowered by the competition questions.</p></div>`;
+  if(!all.length){ root.innerHTML=h+'<div class="card text-slate-600">Finish a few questions and come back: your report will start here.</div>'; return; }
+  h+=reportPart(core,'Part A · Core knowledge',`Tabs 1 to 5 without the competition questions, and homework Levels 1 and 2 (${core.length} of ${nCore} finished).`);
+  h+=reportPart(comp,'Part B · Competition thinking',`The competition questions of Tabs 1 to 5, and homework Level 3 (${comp.length} of ${nAll-nCore} finished). These questions go beyond the core: treat this part as a challenge.`);
+  h+=`<div class="mt-5 flex gap-2 flex-wrap no-print"><button class="btn" onclick="window.print()">Print or save this report</button><button class="btn-ghost" onclick="openTab(null,'t6')">Back to homework</button></div>`;
+  root.innerHTML=h; typeset(root);
+}
+
+window.addEventListener('DOMContentLoaded',()=>{
+  Object.keys(EX).forEach(mountEx);
+  Object.keys(EXMAP).forEach(id=>{ if(!TAGS[id]) console.error('missing tag for '+id); else if(!CONCEPTS[TAGS[id][0]]) console.error('bad concept '+id); });
+  Object.keys(TAGS).forEach(id=>{ if(!EXMAP[id]) console.error('tag without question '+id); });
+  initWidgets();
+  Object.keys(EX).forEach(k=>document.querySelectorAll('#ex-'+k+' .fprev').forEach(el=>{ const id=el.id.slice(5); algPreview(id); }));
+  refreshProgress(); buildReport(); typeset();
+});
+</script>
+<!-- table-scroll-fix --><style id="tblfix">.katex{position:relative}.tblwrap{position:relative;display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.tblwrap>table{display:table!important;overflow:visible!important;max-width:none!important}</style><script id="tblfix-js">(function(){function wrap(){document.querySelectorAll("table").forEach(function(t){var p=t.parentElement;if(!p||p.classList.contains("tblwrap"))return;var w=document.createElement("div");w.className="tblwrap";p.insertBefore(w,t);w.appendChild(t);});}function go(){wrap();new MutationObserver(wrap).observe(document.body,{childList:true,subtree:true});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();</script><!-- end table-scroll-fix -->
+<script id="hz-stepper-data">window.HZ_STEPPERS = {
+  t1: {
+    title: 'Factorise $18a^3b-12a^2b^2$',
+    steps: [
+      { q: 'Start with the numbers. What is the HCF of $18$ and $12$?',
+        opts: [
+          ['$6$', true],
+          ['$3$', false, '$3$ divides both, but so does $6$. The HCF is the <em>biggest</em> common factor.'],
+          ['$2$', false, '$2$ divides both, but $6$ is bigger and also divides both.']
+        ],
+        ok: '$18=6\\times3$ and $12=6\\times2$, so the number part is $6$.' },
+      { q: 'Now the letter $a$: the terms have $a^3$ and $a^2$. Which power of $a$ goes in the HCF?',
+        opts: [
+          ['$a^2$', true],
+          ['$a^3$', false, 'The second term has only two $a$s. Take each letter at its <em>lowest</em> power.'],
+          ['$a^5$', false, 'Do not add the powers. Take the lowest power that is in both terms.']
+        ],
+        ok: 'Both terms contain $a\\times a=a^2$.' },
+      { q: 'And the letter $b$: the terms have $b$ and $b^2$. So the whole HCF is…',
+        opts: [
+          ['$6a^2b$', true],
+          ['$6a^2b^2$', false, 'The first term has only one $b$. Use the lowest power: $b$.'],
+          ['$6a^2$', false, 'Both terms contain $b$, so $b$ is part of the common factor too.']
+        ],
+        ok: 'HCF $=6a^2b$.' },
+      { q: 'Divide each term by $6a^2b$. What goes inside the bracket?',
+        opts: [
+          ['$3a-2b$', true],
+          ['$3a-2b^2$', false, '$12a^2b^2\\div6a^2b=2b$: one $b$ is taken out, one is left.'],
+          ['$3a^2-2b$', false, '$18a^3b\\div6a^2b=3a$: three $a$s minus two $a$s leaves one $a$.']
+        ],
+        ok: '$18a^3b\\div6a^2b=3a$ and $12a^2b^2\\div6a^2b=2b$, so $6a^2b(3a-2b)$.' },
+      { q: 'Check by expanding $6a^2b(3a-2b)$. What do you get?',
+        opts: [
+          ['$18a^3b-12a^2b^2$', true],
+          ['$18a^3b-12a^2b$', false, '$6a^2b\\times2b=12a^2b^2$: the two $b$s multiply to $b^2$.'],
+          ['$18a^2b-12a^2b^2$', false, '$a^2\\times a=a^3$, so the first term is $18a^3b$.']
+        ],
+        ok: 'We get the original back, and $3a-2b$ has no common factor left. So $18a^3b-12a^2b^2=6a^2b(3a-2b)$.' }
+    ],
+    end: 'Done! <b>Method (Technique 18):</b> the HCF is the biggest number that divides every coefficient, times each letter at its lowest power. Divide each term by the HCF to fill the bracket, then expand to check.'
+  },
+  t2: {
+    title: 'Factorise $50x^2-8$ fully',
+    steps: [
+      { q: 'First look for a common factor. What can you take out?',
+        opts: [
+          ['$2$, giving $2(25x^2-4)$', true],
+          ['Nothing: go straight to $(A-B)(A+B)$', false, '$50$ and $8$ are not perfect squares. Take out the common factor $2$ first.'],
+          ['$5$, giving $5(10x^2-8)$', false, '$5$ does not divide $8$, so $5$ is not a common factor.']
+        ],
+        ok: '$50x^2-8=2(25x^2-4)$.' },
+      { q: 'Is $25x^2-4$ a difference of two squares?',
+        opts: [
+          ['Yes: $(5x)^2-2^2$', true],
+          ['No: $25x^2$ is not a square', false, '$25x^2=5x\\times5x$: take the square root of $25$ and halve the power of $x$.'],
+          ['Yes: $(25x)^2-4^2$', false, '$(25x)^2=625x^2$. The square root of $25x^2$ is $5x$, of $4$ is $2$.']
+        ],
+        ok: 'Two terms, a minus sign, each a perfect square: $A=5x$, $B=2$.' },
+      { q: 'Write $A^2-B^2$ as $(A-B)(A+B)$.',
+        opts: [
+          ['$(5x-2)(5x+2)$', true],
+          ['$(5x-2)^2$', false, '$(5x-2)^2=25x^2-20x+4$: that has a middle term. A difference of squares gives one minus and one plus bracket.'],
+          ['$(5x-4)(5x+4)$', false, '$B$ is the square root of $4$, which is $2$, not $4$.']
+        ],
+        ok: '$25x^2-4=(5x-2)(5x+2)$.' },
+      { q: 'Can either bracket be factorised again?',
+        opts: [
+          ['No: $5x-2$ and $5x+2$ have no common factor', true],
+          ['Yes: $5x+2$ is a sum of squares', false, 'A <em>sum</em> does not split like a difference, and $5x+2$ is not even a sum of two squares.'],
+          ['Yes: take out $5$ from each bracket', false, '$5$ does not divide $2$, so there is no common factor in the brackets.']
+        ],
+        ok: 'So $50x^2-8=2(5x-2)(5x+2)$.' },
+      { q: 'Check with $x=1$: the original gives $50-8=42$. What does $2(5x-2)(5x+2)$ give?',
+        opts: [
+          ['$2\\times3\\times7=42$', true],
+          ['$3\\times7=21$', false, 'Do not forget the common factor $2$ in front.'],
+          ['$2\\times3\\times3=18$', false, 'With $x=1$, $5x+2=7$, not $3$.']
+        ],
+        ok: 'Both give $42$. &#10003;' }
+    ],
+    end: 'Done! <b>Method (Technique 22):</b> take out any common factor first. Then check for two square terms with a minus sign between them, write $(A-B)(A+B)$, and look whether a bracket can be factorised again.'
+  },
+  t3: {
+    title: 'Factorise $x^2-2x-24$',
+    steps: [
+      { q: 'Write down the sum and the product we want.',
+        opts: [
+          ['Sum $-2$, product $-24$', true],
+          ['Sum $2$, product $24$', false, 'The signs belong to the terms: $b=-2$ and $c=-24$.'],
+          ['Sum $-24$, product $-2$', false, 'The product is the constant term $c$; the sum is $b$, the coefficient of $x$.']
+        ],
+        ok: 'We want $p+q=-2$ and $pq=-24$.' },
+      { q: 'What do the signs tell you about $p$ and $q$?',
+        opts: [
+          ['Opposite signs; the bigger one is negative', true],
+          ['Both negative', false, 'Two negatives multiply to a <em>positive</em>. The product $-24$ is negative, so the signs are opposite.'],
+          ['Opposite signs; the bigger one is positive', false, 'The sum $-2$ is negative, so the number further from $0$ must be the negative one.']
+        ],
+        ok: '$c<0$ gives opposite signs, and $b<0$ makes the bigger number negative.' },
+      { q: 'Go through the pairs: $(1,-24)$, $(2,-12)$, $(3,-8)$, $(4,-6)$. Which pair has sum $-2$?',
+        opts: [
+          ['$(4,-6)$', true],
+          ['$(3,-8)$', false, '$3+(-8)=-5$, not $-2$.'],
+          ['$(2,-12)$', false, '$2+(-12)=-10$, not $-2$.']
+        ],
+        ok: '$4+(-6)=-2$ and $4\\times(-6)=-24$. &#10003;' },
+      { q: 'So $x^2-2x-24=\\;?$',
+        opts: [
+          ['$(x+4)(x-6)$', true],
+          ['$(x-4)(x+6)$', false, 'That gives the sum $-4+6=+2$. The signs are swapped.'],
+          ['$(x+4)(x+6)$', false, 'That has product $+24$. One number must be negative.']
+        ],
+        ok: 'The factors are $(x+4)(x-6)$.' },
+      { q: 'Check by expanding $(x+4)(x-6)$.',
+        opts: [
+          ['$x^2-2x-24$', true],
+          ['$x^2+10x-24$', false, 'The middle term is $4x-6x=-2x$, not $10x$.'],
+          ['$x^2-2x+24$', false, '$4\\times(-6)=-24$: a positive times a negative is negative.']
+        ],
+        ok: 'We get the original back. &#10003;' }
+    ],
+    end: 'Done! <b>Method (Technique 24):</b> write down the sum $b$ and the product $c$, use the signs to decide the signs of the pair, list the factor pairs of $|c|$ until one adds to $b$, then write $(x+p)(x+q)$ and expand to check.'
+  },
+  t4: {
+    title: 'Factorise $2x^2+x-15$',
+    steps: [
+      { q: 'Is there a common factor of all three terms?',
+        opts: [
+          ['No', true],
+          ['Yes, $2$', false, '$2$ does not divide $1$ or $15$.'],
+          ['Yes, $x$', false, 'The term $-15$ has no $x$.']
+        ],
+        ok: 'No common factor, so we go on with $a=2$, $b=1$, $c=-15$.' },
+      { q: 'Work out $a\\times c$.',
+        opts: [
+          ['$-30$', true],
+          ['$-15$', false, 'Multiply $a$ by $c$: $2\\times(-15)$, not just $c$.'],
+          ['$30$', false, '$2\\times(-15)$ is negative.']
+        ],
+        ok: '$ac=2\\times(-15)=-30$.' },
+      { q: 'Find two numbers with product $-30$ and sum $1$.',
+        opts: [
+          ['$6$ and $-5$', true],
+          ['$5$ and $-6$', false, '$5+(-6)=-1$. We need the sum $+1$, so the bigger number is positive.'],
+          ['$3$ and $-10$', false, '$3+(-10)=-7$, not $1$.']
+        ],
+        ok: '$6\\times(-5)=-30$ and $6+(-5)=1$.' },
+      { q: 'Split $x$ as $6x-5x$ and group: $2x^2+6x-5x-15$. Take out a factor from each pair.',
+        opts: [
+          ['$2x(x+3)-5(x+3)$', true],
+          ['$2x(x+3)-5(x-3)$', false, '$-5x-15=-5(x+3)$: taking out $-5$ flips both signs.'],
+          ['$2x(x+6)-5(x+3)$', false, '$2x^2+6x=2x(x+3)$, because $2x\\times3=6x$.']
+        ],
+        ok: 'Both pairs contain the bracket $(x+3)$.' },
+      { q: 'Take out the common bracket. What is the answer?',
+        opts: [
+          ['$(2x-5)(x+3)$', true],
+          ['$(2x+5)(x+3)$', false, 'The second pair was $-5(x+3)$, so the other bracket is $2x-5$.'],
+          ['$(2x-5)(x+3)^2$', false, 'The bracket $(x+3)$ is taken out once, not twice.']
+        ],
+        ok: 'Check: $(2x-5)(x+3)=2x^2+6x-5x-15=2x^2+x-15$. &#10003;' }
+    ],
+    end: 'Done! <b>Method (Technique 27):</b> take out any common factor, work out $a\\times c$, find two numbers with that product and sum $b$, split the middle term into those two, group in pairs and take out the common bracket. Expand to check.'
+  },
+  t5: {
+    title: 'Simplify $\\dfrac{3x^2-12}{x^2+x-6}$',
+    steps: [
+      { q: 'Can we cancel the $x^2$ on the top with the $x^2$ on the bottom?',
+        opts: [
+          ['No: we can only cancel factors, so factorise first', true],
+          ['Yes: it gives $\\dfrac{3-12}{x-6}$', false, '$x^2$ is a term, not a factor of the whole top. Cancelling terms gives wrong answers.']
+        ],
+        ok: 'Factorise the top and the bottom completely first.' },
+      { q: 'Factorise the numerator $3x^2-12$.',
+        opts: [
+          ['$3(x-2)(x+2)$', true],
+          ['$3(x^2-4)$', false, 'That is a start, but $x^2-4$ is a difference of two squares: factorise it again.'],
+          ['$3(x-2)^2$', false, '$(x-2)^2=x^2-4x+4$. A difference of squares gives $(x-2)(x+2)$.']
+        ],
+        ok: '$3x^2-12=3(x^2-4)=3(x-2)(x+2)$.' },
+      { q: 'Factorise the denominator $x^2+x-6$.',
+        opts: [
+          ['$(x+3)(x-2)$', true],
+          ['$(x-3)(x+2)$', false, 'That expands to $x^2-x-6$. We need the sum $+1$: the pair is $3$ and $-2$.'],
+          ['$(x+6)(x-1)$', false, 'That expands to $x^2+5x-6$. The sum must be $1$.']
+        ],
+        ok: '$3\\times(-2)=-6$ and $3+(-2)=1$, so $(x+3)(x-2)$.' },
+      { q: 'Now $\\dfrac{3(x-2)(x+2)}{(x+3)(x-2)}$. Which factor cancels?',
+        opts: [
+          ['$(x-2)$', true],
+          ['$(x+2)$ with $(x+3)$', false, 'These are different brackets. Only an identical factor on the top and the bottom cancels.'],
+          ['The $3$ with the $3$ in $(x+3)$', false, 'The $3$ in $x+3$ is part of a sum, not a factor. It cannot cancel.']
+        ],
+        ok: 'Cancel $(x-2)$: we get $\\dfrac{3(x+2)}{x+3}$.' },
+      { q: 'Test with $x=0$. The original gives $\\dfrac{-12}{-6}=2$. What does $\\dfrac{3(x+2)}{x+3}$ give?',
+        opts: [
+          ['$\\dfrac{6}{3}=2$', true],
+          ['$\\dfrac{2}{3}$', false, 'Do not forget the $3$ in front: $3\\times(0+2)=6$.']
+        ],
+        ok: 'Both give $2$. &#10003; So $\\dfrac{3x^2-12}{x^2+x-6}=\\dfrac{3(x+2)}{x+3}$.' }
+    ],
+    end: 'Done! <b>Method (Technique 30):</b> factorise the numerator and the denominator completely, cancel only factors that appear in both, and test the answer with a small value of $x$.'
+  }
+};
+</script>
+<!-- hz-stepper engine --><style id="hz-stepper-css">
+.tutor{border:2px solid #3b4fa8;border-radius:18px;background:#fff;padding:1rem;margin:1.25rem 0}
+.tutor .who{font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#3b4fa8;margin-bottom:.15rem}
+.tutor .ttl{font-weight:700;color:#1c2230;margin-bottom:.4rem}
+.tutor .tq{font-size:1.05rem;margin:.5rem 0 .7rem;line-height:1.6}
+.tutor .tbtns{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.4rem}
+.tutor .tbtns button{background:#fff;color:#1c2230;border:2px solid #c9d0ef;border-radius:.5rem;padding:.4rem .9rem;font-weight:600;cursor:pointer}
+.tutor .tbtns button:hover{border-color:#3b4fa8;background:#eef0fa}
+.tutor .tbtns button:disabled{opacity:.45;color:#64748b;text-decoration:line-through;cursor:default}
+.tutor .tbtns button.primary{background:#3b4fa8;color:#fff;border-color:#3b4fa8}
+.tutor .tfb{border-radius:10px;padding:.5rem .8rem;margin:.4rem 0;font-size:.95rem}
+.tutor .tfb.ok{background:#e5f4ea;color:#24683b}.tutor .tfb.no{background:#fdecea;color:#9b2c2c}
+.tutor .dots{display:flex;gap:5px;margin:.3rem 0}.tutor .dots i{width:22px;height:6px;border-radius:3px;background:#dcd8e6}.tutor .dots i.on{background:#3b4fa8}
+</style><script id="hz-stepper-js">
+(function(){
+function tex(el){try{if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]);}catch(e){}}
+function run(box,S){var i=0,fb='',ok=true,solved=false;
+ function render(){var h='<div class="who">Let\'s do it together</div><div class="ttl">'+S.title+'</div>';
+  if(i>=S.steps.length){box.innerHTML=h+'<div class="tfb ok">'+S.end+'</div><div class="tbtns"><button type="button" data-again>Do it again</button></div>';
+   box.querySelector('[data-again]').onclick=function(){i=0;fb='';solved=false;render();};tex(box);return;}
+  var st=S.steps[i];h+='<div class="dots">'+S.steps.map(function(_,j){return '<i class="'+(j<=i?'on':'')+'"></i>';}).join('')+'</div>';
+  if(st.vis)h+='<div style="margin:.4rem 0">'+st.vis+'</div>';
+  h+='<div class="tq">'+st.q+'</div>';if(fb)h+='<div class="tfb '+(ok?'ok':'no')+'">'+fb+'</div>';
+  if(!solved){var n=st.opts.length,k=(i*2+1)%n;h+='<div class="tbtns">'+st.opts.map(function(_,j){return (j+k)%n;}).map(function(j){return '<button type="button" data-j="'+j+'"'+(st._off&&st._off[j]?' disabled':'')+'>'+st.opts[j][0]+'</button>';}).join('')+'</div>';}
+  else h+='<div class="tbtns"><button type="button" class="primary" data-next>'+(i<S.steps.length-1?'Next →':'Finish ✓')+'</button></div>';
+  box.innerHTML=h;
+  box.querySelectorAll('[data-j]').forEach(function(b){b.onclick=function(){var j=+b.dataset.j,o=st.opts[j];
+   if(o[1]){fb=st.ok;ok=true;solved=true;st._off=null;}else{fb=o[2]||'Not quite. Have another look.';ok=false;st._off=st._off||{};st._off[j]=1;}render();};});
+  var nx=box.querySelector('[data-next]');if(nx)nx.onclick=function(){i++;fb='';solved=false;render();};
+  tex(box);}
+ render();}
+function go(){var D=window.HZ_STEPPERS||{};document.querySelectorAll('.tutor[data-stepper]').forEach(function(box){var S=D[box.dataset.stepper];if(S)run(box,S);});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+</script><!-- end hz-stepper engine -->
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4572b9e5c4984cd3a0d53765770f398c"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
