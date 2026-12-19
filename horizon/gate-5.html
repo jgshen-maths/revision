@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Horizon Gate V: The Unknown Letter</title>
+<style>
+:root{--board:#1e2e2a;--board2:#263a36;--chalk:#f4f2e8;--dim:#b9c7bf;--yel:#f7d56b;--pink:#ff9fb0;--blue:#8fd3ff;--grn:#a9e8a0;--wood:#8b5a2b;--wood2:#5e3a18;--room:#14110d}
+@media (prefers-color-scheme:light){:root{--room:#14110d}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--room);color:var(--chalk);font-family:Georgia,'Iowan Old Style',serif;line-height:1.6;font-size:17px;
+background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 2px,transparent 2px 46px)}
+.chalk{font-family:'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS','Marker Felt',cursive}
+a{color:var(--blue)}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+/* rail */
+#rail{position:sticky;top:0;z-index:50;background:rgba(20,17,13,.94);border-bottom:3px solid var(--wood);backdrop-filter:blur(4px)}
+#rail .in{max-width:980px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:8px 16px;align-items:center}
+#rail .brand{flex:none;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--yel);margin-right:8px;white-space:nowrap}
+#rail a{flex:none;width:34px;height:34px;border-radius:6px;display:grid;place-items:center;text-decoration:none;color:var(--dim);border:2px solid #4b3a28;background:#2a2218;font-size:19px}
+#rail a.on{background:var(--yel);color:#2a2218;border-color:var(--yel);transform:translateY(-2px)}
+#rail a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+/* gate */
+#gate{min-height:92vh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;padding:40px 16px;
+background:radial-gradient(ellipse at 50% 35%,#2d4540 0%,#1b2a26 55%,#111b18 100%);border-bottom:14px solid var(--wood)}
+#gate:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,rgba(255,255,255,.05) 0 2px,transparent 3px),radial-gradient(circle at 70% 60%,rgba(255,255,255,.04) 0 2px,transparent 3px);background-size:90px 90px,130px 130px;opacity:.7}
+#gate .series{letter-spacing:.34em;text-transform:uppercase;color:var(--yel);font-size:13px}
+#gate h1{font-size:clamp(38px,8vw,84px);margin:.1em 0 .05em;line-height:1.05;font-weight:400}
+#gate .sub{max-width:620px;margin:0 auto 22px;color:var(--dim)}
+.bigx{width:min(300px,62vw);height:auto;margin:6px auto;display:block}
+.bigx path{fill:none;stroke:var(--chalk);stroke-width:14;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.6s ease-out forwards}
+.bigx path:nth-child(2){animation-delay:1.1s;stroke:var(--yel)}
+.bigx text{fill:var(--pink);font-size:34px;opacity:0;animation:fade 1s 2.6s forwards}
+@keyframes draw{to{stroke-dashoffset:0}} @keyframes fade{to{opacity:1}}
+.btn{background:var(--yel);color:#2a2218;border:0;border-radius:8px;padding:10px 18px;font-size:16px;font-family:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--chalk);border:2px solid var(--dim)}
+.btn.sm{padding:5px 11px;font-size:14px}
+.btn[aria-pressed=true],.btn.act{background:var(--blue);color:#12302b}
+.plaque{display:inline-block;border:3px double var(--yel);padding:8px 20px;margin-top:18px;color:var(--yel);letter-spacing:.2em;font-size:12px;text-transform:uppercase}
+/* film */
+#film{margin:36px 0 10px}
+.frame{border:14px solid var(--wood);border-radius:10px;box-shadow:0 0 0 3px var(--wood2),0 18px 40px rgba(0,0,0,.6);background:var(--board);position:relative}
+.frame.in{padding:22px 22px 18px}
+.film-stage{min-height:300px;display:flex;flex-direction:column;justify-content:center}
+.film-date{color:var(--yel);font-size:15px;letter-spacing:.12em;text-transform:uppercase}
+.film-eq{font-size:clamp(24px,4.6vw,44px);margin:10px 0;line-height:1.3;color:var(--chalk)}
+.film-eq span.w{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:bottom;max-width:100%;animation:write 1.6s steps(30) forwards;width:0}
+@keyframes write{to{width:100%}}
+.film-line{color:var(--dim);max-width:720px}
+.film-ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.ticks{display:flex;gap:4px;flex:1;min-width:180px}
+.ticks i{flex:1;height:8px;border-radius:4px;background:#3b524c;cursor:pointer}
+.ticks i.on{background:var(--yel)} .ticks i.done{background:#7b9a8f}
+.ledge{height:14px;background:linear-gradient(#a06a35,#6d4320);border-radius:0 0 6px 6px;margin:0 -14px -14px;position:relative}
+.ledge b{position:absolute;top:-6px;height:6px;width:26px;border-radius:3px 3px 0 0;background:var(--chalk)}
+/* boards */
+.board{margin:70px 0;scroll-margin-top:64px}
+.board .frame.in{padding:26px 24px 22px}
+.tag{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.letter{width:62px;height:62px;border-radius:8px;background:#2a2218;border:3px solid var(--wood);display:grid;place-items:center;font-size:40px;color:var(--yel)}
+.board h2{font-size:clamp(26px,4.4vw,38px);font-weight:400;margin:0;line-height:1.15}
+.stamp{color:var(--yel);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.board p{margin:.7em 0}
+.cols{display:grid;grid-template-columns:1fr;gap:20px}
+@media(min-width:820px){.cols.two{grid-template-columns:1fr 1fr;align-items:start}}
+.fig{background:var(--board2);border:2px dashed #4d6a62;border-radius:8px;padding:10px;overflow:hidden}
+.fig svg{width:100%;height:auto;display:block}
+.cap{font-size:14px;color:var(--dim);margin:.4em 0 0}
+.toy{background:#18241f;border:2px solid #4d6a62;border-radius:10px;padding:14px;margin-top:18px}
+.toy h3{margin:0 0 6px;font-size:19px;font-weight:400;color:var(--blue)}
+.toy label{font-size:15px;color:var(--dim)}
+.toy input[type=range]{width:100%;accent-color:var(--yel)}
+.toy input[type=number],.toy select{background:#0f1814;color:var(--chalk);border:2px solid #4d6a62;border-radius:6px;padding:4px 8px;font-size:16px;font-family:inherit;width:90px}
+.toy select{width:auto;max-width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.read{font-size:18px;margin:6px 0}
+.hl{color:var(--yel)} .ok{color:var(--grn)} .bad{color:var(--pink)}
+.card{background:#2a2218;border-left:5px solid var(--yel);border-radius:6px;padding:10px 14px;margin-top:16px;font-size:16px}
+.card b{color:var(--yel)}
+.legend{border-left:5px solid var(--pink)} .legend b{color:var(--pink)}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px}
+.eqline{font-size:20px;margin:3px 0}
+.gate-nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+.chip{display:inline-block;border:2px solid #4d6a62;border-radius:999px;padding:2px 12px;margin:2px;font-size:15px;color:var(--dim)}
+.lamp{width:46px;height:46px;border-radius:50%;display:inline-grid;place-items:center;border:3px solid #4d6a62;background:#0f1814;color:var(--dim);font-size:18px}
+.lamp.on{background:var(--yel);color:#2a2218;border-color:var(--yel);box-shadow:0 0 18px rgba(247,213,107,.6)}
+table.t{border-collapse:collapse;margin:6px 0;font-size:15px}
+table.t td,table.t th{border:1px solid #4d6a62;padding:3px 10px;text-align:center}
+.finale{margin:70px 0 40px;text-align:center}
+.finale .frame.in{padding:34px 22px}
+.cols3{display:grid;grid-template-columns:1fr;gap:14px;text-align:left;margin-top:16px}
+@media(min-width:760px){.cols3{grid-template-columns:repeat(3,1fr)}}
+.cols3 .card{margin:0}
+footer{text-align:center;color:#8a8070;font-size:13px;padding:30px 16px 60px}
+@media(max-width:600px){.frame{border-width:8px}.frame.in,.board .frame.in{padding:16px 12px}.ledge{margin:0 -8px -8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bigx path{animation:none;stroke-dashoffset:0}.bigx text{animation:none;opacity:1}.film-eq span.w{animation:none;width:100%}}
+</style><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%20role%3D%22img%22%20aria-label%3D%22%E7%94%B3%20Shen%20Studio%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2212%22%20fill%3D%22%23B3261E%22/%3E%3Cpath%20d%3D%22M41.57%2027.7V42.46H27.58V27.7ZM15.1%2025.34V70.78H16.95C22.18%2070.78%2027.58%2067.91%2027.58%2066.65V62.18H41.57V90H44.01C48.82%2090%2054.3%2086.88%2054.3%2085.62V62.18H68.97V68.93H71.07C75.37%2068.93%2081.53%2066.65%2081.61%2065.89V29.64C83.38%2029.3%2084.39%2028.55%2084.9%2027.87L73.69%2019.19L68.12%2025.34H54.3V13.96C56.74%2013.62%2057.33%2012.7%2057.5%2011.52L41.57%2010V25.34H28.42L15.1%2020.2ZM54.3%2027.7H68.97V42.46H54.3ZM41.57%2059.82H27.58V44.82H41.57ZM54.3%2059.82V44.82H68.97V59.82Z%22%20fill%3D%22%23FFFFFF%22/%3E%3C/svg%3E">
+<style id="home-link">
+.homebtn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--line,#ddd);border-radius:999px;background:#fff;color:var(--ink,#1c2230);text-decoration:none;font:600 .88rem/1 Inter,system-ui,sans-serif;white-space:nowrap;flex-shrink:0}
+.homebtn:hover{background:#f1eff6}
+.homebtn svg{width:16px;height:16px}
+@media print{.homebtn{display:none!important}}
+</style>
+<style id="shen-brand">
+.shen-footer{display:flex;align-items:center;justify-content:center;gap:8px;padding:18px 12px 26px;font:500 13px/1.3 Inter,"Helvetica Neue",Arial,sans-serif;color:#6B6458;letter-spacing:.03em;text-align:center}
+.shen-footer svg{width:20px;height:20px;flex-shrink:0}
+.shen-footer b{font-weight:600;color:#1A1A1A}
+.shen-print-mark{display:none}
+@media print{.shen-footer{display:none!important}
+.shen-print-mark{display:flex!important;position:fixed;right:0;bottom:0;align-items:center;gap:1.5mm;font:500 7.5pt/1 Inter,Arial,sans-serif;color:#555;opacity:.75;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.shen-print-mark svg{width:4mm;height:4mm}}
+</style>
+<style id="hz-gate">
+.homebtn.gatehome{position:fixed;left:14px;bottom:14px;z-index:70;background:rgba(255,253,247,.92)!important;color:#1c1a16!important;border:1px solid rgba(28,26,22,.25)!important;backdrop-filter:blur(6px);font-family:Inter,system-ui,sans-serif}
+.shen-footer{position:relative;z-index:5;padding-bottom:70px!important;background:transparent!important}
+@media print{.homebtn.gatehome{display:none}}
+</style>
+</head><body>
+<nav id="rail" aria-label="Boards"><div class="in"><span class="brand chalk">Horizon Gate · 5</span>
+<a href="#b-h" title="h · The heap">h</a><a href="#b-q" title="q · The Babylonian square">q</a><a href="#b-d" title="d · Diophantus">d</a><a href="#b-j" title="j · al-jabr">j</a><a href="#b-c" title="c · The cubic duel">c</a><a href="#b-x" title="x · Why x?">x</a><a href="#b-n" title="n · The wall at degree five">n</a><a href="#b-g" title="g · Symmetry">g</a><a href="#b-b" title="b · Boole">b</a><a href="#b-s" title="s · The secret">s</a><a href="#b-f" title="f · Formulae today">f</a></div></nav>
+
+<header id="gate">
+<div>
+<div class="series chalk">Horizon Gate · Chapter 5 · Algebraic Language</div>
+<svg class="bigx" viewBox="0 0 200 200" role="img" aria-label="A letter x being drawn in chalk, with a question mark"><path d="M40 40 L160 160"/><path d="M160 40 L40 160"/><text x="168" y="34" class="chalk">?</text></svg>
+<h1 class="chalk">The Unknown Letter</h1>
+<p class="sub">For nearly 4,000 years people have been hiding a number behind a letter and then chasing it. Come in and meet the heap, the square, the restoration, the duel, the wall, and the secret.</p>
+<button class="btn" onclick="document.getElementById('film').scrollIntoView({behavior:'smooth'})">Step inside</button>
+<div class="plaque chalk">A closing unit: stories and toys, no exercises</div>
+</div></header>
+
+<main class="wrap">
+<section id="film" aria-label="The whole story in nine scenes">
+<div class="stamp chalk" style="margin-bottom:6px">The whole picture · autoplay</div>
+<div class="frame in"><div class="film-stage" id="stage" aria-live="polite"></div>
+<div class="film-ctl"><button class="btn sm" id="fPlay" aria-pressed="false">Pause</button><button class="btn sm ghost" id="fPrev">Back</button><button class="btn sm ghost" id="fNext">Next</button>
+<label>Speed <select id="fSpd" aria-label="Film speed"><option value="1.6">0.6×</option><option value="1" selected>1×</option><option value="0.6">1.6×</option></select></label><div class="ticks" id="ticks"></div></div>
+<div class="ledge"><b style="left:20px"></b><b style="left:60px;background:var(--yel)"></b><b style="left:94px;background:var(--pink)"></b></div></div>
+</section>
+
+<!-- BOARD h -->
+<section class="board" id="b-h"><div class="tag"><div class="letter chalk">h</div><div><div class="stamp chalk">c. 1550 BC · Egypt</div><h2 class="chalk">The Heap</h2></div></div>
+<div class="frame in">
+<div class="cols two"><div>
+<p>A scribe named Ahmes copied a roll of problems onto papyrus about 3,500 years ago. We call it the Rhind Papyrus. Many of its problems begin with the same word, <em>aha</em>, which means <em>heap</em>. The heap is a quantity nobody has told you yet.</p>
+<p>One of them says: <span class="hl">a heap and its seventh together make 19. How big is the heap?</span> There was no letter and no equals sign, so the scribe used a trick: guess any heap, see how wrong the total is, and scale the guess up to fit.</p>
+<p>The trick works for one reason. If you double the heap, you double the total. A machine like that is <em>linear</em>, as in Theorem 33 of Section 5.5.</p></div>
+<div class="fig"><svg viewBox="0 0 580 110" role="img" aria-label="Bar model: heap is seven parts, plus one part, makes eight parts worth 19"><g id="hFixed"></g></svg><p class="cap">The heap is seven parts and its seventh is one more part: eight equal parts share 19, so one part is 19/8 = 2⅜ and the heap is 7 × 2⅜ = 16⅝.</p></div></div>
+<div class="toy"><h3 class="chalk">Toy: the scribe's guess</h3>
+<div class="row"><label for="hG">Guess the heap: <b class="hl" id="hGv">7</b></label></div><input type="range" id="hG" min="1" max="40" step="0.125" value="7" aria-label="guess for the heap">
+<div class="read" id="hOut"></div><svg viewBox="0 0 580 90" id="hBar" role="img" aria-label="guess bar compared with 19"></svg>
+<div class="row"><button class="btn sm" id="hFix">Let the scribe scale the guess</button></div></div>
+<div class="card"><b>Still true today.</b> This is called <em>false position</em>. It was used for thousands of years, and a modern calculator solving a linear equation is doing the same job with a letter.</div>
+</div></section>
+
+<!-- BOARD q -->
+<section class="board" id="b-q"><div class="tag"><div class="letter chalk">q</div><div><div class="stamp chalk">c. 1800 BC · Babylon</div><h2 class="chalk">The Square on the Clay</h2></div></div>
+<div class="frame in">
+<div class="cols two"><div>
+<p>Babylonian students pressed wedges into wet clay and learned to solve what we call quadratic equations. One tablet in the British Museum begins like a riddle: <span class="hl">&ldquo;I added the area of my square and its side, and I got three quarters.&rdquo;</span> In today's letters, <span class="mono">x² + x = 3/4</span>.</p>
+<p>They had no formula. They had a picture. Cut the side strip in two halves, put one on each side of the square, and a corner is missing. Fill the corner and you have a bigger square whose side you can read off. This move is the ancestor of the quadratic formula, and the name today is <em>completing the square</em>.</p></div>
+<div class="fig"><svg id="qSvg" viewBox="0 0 330 250" role="img" aria-label="Completing the square diagram"></svg><p class="cap" id="qCap"></p></div></div>
+<div class="toy"><h3 class="chalk">Toy: complete the square</h3>
+<div class="row"><label for="qX">Square side <b class="hl" id="qXv"></b></label><input type="range" id="qX" min="0.5" max="6" step="0.5" value="3"></div>
+<div class="row"><label for="qB">Number of sides added <b class="hl" id="qBv"></b></label><input type="range" id="qB" min="1" max="12" step="1" value="10"></div>
+<div class="row"><button class="btn sm" id="qRid">The Babylonian riddle (x = ½, one side)</button><button class="btn sm ghost" id="qAk">al-Khwarizmi's example (x = 3, ten sides)</button></div><div class="read" id="qOut"></div></div>
+<div class="card"><b>Fact.</b> The famous example <span class="mono">x² + 10x = 39</span> reappears on the board of al-Khwarizmi. Its answer is 3, and the big square has side 8.</div>
+</div></section>
+
+<!-- BOARD d -->
+<section class="board" id="b-d"><div class="tag"><div class="letter chalk">d</div><div><div class="stamp chalk">c. AD 250 · Alexandria</div><h2 class="chalk">The Epitaph</h2></div></div>
+<div class="frame in">
+<div class="cols two"><div>
+<p>Diophantus wrote the <em>Arithmetica</em>, thirteen books of problems. He was the first we know to give the unknown its own symbol, a kind of abbreviation, so that the problem could be written on one line instead of a paragraph. Historians call his style <em>syncopated</em>: part words, part symbols.</p>
+<p>Very little is known about his life, but a riddle in a later Greek collection says it all, if you can solve it. It is said to be his tombstone:</p>
+<p class="chalk" style="color:var(--yel)">He was a boy for a sixth of his life, and the beard came after another twelfth. After one more seventh he married, and five years later he had a son. The son lived half as long as his father, and the father died four years after the son.</p>
+<p>The riddle is a pure <em>aha</em> problem: the unknown is the life itself.</p></div>
+<div class="fig"><svg id="dSvg" viewBox="0 0 580 150" role="img" aria-label="Life bar of Diophantus"></svg><p class="cap">Slide the length of the life. The right length leaves no gap.</p></div></div>
+<div class="toy"><h3 class="chalk">Toy: how long did he live?</h3>
+<div class="row"><label for="dL">Age at death: <b class="hl" id="dLv">60</b></label></div><input type="range" id="dL" min="30" max="120" step="1" value="60" aria-label="age at death">
+<div class="read" id="dOut"></div></div>
+<div class="card"><b>Fact.</b> The riddle comes from a Greek collection called the <em>Palatine Anthology</em>, written long after Diophantus. Nobody can prove that it is truly his epitaph, so treat it as a legend.</div>
+</div></section>
+
+<!-- BOARD j -->
+<section class="board" id="b-j"><div class="tag"><div class="letter chalk">j</div><div><div class="stamp chalk">c. AD 820 · Baghdad</div><h2 class="chalk">Restoration and Balance</h2></div></div>
+<div class="frame in">
+<div class="cols two"><div>
+<p>In the House of Wisdom in Baghdad, a scholar named Muhammad ibn Musa al-Khwarizmi wrote a short book on solving equations. Its title contained two words: <em>al-jabr</em>, restoring (putting back a missing piece, the way a bone-setter does), and <em>al-muqabala</em>, balancing (cancelling the same thing from both sides).</p>
+<p>The first word became <em>algebra</em>. His own name, written in Latin as <em>Algoritmi</em>, became <em>algorithm</em>. Both words you use were born in one book.</p>
+<p>Everything in the book was written in words, with no symbols at all: a square, roots, and dirhams. Even so, the rules are the ones in Theorem 28 of Section 5.5: do the same to both sides, and undo in order.</p></div>
+<div class="fig"><svg viewBox="0 0 340 210" id="jSvg" role="img" aria-label="Balance scale with the current equation"></svg><p class="cap">Every step keeps the scale level.</p></div></div>
+<div class="toy"><h3 class="chalk">Toy: restore, balance, finish</h3>
+<div class="row"><label for="jSel">Equation </label><select id="jSel"><option value="0">5x − 3 = 2x + 9</option><option value="1">3x + 2 = 20 − 3x</option><option value="2">x² + 21 = 10x (al-Khwarizmi style)</option></select><button class="btn sm" id="jNext">Next step</button><button class="btn sm ghost" id="jReset">Reset</button></div>
+<div id="jOut"></div></div>
+<div class="card"><b>Fact.</b> His own geometric proof of <span class="mono">x² + 10x = 39</span> uses exactly the square of the Babylonians. Look at board q again with the sliders at 3 and 10.</div>
+</div></section>
+
+<!-- BOARD c -->
+<section class="board" id="b-c"><div class="tag"><div class="letter chalk">c</div><div><div class="stamp chalk">1515 – 1545 · Italy</div><h2 class="chalk">The Duel of the Cubics</h2></div></div>
+<div class="frame in">
+<div class="cols two"><div>
+<p>For hundreds of years nobody could solve a cubic equation such as <span class="mono">x³ + 6x = 20</span>. Around 1515 a professor in Bologna, Scipione del Ferro, found a way and told almost no one. In 1535 Niccolò Tartaglia won a public contest by solving thirty cubics, and Gerolamo Cardano begged him for the secret and promised to keep it.</p>
+<p>In 1545 Cardano printed it, in a book called <em>Ars Magna</em>, giving credit to del Ferro and Tartaglia. Tartaglia was furious. Cardano's pupil Ludovico Ferrari had added a method for the quartic, and the quarrel ended in a public challenge that Ferrari won.</p>
+<p>The formula had a strange side effect. For <span class="mono">x³ = 15x + 4</span>, whose answer is 4, it passes through the square root of a negative number, <span class="mono">√−121</span>. In 1572 Rafael Bombelli dared to compute with it anyway, and the impossible parts cancelled: <span class="mono">(2 + i) + (2 − i) = 4</span>. That moment is the birth of complex numbers.</p></div>
+<div class="fig"><svg id="cSvg" viewBox="0 0 340 260" role="img" aria-label="Graph of a cubic with its root"></svg><p class="cap">The curve crosses zero at the answer.</p></div></div>
+<div class="toy"><h3 class="chalk">Toy: Cardano's recipe for x³ + px = q</h3>
+<div class="row"><label for="cP">p = <b class="hl" id="cPv"></b></label><input type="range" id="cP" min="1" max="12" step="1" value="6"></div>
+<div class="row"><label for="cQ">q = <b class="hl" id="cQv"></b></label><input type="range" id="cQ" min="1" max="60" step="1" value="20"></div>
+<div class="read" id="cOut"></div></div>
+<div class="card legend"><b>Honest note.</b> Cardano's story is full of secrets and betrayals, but the main outline (del Ferro, Tartaglia, Cardano, Ferrari, 1545) is well documented.</div>
+</div></section>
+
+<!-- BOARD x -->
+<section class="board" id="b-x"><div class="tag"><div class="letter chalk">x</div><div><div class="stamp chalk">1557 – 1637 · London, Paris, Leiden</div><h2 class="chalk">Why x?</h2></div></div>
+<div class="frame in">
+<div class="cols two"><div>
+<p>Notation took a thousand years. In 1557 the Welsh writer Robert Recorde introduced the equals sign in a book called <em>The Whetstone of Witte</em>. He drew two long parallel lines <em>&ldquo;bicause noe 2 thynges, can be moare equalle&rdquo;</em>.</p>
+<p>In 1591 François Viète made the next leap. He used vowels for the unknowns and consonants for the knowns, so that one rule, with letters in the place of numbers, solves a whole family of problems at once. That is the idea behind every formula in Section 5.5.</p>
+<p>In 1637 René Descartes published <em>La Géométrie</em> and chose the end of the alphabet for unknowns and the start for knowns: <i>a</i>, <i>b</i>, <i>c</i> for the numbers we know, <i>x</i>, <i>y</i>, <i>z</i> for the ones we hunt. We still follow him.</p></div>
+<div class="fig"><svg viewBox="0 0 330 230" role="img" aria-label="A printer's type case with compartments, where x, y and z are highlighted"><g id="xCase"></g></svg><p class="cap">A printer's type case: one compartment for each letter. Descartes's unknowns live in the last three.</p></div></div>
+<div class="toy"><h3 class="chalk">Toy 1: one equation through five centuries</h3>
+<div class="row" id="xEras"></div><div class="eqline chalk" id="xEq"></div><div class="cap" id="xNote"></div></div>
+<div class="toy"><h3 class="chalk">Toy 2: why letters win</h3>
+<p style="margin:.3em 0">Viète's trick: solve <span class="mono">a·x + b = c</span> once, as <span class="mono">x = (c − b) / a</span>, and then every problem of this kind is answered by filling in three numbers.</p>
+<div class="row"><label>a <input type="number" id="xa" value="3"></label><label>b <input type="number" id="xb" value="5"></label><label>c <input type="number" id="xc" value="23"></label></div>
+<div class="read" id="xOut"></div></div>
+<div class="card legend"><b>Two legends, neither proven.</b> One says Descartes took x, y and z because they were the letters a printer had to spare. Another says x comes from the Arabic word <em>shay</em> (&ldquo;thing&rdquo;), written <em>xay</em> in old Spanish. Many historians doubt that one; nobody knows for certain. Descartes also wrote <span class="mono">xx</span> for <i>x</i>-squared, and his equals sign looked like <span class="mono">∝</span>.</div>
+</div></section>
+
+<!-- BOARD n -->
+<section class="board" id="b-n"><div class="tag"><div class="letter chalk">n</div><div><div class="stamp chalk">1799 – 1832 · Göttingen, Oslo, Paris</div><h2 class="chalk">The Wall at Degree Five</h2></div></div>
+<div class="frame in">
+<div class="cols two"><div>
+<p>After the cubic and the quartic, everyone expected a formula for the quintic, the equation with <i>x</i>⁵ in it, built from plus, minus, times, divide and roots. Mathematicians hunted for it for almost 300 years.</p>
+<p>In 1799 Carl Friedrich Gauss showed that a degree-<i>n</i> equation always has <i>n</i> solutions (counting complex ones). So the answers exist. In 1824 the young Norwegian Niels Henrik Abel proved something new and surprising: there is <em>no</em> such formula for the general quintic. The wall is real.</p>
+<p>Évariste Galois, in France, found out <em>why</em>. He attached a group of symmetries to each equation. His ideas came out in the last years of a very short life: he died in 1832 at the age of 20, after a duel, having written his discoveries down the night before.</p></div>
+<div class="fig"><svg id="nSvg" viewBox="0 0 340 220" role="img" aria-label="Graph of a polynomial with its roots"></svg><p class="cap" id="nCap"></p></div></div>
+<div class="toy"><h3 class="chalk">Toy 1: climb the degrees</h3>
+<div class="row" id="nBtns"></div><div class="read" id="nOut"></div></div>
+<div class="toy"><h3 class="chalk">Toy 2: when there is no formula, chase it</h3>
+<p style="margin:.3em 0">The equation <span class="mono">x⁵ − x − 1 = 0</span> has a real answer, but no formula in roots can write it. Newton's method creeps up on it: <span class="mono">new = x − f(x) / f′(x)</span>.</p>
+<div class="row"><button class="btn sm" id="nStep">One Newton step</button><button class="btn sm ghost" id="nReset">Reset</button></div><div class="read mono" id="nNew"></div></div>
+<div class="card"><b>Did you know?</b> The wall does not mean &ldquo;unsolvable.&rdquo; Many particular quintics have neat roots. It means there is no <em>single recipe</em> that works for them all.</div>
+</div></section>
+
+<!-- BOARD g -->
+<section class="board" id="b-g"><div class="tag"><div class="letter chalk">g</div><div><div class="stamp chalk">1915 – 1935 · Göttingen</div><h2 class="chalk">Letters That Do Not Commute</h2></div></div>
+<div class="frame in">
+<div class="cols two"><div>
+<p>In Section 1.1 you learnt that 3 + 5 and 5 + 3 are the same: addition commutes. Galois's symmetries do not always behave like that. Flip a triangle and then rotate it, and you end up in a different place from rotating first and then flipping.</p>
+<p>Emmy Noether, in Göttingen, took this much further. She rebuilt algebra around the <em>structures</em> that letters obey, rather than around the numbers they stand for. For years her lectures were advertised under the name of her colleague David Hilbert, because women were not allowed to hold a position. Einstein praised her as a creative mathematical genius.</p>
+<p>In 1918 she proved a theorem of a different kind that physicists use daily: every continuous symmetry of a physical law brings with it a quantity that never changes. Symmetry in time gives energy conservation, and symmetry in space gives momentum conservation.</p></div>
+<div class="fig"><svg id="gSvg" viewBox="0 0 300 230" role="img" aria-label="A triangle with labelled corners"></svg><p class="cap">R turns the triangle by a third of a turn; F flips it left to right.</p></div></div>
+<div class="toy"><h3 class="chalk">Toy: does order matter?</h3>
+<div class="row"><button class="btn sm" id="gR">R (rotate)</button><button class="btn sm" id="gF">F (flip)</button><button class="btn sm ghost" id="gZ">Reset</button><button class="btn sm ghost" id="gC">Compare R-then-F with F-then-R</button></div>
+<div class="read mono" id="gOut"></div></div>
+<div class="card"><b>Fact.</b> Noether's idea of studying structure, not numbers, is why a university course called &ldquo;abstract algebra&rdquo; looks so unlike school algebra, and why the same ideas now drive cryptography, chemistry and particle physics.</div>
+</div></section>
+
+<!-- BOARD b -->
+<section class="board" id="b-b"><div class="tag"><div class="letter chalk">b</div><div><div class="stamp chalk">1854 · Cork · 1937 · Massachusetts</div><h2 class="chalk">Letters That Mean Yes or No</h2></div></div>
+<div class="frame in">
+<div class="cols two"><div>
+<p>George Boole was a self-taught schoolmaster who became a professor at Queen's College, Cork. In 1854 he published <em>The Laws of Thought</em>, with a bold claim: reasoning itself can be written as algebra. Let a letter stand for a statement, with 1 for true and 0 for false. Then <em>and</em> is multiplication, and <em>not</em> is 1 − <i>a</i>.</p>
+<p>It looked like philosophy for eighty years. In 1937 a student at MIT, Claude Shannon, noticed in his master's thesis that Boole's algebra describes switches and relays exactly. Every phone, laptop and game console is built from that idea: billions of tiny switches obeying Boole's laws.</p></div>
+<div class="fig"><svg viewBox="0 0 330 150" role="img" aria-label="Three input lamps and two output lamps of a full adder"><g id="bFig"></g></svg><p class="cap">A full adder: the circuit behind every addition a computer does.</p></div></div>
+<div class="toy"><h3 class="chalk">Toy: a one-digit adder made from algebra</h3>
+<div class="row"><button class="btn sm" id="bA" aria-pressed="false">A = 0</button><button class="btn sm" id="bB" aria-pressed="false">B = 0</button><button class="btn sm" id="bC" aria-pressed="false">carry-in = 0</button></div>
+<div class="row" id="bLamps"></div><div class="read" id="bOut"></div></div>
+<div class="card"><b>Fact.</b> With letters that only take the values 0 and 1: <span class="mono">a·b</span> is AND, <span class="mono">a + b − a·b</span> is OR, <span class="mono">a + b − 2ab</span> is exclusive-or. The ordinary algebra you have learnt this year carries the whole logic of a computer.</div>
+</div></section>
+
+<!-- BOARD s -->
+<section class="board" id="b-s"><div class="tag"><div class="letter chalk">s</div><div><div class="stamp chalk">1960 – 1979 · Today</div><h2 class="chalk">The Secret on a Line</h2></div></div>
+<div class="frame in">
+<div class="cols two"><div>
+<p>In 1979 Adi Shamir, the &ldquo;S&rdquo; of RSA, published a two-page idea for sharing a secret. Imagine five people, each holding a share, where any two of them together can unlock a vault but a single person learns nothing at all.</p>
+<p>The secret is the point where a line cuts the vertical axis. A random line is drawn through it, and each person receives one point on that line. Two points define the line, so two people recover the secret. One point lies on 101 different lines, one for every possible secret, so one person is stuck. The arithmetic is done in the clock arithmetic of Section 1.3, modulo a prime.</p>
+<p>A related idea, Reed&ndash;Solomon codes from 1960, uses polynomials in the same spirit to repair damaged data. It is why a scratched disc still plays, a crumpled QR code still scans, and deep-space probes can send pictures home across billions of kilometres.</p></div>
+<div class="fig"><svg id="sSvg" viewBox="0 0 330 330" role="img" aria-label="Grid with the line modulo 101 and the chosen shares"></svg><p class="cap">The faint dots are the line, which wraps round like a clock.</p></div></div>
+<div class="toy"><h3 class="chalk">Toy: share a secret among five people</h3>
+<div class="row"><label for="sS">Secret (0 to 100) <input type="number" id="sS" min="0" max="100" value="42"></label><label for="sA">Random slope (1 to 100) <input type="number" id="sA" min="1" max="100" value="37"></label></div>
+<div class="row" id="sShares"></div><div class="read" id="sOut"></div></div>
+<div class="card"><b>Fact.</b> Real systems use much bigger primes, but the algebra is exactly the same: <span class="mono">y = secret + slope · x</span>, with all arithmetic done modulo a prime.</div>
+</div></section>
+
+<!-- BOARD f -->
+<section class="board" id="b-f"><div class="tag"><div class="letter chalk">f</div><div><div class="stamp chalk">Today · everywhere</div><h2 class="chalk">The Formula Wall</h2></div></div>
+<div class="frame in">
+<div class="cols two"><div>
+<p>Every engineer, pilot, doctor and game designer carries a small wall of formulae in their head. The skill from Section 5.5 is the one that makes a formula useful: change the subject, and the same law answers a different question.</p>
+<p>Kepler's third law, T² = r³, connects the year of a planet to its distance from the Sun. Know the year, and you can work out the distance. The astronomer who first measured a planet's year did not need to travel there.</p>
+<p>The pendulum, from the lab in Tab 5 of Section 5.5, was used for centuries to find <i>g</i>. Rearranging gave a way to <em>weigh the Earth's pull</em> with a string and a stopwatch.</p></div>
+<div class="fig"><svg viewBox="0 0 330 230" role="img" aria-label="Sun, Earth and Jupiter orbits"><g id="fFig"></g></svg><p class="cap">Distance in astronomical units (AU): Earth is 1, Jupiter is about 5.2.</p></div></div>
+<div class="toy"><h3 class="chalk">Toy: pick a formula, pick the subject</h3>
+<div class="row"><label for="fSel">Formula </label><select id="fSel"></select><label for="fSub">Make the subject </label><select id="fSub"></select></div>
+<div class="row" id="fIn"></div><div class="read" id="fOut"></div></div>
+<div class="card"><b>Fact.</b> Jupiter's year is 11.86 Earth years. The toy gives a distance of 5.2 AU, which is what telescopes measure.</div>
+</div></section>
+
+<!-- FINALE -->
+<section class="finale"><div class="frame in"><div class="stamp chalk">The gate stands open</div><h2 class="chalk" style="font-size:clamp(28px,5vw,46px);font-weight:400;margin:.2em 0">Behind every letter, a person</h2>
+<p style="max-width:700px;margin:.5em auto">A scribe with a papyrus, a tablet-maker in Babylon, a scholar in Baghdad, a duellist, a printer, a boy of twenty, a woman who was not allowed on the payroll. They all did the same thing you did this chapter: they wrote a letter for something they did not know yet, and then they went and found it.</p>
+<div class="cols3"><div class="card"><b>Read</b><br>Dunham, <em>Journey Through Genius</em>. Livio, <em>The Equation That Couldn't Be Solved</em>. Derbyshire, <em>Unknown Quantity</em>.</div><div class="card"><b>Explore</b><br>Try Newton's method on other equations. Try different primes in the secret-sharing toy. Rebuild a half adder with paper and a pencil.</div><div class="card"><b>Climb</b><br>Next: the letters will start to move, change and be drawn. The next gate opens at the end of Chapter 6.</div></div>
+<div class="gate-nav"><a class="btn ghost" href="#gate" style="text-decoration:none">Back to the start</a></div></div></section>
+</main>
+<footer>Horizon Gate · Chapter 5 · The Unknown Letter</footer>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+const C={chalk:'#f4f2e8',dim:'#b9c7bf',yel:'#f7d56b',pink:'#ff9fb0',blue:'#8fd3ff',grn:'#a9e8a0',dk:'#12201b'};
+function el(t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e}
+function put(svg,list){svg.replaceChildren();list.forEach(x=>svg.appendChild(x))}
+function fmt(v,d){d=d==null?3:d;return String(Math.round(v*Math.pow(10,d))/Math.pow(10,d))}
+function rect(x,y,w,h,f,s,dash){return el('rect',{x:x,y:y,width:Math.max(w,0),height:Math.max(h,0),fill:f,stroke:s||'none','stroke-width':2,'stroke-dasharray':dash||'0'})}
+function txt(x,y,s,c,sz,anchor){return el('text',{x:x,y:y,fill:c||C.chalk,'font-size':sz||14,'text-anchor':anchor||'middle','font-family':'Segoe Print,Bradley Hand,Comic Sans MS,cursive'},s)}
+
+/* ---------- FILM ---------- */
+const SC=[
+['c. 1550 BC · Egypt','A heap and its seventh make 19','The scribe Ahmes guesses a heap, sees the total is wrong, and scales the guess: the heap is 16⅝.'],
+['c. 1800 BC · Babylon','area + side = ¾','A clay tablet. Cut the side in halves, complete the square, and read off the answer: ½.'],
+['c. AD 250 · Alexandria','x/6 + x/12 + x/7 + 5 + x/2 + 4 = x','Diophantus abbreviates the unknown. The tombstone riddle gives 84 years.'],
+['c. AD 820 · Baghdad','5x − 3 = 2x + 9  →  x = 4','Al-Khwarizmi names two moves: al-jabr (restore) and al-muqabala (balance). Algebra and algorithm are born.'],
+['1545 · Nuremberg','x³ + 6x = 20  →  x = 2','Cardano prints the cubic formula. Square roots of negative numbers appear on the way.'],
+['1637 · Leiden','a, b, c known · x, y, z unknown','Descartes fixes the alphabet convention that we still use.'],
+['1832 · Paris','x⁵ + …  =  0   no formula','Galois, aged twenty, explains why the quintic has no formula in roots. He died in a duel.'],
+['1854 · Cork','a ∧ b = a·b,  ¬a = 1 − a','Boole turns logic into algebra with the letters 0 and 1. In 1937 Shannon builds circuits from it.'],
+['Today · everywhere','y = secret + slope · x','A line, a prime, five people: algebra keeps secrets, repairs scratched discs and answers any rearranged formula.']
+];
+let fi=0,playing=true,timer=null,spd=1;
+const stage=$('stage'),ticks=$('ticks');
+SC.forEach((s,i)=>{const t=document.createElement('i');t.title=s[0];t.onclick=()=>{fi=i;showF();restart()};ticks.appendChild(t)});
+function showF(){
+ const s=SC[fi];stage.replaceChildren();
+ const d=document.createElement('div');d.className='film-date chalk';d.textContent=s[0]+' · scene '+(fi+1)+' of '+SC.length;
+ const q=document.createElement('div');q.className='film-eq chalk';const w=document.createElement('span');w.className='w';w.textContent=s[1];q.appendChild(w);
+ const l=document.createElement('div');l.className='film-line';l.textContent=s[2];
+ stage.append(d,q,l);
+ [...ticks.children].forEach((t,i)=>t.className=i===fi?'on':(i<fi?'done':''));
+}
+function restart(){clearInterval(timer);if(playing)timer=setInterval(()=>{fi=(fi+1)%SC.length;showF()},4800*spd)}
+$('fPlay').onclick=()=>{playing=!playing;$('fPlay').textContent=playing?'Pause':'Play';$('fPlay').setAttribute('aria-pressed',playing?'false':'true');restart()};
+$('fPrev').onclick=()=>{fi=(fi+SC.length-1)%SC.length;showF();restart()};
+$('fNext').onclick=()=>{fi=(fi+1)%SC.length;showF();restart()};
+$('fSpd').onchange=e=>{spd=parseFloat(e.target.value);restart()};
+showF();
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches){playing=false;$('fPlay').textContent='Play';$('fPlay').setAttribute('aria-pressed','true')}
+restart();
+if('IntersectionObserver' in window){new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)clearInterval(timer);else restart()})},{threshold:.2}).observe($('film'))}
+
+/* ---------- RAIL ---------- */
+if('IntersectionObserver' in window){
+ const links=[...document.querySelectorAll('#rail a')];
+ const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-35% 0px -55% 0px'});
+ document.querySelectorAll('.board').forEach(b=>io.observe(b));
+}
+
+/* ---------- h ---------- */
+(function(){
+ const g=[];for(let i=0;i<8;i++){g.push(rect(10+i*68,18,66,44,i<7?'#2f5a6f':'#7a6420',C.chalk));g.push(txt(43+i*68,46,i<7?'2⅜':'2⅜',C.chalk,17))}
+ g.push(txt(250,92,'heap: 7 parts',C.blue,22));g.push(txt(10+7*68+33,92,'⅐',C.yel,22));
+ put($('hFixed'),[]);const f=$('hFixed');g.forEach(x=>f.appendChild(x));
+ function draw(){
+  const v=parseFloat($('hG').value),tot=v*8/7;$('hGv').textContent=fmt(v);
+  $('hOut').innerHTML='Guess <b class="hl">'+fmt(v)+'</b> + its seventh <b class="hl">'+fmt(v/7)+'</b> = <b>'+fmt(tot)+'</b> &nbsp; (the target is 19) &nbsp; '+(Math.abs(tot-19)<1e-6?'<span class="ok">exact!</span>':(tot<19?'<span class="bad">too small, scale up by 19 ÷ '+fmt(tot)+' = '+fmt(19/tot,4)+'</span>':'<span class="bad">too big, scale down by 19 ÷ '+fmt(tot)+' = '+fmt(19/tot,4)+'</span>'));
+  const px=12,s=$('hBar');put(s,[rect(10,14,v*px,34,'#2f5a6f',C.chalk),rect(10+v*px,14,v/7*px,34,'#7a6420',C.chalk),el('line',{x1:10+19*px,y1:6,x2:10+19*px,y2:62,stroke:C.pink,'stroke-width':3,'stroke-dasharray':'5 4'}),txt(10+19*px,78,'19',C.pink,15)]);
+ }
+ $('hG').oninput=draw;$('hFix').onclick=()=>{$('hG').value=16.625;draw()};draw();
+})();
+
+/* ---------- q ---------- */
+(function(){
+ function draw(){
+  const x=+$('qX').value,b=+$('qB').value,h=b/2,px=Math.min(26,225/(x+h)),ox=10,oy=10;
+  $('qXv').textContent=x;$('qBv').textContent=b;
+  const s=[];const X=ox,Y=oy+h*px;
+  s.push(rect(X,Y,x*px,x*px,'#2f5a6f',C.chalk));s.push(txt(X+x*px/2,Y+x*px/2+5,'x²',C.chalk,16));
+  s.push(rect(X+x*px,Y,h*px,x*px,'#7a6420',C.chalk));s.push(txt(X+x*px+h*px/2,Y+x*px/2+5,fmt(h)+'x',C.chalk,13));
+  s.push(rect(X,oy,x*px,h*px,'#7a6420',C.chalk));s.push(txt(X+x*px/2,oy+h*px/2+5,fmt(h)+'x',C.chalk,13));
+  s.push(rect(X+x*px,oy,h*px,h*px,'rgba(255,159,176,.25)',C.pink,'5 4'));s.push(txt(X+x*px+h*px/2,oy+h*px/2+5,fmt(h*h),C.pink,13));
+  put($('qSvg'),s);
+  const c=x*x+b*x,big=c+h*h;
+  $('qOut').innerHTML='<div class="eqline mono">x² + '+b+'x = '+fmt(c)+'</div><div>Add the missing corner, <b>'+fmt(h*h)+'</b>, to both sides: the big square has area '+fmt(c)+' + '+fmt(h*h)+' = <b>'+fmt(big)+'</b>, so its side is √'+fmt(big)+' = '+fmt(Math.sqrt(big))+'. Take away the half-strip '+fmt(h)+': <b class="hl">x = '+fmt(Math.sqrt(big)-h)+'</b>.</div>';
+  $('qCap').textContent='Big square: side x + '+fmt(h)+', area '+fmt(big)+'.';
+ }
+ $('qX').oninput=draw;$('qB').oninput=draw;$('qRid').onclick=()=>{$('qX').value=0.5;$('qB').value=1;draw()};$('qAk').onclick=()=>{$('qX').value=3;$('qB').value=10;draw()};draw();
+})();
+
+/* ---------- d ---------- */
+(function(){
+ function draw(){
+  const L=+$('dL').value;$('dLv').textContent=L;
+  const parts=[[L/6,'#2f5a6f','boy'],[L/12,'#3f6f4a','beard'],[L/7,'#7a6420','wait'],[5,'#8a4a60','5 yrs'],[L/2,'#4a4a8a','son'],[4,'#6a4a2a','4 yrs']];
+  const sum=parts.reduce((a,p)=>a+p[0],0),px=560/130;let x=10;const s=[];
+  parts.forEach(p=>{s.push(rect(x,30,p[0]*px,50,p[1],C.chalk));if(p[0]*px>44)s.push(txt(x+p[0]*px/2,60,p[2],C.chalk,18));x+=p[0]*px});
+  s.push(el('line',{x1:10+L*px,y1:14,x2:10+L*px,y2:90,stroke:C.yel,'stroke-width':3}));s.push(txt(10+L*px,118,'age '+L,C.yel,22));
+  const gap=L-sum;if(gap>0.0001){s.push(rect(10+sum*px,30,gap*px,50,'rgba(255,159,176,.2)',C.pink,'5 4'))}
+  put($('dSvg'),s);
+  $('dOut').innerHTML='Parts add up to <b>'+fmt(sum,2)+'</b> years; the life is <b>'+L+'</b>. '+(Math.abs(gap)<1e-6?'<span class="ok">No gap. The answer is 84 years.</span>':(gap>0?'<span class="bad">A gap of '+fmt(gap,2)+' years is left over: the life is too long.</span>':'<span class="bad">The parts overshoot by '+fmt(-gap,2)+' years: the life is too short.</span>'));
+ }
+ $('dL').oninput=draw;draw();
+})();
+
+/* ---------- j ---------- */
+(function(){
+ const EQ=[
+  {l:'5x − 3',r:'2x + 9',st:[['Al-jabr: restore the missing 3 by adding 3 to both sides','5x','2x + 12'],['Al-muqabala: balance by removing 2x from both sides','3x','12'],['Divide both sides by 3','x','4']],chk:'Check: 5(4) − 3 = 17 and 2(4) + 9 = 17.'},
+  {l:'3x + 2',r:'20 − 3x',st:[['Al-jabr: restore the missing 3x by adding 3x to both sides','6x + 2','20'],['Al-muqabala: remove the 2 from both sides','6x','18'],['Divide both sides by 6','x','3']],chk:'Check: 3(3) + 2 = 11 and 20 − 3(3) = 11.'},
+  {l:'x² + 21',r:'10x',st:[['Move everything to one side (modern notation)','x² − 10x + 21','0'],['Complete the square: x² − 10x + 25 is (x − 5)², so add 4 to both sides','(x − 5)²','4'],['Take the square root: x − 5 = 2 or x − 5 = −2','x − 5','±2'],['Add 5 to both sides','x','3 or 7']],chk:'Check: 9 + 21 = 30 = 10(3) and 49 + 21 = 70 = 10(7). Al-Khwarizmi found both roots.'}
+ ];
+ let k=0,step=0;
+ function draw(){
+  const e=EQ[k];const L=step?e.st[step-1][1]:e.l,R=step?e.st[step-1][2]:e.r;
+  const s=[el('line',{x1:170,y1:60,x2:170,y2:180,stroke:C.dim,'stroke-width':6}),el('line',{x1:100,y1:182,x2:240,y2:182,stroke:C.dim,'stroke-width':6}),el('line',{x1:40,y1:58,x2:300,y2:58,stroke:C.yel,'stroke-width':6,'stroke-linecap':'round'}),el('circle',{cx:170,cy:58,r:8,fill:C.yel})];
+  [[40,L],[300,R]].forEach(p=>{s.push(el('path',{d:'M'+(p[0]-34)+' 90 Q'+p[0]+' 130 '+(p[0]+34)+' 90 Z',fill:'#2f5a6f',stroke:C.chalk,'stroke-width':2}));s.push(el('line',{x1:p[0],y1:58,x2:p[0]-30,y2:90,stroke:C.chalk}));s.push(el('line',{x1:p[0],y1:58,x2:p[0]+30,y2:90,stroke:C.chalk}));const t=txt(p[0]<170?72:268,150,p[1],C.chalk,p[1].length>9?14:18);s.push(t)});
+  s.push(txt(170,30,'balanced',C.grn,18));put($('jSvg'),s);
+  let h='<div class="eqline chalk">'+e.l+' = '+e.r+'</div>';
+  for(let i=0;i<step;i++){h+='<div class="eqline chalk" style="color:'+(i===step-1?C.yel:C.dim)+'">'+e.st[i][1]+' = '+e.st[i][2]+'</div><div class="cap">'+e.st[i][0]+'</div>'}
+  if(step===e.st.length)h+='<div class="read ok">'+e.chk+'</div>';
+  $('jOut').innerHTML=h;$('jNext').disabled=step>=e.st.length;
+ }
+ $('jSel').onchange=e=>{k=+e.target.value;step=0;draw()};
+ $('jNext').onclick=()=>{if(step<EQ[k].st.length){step++;draw()}};
+ $('jReset').onclick=()=>{step=0;draw()};draw();
+})();
+
+/* ---------- c ---------- */
+(function(){
+ function draw(){
+  const p=+$('cP').value,q=+$('cQ').value;$('cPv').textContent=p;$('cQv').textContent=q;
+  const D=q*q/4+p*p*p/27,u=Math.cbrt(q/2+Math.sqrt(D)),v=Math.cbrt(q/2-Math.sqrt(D)),x=u+v;
+  $('cOut').innerHTML='<div class="eqline mono">x³ + '+p+'x = '+q+'</div><div class="mono">u = ∛(q/2 + √(q²/4 + p³/27)) = '+fmt(u)+'<br>v = ∛(q/2 − √(q²/4 + p³/27)) = '+fmt(v)+'</div><div>Add them: <b class="hl">x = u + v = '+fmt(x)+'</b>. Check: x³ + '+p+'x = '+fmt(x*x*x+p*x)+'.</div>';
+  const W=340,H=260,x0=-6,x1=6,ym=70,s=[];
+  const sx=a=>20+(a-x0)/(x1-x0)*(W-40),sy=b=>H/2-b/ym*(H/2-14);
+  s.push(el('line',{x1:20,y1:sy(0),x2:W-20,y2:sy(0),stroke:C.dim,'stroke-width':1.5}));s.push(el('line',{x1:sx(0),y1:10,x2:sx(0),y2:H-10,stroke:C.dim,'stroke-width':1.5}));
+  let d='',pen=false;for(let a=x0;a<=x1+1e-9;a+=0.05){const b=a*a*a+p*a-q;if(Math.abs(b)>ym){pen=false;continue}d+=(pen?'L':'M')+sx(a).toFixed(1)+' '+sy(b).toFixed(1);pen=true}
+  s.push(el('path',{d:d,fill:'none',stroke:C.blue,'stroke-width':3}));s.push(el('circle',{cx:sx(x),cy:sy(0),r:6,fill:C.yel}));s.push(txt(sx(x),sy(0)+24,'x = '+fmt(x,2),C.yel,16));
+  s.push(txt(24,22,'y = x³ + '+p+'x − '+q,C.chalk,15,'start'));put($('cSvg'),s);
+ }
+ $('cP').oninput=draw;$('cQ').oninput=draw;draw();
+})();
+
+/* ---------- x ---------- */
+(function(){
+ const g=[],L='abcdefghijklmnopqrstuvwxyz';
+ for(let i=0;i<26;i++){const r=Math.floor(i/7),c=i%7,hot=i>=23;g.push(rect(12+c*45,12+r*50,41,44,hot?'#7a6420':'#2a2218',hot?C.yel:'#6b4e2c'));g.push(txt(32+c*45,42+r*50,L[i],hot?C.yel:C.dim,22))}
+ const f=$('xCase');g.forEach(x=>f.appendChild(x));
+ const ERA=[
+  ['c. 820','A square and five roots are equal to six.','Al-Khwarizmi: all in words.'],
+  ['1557','a pair of long lines, = , &ldquo;bicause noe 2 thynges, can be moare equalle&rdquo;','Recorde invents the equals sign.'],
+  ['1591','A quadratum + 5 in A aequalia 6','In the style of Viète: letters for the unknown, with Latin words for the operations.'],
+  ['1637','xx + 5x ∝ 6','Descartes: x, a squared written as xx, and his equals sign.'],
+  ['Today','x² + 5x = 6','Four hundred years of tidying. The answers are x = 1 and x = −6.']];
+ const eb=$('xEras');
+ ERA.forEach((e,i)=>{const b=document.createElement('button');b.className='btn sm ghost';b.textContent=e[0];b.onclick=()=>{[...eb.children].forEach(c=>c.classList.remove('act'));b.classList.add('act');$('xEq').innerHTML=e[1];$('xNote').textContent=e[2]};eb.appendChild(b)});
+ eb.children[0].click();
+ function calc(){const a=+$('xa').value,b=+$('xb').value,c=+$('xc').value;
+  $('xOut').innerHTML=a===0?'<span class="bad">a cannot be 0: the recipe divides by a.</span>':'x = (c − b) / a = ('+c+' − '+b+') / '+a+' = <b class="hl">'+fmt((c-b)/a)+'</b>'}
+ ['xa','xb','xc'].forEach(i=>$(i).oninput=calc);calc();
+})();
+
+/* ---------- n ---------- */
+(function(){
+ const D=[
+  {n:1,roots:[1],txt:'Formula: <b>x = −b/a</b>. Known to all.',f:'yes'},
+  {n:2,roots:[-1.5,2],txt:'Formula: the <b>quadratic formula</b>. Babylon (as a method), then Brahmagupta and al-Khwarizmi, centuries before modern symbols.',f:'yes'},
+  {n:3,roots:[-2,0.5,2.2],txt:'Formula: <b>Cardano&rsquo;s formula</b>, printed in 1545 (del Ferro, Tartaglia).',f:'yes'},
+  {n:4,roots:[-2.2,-0.8,0.9,2.1],txt:'Formula: <b>Ferrari&rsquo;s method</b>, printed in 1545.',f:'yes'},
+  {n:5,roots:[-2,-1,0.5,1.5,2.2],txt:'<span class="bad">No formula</span> built from + − × ÷ and roots for the general equation. Abel proved it in 1824; Galois explained why.',f:'no'},
+  {n:6,roots:[-2.3,-1.4,-0.4,0.7,1.6,2.4],txt:'<span class="bad">No general formula</span> either, and none for any higher degree. The equation still has 6 solutions (counting complex ones).',f:'no'}];
+ const eb=$('nBtns');
+ function show(d){
+  [...eb.children].forEach((b,i)=>b.classList.toggle('act',i===d.n-1));
+  $('nOut').innerHTML='Degree '+d.n+': at most <b>'+d.n+'</b> real solutions. '+d.txt;
+  const W=340,H=220,x0=-3,x1=3,s=[];const sx=a=>20+(a-x0)/(x1-x0)*(W-40),f=a=>d.roots.reduce((t,r)=>t*(a-r),1);
+  let mx=0;for(let a=x0;a<=x1;a+=0.05)mx=Math.max(mx,Math.abs(f(a)));const sy=b=>H/2-b/Math.max(mx*0.45,1e-9)*(H/2-20);
+  s.push(el('line',{x1:20,y1:H/2,x2:W-20,y2:H/2,stroke:C.dim,'stroke-width':1.5}));
+  let p='';for(let a=x0;a<=x1+1e-9;a+=0.03){const b=Math.max(-mx*0.5,Math.min(mx*0.5,f(a)));p+=(p?'L':'M')+sx(a).toFixed(1)+' '+sy(b).toFixed(1)}
+  s.push(el('path',{d:p,fill:'none',stroke:d.f==='yes'?C.blue:C.pink,'stroke-width':3}));
+  d.roots.forEach(r=>s.push(el('circle',{cx:sx(r),cy:H/2,r:5,fill:C.yel})));
+  put($('nSvg'),s);$('nCap').textContent='A degree-'+d.n+' curve with '+d.n+' real roots (yellow dots). '+(d.f==='yes'?'A formula exists.':'The roots exist, but no general formula can write them.');
+ }
+ D.forEach(d=>{const b=document.createElement('button');b.className='btn sm ghost';b.textContent='degree '+d.n;b.onclick=()=>show(d);eb.appendChild(b)});show(D[4]);
+ let x=1,i=0;const f=t=>t**5-t-1,fp=t=>5*t**4-1;
+ function nn(){$('nNew').innerHTML='step '+i+': x = '+x.toFixed(10)+'<br>f(x) = '+f(x).toExponential(3)}
+ $('nStep').onclick=()=>{x=x-f(x)/fp(x);i++;nn()};$('nReset').onclick=()=>{x=1;i=0;nn()};nn();
+})();
+
+/* ---------- g ---------- */
+(function(){
+ let pos=['A','B','C'],log='';
+ const R=a=>[a[2],a[0],a[1]],F=a=>[a[0],a[2],a[1]];
+ function draw(){
+  const P=[[150,40],[250,190],[50,190]];const s=[el('path',{d:'M150 40 L250 190 L50 190 Z',fill:'#2f5a6f',stroke:C.chalk,'stroke-width':3})];
+  pos.forEach((l,i)=>{s.push(el('circle',{cx:P[i][0],cy:P[i][1],r:20,fill:'#2a2218',stroke:C.yel,'stroke-width':2}));s.push(txt(P[i][0],P[i][1]+7,l,C.yel,20))});
+  put($('gSvg'),s);$('gOut').textContent='Top, right, left: '+pos.join(' ')+'\nmoves so far: '+(log||'(none)');$('gOut').style.whiteSpace='pre-line'}
+ $('gR').onclick=()=>{pos=R(pos);log+=(log?' ':'')+'R';draw()};$('gF').onclick=()=>{pos=F(pos);log+=(log?' ':'')+'F';draw()};
+ $('gZ').onclick=()=>{pos=['A','B','C'];log='';draw()};
+ $('gC').onclick=()=>{const rf=F(R(['A','B','C'])),fr=R(F(['A','B','C']));
+  $('gOut').textContent='R then F gives '+rf.join(' ')+'\nF then R gives '+fr.join(' ')+'\n'+(rf.join()===fr.join()?'Same!':'Different. Order matters here, unlike 3 + 5 and 5 + 3.')};
+ draw();
+})();
+
+/* ---------- b ---------- */
+(function(){
+ const st={A:0,B:0,C:0};
+ function lamp(v,l){return '<span class="lamp'+(v?' on':'')+'">'+l+'</span>'}
+ const f=$('bFig');[['A',40],['B',40+0],['C',0]].length;
+ function draw(){
+  const a=st.A,b=st.B,c=st.C,x=a+b-2*a*b,sum=x+c-2*x*c,carry=a*b+c*x-a*b*c*x;
+  [['bA','A',a],['bB','B',b],['bC','carry-in',c]].forEach(t=>{const e=$(t[0]);e.textContent=t[1]+' = '+t[2];e.setAttribute('aria-pressed',t[2]?'true':'false');e.classList.toggle('act',!!t[2])});
+  $('bLamps').innerHTML=lamp(a,'A')+lamp(b,'B')+lamp(c,'C')+'<span style="color:var(--dim)">&rarr;</span>'+lamp(sum,'S')+lamp(carry,'K');
+  $('bOut').innerHTML='Sum S = a + b − 2ab (then the same with the carry) = <b class="hl">'+sum+'</b>; carry K = <b class="hl">'+carry+'</b>.<br>In binary: '+a+' + '+b+' + '+c+' = '+(a+b+c)+' = 2 × '+carry+' + '+sum+'.';
+  const s=[];[['A',a,30,30],['B',b,30,75],['C',c,30,120]].forEach(t=>{s.push(el('circle',{cx:t[2],cy:t[3],r:16,fill:t[1]?C.yel:'#0f1814',stroke:C.dim,'stroke-width':2}));s.push(txt(t[2],t[3]+5,t[0],t[1]?'#2a2218':C.dim,15));s.push(el('line',{x1:46,y1:t[3],x2:130,y2:t[3],stroke:C.dim,'stroke-width':2}))});
+  s.push(rect(130,20,100,115,'#2f5a6f',C.chalk));s.push(txt(180,72,'full',C.chalk,16));s.push(txt(180,95,'adder',C.chalk,16));
+  [['S',sum,75],['K',carry,115]].forEach(t=>{s.push(el('line',{x1:230,y1:t[2],x2:270,y2:t[2],stroke:C.dim,'stroke-width':2}));s.push(el('circle',{cx:290,cy:t[2],r:16,fill:t[1]?C.yel:'#0f1814',stroke:C.dim,'stroke-width':2}));s.push(txt(290,t[2]+5,t[0],t[1]?'#2a2218':C.dim,15))});
+  put(f,s);
+ }
+ ['bA','bB','bC'].forEach((id,i)=>$(id).onclick=()=>{const k=['A','B','C'][i];st[k]=1-st[k];draw()});draw();
+})();
+
+/* ---------- s ---------- */
+(function(){
+ const P=101;let sel=[2,4];
+ const inv=a=>{a=((a%P)+P)%P;for(let i=1;i<P;i++)if(a*i%P===1)return i;return 0};
+ const md=a=>((a%P)+P)%P;
+ const bx=$('sShares');
+ function draw(){
+  let S=Math.round(+$('sS').value),A=Math.round(+$('sA').value);S=md(isNaN(S)?0:S);A=Math.min(100,Math.max(1,isNaN(A)?1:A));
+  const share=x=>md(S+A*x);
+  bx.replaceChildren();
+  for(let x=1;x<=5;x++){const b=document.createElement('button');b.className='btn sm'+(sel.includes(x)?'':' ghost');b.setAttribute('aria-pressed',sel.includes(x)?'true':'false');b.textContent='Person '+x+': ('+x+', '+share(x)+')';b.onclick=()=>{if(sel.includes(x))sel=sel.filter(v=>v!==x);else sel=[...sel,x].slice(-2);draw()};bx.appendChild(b)}
+  const s=[];const u=3,ox=14,oy=316;
+  s.push(el('line',{x1:ox,y1:oy,x2:ox+101*u,y2:oy,stroke:C.dim}));s.push(el('line',{x1:ox,y1:oy,x2:ox,y2:oy-101*u,stroke:C.dim}));
+  for(let x=0;x<=100;x++){s.push(el('circle',{cx:ox+x*u,cy:oy-md(S+A*x)*u,r:1.6,fill:'#4d7a6e'}))}
+  s.push(el('rect',{x:ox-5,y:oy-S*u-5,width:10,height:10,fill:C.pink}));
+  for(let x=1;x<=5;x++)s.push(el('circle',{cx:ox+x*u*1,cy:oy-share(x)*u,r:sel.includes(x)?6:3.5,fill:sel.includes(x)?C.yel:C.blue}));
+  s.push(txt(ox+60,16,'x: person number · y: share',C.dim,11,'start'));put($('sSvg'),s);
+  if(sel.length===2){const [x1,x2]=sel,y1=share(x1),y2=share(x2);const rec=md((y1*x2-y2*x1)*inv(x2-x1));
+   $('sOut').innerHTML='Persons '+x1+' and '+x2+' together: secret = (y₁x₂ − y₂x₁) ÷ (x₂ − x₁) mod 101 = <b class="hl">'+rec+'</b> '+(rec===S?'<span class="ok">(correct)</span>':'<span class="bad">(wrong)</span>')}
+  else if(sel.length===1){$('sOut').innerHTML='One person alone holds one point. Exactly one line with each possible secret from 0 to 100 passes through it, so <b>every secret is still equally possible</b>: 101 secrets, 101 lines, no information.'}
+  else $('sOut').textContent='Choose two people.';
+ }
+ $('sS').oninput=draw;$('sA').oninput=draw;draw();
+})();
+
+/* ---------- f ---------- */
+(function(){
+ const FM=[
+  {n:'v = u + at',vars:{v:['speed after (m/s)',11],u:['start speed (m/s)',3],a:['acceleration (m/s²)',2],t:['time (s)',4]},f:{v:['u + a·t',o=>o.u+o.a*o.t],u:['v − a·t',o=>o.v-o.a*o.t],a:['(v − u) / t',o=>(o.v-o.u)/o.t],t:['(v − u) / a',o=>(o.v-o.u)/o.a]}},
+  {n:'T = 2π√(l/g)',vars:{T:['period (s)',2],l:['length (m)',1],g:['gravity (m/s²)',9.81]},f:{T:['2π·√(l/g)',o=>2*Math.PI*Math.sqrt(o.l/o.g)],l:['g·T² / (4π²)',o=>o.g*o.T*o.T/(4*Math.PI*Math.PI)],g:['4π²·l / T²',o=>4*Math.PI*Math.PI*o.l/(o.T*o.T)]}},
+  {n:'E = ½mv²',vars:{E:['energy (J)',200],m:['mass (kg)',4],v:['speed (m/s)',10]},f:{E:['½·m·v²',o=>0.5*o.m*o.v*o.v],m:['2E / v²',o=>2*o.E/(o.v*o.v)],v:['√(2E / m)',o=>Math.sqrt(2*o.E/o.m)]}},
+  {n:'T² = r³ (Kepler)',vars:{T:['year (Earth years)',11.86],r:['distance (AU)',5.2]},f:{T:['r^(3/2)',o=>Math.pow(o.r,1.5)],r:['T^(2/3)',o=>Math.pow(o.T,2/3)]}}];
+ const sel=$('fSel'),sub=$('fSub');
+ FM.forEach((m,i)=>{const o=document.createElement('option');o.value=i;o.textContent=m.n;sel.appendChild(o)});
+ function subs(){const m=FM[+sel.value];sub.replaceChildren();Object.keys(m.vars).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=k;sub.appendChild(o)});if(m.n.indexOf('Kepler')>-1)sub.value='r';draw()}
+ function draw(){
+  const m=FM[+sel.value],s=sub.value,box=$('fIn');const keep={};[...box.querySelectorAll('input')].forEach(i=>keep[i.dataset.k]=i.value);
+  box.replaceChildren();
+  Object.keys(m.vars).filter(k=>k!==s).forEach(k=>{const l=document.createElement('label');l.textContent=k+' ('+m.vars[k][0]+') ';const i=document.createElement('input');i.type='number';i.step='any';i.dataset.k=k;i.value=(keep[k]!==undefined&&keep[k]!=='')?keep[k]:m.vars[k][1];i.oninput=out;l.appendChild(i);box.appendChild(l)});
+  out();
+ }
+ function out(){
+  const m=FM[+sel.value],s=sub.value,o={};[...$('fIn').querySelectorAll('input')].forEach(i=>o[i.dataset.k]=parseFloat(i.value));
+  let r=m.f[s][1](o);
+  $('fOut').innerHTML='<div class="eqline mono">'+s+' = '+m.f[s][0]+'</div><div>With these numbers: <b class="hl">'+s+' = '+(isFinite(r)?fmt(r,3):'not defined')+'</b></div>';
+ }
+ sel.onchange=subs;sub.onchange=draw;subs();
+ /* orbit figure */
+ const g=$('fFig'),s=[];s.push(el('circle',{cx:165,cy:115,r:12,fill:C.yel}));
+ [[1,C.blue,'Earth 1 AU'],[5.2,C.pink,'Jupiter 5.2 AU']].forEach(p=>{const r=p[0]===1?20:92;s.push(el('circle',{cx:165,cy:115,r:r,fill:'none',stroke:p[1],'stroke-width':2,'stroke-dasharray':'4 4'}));s.push(el('circle',{cx:165+r*Math.cos(0.8),cy:115-r*Math.sin(0.8),r:p[0]===1?4:7,fill:p[1]}))});
+ s.push(txt(165,226,'T² = r³: year² equals distance³',C.dim,13));s.forEach(x=>g.appendChild(x));
+})();
+})();
+</script>
+<footer class="shen-footer"><svg viewBox="0 0 100 100" role="img" aria-label="申 Shen Studio"><rect width="100" height="100" rx="12" fill="#B3261E"/><path d="M41.57 27.7V42.46H27.58V27.7ZM15.1 25.34V70.78H16.95C22.18 70.78 27.58 67.91 27.58 66.65V62.18H41.57V90H44.01C48.82 90 54.3 86.88 54.3 85.62V62.18H68.97V68.93H71.07C75.37 68.93 81.53 66.65 81.61 65.89V29.64C83.38 29.3 84.39 28.55 84.9 27.87L73.69 19.19L68.12 25.34H54.3V13.96C56.74 13.62 57.33 12.7 57.5 11.52L41.57 10V25.34H28.42L15.1 20.2ZM54.3 27.7H68.97V42.46H54.3ZM41.57 59.82H27.58V44.82H41.57ZM54.3 59.82V44.82H68.97V59.82Z" fill="#FFFFFF"/></svg><span><b>Shen Studio</b> · Designed by Mr. Shen</span></footer>
+<div class="shen-print-mark" aria-hidden="true"><svg viewBox="0 0 100 100" role="img" aria-label="申 Shen Studio"><rect width="100" height="100" rx="12" fill="#B3261E"/><path d="M41.57 27.7V42.46H27.58V27.7ZM15.1 25.34V70.78H16.95C22.18 70.78 27.58 67.91 27.58 66.65V62.18H41.57V90H44.01C48.82 90 54.3 86.88 54.3 85.62V62.18H68.97V68.93H71.07C75.37 68.93 81.53 66.65 81.61 65.89V29.64C83.38 29.3 84.39 28.55 84.9 27.87L73.69 19.19L68.12 25.34H54.3V13.96C56.74 13.62 57.33 12.7 57.5 11.52L41.57 10V25.34H28.42L15.1 20.2ZM54.3 27.7H68.97V42.46H54.3ZM41.57 59.82H27.58V44.82H41.57ZM54.3 59.82V44.82H68.97V59.82Z" fill="#FFFFFF"/></svg><span>Shen Studio</span></div>
+
+<a class="homebtn gatehome" href="../index.html#horizon" aria-label="Back to the Maths Atlas home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Home</a>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4572b9e5c4984cd3a0d53765770f398c"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

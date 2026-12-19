@@ -256,9 +256,10 @@ const HORIZON = {
       {n:'5.3', title:'Indices', d:'The index laws with letters: multiplying, dividing and powers of powers, zero and negative indices, simplifying in three passes, and using indices to prove, compare huge powers and solve simple exponential equations.', href:'horizon/5-3-indices.html', tags:['5 steps','Competition questions','Learning report']},
       {n:'5.4', title:'Fractional indices and exponential equations', d:'Roots as indices, evaluating rational powers, the index laws with fractions, solving exponential equations by matching bases, exponential quadratics, and growth and half-life problems.', href:'horizon/5-4-fractional-indices.html', tags:['5 steps','Competition questions','Learning report']},
       {n:'5.5', title:'Formulae', d:'Substituting into formulae with negatives and units, changing the subject by undoing the steps in reverse, brackets, fractions, squares and roots, a subject that appears twice, powers of the subject, and building formulae from patterns.', href:'horizon/5-5-formulae.html', tags:['5 steps','Competition questions','Learning report']}
-     ]}
+     ],
+     gate:{title:'HORIZON GATE', sub:'The Unknown Letter', d:'Four thousand years of chasing a number hidden behind a letter: the Egyptian heap, the Babylonian square, al-Khwarizmi&rsquo;s restoring and balancing, the duel of the cubics, why we write x, the wall at degree five, and the algebra inside computers and secret codes. A reading journey with toys, no exercises.', href:'horizon/gate-5.html'}}
   ],
-  next:'More of Chapter 5 is on the horizon.'
+  next:'Chapter 6 is on the horizon.'
 };
 function horizonScene(){
   let st='';const R=(a,b)=>a+Math.random()*(b-a);
@@ -275,7 +276,7 @@ function horizonScene(){
   <path d="M 330,340 C 450,314 520,292 575,272 S 610,254 620,250" fill="none" stroke="#f4c95d" stroke-opacity=".35" stroke-width="26" stroke-linecap="round"/>
   <path d="M 330,340 C 450,314 520,292 575,272 S 610,254 620,250" fill="none" stroke="#ffe3a1" stroke-width="2" stroke-dasharray="10 9"/>
   <line x1="0" y1="250" x2="1000" y2="250" stroke="#ffd58a" stroke-opacity=".6"/>
-  ${mk(470,312,8,true,'Chapter 1')}${mk(548,284,6,true,'Chapter 2')}${mk(598,262,4.5,true,'Chapter 3')}${mk(611,256,3.5,true,'Chapter 4',-16)}${mk(618,251.5,2,false,'')}
+  ${mk(470,312,8,true,'Chapter 1')}${mk(548,284,6,true,'Chapter 2')}${mk(598,262,4.5,true,'Chapter 3')}${mk(611,256,3.5,true,'Chapter 4',-16)}${mk(618,251.5,2,true,'Chapter 5',-36)}${mk(621,250,1.2,false,'')}
   </svg>`;
 }
 function renderHorizon(){
