@@ -1,0 +1,2205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style id="tw">/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
+@layer properties;
+@layer theme, base, components, utilities;
+@layer theme {
+  :root, :host {
+    --font-sans: "Avenir Next","Segoe UI",system-ui,sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+    --color-red-700: oklch(50.5% 0.213 27.518);
+    --color-amber-50: oklch(98.7% 0.022 95.277);
+    --color-amber-400: oklch(82.8% 0.189 84.429);
+    --color-amber-700: oklch(55.5% 0.163 48.998);
+    --color-amber-800: oklch(47.3% 0.137 46.201);
+    --color-emerald-700: oklch(50.8% 0.118 165.612);
+    --color-teal-50: #f1f3fb;
+    --color-teal-200: #c9d0ef;
+    --color-teal-600: #3b4fa8;
+    --color-teal-700: #33449a;
+    --color-slate-100: oklch(96.8% 0.007 247.896);
+    --color-slate-300: oklch(86.9% 0.022 252.894);
+    --color-slate-400: oklch(70.4% 0.04 256.788);
+    --color-slate-500: oklch(55.4% 0.046 257.417);
+    --color-slate-600: oklch(44.6% 0.043 257.281);
+    --color-slate-700: oklch(37.2% 0.044 257.287);
+    --color-slate-800: oklch(27.9% 0.041 260.031);
+    --spacing: 0.25rem;
+    --text-xs: 0.75rem;
+    --text-xs--line-height: calc(1 / 0.75);
+    --text-sm: 0.875rem;
+    --text-sm--line-height: calc(1.25 / 0.875);
+    --text-lg: 1.125rem;
+    --text-lg--line-height: calc(1.75 / 1.125);
+    --text-xl: 1.25rem;
+    --text-xl--line-height: calc(1.75 / 1.25);
+    --text-2xl: 1.5rem;
+    --text-2xl--line-height: calc(2 / 1.5);
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --leading-relaxed: 1.625;
+    --radius-lg: 0.5rem;
+    --ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --default-font-family: var(--font-sans);
+    --default-mono-font-family: var(--font-mono);
+  }
+}
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+  html, :host {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    font-family: var(--default-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji');
+    font-feature-settings: var(--default-font-feature-settings, normal);
+    font-variation-settings: var(--default-font-variation-settings, normal);
+    -webkit-tap-highlight-color: transparent;
+  }
+  hr {
+    height: 0;
+    color: inherit;
+    border-top-width: 1px;
+  }
+  abbr:where([title]) {
+    -webkit-text-decoration: underline dotted;
+    text-decoration: underline dotted;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  a {
+    color: inherit;
+    -webkit-text-decoration: inherit;
+    text-decoration: inherit;
+  }
+  b, strong {
+    font-weight: bolder;
+  }
+  code, kbd, samp, pre {
+    font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace);
+    font-feature-settings: var(--default-mono-font-feature-settings, normal);
+    font-variation-settings: var(--default-mono-font-variation-settings, normal);
+    font-size: 1em;
+  }
+  small {
+    font-size: 80%;
+  }
+  sub, sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+  sub {
+    bottom: -0.25em;
+  }
+  sup {
+    top: -0.5em;
+  }
+  table {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+  :-moz-focusring:where(:not(iframe)) {
+    outline: auto;
+  }
+  progress {
+    vertical-align: baseline;
+  }
+  summary {
+    display: list-item;
+  }
+  ol, ul, menu {
+    list-style: none;
+  }
+  img, svg, video, canvas, audio, iframe, embed, object {
+    display: block;
+    vertical-align: middle;
+  }
+  img, video {
+    max-width: 100%;
+    height: auto;
+  }
+  button, input, select, optgroup, textarea, ::file-selector-button {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+  :where(select:is([multiple], [size])) optgroup {
+    font-weight: bolder;
+  }
+  :where(select:is([multiple], [size])) optgroup option {
+    padding-inline-start: 20px;
+  }
+  ::file-selector-button {
+    margin-inline-end: 4px;
+  }
+  ::placeholder {
+    opacity: 1;
+  }
+  @supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
+    ::placeholder {
+      color: currentcolor;
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, currentcolor 50%, transparent);
+      }
+    }
+  }
+  textarea {
+    resize: vertical;
+  }
+  ::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+  ::-webkit-date-and-time-value {
+    min-height: 1lh;
+    text-align: inherit;
+  }
+  ::-webkit-datetime-edit {
+    display: inline-flex;
+  }
+  ::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+  }
+  ::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field {
+    padding-block: 0;
+  }
+  ::-webkit-calendar-picker-indicator {
+    line-height: 1;
+  }
+  :-moz-ui-invalid {
+    box-shadow: none;
+  }
+  button, input:where([type='button'], [type='reset'], [type='submit']), ::file-selector-button {
+    appearance: button;
+  }
+  ::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
+    height: auto;
+  }
+  [hidden]:where(:not([hidden='until-found'])) {
+    display: none !important;
+  }
+}
+@layer utilities {
+  .mt-1 {
+    margin-top: var(--spacing);
+  }
+  .mt-2 {
+    margin-top: calc(var(--spacing) * 2);
+  }
+  .mt-3 {
+    margin-top: calc(var(--spacing) * 3);
+  }
+  .mt-4 {
+    margin-top: calc(var(--spacing) * 4);
+  }
+  .mt-5 {
+    margin-top: calc(var(--spacing) * 5);
+  }
+  .mt-6 {
+    margin-top: calc(var(--spacing) * 6);
+  }
+  .mt-8 {
+    margin-top: calc(var(--spacing) * 8);
+  }
+  .mb-1 {
+    margin-bottom: var(--spacing);
+  }
+  .mb-2 {
+    margin-bottom: calc(var(--spacing) * 2);
+  }
+  .mb-3 {
+    margin-bottom: calc(var(--spacing) * 3);
+  }
+  .mb-4 {
+    margin-bottom: calc(var(--spacing) * 4);
+  }
+  .mb-5 {
+    margin-bottom: calc(var(--spacing) * 5);
+  }
+  .block {
+    display: block;
+  }
+  .flex {
+    display: flex;
+  }
+  .grid {
+    display: grid;
+  }
+  .hidden {
+    display: none;
+  }
+  .inline-block {
+    display: inline-block;
+  }
+  .table {
+    display: table;
+  }
+  .min-w-0 {
+    min-width: 0px;
+  }
+  .flex-1 {
+    flex: 1;
+  }
+  .border-collapse {
+    border-collapse: collapse;
+  }
+  .cursor-pointer {
+    cursor: pointer;
+  }
+  .list-decimal {
+    list-style-type: decimal;
+  }
+  .list-disc {
+    list-style-type: disc;
+  }
+  .grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .flex-wrap {
+    flex-wrap: wrap;
+  }
+  .items-center {
+    align-items: center;
+  }
+  .items-start {
+    align-items: flex-start;
+  }
+  .gap-2 {
+    gap: calc(var(--spacing) * 2);
+  }
+  .gap-3 {
+    gap: calc(var(--spacing) * 3);
+  }
+  .gap-4 {
+    gap: calc(var(--spacing) * 4);
+  }
+  :where(.space-y-1 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(var(--spacing) * var(--tw-space-y-reverse));
+    margin-block-end: calc(var(--spacing) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  .gap-x-6 {
+    column-gap: calc(var(--spacing) * 6);
+  }
+  .gap-y-1 {
+    row-gap: var(--spacing);
+  }
+  .overflow-x-auto {
+    overflow-x: auto;
+  }
+  .rounded {
+    border-radius: 0.25rem;
+  }
+  .rounded-lg {
+    border-radius: var(--radius-lg);
+  }
+  .border {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
+  .border-b-4 {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 4px;
+  }
+  .border-l-4 {
+    border-left-style: var(--tw-border-style);
+    border-left-width: 4px;
+  }
+  .border-amber-400 {
+    border-color: var(--color-amber-400);
+  }
+  .border-teal-200 {
+    border-color: var(--color-teal-200);
+  }
+  .border-teal-600 {
+    border-color: var(--color-teal-600);
+  }
+  .bg-amber-50 {
+    background-color: var(--color-amber-50);
+  }
+  .bg-slate-100 {
+    background-color: var(--color-slate-100);
+  }
+  .bg-teal-50 {
+    background-color: var(--color-teal-50);
+  }
+  .p-3 {
+    padding: calc(var(--spacing) * 3);
+  }
+  .px-2 {
+    padding-inline: calc(var(--spacing) * 2);
+  }
+  .px-3 {
+    padding-inline: calc(var(--spacing) * 3);
+  }
+  .py-1 {
+    padding-block: var(--spacing);
+  }
+  .pl-5 {
+    padding-left: calc(var(--spacing) * 5);
+  }
+  .pl-6 {
+    padding-left: calc(var(--spacing) * 6);
+  }
+  .text-center {
+    text-align: center;
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+  .text-2xl {
+    font-size: var(--text-2xl);
+    line-height: var(--tw-leading, var(--text-2xl--line-height));
+  }
+  .text-lg {
+    font-size: var(--text-lg);
+    line-height: var(--tw-leading, var(--text-lg--line-height));
+  }
+  .text-sm {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+  .text-xl {
+    font-size: var(--text-xl);
+    line-height: var(--tw-leading, var(--text-xl--line-height));
+  }
+  .text-xs {
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+  }
+  .leading-relaxed {
+    --tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
+  }
+  .font-bold {
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+  }
+  .font-semibold {
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+  }
+  .text-amber-700 {
+    color: var(--color-amber-700);
+  }
+  .text-amber-800 {
+    color: var(--color-amber-800);
+  }
+  .text-emerald-700 {
+    color: var(--color-emerald-700);
+  }
+  .text-red-700 {
+    color: var(--color-red-700);
+  }
+  .text-slate-300 {
+    color: var(--color-slate-300);
+  }
+  .text-slate-400 {
+    color: var(--color-slate-400);
+  }
+  .text-slate-500 {
+    color: var(--color-slate-500);
+  }
+  .text-slate-600 {
+    color: var(--color-slate-600);
+  }
+  .text-slate-700 {
+    color: var(--color-slate-700);
+  }
+  .text-slate-800 {
+    color: var(--color-slate-800);
+  }
+  .text-teal-700 {
+    color: var(--color-teal-700);
+  }
+  .overline {
+    text-decoration-line: overline;
+  }
+  .underline {
+    text-decoration-line: underline;
+  }
+  .ease-out {
+    --tw-ease: var(--ease-out);
+    transition-timing-function: var(--ease-out);
+  }
+  @media (width >= 48rem) {
+    .md\:grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .md\:grid-cols-5 {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+}
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ease {
+  syntax: "*";
+  inherits: false;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-space-y-reverse: 0;
+      --tw-border-style: solid;
+      --tw-leading: initial;
+      --tw-font-weight: initial;
+      --tw-ease: initial;
+    }
+  }
+}
+</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Horizon · Section 6.1 · Simultaneous equations</title>
+<style>
+  body { font-family: 'Inter', system-ui, sans-serif; background-color: #f1f5f9; color: #0f172a; overflow-x: hidden; }
+  .tab-content { display: none; animation: fadeIn 0.4s ease-out; }
+  .tab-content.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; background: transparent; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; height: 20px; width: 20px; border-radius: 50%; background: #059669; cursor: pointer; margin-top: -8px; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+  input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 6px; cursor: pointer; background: #cbd5e1; border-radius: 3px; }
+  .btn { background:#059669; color:#fff; font-weight:700; padding:.45rem 1rem; border-radius:.4rem; font-size:.875rem; transition:.15s; box-shadow:0 1px 2px rgba(0,0,0,.15); }
+  .btn:hover { background:#047857; } .btn:disabled { background:#94a3b8; cursor:not-allowed; }
+  .btn-ghost { background:#fff; color:#047857; border:2px solid #a7f3d0; font-weight:700; padding:.3rem .75rem; border-radius:.4rem; font-size:.8rem; transition:.15s; }
+  .btn-ghost:hover { background:#ecfdf5; border-color:#059669; } .btn-ghost.on { background:#059669; color:#fff; border-color:#059669; }
+  .card { background:#fff; border:1px solid #e2e8f0; border-radius:.75rem; padding:1.25rem; }
+  .key { background:#ecfdf5; border-left:5px solid #059669; border-radius:.5rem; padding:1rem 1.25rem; }
+  .warn { background:#fffbeb; border-left:5px solid #f59e0b; border-radius:.5rem; padding:1rem 1.25rem; }
+  .step-badge { display:inline-flex; align-items:center; justify-content:center; width:1.75rem; height:1.75rem; border-radius:9999px; background:#059669; color:#fff; font-weight:800; font-size:.85rem; flex-shrink:0; }
+  .ex-card { background:#fff; border:1px solid #cbd5e1; border-radius:.75rem; padding:1.1rem 1.25rem; margin-bottom:1rem; }
+  .ex-card.ok { border-color:#34d399; background:#f0fdf4; } .ex-card.bad { border-color:#fca5a5; background:#fef2f2; }
+  .qnum { width:2rem; height:2rem; border-radius:.5rem; background:#064e3b; color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .inp { border:2px solid #cbd5e1; border-radius:.4rem; padding:.45rem .7rem; font-family: ui-monospace, monospace; font-weight:700; width:100%; max-width:22rem; }
+  .inp:focus { outline:none; border-color:#059669; box-shadow:0 0 0 3px #a7f3d0; }
+  .opt { display:block; width:100%; text-align:left; border:2px solid #cbd5e1; background:#fff; border-radius:.5rem; padding:.5rem .8rem; margin-bottom:.4rem; font-size:.9rem; transition:.15s; }
+  .opt:hover { border-color:#059669; background:#ecfdf5; } .opt.sel { border-color:#059669; background:#d1fae5; font-weight:700; }
+  .opt.right { border-color:#10b981; background:#d1fae5; } .opt.wrong { border-color:#ef4444; background:#fee2e2; }
+  .chip { display:inline-flex; align-items:center; justify-content:center; min-width:2.6rem; height:2.4rem; padding:0 .5rem; border:2px solid #cbd5e1; border-radius:.5rem; background:#fff; font-weight:700; cursor:pointer; transition:.15s; user-select:none; }
+  .chip:hover { border-color:#059669; background:#ecfdf5; transform:translateY(-2px); }
+  .chip.selA { background:#a7f3d0; border-color:#059669; color:#064e3b; } .chip.selB { background:#fde68a; border-color:#d97706; color:#78350f; }
+  .chip.pos { background:#ecfeff; border-color:#22d3ee; color:#155e75; } .chip.neg { background:#fff1f2; border-color:#fb7185; color:#9f1239; }
+  .chip.pick { outline:4px solid #f59e0b; }
+  .chip.static { cursor:default; } .chip.static:hover { transform:none; }
+  .sol-box { background:#f0fdf4; border:1px solid #bbf7d0; border-radius:.6rem; padding:1rem 1.2rem; } .sol-box.fail { background:#fff7ed; border-color:#fed7aa; }
+  .lvl { background:#064e3b; color:#fff; border-radius:.6rem; padding:.6rem 1rem; font-weight:800; margin:1.5rem 0 .8rem; }
+  .tab-done::after { content:" ✓"; color:#10b981; }
+  .ok-t { color:#047857; font-weight:700; } .bad-t { color:#b91c1c; font-weight:700; }
+  table.tb { border-collapse:collapse; font-size:.85rem; } table.tb th, table.tb td { border:1px solid #cbd5e1; padding:.35rem .6rem; text-align:center; }
+  table.tb th { background:#ecfdf5; }
+  .tech { background:#fff; border:1px solid #a7f3d0; border-left:6px solid #059669; border-radius:.6rem; padding:1rem 1.2rem; margin-bottom:1rem; }
+  .tech .tt { font-weight:800; color:#047857; margin-bottom:.35rem; }
+  .eg { background:#f8fafc; border:1px dashed #94a3b8; border-radius:.5rem; padding:.6rem .9rem; margin-top:.5rem; font-size:.9rem; }
+  .turn { display:inline-block; background:#fef3c7; color:#92400e; font-weight:800; font-size:.72rem; padding:.1rem .5rem; border-radius:9999px; margin-bottom:.4rem; }
+  .chip.sm { min-width:2.1rem; height:2rem; font-size:.8rem; padding:0 .3rem; }
+  .chip.prime { background:#a7f3d0; border-color:#059669; color:#064e3b; }
+  .chip.struck { background:#f1f5f9; color:#94a3b8; text-decoration:line-through; border-color:#e2e8f0; }
+  .chip.one { background:#fee2e2; border-color:#f87171; color:#991b1b; }
+  .chip.oddd { background:#fef3c7; border-color:#f59e0b; color:#78350f; }
+  .dot { width:1.15rem; height:1.15rem; border-radius:9999px; background:#10b981; display:inline-block; }
+  .dot.b { background:#f59e0b; }
+  sup { font-size:.7em; }
+
+  /* ---- additions ---- */
+  .qtext p { margin:.4rem 0; } .qtext p:first-child { margin-top:0; } .qtext p:last-child { margin-bottom:0; }
+  .qtext ul { list-style:disc; padding-left:1.4rem; margin:.4rem 0; } .qtext li { margin:.15rem 0; }
+  .qlabel { display:inline-block; background:#d1fae5; color:#064e3b; font-weight:800; font-size:.78rem; letter-spacing:.02em; padding:.1rem .65rem; border-radius:9999px; }
+  .hint { background:#fffbeb; border-left:4px solid #f59e0b; padding:.4rem .75rem; border-radius:.35rem; font-size:.88rem; color:#78350f; }
+  .codetab { margin:.2rem 0 .5rem; } .codetab td, .codetab th { min-width:2.1rem; padding:.2rem .35rem; }
+  .codetab th { background:#d1fae5; }
+  mjx-container[display="true"] { overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .fprev { margin-top:.55rem; border:2px dashed #6ee7b7; background:#ecfdf5; border-radius:.5rem; padding:.4rem .8rem; min-height:3rem; max-width:34rem; }
+  .fprev .lab { font-size:.68rem; font-weight:800; color:#047857; text-transform:uppercase; letter-spacing:.05em; display:block; }
+  .fprev .msg { font-size:.85rem; color:#475569; }
+  kbd.k { background:#f1f5f9; border:1px solid #94a3b8; border-bottom-width:3px; border-radius:.3rem; padding:0 .4rem; font-family:ui-monospace,monospace; font-weight:700; font-size:.85em; }
+  .proof { background:#fff; border:2px solid #047857; border-radius:.75rem; padding:1.1rem 1.3rem; margin-bottom:1.2rem; }
+  .proof .ph { font-weight:800; color:#047857; font-size:1.05rem; margin-bottom:.4rem; }
+  .proof .ps { margin:.7rem 0; padding-left:.9rem; border-left:4px solid #a7f3d0; font-size:.92rem; color:#1e293b; }
+  .proof .ps b.n { color:#047857; }
+  .rp-tile { background:#f8fafc; border:1px solid #cbd5e1; border-radius:.6rem; padding:.7rem .9rem; text-align:center; }
+  .rp-tile .v { font-size:1.6rem; font-weight:800; color:#064e3b; } .rp-tile .l { font-size:.72rem; color:#475569; font-weight:700; }
+  .badge { display:inline-block; font-size:.72rem; font-weight:800; padding:.1rem .55rem; border-radius:9999px; white-space:nowrap; }
+  .b-sec { background:#d1fae5; color:#065f46; } .b-dev { background:#fef3c7; color:#92400e; } .b-need { background:#fee2e2; color:#991b1b; }
+  .b-flu { background:#d1fae5; color:#065f46; } .b-per { background:#cffafe; color:#155e75; } .b-gue { background:#fef3c7; color:#92400e; } .b-rus { background:#fee2e2; color:#991b1b; } .b-str { background:#ede9fe; color:#5b21b6; }
+  .rp-bar { display:flex; height:1.6rem; border-radius:.4rem; overflow:hidden; border:1px solid #cbd5e1; }
+  .rp-bar div { display:flex; align-items:center; justify-content:center; font-size:.72rem; font-weight:800; color:#fff; }
+  .meter { height:.6rem; background:#e2e8f0; border-radius:9999px; overflow:hidden; min-width:6rem; } .meter > div { height:100%; background:#059669; }
+  table.rp { border-collapse:collapse; width:100%; font-size:.84rem; } table.rp th, table.rp td { border-bottom:1px solid #e2e8f0; padding:.45rem .5rem; text-align:left; vertical-align:top; }
+  table.rp th { background:#ecfdf5; font-size:.75rem; text-transform:uppercase; letter-spacing:.03em; color:#047857; }
+  .heat td.h { text-align:center; font-weight:800; border-radius:.3rem; }
+  .toast { position:fixed; right:1rem; bottom:1rem; background:#064e3b; color:#fff; padding:.8rem 1.1rem; border-radius:.6rem; box-shadow:0 6px 18px rgba(0,0,0,.3); z-index:50; max-width:20rem; font-size:.9rem; }
+  @media print { body { background:#fff; } .toast, .tab-link, .no-print { display:none !important; } }
+
+  /* ---- additions ---- */
+  .chip.struck-lite { opacity:.55; }
+  select.inp { background:#fff; }
+  /* ---- additions: examples, proof drawers, scenes, scoring, map ---- */
+  .seeit { background:#fffbeb; border:2px solid #fcd34d; border-radius:.6rem; padding:.7rem 1rem; margin:.7rem 0; }
+  .seeit .sh { font-weight:800; color:#92400e; font-size:.95rem; margin-bottom:.35rem; }
+  .seg { margin:.55rem 0; padding:.1rem 0 .1rem .8rem; border-left:4px solid #f59e0b; font-size:.9rem; color:#1e293b; }
+  .seg .et { font-weight:800; color:#78350f; margin-bottom:.15rem; } .seg p { margin:.25rem 0; }
+  details.pf { border:1px dashed #6ee7b7; border-radius:.5rem; background:#f8fafc; padding:.45rem .8rem; margin:.6rem 0 .2rem; }
+  details.pf > summary { cursor:pointer; font-weight:800; color:#047857; font-size:.92rem; }
+  details.pf[open] > summary { margin-bottom:.4rem; }
+  .scene { border:2px solid #cbd5e1; border-radius:.75rem; padding:.9rem 1.15rem; margin-bottom:1rem; background:#fff; font-size:.92rem; color:#1e293b; }
+  .scene.bad { border-color:#fca5a5; background:#fef2f2; } .scene.good { border-color:#6ee7b7; background:#ecfdf5; }
+  .scene .sh { font-weight:800; color:#047857; font-size:.78rem; text-transform:uppercase; letter-spacing:.05em; margin-bottom:.4rem; }
+  .scene.bad .sh { color:#b91c1c; } .scene .ask { margin-top:.7rem; background:#fffbeb; border-left:4px solid #f59e0b; padding:.45rem .75rem; border-radius:.35rem; }
+  .machine { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.8rem; background:#0f172a; color:#a7f3d0; border-radius:.45rem; padding:.45rem .75rem; margin:.5rem 0; overflow-x:auto; }
+  .mono { font-family:ui-monospace,Menlo,Consolas,monospace; font-weight:700; background:#e2e8f0; padding:0 .3rem; border-radius:.25rem; }
+  .pts { display:inline-block; min-width:2.6rem; text-align:center; font-weight:800; font-size:.75rem; padding:.1rem .45rem; border-radius:9999px; color:#fff; }
+  .pts.p3 { background:#059669; } .pts.p2 { background:#0891b2; } .pts.p1 { background:#d97706; } .pts.p0 { background:#dc2626; }
+  .kmswatch { padding:.05rem .6rem; border-radius:9999px; border:1px solid #94a3b8; font-weight:700; }
+
+  .qlabel { display:inline-block; background:#4f46e5; color:#fff; font-weight:800; font-size:.7rem; letter-spacing:.04em; text-transform:uppercase; border-radius:.35rem; padding:.1rem .5rem; margin-bottom:.35rem; }
+  .good-m { color:#166534; background:#f0fdf4; border-left:4px solid #22c55e; padding:.3rem .6rem; border-radius:.25rem; }
+  .bad-m { color:#7c2d12; background:#fff7ed; border-left:4px solid #f97316; padding:.3rem .6rem; border-radius:.25rem; }
+  .mono { font-family:ui-monospace,Menlo,Consolas,monospace; background:#f1f5f9; border-radius:.25rem; padding:0 .25rem; }
+  @media (max-width:480px){ .card .inp{max-width:100% !important; width:100%; box-sizing:border-box;} }
+  .hint { font-size:.75rem; color:#64748b; margin-top:.25rem; }
+  .chip { display:inline-block; width:1.5rem; height:1.5rem; line-height:1.5rem; border-radius:9999px; background:#059669; color:#fff; font-weight:700; text-align:center; font-size:.8rem; margin:2px; }
+  .chip.b { background:#4f46e5; }
+  .chip.x { background:#e2e8f0; color:#94a3b8; text-decoration:line-through; }
+  .chiprow { display:flex; flex-wrap:wrap; align-items:center; }
+  .fline { border-top:2px solid #334155; margin:.25rem 0; width:100%; }
+  .mchip { display:inline-flex; align-items:center; padding:.15rem .6rem; border-radius:9999px; background:#ecfdf5; border:1px solid #a7f3d0; margin:2px; font-size:.95rem; }
+  .mchip.op { background:#eef2ff; border-color:#c7d2fe; }
+  .marr { color:#64748b; margin:0 .1rem; }
+  .eqline { margin:.15rem 0 .35rem .1rem; overflow-x:auto; }
+  .ckt { border-collapse:collapse; width:100%; font-size:.85rem; }
+  .ckt th, .ckt td { border:1px solid #e2e8f0; padding:.25rem .5rem; text-align:left; }
+  .ckt th { background:#f1f5f9; }
+  .plsvg { width:100%; max-width:340px; height:auto; display:block; border:1px solid #e2e8f0; border-radius:.5rem; background:#fff; }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+/* MathJax-compatible shim: the lesson code calls MathJax.typesetPromise; we render with KaTeX */
+window.MathJax={typesetPromise:function(els){try{(els&&els.length?els:[document.body]).forEach(function(e){if(e&&window.renderMathInElement)renderMathInElement(e,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}],throwOnError:false,ignoredClasses:['nomath']})})}catch(err){}return Promise.resolve()}};
+</script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%20role%3D%22img%22%20aria-label%3D%22%E7%94%B3%20Shen%20Studio%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2212%22%20fill%3D%22%23B3261E%22/%3E%3Cpath%20d%3D%22M41.57%2027.7V42.46H27.58V27.7ZM15.1%2025.34V70.78H16.95C22.18%2070.78%2027.58%2067.91%2027.58%2066.65V62.18H41.57V90H44.01C48.82%2090%2054.3%2086.88%2054.3%2085.62V62.18H68.97V68.93H71.07C75.37%2068.93%2081.53%2066.65%2081.61%2065.89V29.64C83.38%2029.3%2084.39%2028.55%2084.9%2027.87L73.69%2019.19L68.12%2025.34H54.3V13.96C56.74%2013.62%2057.33%2012.7%2057.5%2011.52L41.57%2010V25.34H28.42L15.1%2020.2ZM54.3%2027.7H68.97V42.46H54.3ZM41.57%2059.82H27.58V44.82H41.57ZM54.3%2059.82V44.82H68.97V59.82Z%22%20fill%3D%22%23FFFFFF%22/%3E%3C/svg%3E">
+<style id="shen-brand">
+.shen-footer{display:flex;align-items:center;justify-content:center;gap:8px;padding:18px 12px 26px;font:500 13px/1.3 Inter,"Helvetica Neue",Arial,sans-serif;color:#6B6458;letter-spacing:.03em;text-align:center}
+.shen-footer svg{width:20px;height:20px;flex-shrink:0}
+.shen-footer b{font-weight:600;color:#1A1A1A}
+.shen-print-mark{display:none}
+@media print{.shen-footer{display:none!important}
+.shen-print-mark{display:flex!important;position:fixed;right:0;bottom:0;align-items:center;gap:1.5mm;font:500 7.5pt/1 Inter,Arial,sans-serif;color:#555;opacity:.75;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.shen-print-mark svg{width:4mm;height:4mm}}
+</style>
+<style id="home-link">
+.homebtn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--line,#ddd);border-radius:999px;background:#fff;color:var(--ink,#1c2230);text-decoration:none;font:600 .88rem/1 Inter,system-ui,sans-serif;white-space:nowrap;flex-shrink:0}
+.homebtn:hover{background:#f1eff6}
+.homebtn svg{width:16px;height:16px}
+@media print{.homebtn{display:none!important}}
+</style>
+<style id="hz">/* ===== Horizon lessons on the Maths Atlas theme ===== */
+:root{--ink:#1c2230;--muted:#5b6475;--paper:#f7f6fb;--line:#e2e0ea;--a:#3b4fa8;--a-soft:#e8ebf8;--b:#b5487a;--hz:#d4693a;--hz-soft:#fdf0e8}
+html,body{margin:0;padding:0}
+body{background:var(--paper)!important;color:var(--ink);font:17px/1.62 "Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif!important;overflow-x:hidden}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif}
+h2{color:var(--ink)}
+header.top{position:sticky;top:0;z-index:30;background:rgba(247,246,251,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.topin{max-width:980px;margin:0 auto;padding:.55rem 1rem .35rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.brand{font-family:Georgia,serif;font-weight:600;font-size:1.02rem;flex:1;min-width:180px;line-height:1.3}
+.brand .hzk{display:inline-block;font:700 .66rem/1 "Avenir Next",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:linear-gradient(90deg,#2b2350,var(--hz));border-radius:999px;padding:.28rem .6rem;margin-right:.4rem;vertical-align:2px}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:.84rem}
+.prog{font-size:.82rem;color:var(--muted);text-align:right;white-space:nowrap}
+nav.tabs{max-width:980px;margin:0 auto;display:flex;gap:.35rem;overflow-x:auto;padding:.1rem 1rem .6rem;scrollbar-width:thin}
+nav.tabs .tab-link{flex:0 0 auto;border:1px solid var(--line)!important;background:#fff!important;color:var(--ink)!important;border-radius:999px!important;padding:.32rem .8rem!important;font:400 .9rem/1.4 "Avenir Next",system-ui,sans-serif!important;cursor:pointer;white-space:nowrap}
+nav.tabs .tab-link.border-teal-600{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
+nav.tabs .tab-link.tab-done::after{color:#2f8a4c}
+nav.tabs .tab-link.border-teal-600.tab-done::after{color:#9be3b0}
+main.hzmain{max-width:980px;margin:0 auto;padding:1.4rem 1rem 3rem}
+main.hzmain h2{font-size:1.65rem!important}
+main.hzmain .card{border-color:var(--line)}
+.katex{font-size:1.06em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+input,select,button,textarea{font-family:inherit}
+@media print{header.top{position:static}}
+
+.hzr h3{font-size:1.15rem;margin:1.4rem 0 .4rem;font-weight:600}
+.hzr .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.8rem 1rem;margin:.5rem 0}
+.hzr-t{overflow-x:auto}.hzr-t table{width:100%;border-collapse:collapse}
+.hzr-t td{padding:.3rem .35rem;vertical-align:middle;font-size:.95rem}
+.hzr-t td:last-child{white-space:nowrap;font-size:.82rem}
+.hzr-ul{list-style:disc;padding-left:1.2rem;margin:.2rem 0}.hzr-ul li{margin:.25rem 0}
+@media(max-width:480px){.hzr-t td:nth-child(2){min-width:70px}.hzr-t td:nth-child(2) div{min-width:60px!important}}
+.codetab,table.tb,table.rp{display:block;overflow-x:auto;max-width:100%}
+</style>
+<style>
+  /* page utilities (from 5.1): used by this page's grids and notes (site palette) */
+  .p-2{padding:.5rem} .pr-3{padding-right:.75rem} .w-full{width:100%} .self-center{align-self:center}
+  .text-left{text-align:left} .text-right{text-align:right}
+  .border-b-2{border-bottom-style:solid;border-bottom-width:2px} .border-r-2{border-right-style:solid;border-right-width:2px}
+  .bg-emerald-50{background-color:#f1f3fb} .border-emerald-200{border-color:#c9d0ef} .border-emerald-600{border-color:#3b4fa8}
+  .text-green-800{color:#166534}
+  .text-rose-700{color:#be123c} .mr-3{margin-right:.75rem} .gap-1{gap:.25rem}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin"><a class="homebtn" href="../index.html#horizon" aria-label="Back to the Maths Atlas home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Home</a><div class="brand"><span class="hzk">Horizon</span>Chapter 6 · Equations<small>Section 6.1 · Simultaneous equations</small></div><div class="prog"><span id="prog-count">0</span> / <span id="prog-total">0</span> done</div></div><nav class="tabs" id="tabs"><button type="button" class="tab-link text-teal-700 border-b-4 border-teal-600 font-bold" data-tab="t1" onclick="openTab(event,'t1')">1. Two Clues, Two Unknowns</button><button type="button" class="tab-link" data-tab="t2" onclick="openTab(event,'t2')">2. Elimination</button><button type="button" class="tab-link" data-tab="t3" onclick="openTab(event,'t3')">3. Forming Systems</button><button type="button" class="tab-link" data-tab="t4" onclick="openTab(event,'t4')">4. How Many? Smart Methods</button><button type="button" class="tab-link" data-tab="t5" onclick="openTab(event,'t5')">5. Line &amp; Quadratic (E)</button><button type="button" class="tab-link" data-tab="t6" onclick="openTab(event,'t6')">6. Homework</button><button type="button" class="tab-link" data-tab="t7" onclick="openTab(event,'t7')"><span id="t7-label">7. Learning Report</span></button></nav></header>
+<main class="hzmain">
+
+  <div id="t1" class="tab-content active">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 1: Two Clues, Two Unknowns</h2>
+    <p class="text-slate-600 mb-5">In 7.1 one equation found one unknown. Real puzzles often have <strong>two</strong> unknowns and <strong>two</strong> clues. A pair of equations which must hold at the same time is called a <strong>system of simultaneous equations</strong>, and a <strong>solution</strong> is a pair of numbers which makes <em>both</em> equations true.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">The treasure map</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: two torn clues</div>
+      <p>A treasure map is torn in two. One half says: &ldquo;the treasure is $x$ paces east and $y$ paces north, and $x+y=7$.&rdquo; The other half says: &ldquo;the east distance is $3$ paces more than the north distance, so $x-y=3$.&rdquo; The first clue alone is not enough: $(1,6)$, $(2,5)$, $(3,4)$ and many other places all fit it. The second clue alone is not enough either. Together, only one place fits both: $x=5$ paces east and $y=2$ paces north.</p>
+      <p class="mt-2">Each clue is a <em>line of possible places</em>. The treasure is where the two lines cross.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 39: a solution is a pair, and it is where the lines cross</div>
+      <p class="text-sm">A solution of a system of two equations in $x$ and $y$ is a <strong>pair</strong> $(x,y)$ which satisfies <strong>both</strong> equations. A pair which satisfies only one equation is not a solution of the system. Each linear equation $ax+by=c$ has a straight line as its graph, so the solutions of the system are the points where the two lines <strong>meet</strong>.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: a pair which works</p><p>For $x+y=7$ and $x-y=3$, the pair $(5,2)$ gives $5+2=7$ and $5-2=3$. Both true: a solution.</p></div>
+        <div class="seg"><p class="et">Example 2: a pair which half works</p><p>$(6,1)$ gives $6+1=7$ but $6-1=5\ne3$. It lies on the first line but not the second, so it is <em>not</em> a solution.</p></div>
+        <div class="seg"><p class="et">Example 3: finding the crossing</p><p>$y=x+3$ and $y=-2x+9$ meet where $x+3=-2x+9$, so $x=2$ and $y=5$: the point $(2,5)$.</p></div>
+        <div class="seg"><p class="et">Example 4: parallel lines</p><p>$y=x+1$ and $y=x+4$ never meet, so the system has no solution.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Points of a line.</b> The graph of $ax+by=c$ is the set of all points $(x,y)$ whose coordinates satisfy that equation, and nothing else.</div>
+      <div class="ps"><b class="n">Both at once.</b> A point is a solution of the system exactly when its coordinates satisfy the first equation <em>and</em> the second equation, that is, exactly when the point lies on the first line <em>and</em> on the second line.</div>
+      <div class="ps"><b class="n">Conclusion.</b> A point lying on both lines is a point where they meet. So the solutions are the meeting points. $\blacksquare$</div>
+      </details>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 96: check a pair in both equations</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Write the pair as $x=\ldots$, $y=\ldots$.</li>
+        <li>Substitute into the <strong>first</strong> equation and compare both sides.</li>
+        <li>Substitute into the <strong>second</strong> equation and compare both sides.</li>
+        <li>Only if both agree is it a solution.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> is $(2,3)$ a solution of $2x+3y=13$ and $4x-y=5$? First: $4+9=13$ &#10003;. Second: $8-3=5$ &#10003;. Yes.</p></div>
+    </div>
+
+    <p class="text-sm font-bold text-slate-700 mb-2 mt-5">Try it: the Two-Lines Solver</p>
+    <p class="text-sm text-slate-600 mb-2">The equations are $ax+by=c$ (green) and $dx+ey=f$ (red). Change the numbers and watch where the lines cross. Type your own pair to test it in both equations.</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-1 flex-wrap mb-2"><input type="number" id="ls1-a" class="inp" style="max-width:4rem" value="1" oninput="lsUpdate()" aria-label="a"><span>x +</span><input type="number" id="ls1-b" class="inp" style="max-width:4rem" value="1" oninput="lsUpdate()" aria-label="b"><span>y =</span><input type="number" id="ls1-c" class="inp" style="max-width:4rem" value="7" oninput="lsUpdate()" aria-label="c"></div>
+      <div class="flex items-center gap-1 flex-wrap mb-2"><input type="number" id="ls1-d" class="inp" style="max-width:4rem" value="1" oninput="lsUpdate()" aria-label="d"><span>x +</span><input type="number" id="ls1-e" class="inp" style="max-width:4rem" value="-1" oninput="lsUpdate()" aria-label="e"><span>y =</span><input type="number" id="ls1-f" class="inp" style="max-width:4rem" value="3" oninput="lsUpdate()" aria-label="f"></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="lsSet(1,1,7,1,-1,3)">x+y=7, x-y=3</button><button class="btn-ghost" onclick="lsSet(2,1,11,1,-1,1)">2x+y=11, x-y=1</button><button class="btn-ghost" onclick="lsSet(1,1,5,1,1,8)">Parallel</button><button class="btn-ghost" onclick="lsSet(1,1,5,2,2,10)">Same line</button></div>
+      <svg id="ls1-svg" class="plsvg" viewBox="0 0 320 260" role="img" aria-label="graph of the two lines"></svg>
+      <div class="flex items-center gap-2 flex-wrap mt-2"><span class="text-sm">Test a pair: $x=$</span><input type="text" id="ls1-px" class="inp" style="max-width:5rem" oninput="lsUpdate()" aria-label="x guess"><span class="text-sm">$y=$</span><input type="text" id="ls1-py" class="inp" style="max-width:5rem" oninput="lsUpdate()" aria-label="y guess"></div>
+      <div id="ls1-out" class="text-sm mt-2"></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Substitution: one clue tells you what to swap</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 2: two taxi companies</div>
+      <p>Taxi A charges $C=3+2d$ dollars for a ride of $d$ km. Taxi B charges $C=7+d$. Both formulae give the cost $C$, so for the distance where they cost the same the two expressions must be equal: $3+2d=7+d$. One equation, one unknown, and we know how to solve that from 7.1: $d=4$ km, and the cost is $3+8=11$ dollars.</p>
+      <p class="mt-2">What we did was <strong>substitute</strong>: because $C$ equals the first expression, we replaced $C$ in the second formula by it. Whenever one equation tells you what a letter equals ($y=\ldots$ or $x=\ldots$), swap that expression into the other equation. Put the swapped expression in <em>brackets</em>, so that a minus sign or a multiplier acts on all of it.</p>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 97: solve by substitution</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Make one letter the subject of one equation (choose the easiest: a letter with coefficient $1$).</li>
+        <li>Substitute that expression, <strong>in brackets</strong>, into the other equation. Now there is one equation in one letter.</li>
+        <li>Solve it, then put the answer back into the equation from step 1 to find the other letter.</li>
+        <li>Check the pair in <strong>both</strong> original equations.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $2x+y=11$ and $x-y=1$. From the first, $y=11-2x$. Substitute into the second: $x-(11-2x)=1$, so $x-11+2x=1$, $3x=12$, $x=4$. Then $y=11-8=3$. Check: $4-3=1$ &#10003;.</p></div>
+    </div>
+
+    <div class="tutor" data-stepper="t1"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t1"></div>
+  </div>
+
+  <div id="t2" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 2: Elimination</h2>
+    <p class="text-slate-600 mb-5">Substitution is perfect when a letter is already alone. Most systems are not so kind. Elimination removes one unknown by combining the two equations, and it works on every system of this kind.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">Adding and subtracting whole equations</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: two shopping receipts</div>
+      <p>Ana buys $3$ muffins and $2$ coffees and pays $16$ dollars. Ben buys $3$ muffins and $1$ coffee and pays $11$ dollars. They each bought $3$ muffins, so the <em>only</em> difference between the two receipts is one extra coffee, and the difference in the bill is $16-11=5$ dollars. A coffee costs $5$ dollars. Then $3$ muffins cost $11-5=6$ dollars, so a muffin costs $2$ dollars.</p>
+      <p class="mt-2">That is elimination: subtracting one receipt from the other made the muffins disappear and left an equation with one unknown. In symbols, $(3m+2c)-(3m+c)=16-11$ gives $c=5$.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 40: combining equations keeps the solutions</div>
+      <p class="text-sm">If $(x,y)$ satisfies two equations $A=B$ and $C=D$, then it also satisfies $A+C=B+D$ and $A-C=B-D$. It also satisfies $kA=kB$ for any number $k$. So we may <strong>add or subtract the two equations</strong>, and <strong>multiply an equation by a non-zero number</strong>, and the solution is still a solution of the new system. If $k\ne0$ the new system has exactly the same solutions as the old one.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: adding</p><p>$x+y=10$ and $x-y=4$. Adding both left sides and both right sides: $2x=14$.</p></div>
+        <div class="seg"><p class="et">Example 2: subtracting</p><p>$3x+2y=16$ and $3x-y=1$. Subtracting the second from the first: $3y=15$.</p></div>
+        <div class="seg"><p class="et">Example 3: multiplying one equation</p><p>$5x-2y=4$ and $3x+4y=18$. Multiply the first by $2$: $10x-4y=8$. Now adding to the second removes $y$.</p></div>
+        <div class="seg"><p class="et">Example 4: multiplying both</p><p>$2x+3y=12$ and $3x+2y=13$. Multiply the first by $3$ and the second by $2$: both get $6x$, and subtraction removes $x$.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Equal things, added.</b> Suppose $A=B$ and $C=D$ are true for a particular $(x,y)$. Then $A$ and $B$ are the same number, and $C$ and $D$ are the same number. Adding the same-valued numbers to each other gives the same total, so $A+C=B+D$. Subtraction is the same.</div>
+      <div class="ps"><b class="n">Multiplying.</b> If $A=B$ then $kA=kB$ since both sides are the same number multiplied by $k$.</div>
+      <div class="ps"><b class="n">Nothing is lost.</b> If $k\ne0$ we can divide by $k$ and return to the original, and we can subtract the new equation from the old to undo an addition. So the old and new systems have the same solutions. $\blacksquare$</div>
+      </details>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 98: elimination when a coefficient already matches</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Find a letter whose coefficients are <strong>equal</strong> (same sign) or <strong>opposite</strong> (different sign).</li>
+        <li>If the signs are the same, <strong>subtract</strong> the equations. If the signs are different, <strong>add</strong> them.</li>
+        <li>Solve the one equation left, then find the other letter by substitution. Check in the other original equation.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $2x+3y=13$ and $4x-3y=-1$. The $y$ terms are $+3y$ and $-3y$, so add: $6x=12$, $x=2$. Then $4+3y=13$, $y=3$. Check: $8-9=-1$ &#10003;.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 99: elimination after multiplying</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Choose the letter to remove. Multiply each equation by the number which makes that letter's coefficient the <strong>same size</strong> in both (use the lowest common multiple).</li>
+        <li>Multiply <strong>every</strong> term, including the right-hand side.</li>
+        <li>Then add or subtract as in Technique 98, solve, and check.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $2x+3y=7$ and $3x+4y=10$. To remove $x$, multiply the first by $3$ and the second by $2$: $6x+9y=21$ and $6x+8y=20$. Subtract: $y=1$. Then $2x+3=7$, $x=2$.</p></div>
+    </div>
+
+    <p class="text-sm font-bold text-slate-700 mb-2 mt-5">Try it: the Elimination Stepper</p>
+    <p class="text-sm text-slate-600 mb-2">The system is $ax+by=c$ and $dx+ey=f$. The stepper removes $y$ and shows every line. Try your own numbers.</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-1 flex-wrap mb-2"><input type="number" id="el2-a" class="inp" style="max-width:4rem" value="2" oninput="elUpdate()" aria-label="a"><span>x +</span><input type="number" id="el2-b" class="inp" style="max-width:4rem" value="3" oninput="elUpdate()" aria-label="b"><span>y =</span><input type="number" id="el2-c" class="inp" style="max-width:4rem" value="12" oninput="elUpdate()" aria-label="c"></div>
+      <div class="flex items-center gap-1 flex-wrap mb-2"><input type="number" id="el2-d" class="inp" style="max-width:4rem" value="3" oninput="elUpdate()" aria-label="d"><span>x +</span><input type="number" id="el2-e" class="inp" style="max-width:4rem" value="2" oninput="elUpdate()" aria-label="e"><span>y =</span><input type="number" id="el2-f" class="inp" style="max-width:4rem" value="13" oninput="elUpdate()" aria-label="f"></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="elSet(2,3,12,3,2,13)">2x+3y=12, 3x+2y=13</button><button class="btn-ghost" onclick="elSet(5,-2,4,3,4,18)">5x-2y=4, 3x+4y=18</button><button class="btn-ghost" onclick="elSet(4,3,-1,3,2,0)">4x+3y=-1, 3x+2y=0</button><button class="btn-ghost" onclick="elSet(2,3,7,4,6,14)">Same line</button><button class="btn-ghost" onclick="elSet(2,3,7,4,6,3)">Parallel</button></div>
+      <div id="el2-out" class="text-sm"></div>
+    </div>
+
+    <div class="tutor" data-stepper="t2"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t2"></div>
+  </div>
+
+  <div id="t3" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 3: Forming Simultaneous Equations</h2>
+    <p class="text-slate-600 mb-5">Most uses of simultaneous equations begin with a story about two things we do not know. If you can write one equation for each sentence of the story, the methods of Steps 1 and 2 finish the job.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">Two baskets, two prices</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: the school canteen</div>
+      <p>At the canteen, Mia buys $2$ pens and $1$ notebook for $11$ dollars. Later Noa buys $1$ pen and $2$ notebooks for $10$ dollars. Neither receipt lists the prices. But if $p$ is the price of a pen and $n$ the price of a notebook, each receipt is an equation: $2p+n=11$ and $p+2n=10$. Two unknowns, two equations. Solve them and the prices appear: pen $4$, notebook $3$.</p>
+      <p class="mt-2">Notice that the same numbers $2,1,1,2$ could not give us the prices if the second basket were a copy of the first. We need the two baskets to be <em>different</em>. That is the same as saying the lines must cross, which you will study in Step 4.</p>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 100: form a system from a story</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li><strong>Name both unknowns</strong> with units: &ldquo;Let $p$ be the price of a pen in dollars and $n$ the price of a notebook in dollars.&rdquo;</li>
+        <li>Each sentence which gives a total or a comparison becomes <strong>one equation</strong>. Count them: you need two.</li>
+        <li>Solve (substitution or elimination) and then <strong>read the question again</strong>.</li>
+        <li>Check in the <em>story</em>: do the numbers give the totals in the problem?</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> two numbers add to $40$ and differ by $12$. $x+y=40$, $x-y=12$. Add: $2x=52$, $x=26$, $y=14$. The larger number is $26$.</p></div>
+    </div>
+    <p class="text-sm font-bold text-slate-700 mb-2 mt-5">Try it: the Basket Lab</p>
+    <p class="text-sm text-slate-600 mb-2">Choose a story and change the numbers. The lab finds the two unit prices and prices a new basket. Try making the second basket a copy of the first!</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-2 flex-wrap mb-2"><span class="text-sm">Story:</span><select id="bk3-n" class="inp" style="max-width:14rem" onchange="bkUpdate()" aria-label="story"><option value="0">pens and notebooks</option><option value="1">green and blue notes</option><option value="2">adult and child tickets</option></select></div>
+      <div class="flex items-center gap-1 flex-wrap mb-2"><span class="text-sm">Basket A:</span><input type="number" id="bk3-a" class="inp" style="max-width:4rem" value="2" oninput="bkUpdate()" aria-label="A first count"><span class="text-sm bk3-x">pens</span><input type="number" id="bk3-b" class="inp" style="max-width:4rem" value="1" oninput="bkUpdate()" aria-label="A second count"><span class="text-sm bk3-y">notebooks</span><span class="text-sm">&nbsp;cost&nbsp;</span><input type="number" id="bk3-t1" class="inp" style="max-width:4.5rem" value="11" oninput="bkUpdate()" aria-label="A total"></div>
+      <div class="flex items-center gap-1 flex-wrap mb-2"><span class="text-sm">Basket B:</span><input type="number" id="bk3-d" class="inp" style="max-width:4rem" value="1" oninput="bkUpdate()" aria-label="B first count"><span class="text-sm bk3-x">pens</span><input type="number" id="bk3-e" class="inp" style="max-width:4rem" value="2" oninput="bkUpdate()" aria-label="B second count"><span class="text-sm bk3-y">notebooks</span><span class="text-sm">&nbsp;cost&nbsp;</span><input type="number" id="bk3-t2" class="inp" style="max-width:4.5rem" value="10" oninput="bkUpdate()" aria-label="B total"></div>
+      <div class="flex items-center gap-1 flex-wrap mb-2"><span class="text-sm">New basket:</span><input type="number" id="bk3-u" class="inp" style="max-width:4rem" value="3" oninput="bkUpdate()" aria-label="new first count"><span class="text-sm bk3-x">pens</span><input type="number" id="bk3-w" class="inp" style="max-width:4rem" value="3" oninput="bkUpdate()" aria-label="new second count"><span class="text-sm bk3-y">notebooks</span></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="bkSet(0,2,1,11,1,2,10,3,3)">Canteen</button><button class="btn-ghost" onclick="bkSet(1,3,8,46,8,3,31,2,3)">Alien currency</button><button class="btn-ghost" onclick="bkSet(2,3,2,38,2,3,37,1,1)">Tickets</button><button class="btn-ghost" onclick="bkSet(0,2,1,11,4,2,22,3,3)">Copy of A</button></div>
+      <div id="bk3-out" class="text-sm"></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Ages, speeds and coins</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 2: the river boat</div>
+      <p>A river boat takes $2$ hours to travel $24$ km downstream, and $3$ hours to come back upstream. Downstream the river helps the boat, and upstream it slows it down. Let $b$ be the speed of the boat in still water and $c$ the speed of the current, both in km/h. Downstream speed: $b+c=24\div2=12$. Upstream speed: $b-c=24\div3=8$. Two equations in $b$ and $c$! Add them: $2b=20$, so the boat goes $10$ km/h in still water and the current is $2$ km/h.</p>
+      <p class="mt-2">The same idea works for ages (&ldquo;the sum of their ages is $50$ and in $5$ years the father will be twice as old&rdquo;), coins (&ldquo;$22$ coins worth $170$ cents&rdquo;: one equation for the count and one for the value), and for any question which gives two facts about two unknowns.</p>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 101: standard pairs of equations</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li><strong>Counts and values:</strong> $x+y=N$ (how many) and $px+qy=T$ (how much).</li>
+        <li><strong>Sum and difference:</strong> $x+y=S$ and $x-y=D$, so $x=\dfrac{S+D}2$ and $y=\dfrac{S-D}2$.</li>
+        <li><strong>With a current or wind:</strong> speed with $=b+c$ and speed against $=b-c$.</li>
+        <li><strong>Ages:</strong> use today&rsquo;s ages $f$ and $s$, and write the later (or earlier) condition with $f+t$ and $s+t$.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $22$ coins, $5$ cents or $10$ cents, worth $170$ cents. $x+y=22$ and $5x+10y=170$. Multiply the first by $5$: $5x+5y=110$. Subtract from the second: $5y=60$, so $y=12$ ten-cent coins.</p></div>
+    </div>
+
+    <div class="tutor" data-stepper="t3"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t3"></div>
+  </div>
+
+  <div id="t4" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 4: How Many Solutions? Smart Methods</h2>
+    <p class="text-slate-600 mb-5">So far every system had exactly one solution. This step asks when that is true, what goes wrong when it is not, and how whole-number conditions and clever combinations solve problems that look impossible.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">One, none or infinitely many</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: a flawed puzzle</div>
+      <p>A puzzle maker writes: &ldquo;$x+y=5$ and $2x+2y=10$. Find $x$ and $y$.&rdquo; A solver tries $x=1,y=4$, which works. Then $x=2,y=3$, which also works. In fact every point on the line works, because the second sentence says nothing new: it is the first one doubled. Another puzzle maker writes $x+y=5$ and $2x+2y=11$. Now the second sentence <em>contradicts</em> the first, since twice $5$ is $10$, not $11$. No pair works.</p>
+      <p class="mt-2">A good puzzle has two clues which are really <em>different</em>. This matches the picture in Step 1: two lines either cross once, are parallel, or are the same line.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 41: counting solutions of two linear equations</div>
+      <p class="text-sm">For the system $ax+by=c$ and $dx+ey=f$ (with $a,b$ not both zero, and $d,e$ not both zero), let $\Delta=ae-bd$. If $\Delta\ne0$ there is <strong>exactly one solution</strong>: $x=\dfrac{ce-bf}{\Delta}$ and $y=\dfrac{af-cd}{\Delta}$. If $\Delta=0$, the two lines have the same direction: there is <strong>no solution</strong> if they are different lines, and <strong>infinitely many</strong> if they are the same line. There are never exactly two solutions.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: one solution</p><p>$2x+3y=12$ and $3x+2y=13$: $\Delta=4-9=-5\ne0$, and $x=\dfrac{24-39}{-5}=3$, $y=\dfrac{26-36}{-5}=2$.</p></div>
+        <div class="seg"><p class="et">Example 2: no solution</p><p>$x+y=5$ and $2x+2y=11$: $\Delta=2-2=0$ and the right sides do not match ($2\times5\ne11$).</p></div>
+        <div class="seg"><p class="et">Example 3: infinitely many</p><p>$3x-y=4$ and $6x-2y=8$: $\Delta=-6+6=0$ and the second is exactly twice the first.</p></div>
+        <div class="seg"><p class="et">Example 4: choosing a constant</p><p>For which $k$ does $2x+3y=7$ and $4x+ky=3$ have no solution? $\Delta=2k-12=0$ gives $k=6$, and then the right sides $7\times2=14\ne3$ do not match. So $k=6$.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Eliminate $y$.</b> Multiply the first equation by $e$ and the second by $b$: $aex+bey=ce$ and $bdx+bey=bf$. Subtract: $(ae-bd)x=ce-bf$, that is $\Delta x=ce-bf$.</div>
+      <div class="ps"><b class="n">Case $\Delta\ne0$.</b> Divide: $x=\dfrac{ce-bf}{\Delta}$. In the same way, eliminating $x$ gives $\Delta y=af-cd$. So there is exactly one candidate pair, and it satisfies both equations, so there is exactly one solution.</div>
+      <div class="ps"><b class="n">Case $\Delta=0$.</b> The equation $\Delta x=ce-bf$ reads $0=ce-bf$. If $ce-bf\ne0$ this is false for every $x$: no solution. If it is $0$ the two equations are multiples of each other, so they describe the same line and every point on it works. $\blacksquare$</div>
+      </details>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 102: classify a system</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Eliminate one letter. You reach an equation of the form $kx=m$.</li>
+        <li>$k\ne0$: exactly one solution.</li>
+        <li>$k=0$ and $m\ne0$: a false statement, so <strong>no solution</strong>. $k=0$ and $m=0$: always true, so <strong>infinitely many</strong>.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $x+y=5$ and $2x+2y=11$. Double the first and subtract: $0=1$. No solution.</p></div>
+    </div>
+    <p class="text-sm font-bold text-slate-700 mb-2 mt-5">Try it: the System Classifier</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-1 flex-wrap mb-2"><input type="number" id="cs4-a" class="inp" style="max-width:4rem" value="2" oninput="csUpdate()" aria-label="a"><span>x +</span><input type="number" id="cs4-b" class="inp" style="max-width:4rem" value="3" oninput="csUpdate()" aria-label="b"><span>y =</span><input type="number" id="cs4-c" class="inp" style="max-width:4rem" value="12" oninput="csUpdate()" aria-label="c"></div>
+      <div class="flex items-center gap-1 flex-wrap mb-2"><input type="number" id="cs4-d" class="inp" style="max-width:4rem" value="3" oninput="csUpdate()" aria-label="d"><span>x +</span><input type="number" id="cs4-e" class="inp" style="max-width:4rem" value="2" oninput="csUpdate()" aria-label="e"><span>y =</span><input type="number" id="cs4-f" class="inp" style="max-width:4rem" value="13" oninput="csUpdate()" aria-label="f"></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="csSet(2,3,12,3,2,13)">One solution</button><button class="btn-ghost" onclick="csSet(1,1,5,2,2,11)">No solution</button><button class="btn-ghost" onclick="csSet(3,-1,4,6,-2,8)">Infinitely many</button></div>
+      <svg id="cs4-svg" class="plsvg" viewBox="0 0 320 260" role="img" aria-label="graph of the two lines"></svg>
+      <div id="cs4-out" class="text-sm mt-2"></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">When only whole numbers make sense</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 2: the gift shop</div>
+      <p>A gift shop sells badges at $3$ dollars and postcards at $5$ dollars. A tourist spends exactly $41$ dollars and wants at least one of each. How many badges $x$ and postcards $y$? There is only one equation, $3x+5y=41$, so algebra alone cannot give a single pair. But badges and postcards are <em>whole numbers</em>, and that condition helps. Try $y=1,2,3,\dots$ and keep only the values for which $41-5y$ is a positive multiple of $3$: $y=1$ gives $36$, so $x=12$; $y=4$ gives $21$, so $x=7$; $y=7$ gives $6$, so $x=2$. Three ways, and we found them all, because $y=8$ would leave only $1$ dollar.</p>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 103: whole-number solutions</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Write one letter in terms of the other: $x=\dfrac{41-5y}{3}$.</li>
+        <li>Find the <strong>range</strong> of the letter which keeps the other positive.</li>
+        <li>Try each value in the range and keep those where the result is a whole number. Use <em>divisibility</em> to jump (the next $y$ is $3$ more).</li>
+        <li>For extra equations (such as a total count), eliminate to get back to one equation, then go to step 1.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $20$ plants costing $2$, $9$ or $12$ pounds, total $120$ pounds, at least one of each. Subtract twice the count equation: $7n+10t=80$. Only $t=1$, $n=10$ works with $n\ge1$, so $i=9$.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">3</span><h3 class="text-lg font-bold text-slate-800">Add them, subtract them, multiply them</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 3: a lopsided pair</div>
+      <p>The system $7x-y=27$ and $7y-x=3$ looks awkward, because there is no matching coefficient. But look at the pattern: each equation has $7$ times one letter minus the other. Add them: $6x+6y=30$. Subtract: $8x-8y=24$. Divide, and the answers pop out: $x+y=5$ and $x-y=3$. A symmetric-looking system usually hides a sum and a difference.</p>
+      <p class="mt-2">Another trick: if the equations give <em>products</em>, such as $ab=2$, $bc=24$, $ca=3$, multiply all three together. The product of the three left sides is $(abc)^2$, which gives $abc$ at once, and then dividing $abc$ by each product gives each letter.</p>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 104: add and subtract a symmetric pair</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Add the equations and divide by the common factor to get $x+y$.</li>
+        <li>Subtract them and divide to get $x-y$.</li>
+        <li>Now you have a sum and a difference: $x=\dfrac{S+D}2$ and $y=\dfrac{S-D}2$.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $5x+2y=19$ and $2x+5y=16$. Add: $7(x+y)=35$, so $x+y=5$. Subtract: $3(x-y)=3$, so $x-y=1$. Then $x=3$, $y=2$.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 105: multiply all the equations (products)</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>When each equation gives a product of two letters, multiply all the equations: each letter appears twice.</li>
+        <li>Take the square root (watch the sign condition) to find the product of all letters.</li>
+        <li>Divide by each given product to find each letter.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $ab=6$, $bc=12$, $ca=2$ with positive letters. $(abc)^2=144$, $abc=12$. So $c=12\div6=2$, $a=12\div12=1$, $b=12\div2=6$.</p></div>
+    </div>
+
+    <div class="tutor" data-stepper="t4"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t4"></div>
+  </div>
+
+  <div id="t5" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 5: A Line and a Quadratic (E)</h2>
+    <p class="text-slate-600 mb-5">Simultaneous equations do not have to be linear. When one equation is a straight line and the other has an $x^2$, substitution still works. This is Extended content, and it prepares you for the quadratic equations of Section 6.2.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">A ball and a ramp</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: where does the rolling ball meet the ramp?</div>
+      <p>A ball rolls off a curved slide whose shape is $y=x^2$ (heights in metres, $x$ along the ground). A straight ramp of height $y=x+2$ has been placed so that it crosses the slide. Where do the ball and the ramp meet? At such a point both equations hold, so the two $y$-values are equal: $x^2=x+2$, that is $x^2-x-2=0$. Factorise: $(x-2)(x+1)=0$, so $x=2$ or $x=-1$. The heights come from the ramp: $y=4$ or $y=1$. The slide and the ramp meet at <strong>two</strong> points, $(2,4)$ and $(-1,1)$.</p>
+      <p class="mt-2">Two crossing points are typical. But a line can also just <em>touch</em> the curve at one point, or miss it altogether.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 42: a line meets a quadratic curve in at most two points</div>
+      <p class="text-sm">Substituting a line $y=mx+n$ into $y=x^2+px+q$ gives a quadratic equation $x^2+(p-m)x+(q-n)=0$. A quadratic equation has <strong>at most two solutions</strong>, so a line and a parabola meet in <strong>two, one or no points</strong>. (If $x^2-2x+1=0$, the single root means the line touches the curve.)</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: two points</p><p>$y=2x-1$ and $y=x^2-4$: $x^2-2x-3=0$, $(x-3)(x+1)=0$. Points $(3,5)$ and $(-1,-3)$.</p></div>
+        <div class="seg"><p class="et">Example 2: one point (touching)</p><p>$y=2x-1$ and $y=x^2$: $x^2-2x+1=0$, $(x-1)^2=0$. The line touches at $(1,1)$.</p></div>
+        <div class="seg"><p class="et">Example 3: no points</p><p>$y=2x-5$ and $y=x^2$: $x^2-2x+5=0$, that is $(x-1)^2+4=0$, impossible. The line misses the curve.</p></div>
+        <div class="seg"><p class="et">Example 4: a circle</p><p>$x^2+y^2=25$ and $x+y=7$: substituting $y=7-x$ gives $x^2-7x+12=0$, so $x=3$ or $4$: the points $(3,4)$ and $(4,3)$.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Substitute.</b> A point on both graphs has $y=mx+n$ and $y=x^2+px+q$, so $mx+n=x^2+px+q$. Subtract the left side: $x^2+(p-m)x+(q-n)=0$.</div>
+      <div class="ps"><b class="n">At most two roots.</b> Suppose $r$ is one root of $x^2+Bx+C=0$, so $r^2+Br+C=0$. Subtract this from the equation: $x^2-r^2+B(x-r)=0$, which factorises as $(x-r)(x+r+B)=0$. So every root is either $r$ or $-B-r$: there are at most two roots.</div>
+      <div class="ps"><b class="n">One point per root.</b> Each root $x$ gives exactly one point, because $y=mx+n$ is then determined. $\blacksquare$</div>
+      </details>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 106: a line and a quadratic by substitution</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Make one letter the subject of the <strong>linear</strong> equation, for example $y=7-x$.</li>
+        <li>Substitute it, in brackets, into the other equation. You get a quadratic in one letter.</li>
+        <li>Rearrange to $\ldots=0$ and factorise (Section 5.2). Solve for both values.</li>
+        <li>Use the <strong>linear</strong> equation to find the matching second value for <em>each</em>. Write the answers as pairs, and check in both equations.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $x-y=2$ and $x^2+y^2=34$. $y=x-2$, so $x^2+(x-2)^2=34$, giving $2x^2-4x-30=0$, $x^2-2x-15=0$, $(x-5)(x+3)=0$. Pairs: $(5,3)$ and $(-3,-5)$.</p></div>
+    </div>
+    <p class="text-sm font-bold text-slate-700 mb-2 mt-5">Try it: the Line and Curve Explorer</p>
+    <p class="text-sm text-slate-600 mb-2">The curve is $y=x^2+px+q$ (green) and the line is $y=mx+n$ (red).</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-1 flex-wrap mb-2"><span class="text-sm">Curve: $y=x^2+$</span><input type="number" id="lq5-p" class="inp" style="max-width:4rem" value="0" oninput="lqUpdate()" aria-label="p"><span class="text-sm">x +</span><input type="number" id="lq5-q" class="inp" style="max-width:4rem" value="0" oninput="lqUpdate()" aria-label="q"></div>
+      <div class="flex items-center gap-1 flex-wrap mb-2"><span class="text-sm">Line: $y=$</span><input type="number" id="lq5-m" class="inp" style="max-width:4rem" value="1" oninput="lqUpdate()" aria-label="m"><span class="text-sm">x +</span><input type="number" id="lq5-n" class="inp" style="max-width:4rem" value="2" oninput="lqUpdate()" aria-label="n"></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="lqSet(0,0,1,2)">Two points</button><button class="btn-ghost" onclick="lqSet(0,0,2,-1)">Touching</button><button class="btn-ghost" onclick="lqSet(0,0,2,-5)">Missing</button><button class="btn-ghost" onclick="lqSet(0,-4,2,-1)">y=x&sup2;-4, y=2x-1</button></div>
+      <svg id="lq5-svg" class="plsvg" viewBox="0 0 320 250" role="img" aria-label="graph of a line and a curve"></svg>
+      <div id="lq5-out" class="text-sm mt-2"></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Sums, products and squares</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 2: the garden bed</div>
+      <p>A gardener has $26$ metres of edging for a rectangular bed whose area must be $40$ square metres. If the sides are $x$ and $y$, then $2(x+y)=26$ and $xy=40$. The first gives $x+y=13$, and substituting $y=13-x$ gives $x(13-x)=40$, so $x^2-13x+40=0$ and $(x-5)(x-8)=0$. The bed is $5$ m by $8$ m.</p>
+      <p class="mt-2">A different kind of problem asks only for $xy$ when $x+y$ and $x^2+y^2$ are given. There is a shortcut: $(x+y)^2=x^2+2xy+y^2$. If $x+y=7$ and $x^2+y^2=25$ then $49=25+2xy$, so $xy=12$ without finding $x$ and $y$ at all.</p>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 107: use $(x+y)^2$ and $(x-y)^2$</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Remember $(x+y)^2=x^2+y^2+2xy$ and $(x-y)^2=x^2+y^2-2xy$.</li>
+        <li>From a given sum (or difference) and a given sum of squares, find $xy$.</li>
+        <li>Then find the other quantity: $(x-y)^2=(x+y)^2-4xy$.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $x+y=12$ and $x^2+y^2=74$. Then $144=74+2xy$, so $xy=35$ and $(x-y)^2=74-70=4$: the numbers differ by $2$ (they are $7$ and $5$).</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">3</span><h3 class="text-lg font-bold text-slate-800">Putting it all together</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 3: the competition room</div>
+      <p>The last two questions come from the Mongolian Mathematical Olympiad and the Romanian Mathematical Olympiad. Neither uses new algebra. Both use what you have already learned: rewrite as equations, subtract equations and factorise, and use whole-number conditions to rule out almost every case. Read slowly, write the equations, and test small cases.</p>
+    </div>
+
+    <div class="tutor" data-stepper="t5"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t5"></div>
+  </div>
+
+  <div id="t6" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Homework: Simultaneous Equations</h2>
+    <p class="text-slate-600 mb-3">Five groups of questions, from substitution and elimination to word problems, quadratics and a challenge puzzle. Each question gives you 3 attempts, then shows the full solution. When every question in this section is finished, your <strong>Learning Report</strong> unlocks in Tab 7.</p>
+    <div class="card mb-3 bg-emerald-50 border-emerald-200"><p class="text-sm text-slate-800" id="hw-score">Homework status: 0 correct, 0 revealed, 0 remaining</p></div>
+    <div id="ex-t6"></div>
+  </div>
+
+  <div id="t7" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Your Learning Report</h2>
+    <div id="report-root"></div>
+  </div>
+
+
+  </main>
+<footer class="shen-footer"><svg viewBox="0 0 100 100" role="img" aria-label="申 Shen Studio"><rect width="100" height="100" rx="12" fill="#B3261E"/><path d="M41.57 27.7V42.46H27.58V27.7ZM15.1 25.34V70.78H16.95C22.18 70.78 27.58 67.91 27.58 66.65V62.18H41.57V90H44.01C48.82 90 54.3 86.88 54.3 85.62V62.18H68.97V68.93H71.07C75.37 68.93 81.53 66.65 81.61 65.89V29.64C83.38 29.3 84.39 28.55 84.9 27.87L73.69 19.19L68.12 25.34H54.3V13.96C56.74 13.62 57.33 12.7 57.5 11.52L41.57 10V25.34H28.42L15.1 20.2ZM54.3 27.7H68.97V42.46H54.3ZM41.57 59.82H27.58V44.82H41.57ZM54.3 59.82V44.82H68.97V59.82Z" fill="#FFFFFF"/></svg><span><b>Shen Studio</b> · Designed by Mr. Shen</span></footer>
+<div class="shen-print-mark" aria-hidden="true"><svg viewBox="0 0 100 100" role="img" aria-label="申 Shen Studio"><rect width="100" height="100" rx="12" fill="#B3261E"/><path d="M41.57 27.7V42.46H27.58V27.7ZM15.1 25.34V70.78H16.95C22.18 70.78 27.58 67.91 27.58 66.65V62.18H41.57V90H44.01C48.82 90 54.3 86.88 54.3 85.62V62.18H68.97V68.93H71.07C75.37 68.93 81.53 66.65 81.61 65.89V29.64C83.38 29.3 84.39 28.55 84.9 27.87L73.69 19.19L68.12 25.34H54.3V13.96C56.74 13.62 57.33 12.7 57.5 11.52L41.57 10V25.34H28.42L15.1 20.2ZM54.3 27.7H68.97V42.46H54.3ZM41.57 59.82H27.58V44.82H41.57ZM54.3 59.82V44.82H68.97V59.82Z" fill="#FFFFFF"/></svg><span>Shen Studio</span></div>
+
+
+<script>
+
+/* ============ helpers ============ */
+const R = String.raw;
+function typeset(el){ try{ if(window.MathJax && MathJax.typesetPromise){ MathJax.typesetPromise(el?[el]:undefined).catch(()=>{}); } }catch(e){} }
+function sorter(a,b){ const na=Number(a), nb=Number(b); if(!isNaN(na)&&!isNaN(nb)) return na-nb; return String(a)<String(b)?-1:String(a)>String(b)?1:0; }
+function fm(n){ return n<0 ? '−'+(-n) : ''+n; }
+function fp(n){ return n<0 ? '(−'+(-n)+')' : ''+n; }
+function range(a,b){ const r=[]; for(let i=a;i<=b;i++) r.push(i); return r; }
+function fmtSet(arr){ return arr.length? '{ '+arr.join(', ')+' }' : '∅'; }
+function cleanNum(s){ return String(s).replace(/[−–—]/g,'-'); }
+function gcd(a,b){ while(b){ [a,b]=[b,a%b]; } return a; }
+function isPrime(n){ if(n<2) return false; for(let i=2;i*i<=n;i++) if(n%i===0) return false; return true; }
+function factorize(n){ const f={}; let d=2; while(d*d<=n){ while(n%d===0){ f[d]=(f[d]||0)+1; n/=d; } d++; } if(n>1) f[n]=(f[n]||0)+1; return f; }
+function indexForm(f){ const ks=Object.keys(f).map(Number).sort((a,b)=>a-b); return ks.map(p=>f[p]>1? p+'<sup>'+f[p]+'</sup>' : ''+p).join(' × ') || '1'; }
+function divisorsOf(n){ const r=[]; for(let d=1; d<=n; d++) if(n%d===0) r.push(d); return r; }
+function clampInt(v,lo,hi){ v=parseInt(v); if(isNaN(v)) return lo; return Math.max(lo,Math.min(hi,v)); }
+
+function openTab(evt, id){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-link').forEach(b=>{ b.classList.remove('text-teal-700','border-b-4','border-teal-600','font-bold'); b.classList.add('text-slate-500','font-semibold'); });
+  document.getElementById(id).classList.add('active');
+  const btn=document.querySelector('.tab-link[data-tab="'+id+'"]'); btn.classList.remove('text-slate-500','font-semibold'); btn.classList.add('text-teal-700','border-b-4','border-teal-600','font-bold');
+  if(id==='t7') buildReport();
+  typeset(document.getElementById(id)); window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ============ modular helpers ============ */
+
+function S(steps){ return '<ol class="list-decimal pl-5 space-y-1 text-sm text-slate-700">'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol>'; }
+const EX={};
+const P=(...ps)=>ps.map(p=>`<p>${p}</p>`).join('');
+
+/* ============ ALGEBRA ENGINE: parse, evaluate, preview, form checks ============ */
+function algNorm(s){ return String(s).replace(/[−–—]/g,'-').replace(/[×·∗]/g,'*').replace(/÷/g,'/').replace(/²/g,'^2').replace(/³/g,'^3').replace(/\s+/g,''); }
+function algParse(src){
+  const s=algNorm(src), T=[]; let i=0;
+  while(i<s.length){ const c=s[i];
+    if(/[0-9.]/.test(c)){ let j=i; while(j<s.length&&/[0-9.]/.test(s[j])) j++; const str=s.slice(i,j); if(!/^(\d+\.?\d*|\.\d+)$/.test(str)) throw new Error('number'); T.push({k:'n',v:parseFloat(str),s:str}); i=j; }
+    else if(s.startsWith('sqrt',i)){ T.push({k:'f',v:'sqrt'}); i+=4; }
+    else if(s.startsWith('pi',i)){ T.push({k:'c',v:'pi'}); i+=2; }
+    else if(/[a-zA-Z]/.test(c)){ T.push({k:'v',v:c}); i++; }
+    else if('+-*/^()'.indexOf(c)>=0){ T.push({k:'o',v:c}); i++; }
+    else throw new Error('char');
+  }
+  let p=0; const isO=v=>T[p]&&T[p].k==='o'&&T[p].v===v;
+  function atom(){ const t=T[p]; if(!t) throw new Error('end');
+    if(t.k==='n'){ p++; return {t:'num',v:t.v,s:t.s}; }
+    if(t.k==='v'){ p++; return {t:'var',v:t.v}; }
+    if(t.k==='c'){ p++; return {t:'pi'}; }
+    if(t.k==='f'){ p++; if(!isO('(')) throw new Error('sqrt'); p++; const x=expr(); if(!isO(')')) throw new Error('paren'); p++; return {t:'sqrt',x}; }
+    if(isO('(')){ p++; const x=expr(); if(!isO(')')) throw new Error('paren'); p++; return {t:'par',x}; }
+    throw new Error('atom'); }
+  function power(){ const b=atom(); if(isO('^')){ p++; let neg=false; if(isO('-')){ p++; neg=true; } let e=atom(); if(neg) e={t:'neg',x:e}; if(isO('^')) throw new Error('chain'); return {t:'pow',b,e}; } return b; }
+  function unary(){ if(isO('-')){ p++; return {t:'neg',x:unary()}; } if(isO('+')){ p++; return unary(); } return power(); }
+  function term(){ let n=unary();
+    for(;;){
+      if(isO('*')){ p++; n={t:'mul',a:n,b:unary(),im:false}; }
+      else if(isO('/')){ p++; n={t:'div',a:n,b:unary()}; }
+      else if(T[p]&&(T[p].k==='v'||T[p].k==='c'||T[p].k==='f'||isO('('))){ n={t:'mul',a:n,b:power(),im:true}; }
+      else if(T[p]&&T[p].k==='n') throw new Error('implicit-number');
+      else break; }
+    return n; }
+  function expr(){ const a=[term()]; while(isO('+')||isO('-')){ const o=T[p++].v; const t=term(); a.push(o==='-'?{t:'neg',x:t}:t); } return a.length===1?a[0]:{t:'sum',a}; }
+  if(!T.length) throw new Error('empty');
+  const r=expr(); if(p<T.length) throw new Error('extra'); return r;
+}
+function algTry(src){ try{ return {ok:true,ast:algParse(src)}; }catch(e){ return {ok:false,err:String(e.message||e)}; } }
+function algEval(n,env){
+  switch(n.t){
+    case 'num': return n.v; case 'var': return env[n.v]===undefined?NaN:env[n.v];
+    case 'pi': return Math.PI; case 'sqrt': return Math.sqrt(algEval(n.x,env));
+    case 'neg': return -algEval(n.x,env); case 'par': return algEval(n.x,env);
+    case 'sum': return n.a.reduce((s,x)=>s+algEval(x,env),0);
+    case 'mul': return algEval(n.a,env)*algEval(n.b,env);
+    case 'div': return algEval(n.a,env)/algEval(n.b,env);
+    case 'pow': return Math.pow(algEval(n.b,env),algEval(n.e,env));
+  } return NaN; }
+function algVars(n,set){ set=set||new Set(); if(n.t==='var') set.add(n.v); ['x','a','b','e'].forEach(k=>{ if(n[k]&&typeof n[k]==='object'&&!Array.isArray(n[k])) algVars(n[k],set); }); if(n.t==='sum') n.a.forEach(x=>algVars(x,set)); return set; }
+function algVarList(n){ return [...algVars(n)].sort(); }
+let _algSeed=12345; function algRand(){ _algSeed=(_algSeed*1103515245+12345)&0x7fffffff; return _algSeed/0x7fffffff; }
+function algHasVarExp(n){ if(!n||typeof n!=='object') return false; if(n.t==='sqrt') return true; if(n.t==='pow'){ const e=algStrip(n.e); if(algVars(n.e).size>0||e.t==='div'||(e.t==='num'&&!Number.isInteger(e.v))) return true; }
+  if(n.t==='sum') return n.a.some(algHasVarExp); return ['x','a','b','e'].some(k=>n[k]&&typeof n[k]==='object'&&!Array.isArray(n[k])&&algHasVarExp(n[k])); }
+function algEquiv(a,b){
+  const vs=[...new Set([...algVars(a),...algVars(b)])]; let good=0; const posMode=algHasVarExp(a)||algHasVarExp(b);
+  for(let k=0;k<24;k++){ const env={}; vs.forEach(v=>{ if(posMode){ env[v]=0.6+Math.round(algRand()*40)/20; } else { env[v]=Math.round((algRand()*16-8)*4)/4+0.5*(k%3===0?0:0.37); if(Math.abs(env[v])<0.2) env[v]=1.3; } });
+    const x=algEval(a,env), y=algEval(b,env); if(!isFinite(x)||!isFinite(y)){ if(isFinite(x)!==isFinite(y)) return false; continue; }
+    if(Math.abs(x-y)>1e-7*Math.max(1,Math.abs(x),Math.abs(y))) return false; good++; }
+  return good>=6; }
+/* ---------- LaTeX ---------- */
+function algStrip(n){ while(n.t==='par') n=n.x; return n; }
+function algTex(n){
+  const par=x=>'\\left('+algTex(x)+'\\right)';
+  switch(n.t){
+    case 'num': return n.s.replace(/^\./,'0.');
+    case 'var': return n.v;
+    case 'pi': return '\\pi';
+    case 'sqrt': return '\\sqrt{'+algTex(n.x)+'}';
+    case 'par': return par(n.x);
+    case 'neg': return '-'+(n.x.t==='sum'?'\\left('+algTex(n.x)+'\\right)':algTex(n.x));
+    case 'sum': return n.a.map((x,i)=>{ if(x.t==='neg'){ const inner=algTex(x.x); return '-'+(x.x.t==='sum'?'\\left('+inner+'\\right)':inner); } return (i?'+':'')+algTex(x); }).join('');
+    case 'mul': { const L=n.a, R=n.b; const lt=L.t==='num'?'num':'o'; const rIsNum=algStrip(R).t==='num'&&R.t==='num';
+      const sep=(L.t==='num'&&R.t==='num')||(!n.im&&R.t==='num'&&L.t!=='num')? '\\times ':'';
+      const wrapL=(L.t==='neg'||L.t==='sum')?'\\left('+algTex(L)+'\\right)':algTex(L); const wrapR=(R.t==='neg'||R.t==='sum')?'\\left('+algTex(R)+'\\right)':algTex(R); const sp=(!sep&&/\\[A-Za-z]+$/.test(wrapL)&&/^[A-Za-z]/.test(wrapR))?' ':sep; return wrapL+sp+wrapR; }
+    case 'div': return '\\dfrac{'+algTex(algStrip(n.a))+'}{'+algTex(algStrip(n.b))+'}';
+    case 'pow': { const b=(n.b.t==='num'||n.b.t==='var'||n.b.t==='par'||n.b.t==='pi')?algTex(n.b):'\\left('+algTex(n.b)+'\\right)'; return b+'^{'+algTex(algStrip(n.e)).replace(/\\dfrac/g,'\\tfrac')+'}'; }
+  } return ''; }
+function algPreviewTex(raw){
+  const r=algTry(raw); if(r.ok) return {ok:true,tex:algTex(r.ast)};
+  const m=algNorm(raw).match(/^(.*?)([+\-*\/^]+)$/);
+  if(m&&m[1]&&m[2].length===1){ const r2=algTry(m[1]); if(r2.ok){ const o=m[2]==='*'?'\\times':m[2]; return {ok:true,tex:algTex(r2.ast)+(o==='/'?'\\div':o)+'\\square'}; } }
+  return {ok:false,err:r.err}; }
+const _alp={};
+function algPreview(id){
+  const el=document.getElementById('prev-'+id), inp=document.getElementById('inp-'+id); if(!el||!inp) return;
+  let h='<span class="lab">Preview</span>';
+  if(inp.value.trim()==='') h+='<span class="msg">Your answer will appear here as you type, for example $3x^{2}-5x+2$ is typed as 3x^2-5x+2.</span>';
+  else { const r=algPreviewTex(inp.value);
+    if(!r.ok){ let why='This cannot be read yet.'; if(r.err==='implicit-number') why='A number can only come in front of a letter or bracket: write 3x, not x3 (use ^ for powers, as in x^3).'; else if(r.err==='paren') why='A bracket is not closed or opened properly.'; else if(r.err==='chain') why='Use brackets for a power of a power, for example (x^2)^3.'; h+='<span class="msg">'+why+'</span>'; }
+    else h+='<span class="text-lg">$'+r.tex+'$</span>'; }
+  el.innerHTML=h; clearTimeout(_alp[id]); _alp[id]=setTimeout(()=>typeset(el),120);
+}
+/* ---------- form check: expanded and simplified ---------- */
+function algMono(n){
+  switch(n.t){
+    case 'num': return {c:n.v,v:{},nn:n.v===1?0:1,lit1:n.v===1};
+    case 'var': return {c:1,v:{[n.v]:1},nn:0};
+    case 'neg': { const m=algMono(n.x); if(!m) return null; return {c:-m.c,v:m.v,nn:m.nn,lit1:m.lit1}; }
+    case 'pow': { if(n.b.t!=='var') return null; const e=n.e.t==='num'?n.e.v:null; if(e===null||e<2||Math.floor(e)!==e) return null; return {c:1,v:{[n.b.v]:e},nn:0}; }
+    case 'mul': { const a=algMono(n.a), b=algMono(n.b); if(!a||!b) return null; if(a.nn+b.nn>1) return {bad:'tidy'}; if(a.bad||b.bad) return {bad:'tidy'};
+      const v=Object.assign({},a.v); for(const k in b.v){ if(v[k]) return {bad:'tidy'}; v[k]=b.v[k]; } return {c:a.c*b.c,v,nn:a.nn+b.nn,lit1:a.lit1||b.lit1}; }
+    case 'div': { const a=algMono(n.a); const d=algStrip(n.b); if(!a||a.bad||d.t!=='num'||d.v===0) return null; if(a.nn>1) return {bad:'tidy'};
+      const num=a.c, den=d.v; if(Number.isInteger(num)&&Number.isInteger(den)){ const g=gcd(Math.abs(num),den); if(g>1) return {bad:'frac'}; } return {c:a.c/den,v:a.v,nn:1}; }
+  } return null; }
+function algSimple(ast){
+  let n=algStrip(ast); const terms=[]; const flat=x=>{ if(x.t==='sum') x.a.forEach(flat); else terms.push(x); }; flat(n);
+  const seen={}; let nconst=0;
+  for(const t of terms){ const m=algMono(t); if(!m) return {ok:false,msg:'There are still brackets, or a form that is not a single term. Expand and simplify fully.'};
+    if(m.bad==='frac') return {ok:false,msg:'A fraction in your answer can still be simplified.'}; if(m.bad) return {ok:false,msg:'Tidy the numbers: multiply numbers together and write each letter once (use powers like x^2).'};
+    if(m.lit1&&Object.keys(m.v).length) return {ok:false,msg:'Write x instead of 1x (a coefficient of 1 is not written).'};
+    if(m.c===0) return {ok:false,msg:'A term with coefficient 0 should be left out.'};
+    const key=Object.keys(m.v).sort().map(k=>k+m.v[k]).join(''); if(seen[key]) return {ok:false,msg:'Some like terms are not collected yet.'}; seen[key]=1; }
+  return {ok:true}; }
+/* ---------- polynomials (for widgets) ---------- */
+function polyAdd(a,b,s){ const r=Object.assign({},a); for(const k in b){ r[k]=(r[k]||0)+(s||1)*b[k]; if(Math.abs(r[k])<1e-12) delete r[k]; } return r; }
+function polyMul(a,b){ const r={}; for(const ka in a) for(const kb in b){ const m={}; const pa=ka?ka.split(','):[], pb=kb?kb.split(','):[]; [...pa,...pb].forEach(t=>{ const c=t[0], e=+t.slice(1); m[c]=(m[c]||0)+e; }); const key=Object.keys(m).sort().map(c=>c+m[c]).join(','); r[key]=(r[key]||0)+a[ka]*b[kb]; if(Math.abs(r[key])<1e-12) delete r[key]; } return r; }
+function polyFrom(n){
+  switch(n.t){
+    case 'num': return n.v===0?{}:{'':n.v}; case 'var': return {[n.v+'1']:1};
+    case 'par': return polyFrom(n.x); case 'neg': return polyAdd({},polyFrom(n.x),-1);
+    case 'sum': return n.a.reduce((s,x)=>polyAdd(s,polyFrom(x)),{});
+    case 'mul': return polyMul(polyFrom(n.a),polyFrom(n.b));
+    case 'div': { const d=algStrip(n.b); if(d.t!=='num') throw new Error('div'); const p=polyFrom(n.a), r={}; for(const k in p) r[k]=p[k]/d.v; return r; }
+    case 'pow': { const e=algStrip(n.e); if(e.t!=='num'||e.v<0||Math.floor(e.v)!==e.v) throw new Error('pow'); let r={'':1}; const b=polyFrom(n.b); for(let i=0;i<e.v;i++) r=polyMul(r,b); return r; }
+  } throw new Error('poly'); }
+function polyFmtNum(c){ if(Number.isInteger(c)) return String(c); for(let d=2;d<=60;d++){ const nm=c*d; if(Math.abs(nm-Math.round(nm))<1e-9) return '\\dfrac{'+Math.round(nm)+'}{'+d+'}'; } return String(Math.round(c*1e6)/1e6); }
+function polyTex(p){
+  const keys=Object.keys(p); if(!keys.length) return '0';
+  const deg=k=>k?k.split(',').reduce((s,t)=>s+(+t.slice(1)),0):0;
+  keys.sort((a,b)=>deg(b)-deg(a)||(a<b?-1:1));
+  return keys.map((k,i)=>{ const c=p[k]; const mono=k?k.split(',').map(t=>t[0]+(+t.slice(1)>1?'^{'+t.slice(1)+'}':'')).join(''):''; const ac=Math.abs(c);
+    let body= (ac===1&&mono)?mono:polyFmtNum(ac)+mono; if(!Number.isInteger(c)&&mono&&body.indexOf('dfrac')>=0) body=body; return (c<0?'-':(i?'+':''))+body; }).join(''); }
+function polyKeyTex(k){ return k?k.split(',').map(t=>t[0]+(+t.slice(1)>1?'^{'+t.slice(1)+'}':'')).join(''):'1'; }
+/* ============ 6.1b: factorising and algebraic-fraction checks ============ */
+function polyDeg(p){ let d=0; for(const k in p){ const e=k?k.split(',').reduce((s,t)=>s+(+t.slice(1)),0):0; if(e>d) d=e; } return d; }
+function polyIsInt(p){ return Object.values(p).every(c=>Math.abs(c-Math.round(c))<1e-9); }
+function polyContent(p){ let g=0; Object.values(p).forEach(c=>{ g=gcd(g,Math.abs(Math.round(c))); }); return g; }
+function polyLead(p){ const keys=Object.keys(p); const deg=k=>k?k.split(',').reduce((s,t)=>s+(+t.slice(1)),0):0; keys.sort((a,b)=>deg(b)-deg(a)||(a<b?-1:1)); return keys.length?p[keys[0]]:0; }
+function polyScale(p,s){ const r={}; for(const k in p) r[k]=p[k]*s; return r; }
+/* univariate helpers (variable v) */
+function polyUniVar(p){ const vs=new Set(); Object.keys(p).forEach(k=>k&&k.split(',').forEach(t=>vs.add(t[0]))); return vs.size===1?[...vs][0]:(vs.size===0?'x':null); }
+function polyToArr(p,v){ const a=[]; for(const k in p){ const e=k?+k.split(',')[0].slice(1):0; a[e]=p[k]; } for(let i=0;i<a.length;i++) if(a[i]===undefined) a[i]=0; return a; }
+function arrToPoly(a,v){ const p={}; a.forEach((c,e)=>{ if(Math.abs(c)>1e-12) p[e===0?'':v+e]=c; }); return p; }
+function divisorsPos(n){ n=Math.abs(n); const r=[]; for(let d=1;d<=n;d++) if(n%d===0) r.push(d); return r; }
+function arrFactorInt(a){ /* a: integer coefficients, low to high. returns list of primitive factor arrays (rational-root factors + leftover) */
+  const out=[]; a=a.slice(); while(a.length&&a[a.length-1]===0) a.pop();
+  while(a.length>2){
+    let found=false;
+    if(a[0]===0){ out.push([0,1]); a=a.slice(1); found=true; continue; }
+    const lead=a[a.length-1], c0=a[0], n=a.length-1;
+    for(const u of divisorsPos(c0)){ for(const v of divisorsPos(lead)){ for(const s of [1,-1]){
+      let val=0; for(let i=0;i<=n;i++) val+=a[i]*Math.pow(s*u,i)*Math.pow(v,n-i);
+      if(val===0){ /* factor (v x - s u): divide */
+        const q=[]; let rem=a.slice(); const dv=[-s*u,v];
+        for(let d=n; d>=1; d--){ const co=rem[d]/v; q[d-1]=co; rem[d]-=co*v; rem[d-1]-=co*(-s*u); }
+        if(Math.abs(rem[0])<1e-9 && q.every(x=>Math.abs(x-Math.round(x))<1e-9)){ out.push(dv); a=q.map(Math.round); found=true; } }
+      if(found) break; } if(found) break; } if(found) break; }
+    if(!found) break;
+  }
+  if(a.length>1 || (a.length===1&&a[0]!==1)) out.push(a); return out; }
+function polyFactorX(p){ /* returns {content, factors:[poly]} for univariate integer polys; null if not applicable */
+  const v=polyUniVar(p); if(v===null||!polyIsInt(p)) return null; let g=polyContent(p); if(g===0) return {content:0,factors:[]};
+  let a=polyToArr(polyScale(p,1/g),v); const fs=arrFactorInt(a); const sign=1;
+  return {content:g,v,factors:fs.map(f=>{ let q=f.slice(); const gg=q.reduce((s,c)=>gcd(s,Math.abs(c)),0)||1; q=q.map(c=>c/gg); if(q[q.length-1]<0) q=q.map(c=>-c); return arrToPoly(q,v); })}; }
+/* flatten a product expression into scalar + normalised factors */
+function facNorm(p){ /* normalise a factor polynomial: returns {tex,content,multi} */
+  const keys=Object.keys(p); if(keys.length===1){ return {mono:true}; }
+  const g=polyContent(p)||1; let q=polyScale(p,1/g); if(polyLead(q)<0) q=polyScale(q,-1); return {tex:polyTex(q),content:g,multi:true}; }
+function algFlat(n,out){
+  switch(n.t){
+    case 'par': return algFlat(n.x,out);
+    case 'neg': out.c*=-1; return algFlat(n.x,out);
+    case 'num': out.c*=n.v; return;
+    case 'mul': algFlat(n.a,out); algFlat(n.b,out); return;
+    case 'div': { const d=algStrip(n.b); if(d.t!=='num') throw new Error('frac'); out.c/=d.v; return algFlat(n.a,out); }
+    case 'pow': { const e=algStrip(n.e); if(e.t!=='num'||e.v<0||Math.floor(e.v)!==e.v) throw new Error('pow'); for(let i=0;i<e.v;i++) algFlat(n.b,out); return; }
+    case 'var': out.f.push({x:{[n.v+'1']:1}}); return;
+    default: out.f.push({p:polyFrom(n)}); }
+}
+function algFacList(ast){ const o={c:1,f:[]}; const n=algStrip(ast); if(n.t==='sum') throw new Error('sum'); algFlat(n,o); const list=[], bad=[];
+  o.f.forEach(x=>{ if(x.x){ list.push(Object.keys(x.x)[0][0]); return; } const p=x.p; const keys=Object.keys(p);
+    if(keys.length===0) return;
+    if(keys.length===1){ const k=keys[0]; if(k==='') return; k.split(',').forEach(t=>{ for(let i=0;i<+t.slice(1);i++) list.push(t[0]); }); return; }
+    const fn=facNorm(p); if(fn.content>1) bad.push(fn.tex); list.push(fn.tex); });
+  return {list:list.sort(),bad}; }
+function algFacCheck(ast,keyAst){
+  let s,k; try{ s=algFacList(ast); }catch(e){ if(e.message==='sum') return {ok:false,msg:'This is still a sum of terms. Write it as a product: brackets multiplied together.'}; return {ok:false,msg:'This cannot be read as a product of factors.'}; }
+  k=algFacList(keyAst);
+  if(s.bad.length) return {ok:false,msg:'A bracket still has a common number factor inside it. Take that out as well.'};
+  if(s.list.join('|')!==k.list.join('|')) return {ok:false,msg:'This is not fully factorised yet. Look for a common factor, or a bracket that can be factorised again (for example a difference of two squares).'};
+  return {ok:true}; }
+/* algebraic fraction: single fraction in lowest terms */
+function algNumDen(ast){ let n=ast, sign=1; for(;;){ if(n.t==='par') n=n.x; else if(n.t==='neg'){ sign*=-1; n=n.x; } else break; }
+  if(n.t==='div') return {N:n.a,D:n.b,sign}; return {N:n,D:{t:'num',v:1,s:'1'},sign}; }
+function algFracCheck(ast,keyAst){
+  const bad={ok:false,msg:'Write your answer as one fraction, with the numerator and the denominator each fully simplified (use brackets around the whole denominator, like 3/((x+1)(x+2))).'};
+  let s,k; try{ const a=algNumDen(ast), b=algNumDen(keyAst); s={N:polyFrom(a.N),D:polyFrom(a.D)}; k={N:polyFrom(b.N),D:polyFrom(b.D)}; }catch(e){ return bad; }
+  if(!polyIsInt(s.N)||!polyIsInt(s.D)) return bad;
+  if(polyDeg(s.N)!==polyDeg(k.N)||polyDeg(s.D)!==polyDeg(k.D)) return {ok:false,msg:'Your fraction has the right value but can still be simplified: cancel the common factor from the top and the bottom (factorise both first).'};
+  const g=gcd(polyContent(s.N),polyContent(s.D)); if(g>1) return {ok:false,msg:'The numbers in the numerator and denominator still have a common factor. Cancel it.'};
+  return {ok:true}; }
+/* ============ 6.2a: index-form checker and monomial collector ============ */
+function algFlatMulF(n,out){ n=n; if(n.t==='mul'){ algFlatMulF(n.a,out); algFlatMulF(n.b,out); } else out.push(n); return out; }
+function algIsNegExp(e){ e=algStrip(e); if(e.t==='neg') return true; if(e.t==='num') return false; return false; }
+function algIndSide(ast,opts){
+  let n=ast, neg=false; if(n.t==='neg'){ neg=true; n=n.x; }
+  const fs=algFlatMulF(n,[]); const coef=[]; const keys={}; let msg=null;
+  for(let f of fs){
+    if(f.t==='neg'){ if(!msg) msg='Put the minus sign only once, at the front.'; f=f.x; }
+    if(f.t==='par'){ return {msg:'There are still brackets to remove: apply the laws so that no bracket is raised to a power or multiplied out.'}; }
+    if(f.t==='div'){ return {msg:'Write your answer as one single fraction (or a single product), not a fraction inside a product.'}; }
+    if(f.t==='num'){ coef.push(f.v); continue; }
+    let key, ex=null;
+    if(f.t==='var'){ key=f.v; ex=1; }
+    else if(f.t==='pow'){
+      if(f.b.t==='par'||f.b.t==='pow') return {msg:'A bracket with a power on it is still there: give the power to every factor inside the bracket (and multiply the indices) so that no bracket remains.'};
+      if(f.b.t==='num'){ key='#'+f.b.v; } else if(f.b.t==='var'){ key=f.b.v; } else return {msg:'The answer is not in a simple form yet.'};
+      const e=algStrip(f.e);
+      if(algVars(e).size>0) ex='sym';
+      else { const val=algEval(e,{}); if(!isFinite(val)) return {msg:'The index cannot be worked out.'}; ex=val;
+        if(e.t==='div'&&algStrip(e.a).t==='num'&&algStrip(e.b).t==='num'){ const A=algStrip(e.a).v,Bv=algStrip(e.b).v; if(Number.isInteger(A)&&Number.isInteger(Bv)&&gcd(Math.abs(A),Bv)>1) return {msg:'Reduce the fraction in the index to its simplest form.'}; }
+        if(f.b.t==='num'&&Number.isInteger(ex)) return {msg:'Work out the number: a power of a number such as 2^3 should be written as its value.'};
+        if(ex===1) return {msg:'Write the power without the index 1 (write a, not a^1).'}; if(ex===0) return {msg:'A power with index 0 equals 1, so it should not appear.'};
+        if(ex<0&&opts.pos) return {msg:'Give your answer with positive indices only: a negative index means the letter belongs on the other side of the fraction line.'}; }
+    } else return {msg:'The answer is not in a simple form yet.'};
+    if(keys[key]) return {msg:'The letter '+key.replace('#','')+' appears more than once: combine the powers of the same base into one power.'};
+    keys[key]=ex;
+  }
+  if(msg) return {msg};
+  if(coef.length>1) return {msg:'Multiply the numbers together to give a single number in front.'};
+  return {coef:coef.length?coef[0]:1,keys,neg,explicit:coef.length>0};
+}
+function algIndSplit(ast){
+  let n=algStrip(ast), num=n, den=null;
+  if(n.t==='neg'&&algStrip(n.x).t==='div'){ const d=algStrip(n.x); num={t:'neg',x:algStrip(d.a)}; den=algStrip(d.b); }
+  else if(n.t==='div'){ num=algStrip(n.a); den=algStrip(n.b); }
+  return {num,den}; }
+function algIndCheck(ast,opts,key){
+  opts=opts||{}; const {num,den}=algIndSplit(ast);
+  const A=algIndSide(num,opts); if(A.msg) return {ok:false,msg:A.msg};
+  let B=null;
+  if(den){ B=algIndSide(den,opts); if(B.msg) return {ok:false,msg:B.msg};
+    for(const k in A.keys) if(k in B.keys) return {ok:false,msg:'The letter '+k.replace('#','')+' appears on the top and on the bottom: cancel it using the quotient law.'};
+    if(Number.isInteger(A.coef)&&Number.isInteger(B.coef)&&gcd(Math.abs(A.coef),Math.abs(B.coef))>1) return {ok:false,msg:'The numbers in your fraction can still be cancelled.'};
+    if(B.coef<0||B.neg) return {ok:false,msg:'Keep any minus sign at the front of the fraction.'};
+    if(B.coef===1&&Object.keys(B.keys).length===0) return {ok:false,msg:'Dividing by 1 is not needed: write the top only.'}; }
+  if(key){ try{ const K=algIndSplit(key); const KA=algIndSide(K.num,{}), KB=K.den?algIndSide(K.den,{}):null;
+    const symK=new Set(); [KA,KB].forEach(S=>{ if(S&&S.keys) for(const k in S.keys) if(S.keys[k]==='sym') symK.add(k); });
+    for(const S of [A,B]) if(S) for(const k in S.keys) if(S.keys[k]==='sym'&&!symK.has(k)) return {ok:false,msg:'The index can be simplified further: collect the letters and numbers in the index.'}; }catch(e){} }
+  return {ok:true}; }
+/* ----- monomial collector for the simplifier widget ----- */
+function msFail(m){ const e=new Error(m); e.ms=true; return e; }
+function msMono(n){
+  switch(n.t){
+    case 'num': { if(!Number.isInteger(n.v)) throw msFail('Use whole numbers for the number part.'); return {n:n.v,d:1,L:{}}; }
+    case 'var': return {n:1,d:1,L:{[n.v]:[1]}};
+    case 'par': return msMono(n.x);
+    case 'neg': { const m=msMono(n.x); return {n:-m.n,d:m.d,L:m.L}; }
+    case 'mul': { const a=msMono(n.a), b=msMono(n.b); const L={}; [a.L,b.L].forEach(l=>{ for(const k in l) L[k]=(L[k]||[]).concat(l[k]); }); return {n:a.n*b.n,d:a.d*b.d,L}; }
+    case 'div': { const a=msMono(n.a), b=msMono(n.b); if(b.n===0) throw msFail('Cannot divide by zero.'); const L={}; for(const k in a.L) L[k]=(L[k]||[]).concat(a.L[k]); for(const k in b.L) L[k]=(L[k]||[]).concat(b.L[k].map(v=>-v)); return {n:a.n*b.d*(b.n<0?-1:1),d:a.d*Math.abs(b.n),L}; }
+    case 'pow': { const e=algStrip(n.e); let k; if(e.t==='num'&&Number.isInteger(e.v)) k=e.v; else if(e.t==='neg'&&algStrip(e.x).t==='num'&&Number.isInteger(algStrip(e.x).v)) k=-algStrip(e.x).v; else throw msFail('Use whole-number indices (for example 3 or -2).');
+      const m=msMono(n.b); if(k>12||k<-12) throw msFail('Keep indices between -12 and 12.'); const L={}; for(const c in m.L) L[c]=m.L[c].map(v=>v*k);
+      let nn=m.n, dd=m.d; if(k>=0){ nn=Math.pow(m.n,k); dd=Math.pow(m.d,k); } else { if(m.n===0) throw msFail('Cannot divide by zero.'); nn=Math.pow(m.d,-k)*(m.n<0&&(-k)%2?-1:1); dd=Math.pow(Math.abs(m.n),-k); }
+      return {n:nn,d:dd,L}; }
+    case 'sum': throw msFail('Type a single product or quotient (no + or - between terms).');
+  } throw msFail('This cannot be read.'); }
+function msTexTerm(c,e){ return c+(e===1?'':'^{'+e+'}'); }
+
+/* ============ 6.1 widgets ============ */
+function gv(id){ return Number(document.getElementById(id).value); }
+function sv(id){ return document.getElementById(id).value; }
+function bad(out,msg){ out.innerHTML='<p class="text-amber-700 font-semibold">'+msg+'</p>'; typeset(out); }
+function done(out){ typeset(out); }
+function qf(n,d){ if(d<0){ n=-n; d=-d; } const g=gcd(Math.abs(n),d)||1; return {n:n/g,d:d/g}; }
+function qfromNum(x){ for(let d=1;d<=120;d++){ const n=Math.round(x*d); if(Math.abs(n/d-x)<1e-9) return qf(n,d); } return null; }
+function fmtN(x){ if(!isFinite(x)) return '?'; if(Math.abs(x-Math.round(x))<1e-9) return String(Math.round(x)); return String(Number(x.toPrecision(5))); }
+function nt(x){ const q=qfromNum(x); if(!q) return fmtN(x); if(q.d===1) return String(q.n); return (q.n<0?'-':'')+'\\dfrac{'+Math.abs(q.n)+'}{'+q.d+'}'; }
+function cx(p){ if(p===1) return ''; if(p===-1) return '-'; return nt(p); }
+function lin2(a,b){ let s=''; if(a!==0) s+=cx(a)+'x'; if(b!==0){ const t=(Math.abs(b)===1?'':nt(Math.abs(b)))+'y'; s+=(s===''?(b<0?'-':''):(b<0?'-':'+'))+t; } return s===''?'0':s; }
+function eq2t(a,b,c){ return lin2(a,b)+'='+nt(c); }
+function readN(ids){ const v=ids.map(i=>document.getElementById(i).value); if(v.some(s=>s.trim()===''||isNaN(Number(cleanNum(s))))) return null; return v.map(s=>Number(cleanNum(s))); }
+function sysSolve(a,b,c,d,e,f){ const D=a*e-b*d; if(Math.abs(D)>1e-12) return {kind:'one',x:(c*e-b*f)/D,y:(a*f-c*d)/D,D}; const same=Math.abs(a*f-c*d)<1e-9&&Math.abs(b*f-c*e)<1e-9&&(a!==0||b!==0||c===0)&&(d!==0||e!==0||f===0); return {kind:same?'inf':'none',D}; }
+/* draw two lines ax+by=c and dx+ey=f in an svg */
+function drawSys(svg,a,b,c,d,e,f){
+  const W=320,H=260,s=sysSolve(a,b,c,d,e,f); let R=6; if(s.kind==='one') R=Math.max(6,Math.ceil(Math.max(Math.abs(s.x),Math.abs(s.y))+2));
+  const sx=t=>W/2+t/R*(W/2-16), sy=t=>H/2-t/R*(H/2-16);
+  let g='<rect width="'+W+'" height="'+H+'" fill="#fff"/>';
+  for(let k=-R;k<=R;k++){ if(k!==0&&R<=12) g+='<line x1="'+sx(k)+'" y1="'+sy(-R)+'" x2="'+sx(k)+'" y2="'+sy(R)+'" stroke="#f1f5f9"/><line x1="'+sx(-R)+'" y1="'+sy(k)+'" x2="'+sx(R)+'" y2="'+sy(k)+'" stroke="#f1f5f9"/>'; }
+  g+='<line x1="'+sx(-R)+'" y1="'+sy(0)+'" x2="'+sx(R)+'" y2="'+sy(0)+'" stroke="#94a3b8"/><line x1="'+sx(0)+'" y1="'+sy(-R)+'" x2="'+sx(0)+'" y2="'+sy(R)+'" stroke="#94a3b8"/>';
+  const line=(A,B,C,col,dash)=>{ if(A===0&&B===0) return ''; if(B!==0){ return '<line x1="'+sx(-R)+'" y1="'+sy((C+A*R)/B)+'" x2="'+sx(R)+'" y2="'+sy((C-A*R)/B)+'" stroke="'+col+'" stroke-width="3" stroke-dasharray="'+dash+'"/>'; } const xv=C/A; return '<line x1="'+sx(xv)+'" y1="'+sy(-R)+'" x2="'+sx(xv)+'" y2="'+sy(R)+'" stroke="'+col+'" stroke-width="3" stroke-dasharray="'+dash+'"/>'; };
+  g+=line(a,b,c,'#059669','0')+line(d,e,f,'#e11d48',s.kind==='inf'?'9 6':'0');
+  if(s.kind==='one') g+='<circle cx="'+sx(s.x)+'" cy="'+sy(s.y)+'" r="6" fill="#f59e0b" stroke="#fff" stroke-width="2"/><text x="'+(sx(s.x)+9)+'" y="'+(sy(s.y)-9)+'" font-size="13" fill="#92400e" stroke="#fff" stroke-width="3" paint-order="stroke">('+fmtN(s.x)+', '+fmtN(s.y)+')</text>';
+  const pl=(A,B,C)=>fmtN(A)+'x '+(B<0?'- ':'+ ')+fmtN(Math.abs(B))+'y = '+fmtN(C);
+  g+='<rect x="3" y="3" width="150" height="36" fill="#fff" fill-opacity=".9"/><text x="8" y="16" font-size="12" fill="#059669">'+pl(a,b,c)+'</text><text x="8" y="31" font-size="12" fill="#e11d48">'+pl(d,e,f)+'</text>';
+  svg.innerHTML=g;
+}
+/* ---- Two-lines solver (ls1) ---- */
+function lsSet(a,b,c,d,e,f){ ['a','b','c','d','e','f'].forEach((k,i)=>document.getElementById('ls1-'+k).value=[a,b,c,d,e,f][i]); lsUpdate(); }
+function lsUpdate(){
+  const out=document.getElementById('ls1-out'), v=readN(['ls1-a','ls1-b','ls1-c','ls1-d','ls1-e','ls1-f']); if(!v) return bad(out,'Fill in all six numbers.');
+  const [a,b,c,d,e,f]=v; drawSys(document.getElementById('ls1-svg'),a,b,c,d,e,f); const s=sysSolve(a,b,c,d,e,f); let h='';
+  if(s.kind==='one') h='<p class="good-m">The lines cross at one point: $x='+nt(s.x)+'$, $y='+nt(s.y)+'$. Check in (1): $'+nt(a*s.x+b*s.y)+'$ (needs $'+nt(c)+'$). Check in (2): $'+nt(d*s.x+e*s.y)+'$ (needs $'+nt(f)+'$).</p>';
+  else if(s.kind==='inf') h='<p class="good-m">The two equations describe the <strong>same line</strong>: infinitely many solutions.</p>';
+  else h='<p class="bad-m">The lines are <strong>parallel</strong>: no solution.</p>';
+  const t=readN(['ls1-px','ls1-py']);
+  if(t){ const [px,py]=t, l1=Math.abs(a*px+b*py-c)<1e-9, l2=Math.abs(d*px+e*py-f)<1e-9;
+    h+='<p class="mt-2 text-sm">Your pair $('+nt(px)+',\\,'+nt(py)+')$: equation (1) gives $'+nt(a*px+b*py)+'$ '+(l1?'<span class="text-emerald-700 font-bold">&#10003;</span>':'<span class="text-rose-700 font-bold">&#10007;</span>')+', equation (2) gives $'+nt(d*px+e*py)+'$ '+(l2?'<span class="text-emerald-700 font-bold">&#10003;</span>':'<span class="text-rose-700 font-bold">&#10007;</span>')+'. '+(l1&&l2?'It satisfies <strong>both</strong>: it is a solution.':(l1||l2?'It satisfies only one equation, so it is <strong>not</strong> a solution of the system.':'It satisfies neither equation.'))+'</p>'; }
+  out.innerHTML=h; done(out);
+}
+/* ---- Elimination stepper (el2) ---- */
+function elSet(a,b,c,d,e,f){ ['a','b','c','d','e','f'].forEach((k,i)=>document.getElementById('el2-'+k).value=[a,b,c,d,e,f][i]); elUpdate(); }
+function elUpdate(){
+  const out=document.getElementById('el2-out'), v=readN(['el2-a','el2-b','el2-c','el2-d','el2-e','el2-f']); if(!v) return bad(out,'Fill in all six numbers.');
+  const [a,b,c,d,e,f]=v; if(a===0||b===0||d===0||e===0) return bad(out,'This stepper needs all four coefficients of $x$ and $y$ to be non-zero. (Try 2, 3, 12, 3, 2, 13.)');
+  const L=[]; const line=(tex,txt)=>L.push('<div class="eqline">$'+tex+'$</div>'+(txt?'<p class="hint" style="margin-top:-.1rem">'+txt+'</p>':''));
+  line('(1)\\quad '+eq2t(a,b,c),''); line('(2)\\quad '+eq2t(d,e,f),'');
+  const m1=e, m2=b; let A1=a*m1,B1=b*m1,C1=c*m1,A2=d*m2,B2=e*m2,C2=f*m2;
+  if(m1!==1) line('(3)\\quad '+eq2t(A1,B1,C1),'Multiply (1) by $'+nt(m1)+'$ so that the $y$ coefficient is $'+nt(B1)+'$.'); else line('(3)\\quad '+eq2t(A1,B1,C1),'Equation (1) is kept as it is.');
+  if(m2!==1) line('(4)\\quad '+eq2t(A2,B2,C2),'Multiply (2) by $'+nt(m2)+'$ so that the $y$ coefficient is also $'+nt(B2)+'$.'); else line('(4)\\quad '+eq2t(A2,B2,C2),'Equation (2) is kept as it is.');
+  const D=A1-A2, N=C1-C2; line((Math.abs(D)<1e-12?'0x':cx(D)+'x')+'='+nt(N),'The $y$ terms are equal, so <strong>subtract</strong> (4) from (3): the $y$ terms cancel.');
+  let tail='';
+  if(Math.abs(D)<1e-12){ tail=Math.abs(N)<1e-12?'<p class="good-m mt-2">We reach $0=0$: the equations describe the same line. <strong>Infinitely many</strong> solutions.</p>':'<p class="bad-m mt-2">We reach $0='+nt(N)+'$: impossible. <strong>No solution</strong>.</p>'; }
+  else { const x=N/D, y=(c-a*x)/b; line('x='+nt(x),'Divide by $'+nt(D)+'$.'); line(nt(a)+'\\cdot('+nt(x)+')+'+(Math.abs(b)===1?'':nt(b))+'y='+nt(c),'Put this $x$ back into (1) to find $y$.'); line('y='+nt(y),'');
+    tail='<p class="good-m mt-2">Check in (2): $'+nt(d)+'\\cdot'+(x<0?'('+nt(x)+')':nt(x))+(e<0?'-':'+')+nt(Math.abs(e))+'\\cdot'+(y<0?'('+nt(y)+')':nt(y))+'='+nt(d*x+e*y)+'$ '+(Math.abs(d*x+e*y-f)<1e-9?'which equals $'+nt(f)+'$. &#10003;':'which is not $'+nt(f)+'$.')+'</p>'; }
+  out.innerHTML=L.join('')+tail; done(out);
+}
+/* ---- Basket lab (bk3) ---- */
+const BK_NAMES=[['pen','notebook','dollars'],['green note','blue note','zogs'],['adult ticket','child ticket','dollars']];
+function bkSet(k,a,b,t1,d,e,t2,u,w){ document.getElementById('bk3-n').value=k; ['a','b','t1','d','e','t2','u','w'].forEach((id,i)=>document.getElementById('bk3-'+id).value=[a,b,t1,d,e,t2,u,w][i]); bkUpdate(); }
+function bkUpdate(){
+  const out=document.getElementById('bk3-out'), v=readN(['bk3-a','bk3-b','bk3-t1','bk3-d','bk3-e','bk3-t2','bk3-u','bk3-w']); if(!v) return bad(out,'Fill in all the numbers.');
+  const [a,b,t1,d,e,t2,u,w]=v, N=BK_NAMES[Number(document.getElementById('bk3-n').value)], X=N[0], Y=N[1], U=N[2];
+  document.querySelectorAll('.bk3-x').forEach(el=>el.textContent=X+'s'); document.querySelectorAll('.bk3-y').forEach(el=>el.textContent=Y+'s'); document.querySelectorAll('.bk3-u').forEach(el=>el.textContent=U);
+  const s=sysSolve(a,b,t1,d,e,t2); let h='<p class="text-sm">Basket A: '+fmtN(a)+' '+X+'s and '+fmtN(b)+' '+Y+'s cost '+fmtN(t1)+' '+U+'. Basket B: '+fmtN(d)+' '+X+'s and '+fmtN(e)+' '+Y+'s cost '+fmtN(t2)+' '+U+'.</p>';
+  if(s.kind==='one'){ h+='<p class="good-m mt-2">One '+X+' costs <strong>'+fmtN(s.x)+'</strong> '+U+' and one '+Y+' costs <strong>'+fmtN(s.y)+'</strong> '+U+'.</p>'; if(s.x<0||s.y<0) h+='<p class="bad-m mt-2">A price cannot be negative, so these two baskets cannot really exist.</p>'; h+='<p class="text-sm mt-2">A new basket of '+fmtN(u)+' '+X+'s and '+fmtN(w)+' '+Y+'s costs $'+nt(u)+'\\times'+nt(s.x)+'+'+nt(w)+'\\times'+nt(s.y)+'='+nt(u*s.x+w*s.y)+'$ '+U+'.</p>'; }
+  else if(s.kind==='inf') h+='<p class="bad-m mt-2">Basket B is just a multiple of Basket A, so the baskets give <strong>no new information</strong>: the prices cannot be found.</p>';
+  else h+='<p class="bad-m mt-2">Basket B has the same items as a multiple of Basket A but a different total: <strong>impossible</strong>.</p>';
+  out.innerHTML=h; done(out);
+}
+/* ---- Classifier (cs4) ---- */
+function csSet(a,b,c,d,e,f){ ['a','b','c','d','e','f'].forEach((k,i)=>document.getElementById('cs4-'+k).value=[a,b,c,d,e,f][i]); csUpdate(); }
+function csUpdate(){
+  const out=document.getElementById('cs4-out'), v=readN(['cs4-a','cs4-b','cs4-c','cs4-d','cs4-e','cs4-f']); if(!v) return bad(out,'Fill in all six numbers.');
+  const [a,b,c,d,e,f]=v; drawSys(document.getElementById('cs4-svg'),a,b,c,d,e,f); const s=sysSolve(a,b,c,d,e,f);
+  let h='<p class="text-sm">The number $ae-bd=('+nt(a)+')('+nt(e)+')-('+nt(b)+')('+nt(d)+')='+nt(a*e-b*d)+'$.</p>';
+  if(s.kind==='one') h+='<p class="good-m mt-2">It is <strong>not zero</strong>, so there is exactly one solution: $x='+nt(s.x)+'$, $y='+nt(s.y)+'$.</p>';
+  else if(s.kind==='inf') h+='<p class="good-m mt-2">It is <strong>zero</strong> and the equations agree: the same line, <strong>infinitely many</strong> solutions.</p>';
+  else h+='<p class="bad-m mt-2">It is <strong>zero</strong> but the equations disagree: parallel lines, <strong>no solution</strong>.</p>';
+  out.innerHTML=h; done(out);
+}
+/* ---- Line and parabola (lq5): y = x^2 + p x + q and y = m x + n ---- */
+function lqSet(p,q,m,n){ ['p','q','m','n'].forEach((k,i)=>document.getElementById('lq5-'+k).value=[p,q,m,n][i]); lqUpdate(); }
+function lqUpdate(){
+  const out=document.getElementById('lq5-out'), v=readN(['lq5-p','lq5-q','lq5-m','lq5-n']); if(!v) return bad(out,'Fill in all four numbers.');
+  const [p,q,m,n]=v, B=p-m, C=q-n, D=B*B-4*C, W=320,H=250,R=6;
+  const sx=t=>W/2+t/R*(W/2-16); let y0=Math.min(0,q-p*p/4,-m*R+n,m*R+n), y1=Math.max(R*R+Math.abs(p)*R+q,m*R+n,-m*R+n); y1=Math.min(y1,40); y0=Math.max(y0,-40); if(y1-y0<6){y0-=3;y1+=3;} const sy=t=>H-14-(t-y0)/(y1-y0)*(H-40);
+  let g='<rect width="'+W+'" height="'+H+'" fill="#fff"/><line x1="16" y1="'+sy(0)+'" x2="'+(W-16)+'" y2="'+sy(0)+'" stroke="#94a3b8"/><line x1="'+sx(0)+'" y1="30" x2="'+sx(0)+'" y2="'+(H-8)+'" stroke="#94a3b8"/>'; let pts='';
+  for(let i=0;i<=120;i++){ const t=-R+2*R*i/120, yy=t*t+p*t+q; pts+=sx(t)+','+Math.max(30,Math.min(H-4,sy(yy)))+' '; }
+  g+='<polyline points="'+pts+'" fill="none" stroke="#059669" stroke-width="3"/><line x1="'+sx(-R)+'" y1="'+sy(-m*R+n)+'" x2="'+sx(R)+'" y2="'+sy(m*R+n)+'" stroke="#e11d48" stroke-width="3"/>';
+  let h='<p class="text-sm">Set the two $y$-values equal: $x^2'+(p<0?'-':'+')+nt(Math.abs(p))+'x'+(q<0?'-':'+')+nt(Math.abs(q))+'='+(m===0?'':cx(m)+'x')+(n<0?'-':(m===0?'':'+'))+nt(Math.abs(n))+'$, which rearranges to $x^2'+(B<0?'-':'+')+nt(Math.abs(B))+'x'+(C<0?'-':'+')+nt(Math.abs(C))+'=0$.</p>';
+  if(D>1e-12){ const r1=(-B-Math.sqrt(D))/2, r2=(-B+Math.sqrt(D))/2; [r1,r2].forEach(r=>{ g+='<circle cx="'+sx(r)+'" cy="'+sy(m*r+n)+'" r="6" fill="#f59e0b" stroke="#fff" stroke-width="2"/>'; }); h+='<p class="good-m">Two crossing points, at $x='+fmtN(r1)+'$ and $x='+fmtN(r2)+'$, with $y='+fmtN(m*r1+n)+'$ and $y='+fmtN(m*r2+n)+'$.</p>'; }
+  else if(Math.abs(D)<=1e-12){ const r=-B/2; g+='<circle cx="'+sx(r)+'" cy="'+sy(m*r+n)+'" r="6" fill="#f59e0b" stroke="#fff" stroke-width="2"/>'; h+='<p class="good-m">The line <strong>touches</strong> the curve at exactly one point: $x='+fmtN(r)+'$, $y='+fmtN(m*r+n)+'$ (the quadratic is a perfect square).</p>'; }
+  else h+='<p class="bad-m">The line <strong>misses</strong> the curve: the quadratic has no real solution, so the system has no solution.</p>';
+  g+='<rect x="3" y="3" width="150" height="36" fill="#fff" fill-opacity=".9"/><text x="8" y="16" font-size="12" fill="#059669">y = x&sup2; '+(p<0?'- ':'+ ')+fmtN(Math.abs(p))+'x '+(q<0?'- ':'+ ')+fmtN(Math.abs(q))+'</text><text x="8" y="31" font-size="12" fill="#e11d48">y = '+fmtN(m)+'x '+(n<0?'- ':'+ ')+fmtN(Math.abs(n))+'</text>';
+  document.getElementById('lq5-svg').innerHTML=g; out.innerHTML=h; done(out);
+}
+function initWidgets(){ lsUpdate(); elUpdate(); bkUpdate(); csUpdate(); lqUpdate(); }
+
+const CQ=R`<span class="qlabel">Competition question</span>`;
+const NUMF=R`Give an exact answer: a whole number, a decimal, or a fraction such as 9/4.`;
+EX.t1=[
+ { level:'A. Pairs that satisfy both equations', id:'t1q1', type:'mc', q:R`Which pair $(x,y)$ satisfies <strong>both</strong> $x+y=7$ and $x-y=3$?`, opts:[R`$(3,4)$`,R`$(5,2)$`,R`$(6,1)$`,R`$(2,5)$`], ans:1,
+   sol:S([R`Test each pair in <em>both</em> equations (Technique 96). For $(5,2)$: $5+2=7$ and $5-2=3$. Both true. &#10003;`,R`$(6,1)$ gives $6+1=7$ but $6-1=5\ne3$: it satisfies only the first equation, so it is not a solution of the system. The pairs $(3,4)$ and $(2,5)$ satisfy $x+y=7$ but not $x-y=3$.`]) },
+ { id:'t1q2', type:'num', q:R`Solve $y=2x-1$ and $x+y=8$. Find $x$. ${NUMF}`, ans:3,
+   sol:S([R`Substitute $y=2x-1$ into $x+y=8$ (Technique 97): $x+(2x-1)=8$.`,R`$3x-1=8$, so $x=\mathbf3$ and $y=2(3)-1=5$.`,R`Check: $3+5=8$. &#10003;`]) },
+ { id:'t1q3', type:'num', q:R`Solve $y=3x+2$ and $2x+y=17$. Find $y$. ${NUMF}`, ans:11,
+   sol:S([R`Substitute: $2x+(3x+2)=17$, so $5x=15$ and $x=3$.`,R`Then $y=3(3)+2=\mathbf{11}$. Check in the second equation: $2(3)+11=17$. &#10003;`]) },
+ { id:'t1q4', type:'num', q:R`Solve $x=y-4$ and $2x+3y=2$. Find $x$. ${NUMF}`, ans:-2,
+   sol:S([R`Substitute $x=y-4$ (put it in a bracket): $2(y-4)+3y=2$.`,R`$2y-8+3y=2$, so $5y=10$ and $y=2$.`,R`Then $x=2-4=\mathbf{-2}$. Check: $2(-2)+3(2)=2$. &#10003;`]) },
+ { id:'t1q5', type:'num', q:R`Solve $2x+y=11$ and $x-y=1$. Find $y$. ${NUMF}`, ans:3,
+   sol:S([R`Make $y$ the subject of the first equation: $y=11-2x$.`,R`Substitute into the second: $x-(11-2x)=1$, so $3x-11=1$ and $x=4$.`,R`Then $y=11-8=\mathbf3$. Check: $4-3=1$. &#10003;`]) },
+ { level:'B. Lines that cross', id:'t1q6', type:'num', q:R`Solve $3x+2y=12$ and $y=x+1$. Find the product $xy$. ${NUMF}`, ans:6,
+   sol:S([R`Substitute: $3x+2(x+1)=12$, so $5x+2=12$ and $x=2$.`,R`Then $y=3$ and the product is $2\times3=\mathbf6$. Check: $3(2)+2(3)=12$. &#10003;`]) },
+ { id:'t1q7', type:'mc', q:R`The lines $x+y=6$ and $y=2x$ are drawn on the same axes. At which point do they cross?`, opts:[R`$(2,4)$`,R`$(4,2)$`,R`$(3,3)$`,R`$(1,5)$`], ans:0,
+   sol:S([R`The crossing point lies on both lines, so it satisfies both equations (Theorem 39). Substitute $y=2x$: $x+2x=6$, so $x=2$ and $y=4$.`,R`Check $(3,3)$: $3+3=6$ but $3\ne2\times3$. Check $(1,5)$: $1+5=6$ but $5\ne2$.`]) },
+ { id:'t1q8', type:'num', q:R`The lines $y=x+3$ and $y=-2x+9$ cross at a point. What is its $y$-coordinate? ${NUMF}`, ans:5,
+   sol:S([R`At the crossing point both expressions for $y$ are equal: $x+3=-2x+9$.`,R`$3x=6$, so $x=2$ and $y=2+3=\mathbf5$. Check: $-2(2)+9=5$. &#10003;`]) },
+ { id:'t1q9', type:'num', q:R`Taxi A charges $C=3+2d$ dollars for $d$ km. Taxi B charges $C=7+d$ dollars. For the distance at which the two cost the same, what is that common cost in dollars? ${NUMF}`, ans:11,
+   sol:S([R`Both costs are equal: $3+2d=7+d$, so $d=4$ km.`,R`The cost is $3+2(4)=\mathbf{11}$ dollars. Check with Taxi B: $7+4=11$. &#10003;`]) },
+ { level:'C. Using a known solution', id:'t1q10', type:'num', q:R`The pair $(2,3)$ is a solution of both $x+y=5$ and $kx-y=1$. Find $k$. ${NUMF}`, ans:2,
+   sol:S([R`The first equation holds: $2+3=5$. &#10003;`,R`Substitute $x=2$, $y=3$ into the second: $2k-3=1$, so $k=\mathbf2$.`]) }
+];
+EX.t2=[
+ { level:'A. Add or subtract', id:'t2q1', type:'num', q:R`Solve $x+y=10$ and $x-y=4$. Find $x$. ${NUMF}`, ans:7,
+   sol:S([R`The $y$ terms have opposite signs, so <strong>add</strong> the equations (Technique 98): $2x=14$.`,R`$x=\mathbf7$ and $y=3$. Check: $7-3=4$. &#10003;`]) },
+ { id:'t2q2', type:'num', q:R`Solve $3x+2y=16$ and $3x-y=1$. Find $x$. ${NUMF}`, ans:2,
+   sol:S([R`The $x$ terms are equal, so <strong>subtract</strong> the second equation from the first: $3y=15$, so $y=5$.`,R`Substitute into $3x-y=1$: $3x-5=1$, so $x=\mathbf2$. Check: $6+10=16$. &#10003;`]) },
+ { id:'t2q3', type:'num', q:R`Solve $2x+3y=13$ and $4x-3y=-1$. Find $y$. ${NUMF}`, ans:3,
+   sol:S([R`The $y$ terms are $+3y$ and $-3y$: <strong>add</strong>. $6x=12$, so $x=2$.`,R`Then $4+3y=13$, so $y=\mathbf3$. Check: $4(2)-3(3)=-1$. &#10003;`]) },
+ { id:'t2q4', type:'num', q:R`Solve $2x+3y=12$ and $3x+2y=13$. Find $x$. ${NUMF}`, ans:3,
+   sol:S([R`No pair of coefficients matches yet, so multiply first (Technique 99). Multiply the first equation by $3$ and the second by $2$: $6x+9y=36$ and $6x+4y=26$.`,R`Subtract: $5y=10$, so $y=2$.`,R`Then $2x+6=12$, so $x=\mathbf3$. Check: $9+4=13$. &#10003;`]) },
+ { id:'t2q5', type:'num', q:R`Solve $5x-2y=4$ and $3x+4y=18$. Find $y$. ${NUMF}`, ans:3,
+   sol:S([R`Multiply the first equation by $2$ so the $y$ terms are $-4y$ and $+4y$: $10x-4y=8$.`,R`Add to the second: $13x=26$, so $x=2$.`,R`Then $10-2y=4$ gives $y=\mathbf3$. Check: $6+12=18$. &#10003;`]) },
+ { level:'B. Choosing the best move', id:'t2q6', type:'num', q:R`Solve $4x+3y=-1$ and $3x+2y=0$. Find $y$. ${NUMF}`, ans:-3,
+   sol:S([R`Multiply the first by $3$ and the second by $4$ so the $x$ terms match: $12x+9y=-3$ and $12x+8y=0$.`,R`Subtract: $y=\mathbf{-3}$. Then $3x-6=0$ gives $x=2$. Check: $8-9=-1$. &#10003;`]) },
+ { id:'t2q7', type:'mc', q:R`To eliminate $y$ from $2x+3y=7$ and $5x-2y=8$, which first move works?`, opts:[R`Add the equations as they are`,R`Multiply the first by $2$ and the second by $3$, then add`,R`Multiply the first by $2$ and the second by $3$, then subtract`,R`Subtract the second equation from the first`], ans:1,
+   sol:S([R`The $y$ coefficients are $+3$ and $-2$. Multiplying by $2$ and by $3$ makes them $+6$ and $-6$, which cancel when <strong>added</strong>: $4x+6y=14$ and $15x-6y=24$ give $19x=38$.`,R`So $x=2$, $y=1$. Subtracting after the multiplication would give $-11x+12y=-10$, which still contains both letters.`]) },
+ { id:'t2q8', type:'num', q:R`Solve $\dfrac x2+\dfrac y3=4$ and $\dfrac x4-\dfrac y3=-1$. Find $x$. ${NUMF}`, ans:4,
+   sol:S([R`The $y$ terms are $+\dfrac y3$ and $-\dfrac y3$, so add the equations as they stand: $\dfrac x2+\dfrac x4=3$.`,R`That is $\dfrac{3x}4=3$, so $x=\mathbf4$.`,R`Then $\dfrac42+\dfrac y3=4$ gives $y=6$. Check: $1-2=-1$. &#10003;`]) },
+ { id:'t2q9', type:'num', q:R`Two numbers have sum $9$ and difference $5$. What is their product? ${NUMF}`, ans:14,
+   sol:S([R`Adding $x+y=9$ and $x-y=5$ gives $2x=14$, so $x=7$ and $y=2$.`,R`The product is $7\times2=\mathbf{14}$.`]) },
+ { level:'C. A little harder', id:'t2q10', type:'num', q:R`Solve $2x+3y=7$ and $3x+4y=10$. Find $x$. ${NUMF}`, ans:2,
+   sol:S([R`Multiply the first by $3$ and the second by $2$: $6x+9y=21$ and $6x+8y=20$.`,R`Subtract: $y=1$. Then $2x+3=7$, so $x=\mathbf2$.`,R`Check in the second equation: $6+4=10$. &#10003;`]) }
+];
+EX.t3=[
+ { level:'A. Prices and numbers', id:'t3q1', type:'num', q:R`Two pens and one notebook cost $11$ dollars. One pen and two notebooks cost $10$ dollars. How many dollars does a pen cost? ${NUMF}`, ans:4,
+   sol:S([R`Let a pen cost $p$ and a notebook cost $n$ (Technique 100). Then $2p+n=11$ and $p+2n=10$.`,R`Multiply the second by $2$: $2p+4n=20$. Subtract the first: $3n=9$, so $n=3$.`,R`Then $2p+3=11$ gives $p=\mathbf4$. Check: $4+6=10$. &#10003;`]) },
+ { id:'t3q2', type:'num', q:R`Three adult tickets and two child tickets cost $38$ dollars. Two adult tickets and three child tickets cost $37$ dollars. How many dollars does an adult ticket cost? ${NUMF}`, ans:8,
+   sol:S([R`Let $a$ be the adult price and $c$ the child price: $3a+2c=38$ and $2a+3c=37$.`,R`Multiply the first by $3$ and the second by $2$: $9a+6c=114$ and $4a+6c=74$. Subtract: $5a=40$.`,R`$a=\mathbf8$ and $c=7$. Check: $16+21=37$. &#10003;`]) },
+ { id:'t3q3', type:'num', q:R`Two numbers add up to $40$ and differ by $12$. What is the larger number? ${NUMF}`, ans:26,
+   sol:S([R`Let the numbers be $x$ and $y$ with $x>y$: $x+y=40$ and $x-y=12$.`,R`Add: $2x=52$, so $x=\mathbf{26}$ and $y=14$.`]) },
+ { id:'t3q4', type:'num', q:R`A bag has $22$ coins, each worth $5$ cents or $10$ cents, with a total of $170$ cents. How many $10$-cent coins are there? ${NUMF}`, ans:12,
+   sol:S([R`Let there be $x$ five-cent coins and $y$ ten-cent coins: $x+y=22$ and $5x+10y=170$.`,R`Multiply the first by $5$: $5x+5y=110$. Subtract from the second: $5y=60$.`,R`$y=\mathbf{12}$. Check: $10\times5+12\times10=170$. &#10003;`]) },
+ { level:'B. Competition questions', id:'t3q5', type:'num', q:R`${CQ} <strong>Turnips.</strong> Baldrick can afford to buy either $6$ parsnips and $7$ turnips, or $8$ parsnips and $4$ turnips. Both options leave him with no change. If he only bought turnips, how many could he afford? ${NUMF}`, ans:16,
+   sol:S([R`Let a parsnip cost $p$ and a turnip cost $t$. Both purchases use all his money, so they cost the same: $6p+7t=8p+4t$.`,R`That gives $3t=2p$, so $p=1.5t$. His money is $6(1.5t)+7t=9t+7t=16t$.`,R`He can buy $16t\div t=\mathbf{16}$ turnips. Check: $8p+4t=12t+4t=16t$. &#10003;`]) },
+ { id:'t3q6', type:'num', q:R`${CQ} <strong>Alien Currency.</strong> On planet Zog, they use green and blue bank notes. Three green notes and eight blue notes are worth $46$ zogs. Eight green notes and three blue notes are worth $31$ zogs. How many zogs are two green notes and three blue notes worth? ${NUMF}`, ans:19,
+   sol:S([R`Let a green note be worth $g$ and a blue note $b$: $3g+8b=46$ and $8g+3b=31$.`,R`Add: $11g+11b=77$, so $g+b=7$. Subtract: $-5g+5b=15$, so $b-g=3$.`,R`Then $b=5$ and $g=2$. So $2g+3b=4+15=\mathbf{19}$ zogs. Check: $6+40=46$ and $16+15=31$. &#10003;`]) },
+ { id:'t3q7', type:'num', q:R`A father and his son have ages which add up to $50$. In $5$ years the father will be twice as old as the son. How old is the son now? ${NUMF}`, ans:15,
+   sol:S([R`Let the father be $f$ and the son $s$ now: $f+s=50$ and $f+5=2(s+5)$.`,R`The second becomes $f-2s=5$. Subtract it from the first: $3s=45$.`,R`$s=\mathbf{15}$ and $f=35$. Check: in $5$ years $40=2\times20$. &#10003;`]) },
+ { id:'t3q8', type:'num', q:R`Three kilograms of apples and two kilograms of pears cost $13.50$ dollars. Two kilograms of apples and three kilograms of pears cost $14$ dollars. How many dollars does one kilogram of pears cost? ${NUMF}`, ans:3,
+   sol:S([R`$3a+2p=13.5$ and $2a+3p=14$. Multiply the first by $2$ and the second by $3$: $6a+4p=27$ and $6a+9p=42$.`,R`Subtract: $5p=15$, so $p=\mathbf3$ and $a=2.5$. Check: $7.5+6=13.5$. &#10003;`]) },
+ { level:'C. Reasoning in context', id:'t3q9', type:'num', q:R`A boat travels $24$ km downstream in $2$ hours and the same $24$ km back upstream in $3$ hours. What is the speed of the boat in still water, in km/h? ${NUMF}`, ans:10,
+   sol:S([R`Let the boat be $b$ km/h and the current $c$ km/h. Downstream speed is $b+c=24\div2=12$. Upstream speed is $b-c=24\div3=8$.`,R`Add: $2b=20$, so $b=\mathbf{10}$ km/h (and $c=2$).`]) },
+ { id:'t3q10', type:'num', q:R`${CQ} <strong>Big Fish.</strong> Granny caught a fish so big that she had to cut it into three pieces (head, body and tail) in order to weigh it. The tail weighed $9$ kg. The head weighed the same as the tail plus one third of the body. The body weighed as much as the head and tail together. How much did the whole fish weigh, in kg? ${NUMF}`, ans:54,
+   sol:S([R`Let the head be $h$ and the body $b$. The tail is $9$. Then $h=9+\dfrac b3$ and $b=h+9$.`,R`Substitute the first into the second (Technique 97): $b=9+\dfrac b3+9$, so $\dfrac{2b}3=18$ and $b=27$.`,R`Then $h=9+9=18$. The whole fish: $9+18+27=\mathbf{54}$ kg. Check: $27=18+9$. &#10003;`]) }
+];
+EX.t4=[
+ { level:'A. How many solutions?', id:'t4q1', type:'mc', q:R`How many solutions does the system $x+y=5$ and $2x+2y=11$ have?`, opts:[R`Exactly one`,R`No solution`,R`Infinitely many`,R`Exactly two`], ans:1,
+   sol:S([R`Double the first equation: $2x+2y=10$. But the second equation says $2x+2y=11$. The same quantity cannot be both $10$ and $11$.`,R`So there is <strong>no solution</strong> (Theorem 41). The lines are parallel: $ae-bd=2-2=0$.`]) },
+ { id:'t4q2', type:'mc', q:R`How many solutions does the system $3x-y=4$ and $6x-2y=8$ have?`, opts:[R`Exactly one`,R`No solution`,R`Infinitely many`,R`Exactly two`], ans:2,
+   sol:S([R`The second equation is exactly twice the first: $2(3x-y)=2\times4$. So it gives no new information, and both equations describe the same line.`,R`Every point on the line is a solution: <strong>infinitely many</strong> (Theorem 41).`]) },
+ { id:'t4q3', type:'num', q:R`For which value of $k$ do $2x+3y=7$ and $4x+ky=3$ have no solution? ${NUMF}`, ans:6,
+   sol:S([R`For parallel lines the left sides must be proportional: the second left side is twice the first when $k=6$ ($4x+6y$).`,R`Then the second equation says $2(2x+3y)=3$, that is $14=3$ (using the first equation), which is false. So $k=\mathbf6$ gives no solution.`]) },
+ { level:'B. Whole-number solutions', id:'t4q4', type:'num', q:R`How many pairs of <strong>positive whole numbers</strong> $(x,y)$ satisfy $3x+5y=41$? ${NUMF}`, ans:3,
+   sol:S([R`We need $41-5y$ to be a positive multiple of $3$ (Technique 103). Try $y=1,2,\dots,8$: $36,31,26,21,16,11,6,1$.`,R`The multiples of $3$ are $36$, $21$ and $6$, giving $(x,y)=(12,1),(7,4),(2,7)$.`,R`There are $\mathbf3$ pairs.`]) },
+ { id:'t4q5', type:'num', q:R`How many pairs of <strong>positive whole numbers</strong> $(x,y)$ satisfy $4x+7y=50$? ${NUMF}`, ans:2,
+   sol:S([R`Try $y=1,\dots,7$: $50-7y=43,36,29,22,15,8,1$.`,R`The multiples of $4$ are $36$ and $8$, giving $(9,2)$ and $(2,6)$. So there are $\mathbf2$ pairs.`]) },
+ { id:'t4q6', type:'num', q:R`${CQ} <strong>Day of the Triffids.</strong> Jasmine spends exactly $120$ pounds on three types of plants. Poison ivy plants cost $2$ pounds each, deadly nightshade plants cost $9$ pounds each and triffid plants cost $12$ pounds each. She buys twenty plants in total, including at least one of each type. How many triffids did she buy? ${NUMF}`, ans:1,
+   sol:S([R`Let $i$, $n$, $t$ be the numbers of each plant: $i+n+t=20$ and $2i+9n+12t=120$.`,R`Eliminate $i$: subtract twice the first from the second: $7n+10t=80$.`,R`Whole-number condition: $7n=80-10t$ must be a multiple of $7$ and positive. Try $t=1,\dots,7$: $80-10t=70,60,50,40,30,20,10$. Only $70$ is a multiple of $7$, so $t=\mathbf1$ and $n=10$, $i=9$.`,R`Check: $18+90+12=120$. &#10003;`]) },
+ { level:'C. Smart methods', id:'t4q7', type:'num', q:R`Solve $7x-y=27$ and $7y-x=3$. Find the product $xy$. ${NUMF}`, ans:4,
+   sol:S([R`Add the equations (Technique 104): $6x+6y=30$, so $x+y=5$.`,R`Subtract the second from the first: $8x-8y=24$, so $x-y=3$.`,R`Then $x=4$ and $y=1$, and $xy=\mathbf4$. Check: $28-1=27$ and $7-4=3$. &#10003;`]) },
+ { id:'t4q8', type:'num', q:R`${CQ} <strong>Simultaneous Multiplying.</strong> If $a\times b=2$, $b\times c=24$, $c\times a=3$ and $a$, $b$ and $c$ are all positive, what is the value of $a+b+c$? ${NUMF}`, ans:10.5,
+   sol:S([R`Multiply all three equations: $(abc)^2=2\times24\times3=144$, so $abc=12$ (positive).`,R`Divide $abc=12$ by each product: $c=12\div2=6$, $a=12\div24=\tfrac12$, $b=12\div3=4$.`,R`$a+b+c=\tfrac12+4+6=\mathbf{10.5}$. Check: $\tfrac12\times4=2$, $4\times6=24$, $6\times\tfrac12=3$. &#10003;`]) },
+ { id:'t4q9', type:'num', q:R`${CQ} <strong>Sum = Product = Quotient.</strong> How many pairs of numbers $(a,b)$ exist such that the sum $a+b$, the product $ab$ and the quotient $\dfrac ab$ are all equal? ${NUMF}`, ans:1,
+   sol:S([R`The quotient needs $b\ne0$. From $ab=\dfrac ab$: $a\left(b-\dfrac1b\right)=0$, so $a=0$ or $b^2=1$.`,R`If $a=0$: the product is $0$, so the sum $b$ must be $0$, but $b\ne0$. Impossible.`,R`If $b=1$: sum $a+1$, product $a$: never equal. If $b=-1$: $a-1=-a$, so $a=\tfrac12$. Check: sum $-\tfrac12$, product $-\tfrac12$, quotient $-\tfrac12$. &#10003;`,R`Exactly $\mathbf1$ pair: $\left(\tfrac12,-1\right)$.`]) },
+ { id:'t4q10', type:'num', q:R`${CQ} <strong>Two Numbers on the Board (HMMT 2023).</strong> Lucas writes two distinct positive integers on a whiteboard. He decreases the smaller number by $20$ and increases the larger number by $23$, and finds that the product of the two original numbers equals the product of the two altered numbers. Find the minimum possible sum of the original two numbers. ${NUMF}`, ans:321,
+   sol:S([R`Let the smaller be $a$ and the larger $b$. Then $(a-20)(b+23)=ab$, so $23a-20b-460=0$, that is $23a=20(b+23)$.`,R`$23$ and $20$ share no factor, so $20$ divides $a$: write $a=20k$. Then $b+23=23k$, so $b=23k-23$.`,R`We need $a\lt b$: $20k\lt23k-23$, so $3k>23$ and $k\ge8$. The sum is $43k-23$, smallest at $k=8$: $a=160$, $b=161$, sum $\mathbf{321}$.`,R`Check: $140\times184=25760=160\times161$. &#10003;`]) }
+];
+EX.t5=[
+ { level:'A. A line meets a quadratic (E)', id:'t5q1', type:'set', q:R`(E) Solve $y=x+2$ and $y=x^2$. Give the two values of $x$, separated by a comma.`, ans:'2,-1',
+   sol:S([R`Substitute $y=x+2$ into $y=x^2$ (Technique 106): $x+2=x^2$.`,R`Rearrange: $x^2-x-2=0$. Factorise: $(x-2)(x+1)=0$, so $x=\mathbf2$ or $x=\mathbf{-1}$.`,R`The points are $(2,4)$ and $(-1,1)$. Check: $4=2+2$ and $1=-1+2$. &#10003;`]) },
+ { id:'t5q2', type:'set', q:R`(E) Solve $y=2x-1$ and $y=x^2-4$. Give the two values of $x$, separated by a comma.`, ans:'3,-1',
+   sol:S([R`Equal $y$-values: $2x-1=x^2-4$, so $x^2-2x-3=0$.`,R`$(x-3)(x+1)=0$, so $x=\mathbf3$ or $x=\mathbf{-1}$. The points are $(3,5)$ and $(-1,-3)$.`]) },
+ { id:'t5q3', type:'num', q:R`(E) Solve $x+y=7$ and $xy=12$. What is the larger value of $x$? ${NUMF}`, ans:4,
+   sol:S([R`Substitute $y=7-x$: $x(7-x)=12$, so $7x-x^2=12$ and $x^2-7x+12=0$.`,R`$(x-3)(x-4)=0$, so $x=3$ or $x=\mathbf4$. The pairs are $(3,4)$ and $(4,3)$.`]) },
+ { id:'t5q4', type:'num', q:R`(E) Solve $x^2+y^2=25$ and $x+y=7$. What is the product $xy$? ${NUMF}`, ans:12,
+   sol:S([R`Square the second equation: $(x+y)^2=49$, that is $x^2+2xy+y^2=49$.`,R`Use the first: $25+2xy=49$, so $xy=\mathbf{12}$. (The pairs are $(3,4)$ and $(4,3)$.)`]) },
+ { id:'t5q5', type:'mc', q:R`(E) How many solutions does the system $y=x^2$ and $y=2x-5$ have?`, opts:[R`None`,R`Exactly one`,R`Exactly two`,R`Infinitely many`], ans:0,
+   sol:S([R`Set the $y$-values equal: $x^2=2x-5$, so $x^2-2x+5=0$.`,R`Complete the square: $(x-1)^2+4=0$. A square is never negative, so $(x-1)^2+4\ge4$ and can never be $0$.`,R`There is <strong>no solution</strong>: the line misses the curve (Theorem 42).`]) },
+ { level:'B. More intersections (E)', id:'t5q6', type:'num', q:R`(E) At how many points do the line $y=2x-1$ and the curve $y=x^2$ meet? ${NUMF}`, ans:1,
+   sol:S([R`$x^2=2x-1$ gives $x^2-2x+1=0$, that is $(x-1)^2=0$.`,R`Only $x=1$ works, so the line <strong>touches</strong> the curve at the single point $(1,1)$. The answer is $\mathbf1$.`]) },
+ { id:'t5q7', type:'set', q:R`(E) Solve $x-y=2$ and $x^2+y^2=34$. Give the two values of $x$, separated by a comma.`, ans:'5,-3',
+   sol:S([R`Substitute $y=x-2$: $x^2+(x-2)^2=34$, so $2x^2-4x+4=34$ and $x^2-2x-15=0$.`,R`$(x-5)(x+3)=0$, so $x=\mathbf5$ or $x=\mathbf{-3}$. The pairs are $(5,3)$ and $(-3,-5)$. Check: $25+9=34$ and $9+25=34$. &#10003;`]) },
+ { id:'t5q8', type:'num', q:R`(E) A rectangle has perimeter $26$ cm and area $40$ cm&sup2;. How long, in cm, is its longer side? ${NUMF}`, ans:8,
+   sol:S([R`Let the sides be $x$ and $y$: $2(x+y)=26$, so $x+y=13$, and $xy=40$.`,R`Substitute $y=13-x$: $x(13-x)=40$, so $x^2-13x+40=0$ and $(x-5)(x-8)=0$.`,R`The sides are $5$ and $8$. The longer side is $\mathbf8$ cm.`]) },
+ { level:'C. Competition questions', id:'t5q9', type:'num', q:R`${CQ} <strong>Three-digit Number (Mongolia 2023).</strong> Find the three-digit number which equals the product of its digits plus seven times the sum of its digits. ${NUMF}`, ans:198,
+   sol:S([R`Let the number be $100a+10b+c$. Then $100a+10b+c=abc+7(a+b+c)$, which simplifies to $c(ab+6)=93a+3b$, so $c=\dfrac{93a+3b}{ab+6}$.`,R`Since $c\le9$: $93a+3b\le9ab+54$, that is $a(93-9b)+3b\le54$. For $b\le6$ we have $93-9b>0$ and $a\ge1$, so the left side is at least $(93-9b)+3b=93-6b\ge57>54$. Impossible. So $b\ge7$.`,R`Test the few cases: $b=9$, $a=1$: $c=\dfrac{120}{15}=8$. &#10003; $b=9$, $a=2$: $c=\dfrac{213}{24}$, not whole. $b=8$, $a=1$: $\dfrac{117}{14}$, no. $b=7$, $a=1$: $\dfrac{114}{13}$, no.`,R`The number is $\mathbf{198}$. Check: $1\times9\times8+7(1+9+8)=72+126=198$. &#10003;`]) },
+ { id:'t5q10', type:'num', q:R`${CQ} <strong>Three Quadratics (Romania 2023).</strong> How many integer triples $(a,b,c)$ satisfy $a^2+a=b+c$, $b^2+b=a+c$ and $c^2+c=a+b$? ${NUMF}`, ans:2,
+   sol:S([R`Subtract the second equation from the first: $a^2-b^2+2a-2b=0$, so $(a-b)(a+b+2)=0$. In the same way, any two of $a,b,c$ are either equal or add to $-2$.`,R`<strong>If $a=b=c$:</strong> $a^2+a=2a$, so $a^2=a$ and $a=0$ or $a=1$. This gives $(0,0,0)$ and $(1,1,1)$.`,R`<strong>If no two are equal:</strong> all three pair-sums are $-2$, which forces $a=b=c=-1$: a contradiction.`,R`<strong>If exactly two are equal</strong> (say $a=b\ne c$): then $c=-2-a$ and the first equation gives $c=a^2$, so $a^2+a+2=0$, which has no real solution.`,R`So there are exactly $\mathbf2$ triples.`]) }
+];
+EX.t6=[
+ { level:'A. Substitution and graphs', id:'h1', type:'num', q:R`Solve $y=x+4$ and $2x+y=19$. Find $y$. ${NUMF}`, ans:9,
+   sol:S([R`Substitute: $2x+(x+4)=19$, so $3x=15$ and $x=5$.`,R`$y=5+4=\mathbf9$. Check: $10+9=19$. &#10003;`]) },
+ { id:'h2', type:'num', q:R`Solve $x=3y-1$ and $2x-y=8$. Find $x$. ${NUMF}`, ans:5,
+   sol:S([R`Substitute: $2(3y-1)-y=8$, so $5y-2=8$ and $y=2$.`,R`$x=3(2)-1=\mathbf5$. Check: $10-2=8$. &#10003;`]) },
+ { id:'h3', type:'mc', q:R`Which pair satisfies both $x+2y=8$ and $3x-y=3$?`, opts:[R`$(4,2)$`,R`$(2,3)$`,R`$(6,1)$`,R`$(1,0)$`], ans:1,
+   sol:S([R`Test $(2,3)$: $2+6=8$ and $6-3=3$. Both true. &#10003;`,R`$(4,2)$: $4+4=8$ but $12-2=10\ne3$. $(6,1)$: $6+2=8$ but $18-1=17$. $(1,0)$ fails the first equation.`]) },
+ { level:'B. Elimination', id:'h4', type:'num', q:R`Solve $x+y=13$ and $x-y=5$. Find $x$. ${NUMF}`, ans:9,
+   sol:S([R`Add: $2x=18$, so $x=\mathbf9$ and $y=4$.`]) },
+ { id:'h5', type:'num', q:R`Solve $3x+2y=7$ and $x-2y=5$. Find $y$. ${NUMF}`, ans:-1,
+   sol:S([R`Add: $4x=12$, so $x=3$.`,R`Then $9+2y=7$ gives $y=\mathbf{-1}$. Check: $3-(-2)=5$. &#10003;`]) },
+ { id:'h6', type:'num', q:R`Solve $4x+5y=23$ and $3x+2y=12$. Find $y$. ${NUMF}`, ans:3,
+   sol:S([R`Multiply the first by $2$ and the second by $5$: $8x+10y=46$ and $15x+10y=60$.`,R`Subtract: $7x=14$, so $x=2$. Then $8+5y=23$ gives $y=\mathbf3$. Check: $6+6=12$. &#10003;`]) },
+ { level:'C. From words to equations', id:'h7', type:'num', q:R`Two ice creams and a drink cost $9$ dollars. Three ice creams and two drinks cost $14$ dollars. How many dollars does one ice cream cost? ${NUMF}`, ans:4,
+   sol:S([R`$2i+d=9$ and $3i+2d=14$. Multiply the first by $2$: $4i+2d=18$.`,R`Subtract the second: $i=\mathbf4$. Then $d=1$. Check: $12+2=14$. &#10003;`]) },
+ { id:'h8', type:'num', q:R`A mother is three times as old as her daughter. In $12$ years she will be twice as old as her daughter. How old is the daughter now? ${NUMF}`, ans:12,
+   sol:S([R`Daughter $d$, mother $m=3d$. In $12$ years: $3d+12=2(d+12)$.`,R`$3d+12=2d+24$, so $d=\mathbf{12}$ and $m=36$. Check: $48=2\times24$. &#10003;`]) },
+ { id:'h9', type:'num', q:R`A bag has $30$ coins, each worth $10$ cents or $20$ cents, with a total of $480$ cents. How many $20$-cent coins are there? ${NUMF}`, ans:18,
+   sol:S([R`$x+y=30$ and $10x+20y=480$. From the second, $x+2y=48$. Subtract the first: $y=\mathbf{18}$.`,R`Check: $12\times10+18\times20=120+360=480$. &#10003;`]) },
+ { id:'h10', type:'num', q:R`The length $l$ and width $w$ of a rectangle satisfy $l-w=6$ and $l+w=20$. What is the length? ${NUMF}`, ans:13,
+   sol:S([R`Add: $2l=26$, so $l=\mathbf{13}$ and $w=7$.`]) },
+ { level:'D. How many solutions? Whole numbers', id:'h11', type:'mc', q:R`How many solutions does $2x+4y=10$ and $x+2y=7$ have?`, opts:[R`Exactly one`,R`No solution`,R`Infinitely many`,R`Exactly two`], ans:1,
+   sol:S([R`Double the second equation: $2x+4y=14$. But the first says $2x+4y=10$. Contradiction, so <strong>no solution</strong>.`]) },
+ { id:'h12', type:'num', q:R`For which value of $k$ do $3x+2y=5$ and $6x+ky=10$ have infinitely many solutions? ${NUMF}`, ans:4,
+   sol:S([R`The second equation must be twice the first: $6x+4y=10$. So $k=\mathbf4$.`]) },
+ { id:'h13', type:'num', q:R`How many pairs of positive whole numbers $(x,y)$ satisfy $5x+3y=47$? ${NUMF}`, ans:3,
+   sol:S([R`Try $y=1,\dots,15$: we need $47-3y$ to be a positive multiple of $5$. $y=4$: $35$; $y=9$: $20$; $y=14$: $5$.`,R`So $(7,4)$, $(4,9)$ and $(1,14)$: $\mathbf3$ pairs.`]) },
+ { level:'E. Line and quadratic (E)', id:'h14', type:'set', q:R`(E) Solve $y=x+6$ and $y=x^2$. Give the two values of $x$, separated by a comma.`, ans:'3,-2',
+   sol:S([R`$x+6=x^2$, so $x^2-x-6=0$ and $(x-3)(x+2)=0$. So $x=\mathbf3$ or $\mathbf{-2}$.`]) },
+ { id:'h15', type:'num', q:R`(E) Solve $x+y=10$ and $xy=21$. What is the larger value of $x$? ${NUMF}`, ans:7,
+   sol:S([R`$x(10-x)=21$, so $x^2-10x+21=0$ and $(x-3)(x-7)=0$. The larger value is $\mathbf7$.`]) },
+ { id:'h16', type:'mc', q:R`(E) How many solutions does $y=x-3$ and $y=x^2$ have?`, opts:[R`None`,R`Exactly one`,R`Exactly two`,R`Infinitely many`], ans:0,
+   sol:S([R`$x^2=x-3$ gives $x^2-x+3=0$. Complete the square: $\left(x-\tfrac12\right)^2+\tfrac{11}4=0$, which has no solution.`,R`So the line misses the curve: <strong>none</strong>.`]) },
+ { id:'h17', type:'num', q:R`(E) Solve $x^2+y^2=13$ and $x-y=1$. Find the product $xy$. ${NUMF}`, ans:6,
+   sol:S([R`Square the second: $x^2-2xy+y^2=1$. Use the first: $13-2xy=1$, so $xy=\mathbf6$.`,R`The pairs are $(3,2)$ and $(-2,-3)$.`]) },
+ { level:'F. Challenge', id:'h18', type:'num', q:R`Two positive numbers have sum $12$, and the sum of their squares is $74$. What is the positive difference between the two numbers? ${NUMF}`, ans:2,
+   sol:S([R`$(x+y)^2=144=x^2+2xy+y^2=74+2xy$, so $xy=35$.`,R`Then $(x-y)^2=x^2-2xy+y^2=74-70=4$, so the difference is $\mathbf2$. (The numbers are $7$ and $5$.)`]) }
+];
+const CONCEPTS={
+ su:{label:'Substitution and graphs',tab:'t1',where:'Tab 1, Theorem 39 and Techniques 96 and 97',
+   tips:['A solution must satisfy <strong>both</strong> equations. Test a pair in each equation separately.','Substitute an <em>expression</em> for a letter in brackets, then solve the single equation which results.','A solution is the crossing point of the two lines. Find the first letter, then put it back to find the second.']},
+ el:{label:'Elimination',tab:'t2',where:'Tab 2, Theorem 40 and Techniques 98 and 99',
+   tips:['Make the coefficient of one letter the <strong>same size</strong> in both equations, then add if the signs differ and subtract if they match.','Multiply <strong>every</strong> term of an equation, including the right-hand side.','Always put your first answer back into an original equation to find the second, and check in the other one.']},
+ fw:{label:'Forming simultaneous equations',tab:'t3',where:'Tab 3, Techniques 100 and 101',
+   tips:['Write &ldquo;Let $x$ be&hellip;, let $y$ be&hellip;&rdquo; with units. Each sentence of the story that gives a total or comparison becomes <em>one</em> equation.','You need as many independent equations as unknowns. Two baskets give two equations.','Finish by answering the question asked: it may be a combination such as $2g+3b$, not $g$ or $b$ alone.']},
+ cl:{label:'How many solutions?',tab:'t4',where:'Tab 4, Theorem 41 and Technique 102',
+   tips:['Compare the equations: if one is a <strong>multiple</strong> of the other (left side and right side) there are infinitely many solutions.','If the left sides are multiples but the right sides do not match, the lines are parallel: no solution.','The number $ae-bd$ is non-zero exactly when there is one solution.']},
+ wn:{label:'Whole numbers and smart methods',tab:'t4',where:'Tab 4, Techniques 103 to 105',
+   tips:['For whole-number solutions, list values of one letter and keep only those which make the other a whole number.','When the equations look alike, try <strong>adding and subtracting</strong> them: you may get $x+y$ and $x-y$ directly.','Multiplying all equations together, or squaring a sum, can reveal a product or a sum of squares.']},
+ lq:{label:'A line and a quadratic (E)',tab:'t5',where:'Tab 5, Theorem 42 and Techniques 106 and 107',
+   tips:['Substitute the line into the quadratic to get one quadratic equation in one letter, rearrange to $=0$ and factorise.','Find <strong>both</strong> values, then use the line to find the matching second letter for each one.','A line and a curve can meet in two points, one point (touching) or none.']}
+};
+const SKILLS={
+ U:{label:'Understand (definitions and properties)',tips:['Before choosing an answer, <strong>explain the idea in one full sentence</strong> in your own words, then match it to an option.']},
+ C:{label:'Compute (carry out a method)',tips:['Cover the worked example, redo it yourself, then compare line by line. <strong>Write every step</strong> rather than doing it in your head.']},
+ A:{label:'Apply (use it in a problem or context)',tips:['Underline what is <strong>given</strong> and what is <strong>asked</strong>, turn the story into a maths sentence, and only then calculate. Check that the answer makes sense in the story.']},
+ Rz:{label:'Reason (multi-step and challenge problems)',tips:['Break the problem into small steps. After each step ask &ldquo;what does this tell me?&rdquo; and test a small case before the big one.']}
+};
+const TAGS={
+ t1q1:['su','U'],t1q2:['su','C'],t1q3:['su','C'],t1q4:['su','C'],t1q5:['su','C'],t1q6:['su','C'],t1q7:['su','U'],t1q8:['su','C'],t1q9:['su','A'],t1q10:['su','Rz'],
+ t2q1:['el','C'],t2q2:['el','C'],t2q3:['el','C'],t2q4:['el','C'],t2q5:['el','C'],t2q6:['el','C'],t2q7:['el','U'],t2q8:['el','C'],t2q9:['el','A'],t2q10:['el','Rz'],
+ t3q1:['fw','A'],t3q2:['fw','A'],t3q3:['fw','A'],t3q4:['fw','A'],t3q5:['fw','Rz'],t3q6:['fw','Rz'],t3q7:['fw','A'],t3q8:['fw','A'],t3q9:['fw','A'],t3q10:['fw','Rz'],
+ t4q1:['cl','U'],t4q2:['cl','U'],t4q3:['cl','Rz'],t4q4:['wn','C'],t4q5:['wn','C'],t4q6:['wn','Rz'],t4q7:['wn','C'],t4q8:['wn','Rz'],t4q9:['wn','Rz'],t4q10:['wn','Rz'],
+ t5q1:['lq','C'],t5q2:['lq','C'],t5q3:['lq','C'],t5q4:['lq','C'],t5q5:['lq','U'],t5q6:['lq','U'],t5q7:['lq','C'],t5q8:['lq','A'],t5q9:['wn','Rz'],t5q10:['wn','Rz'],
+ h1:['su','C'],h2:['su','C'],h3:['su','U'],h4:['el','C'],h5:['el','C'],h6:['el','C'],h7:['fw','A'],h8:['fw','A'],h9:['fw','A'],h10:['fw','A'],h11:['cl','U'],h12:['cl','Rz'],h13:['wn','C'],h14:['lq','C'],h15:['lq','C'],h16:['lq','U'],h17:['lq','C'],h18:['wn','Rz']
+};
+const TAB_NAMES={t1:'Tab 1 Two Clues, Two Unknowns',t2:'Tab 2 Elimination',t3:'Tab 3 Forming Systems',t4:'Tab 4 How Many Solutions? Smart Methods',t5:'Tab 5 A Line and a Quadratic',t6:'Tab 6 Homework'};
+
+/* ============ EXERCISE ENGINE ============ */
+const EXMAP={}, ST={};
+const now=()=>Date.now()+(window.__skew||0);
+function normSet(s){
+  s=cleanNum(s).toLowerCase().trim();
+  if(/∅|empty|^\{\s*\}$/.test(s)) return '';
+  s=s.replace(/[{}\s]/g,''); const arr=s.split(',').filter(x=>x!==''); arr.sort(sorter); return arr.join(',');
+}
+function parseFact(s){
+  s=String(s).toLowerCase().replace(/[×x·\*]/g,'*').replace(/²/g,'^2').replace(/³/g,'^3').replace(/\s/g,'');
+  if(!s) return null; const m={};
+  for(const t of s.split('*')){ const mm=t.match(/^(\d+)(?:\^(\d+))?$/); if(!mm) return null; const p=+mm[1], k=mm[2]?+mm[2]:1; m[p]=(m[p]||0)+k; }
+  return m;
+}
+function sameFact(a,b){ const ka=Object.keys(a), kb=Object.keys(b); return ka.length===kb.length && ka.every(k=>a[k]===b[k]); }
+
+/* live LaTeX preview of a typed factorisation */
+function factToLatex(raw){
+  const s0=String(raw).trim(); if(!s0) return {state:'empty'};
+  let t=s0.toLowerCase().replace(/[×x·]/g,'*').replace(/²/g,'^2').replace(/³/g,'^3').replace(/\s/g,'');
+  const tm=t.match(/[*^]+$/); let dang='';
+  if(tm){ if(tm[0].length>1) return {state:'bad'}; dang=tm[0]; t=t.slice(0,-1); }
+  if(!t) return {state:'bad'};
+  const out=[], bases=[];
+  for(const p of t.split('*')){ const m=p.match(/^(\d+)(?:\^(\d+))?$/); if(!m) return {state:'bad'}; bases.push(+m[1]); out.push(m[2]!==undefined? m[1]+'^{'+m[2]+'}' : m[1]); }
+  if(dang==='^') out[out.length-1]+='^{\\square}';
+  let tex=out.join('\\times ');
+  if(dang==='*') tex+='\\times\\,\\square';
+  const notPrime=[...new Set(bases.filter(b=>!isPrime(b)))];
+  return {state:'ok',tex,notPrime};
+}
+const _pt={};
+function factPreview(id){
+  const el=document.getElementById('prev-'+id), inp=document.getElementById('inp-'+id); if(!el||!inp) return;
+  const r=factToLatex(inp.value); let h='<span class="lab">Preview</span>';
+  if(r.state==='empty') h+='<span class="msg">Your answer will appear here as you type, for example $2^3\\times3\\times5$.</span>';
+  else if(r.state==='bad') h+='<span class="msg">This cannot be read yet. Use numbers, <kbd class="k">^</kbd> and <kbd class="k">*</kbd> only.</span>';
+  else { h+='<span class="text-lg">$'+r.tex+'$</span>'; if(r.notPrime.length) h+='<span class="block text-xs text-amber-700 font-semibold mt-1">Not all factors are prime yet: '+r.notPrime.map(b=>'$'+b+'$').join(', ')+' can be split further.</span>'; }
+  el.innerHTML=h; clearTimeout(_pt[id]); _pt[id]=setTimeout(()=>typeset(el),120);
+}
+
+function exHTML(e,n){
+  let inp='';
+  const enter=`onkeydown="if(event.key==='Enter')checkEx('${e.id}')"`;
+  if(e.type==='num') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="Your answer" ${enter}>`;
+  else if(e.type==='set') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="e.g. 2, 3, 5" ${enter}><p class="text-xs text-slate-500 mt-1">Type the elements separated by commas.</p>`;
+  else if(e.type==='fact') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="Type your factorisation" oninput="factPreview('${e.id}')" ${enter}><p class="text-xs text-slate-500 mt-1">Use <kbd class="k">^</kbd> for a power and <kbd class="k">*</kbd> for $\\times$. Primes only.</p><div class="fprev" id="prev-${e.id}"></div>`;
+  else if(e.type==='alg') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="Type your answer" autocomplete="off" oninput="algPreview('${e.id}')" ${enter}><p class="text-xs text-slate-500 mt-1">Use <kbd class="k">^</kbd> for powers, <kbd class="k">/</kbd> for fractions and brackets where needed (3x, x^2, (y+5)/3, sqrt(A/pi)).</p><div class="fprev" id="prev-${e.id}"></div>`;
+  else if(e.type==='text') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="Your answer" ${enter}>`;
+  else if(e.type==='mc') inp=e.opts.map((o,i)=>`<button class="opt" id="opt-${e.id}-${i}" onclick="pickOpt('${e.id}',${i})">${o}</button>`).join('');
+  return `<div class="ex-card" id="card-${e.id}" onfocusin="markSeen('${e.id}')" onclick="markSeen('${e.id}')"><div class="flex items-start gap-3"><div class="qnum">${n}</div><div class="flex-1 min-w-0">
+    <div class="qtext text-slate-800 leading-relaxed">${e.q}</div>
+    <div class="mt-3">${inp}</div>
+    <div class="mt-3 flex items-center gap-3 flex-wrap"><button class="btn" id="btn-${e.id}" onclick="checkEx('${e.id}')">Check answer</button><span id="att-${e.id}" class="text-xs font-semibold text-slate-500">Attempts left: 3</span></div>
+    <div id="fb-${e.id}" class="mt-2 text-sm font-semibold"></div>
+    <div id="sol-${e.id}" class="hidden mt-3 sol-box"><h4 class="font-bold text-slate-800 mb-1" id="solh-${e.id}">Step-by-step solution</h4>${e.sol}</div>
+  </div></div></div>`;
+}
+function markSeen(id){ const st=ST[id]; if(st && !st.t0 && !st.done){ st.t0=st.last=now(); } }
+function mountEx(key){
+  const box=document.getElementById('ex-'+key); let h='', lv='', n=0;
+  EX[key].forEach(e=>{ if(e.level&&e.level!==lv){ lv=e.level; h+=`<div class="lvl">${lv}</div>`; } e.lv=lv; n++; e.no=n; h+=exHTML(e,n); });
+  box.innerHTML=h;
+  EX[key].forEach(e=>{ EXMAP[e.id]=e; ST[e.id]={tries:0,done:false,pick:null,tab:key,correct:false,t0:null,last:null,log:[]}; });
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting && (en.intersectionRatio>=0.15 || en.intersectionRect.height>=180)) markSeen(en.target.id.slice(5)); }),{threshold:[0.05,0.15,0.3,0.5]});
+    box.querySelectorAll('.ex-card').forEach(c=>io.observe(c));
+  }
+}
+function pickOpt(id,i){ const st=ST[id]; if(st.done) return; markSeen(id); st.pick=i; EXMAP[id].opts.forEach((_,k)=>document.getElementById(`opt-${id}-${k}`).classList.toggle('sel',k===i)); }
+function checkEx(id){
+  const e=EXMAP[id], st=ST[id]; if(st.done) return;
+  const fb=document.getElementById('fb-'+id); let correct=false, ansText=''; const warn=m=>{ fb.className='mt-2 text-sm font-semibold text-amber-700'; fb.textContent=m; };
+  if(e.type==='num'){
+    const raw=document.getElementById('inp-'+id).value; const v=cleanNum(raw).replace(/[, ]/g,''); let val=NaN; const fq=v.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/); if(fq) val=Number(fq[1])/Number(fq[2]); else if(v!=='') val=Number(v); if(v===''||isNaN(val)||!isFinite(val)) return warn('Type a number first (a decimal or a fraction such as 9/4).');
+    ansText=raw.trim(); correct=Math.abs(val-e.ans)<1e-9*Math.max(1,Math.abs(e.ans));
+  } else if(e.type==='alg'){
+    const raw=document.getElementById('inp-'+id).value; if(raw.trim()==='') return warn('Type your answer first.');
+    const r=algTry(raw); if(!r.ok) return warn(r.err==='implicit-number'?'A number goes in front of a letter: write 3x, not x3. This does not use up an attempt.':'This cannot be read yet (see the preview). This does not use up an attempt.');
+    const t=algParse(e.ans); const vs=algVarList(t).join(''), vr=algVarList(r.ast).join('');
+    if(vs!==vr && algVarList(r.ast).length>0 && !(algVarList(t).length===0)) { /* different letters: just wrong, but warn when letter missing entirely */ }
+    ansText=raw.trim(); correct=algEquiv(r.ast,t);
+    if(correct && e.form==='simp'){ const why=algSimple(r.ast); if(!why.ok) return warn('Your expression has the right value, but it is not in the required form yet: '+why.msg+' This does not use up an attempt.'); }
+    if(correct && e.form==='fac'){ const fc=algFacCheck(r.ast,t); if(!fc.ok) return warn(fc.msg+' This does not use up an attempt.'); }
+    if(correct && e.form==='frac'){ const fc=algFracCheck(r.ast,t); if(!fc.ok) return warn(fc.msg+' This does not use up an attempt.'); }
+    if(correct && (e.form==='ind'||e.form==='pos')){ const ic=algIndCheck(r.ast,{pos:e.form==='pos'},t); if(!ic.ok) return warn('Your answer has the right value, but it is not in the required form yet: '+ic.msg+' This does not use up an attempt.'); }
+  } else if(e.type==='set'){
+    const v=document.getElementById('inp-'+id).value; if(v.trim()==='') return warn('Type your answer first.'); ansText=v.trim(); correct=normSet(v)===normSet(e.ans);
+  } else if(e.type==='fact'){
+    const v=document.getElementById('inp-'+id).value; if(v.trim()==='') return warn('Type your answer first.');
+    const pf=parseFact(v); if(!pf) return warn('This cannot be read yet. Use numbers, ^ and * only (see the preview).');
+    ansText=v.trim(); correct = sameFact(pf, parseFact(e.ans)) && Object.keys(pf).every(k=>isPrime(+k));
+  } else if(e.type==='text'){
+    const v=document.getElementById('inp-'+id).value.toLowerCase().replace(/\s/g,''); if(v==='') return warn('Type your answer first.'); ansText=v; correct=e.ans.includes(v);
+  } else if(e.type==='mc'){
+    if(st.pick===null) return warn('Choose an option first.'); ansText=String(e.opts[st.pick]); correct=st.pick===e.ans;
+  }
+  const t=now(); if(!st.t0){ st.t0=st.last=t; }
+  st.log.push({dt:t-st.last, ans:ansText, ok:correct}); st.last=t;
+  st.tries++; const left=3-st.tries; document.getElementById('att-'+id).textContent='Attempts left: '+Math.max(left,0);
+  if(correct) finishEx(id,true); else if(left<=0) finishEx(id,false);
+  else { fb.className='mt-2 text-sm font-semibold text-red-700'; fb.textContent='Not quite. Try again: '+left+' attempt'+(left===1?'':'s')+' left.'; const c=document.getElementById('card-'+id); c.classList.add('bad'); setTimeout(()=>{ if(!st.done) c.classList.remove('bad'); },900); }
+}
+function finishEx(id,ok){
+  const e=EXMAP[id], st=ST[id]; st.done=true; st.correct=ok;
+  const card=document.getElementById('card-'+id), fb=document.getElementById('fb-'+id), sol=document.getElementById('sol-'+id);
+  card.classList.remove('bad'); if(ok) card.classList.add('ok');
+  fb.className='mt-2 text-sm font-bold '+(ok?'text-emerald-700':'text-red-700');
+  { const pts=ok?4-st.tries:0; fb.textContent= ok?`Correct! You earned ${pts} point${pts>1?'s':''} (correct on attempt ${st.tries} of 3).`:'All 3 attempts used: 0 points. Study the full solution below.'; }
+  sol.classList.remove('hidden'); if(!ok) sol.classList.add('fail');
+  document.getElementById('solh-'+id).textContent= ok?'Full solution (compare with your method)':'Full step-by-step solution';
+  document.getElementById('btn-'+id).disabled=true;
+  if(e.type==='mc') e.opts.forEach((_,k)=>{ const b=document.getElementById(`opt-${id}-${k}`); b.disabled=true; b.classList.remove('sel'); if(k===e.ans) b.classList.add('right'); else if(k===st.pick) b.classList.add('wrong'); });
+  else document.getElementById('inp-'+id).disabled=true;
+  typeset(sol); refreshProgress();
+}
+let reportUnlocked=false;
+function allDone(){ return Object.keys(EX).every(k=>EX[k].every(e=>ST[e.id]&&ST[e.id].done)); }
+function refreshProgress(){
+  let done=0,total=0;
+  Object.keys(EX).forEach(k=>{ let d=0; EX[k].forEach(e=>{ total++; if(ST[e.id]&&ST[e.id].done){done++;d++;} }); const b=document.querySelector('.tab-link[data-tab="'+k+'"]'); if(b) b.classList.toggle('tab-done',d===EX[k].length); });
+  document.getElementById('prog-count').textContent=done; document.getElementById('prog-total').textContent=total;
+  let c=0,r=0; EX.t6.forEach(e=>{ if(ST[e.id].done){ ST[e.id].correct?c++:r++; } });
+  document.getElementById('hw-score').textContent=`Homework status: ${c} correct, ${r} revealed after 3 attempts, ${EX.t6.length-c-r} remaining`;
+  const ready=allDone(); const lab=document.getElementById('t7-label');
+  if(lab) lab.textContent='7. Learning Report';
+  if(ready && !reportUnlocked){ reportUnlocked=true; showToast(); }
+  if(document.getElementById('t7').classList.contains('active')) buildReport();
+}
+function showToast(){
+  const t=document.createElement('div'); t.className='toast no-print'; t.id='report-toast';
+  t.innerHTML='<strong>All questions finished.</strong> Your Learning Report is ready.<div class="mt-2"><button class="btn" style="background:#fff;color:#1c2230" onclick="document.getElementById(\'report-toast\').remove();openTab(null,\'t7\')">View my report</button></div>';
+  document.body.appendChild(t);
+}
+
+/* ============ LEARNING REPORT ============ */
+const EFFORT={
+ flu:{label:'Secure',long:'Correct first time',cls:'b-flu',score:1},
+ per:{label:'Persistent',long:'Corrected with real thought between attempts',cls:'b-per',score:0.8},
+ gue:{label:'Guess-and-check',long:'Quick retries, close to guessing',cls:'b-gue',score:0.45},
+ rus:{label:'Rushed',long:'Used the attempts quickly to reach the solution',cls:'b-rus',score:0},
+ str:{label:'Needs support',long:'Real effort, but the idea is not secure yet',cls:'b-str',score:0.2}
+};
+function thrFor(e){
+  const base={mc:4,num:7,set:9,fact:10,text:5,alg:12}[e.type]||7; const tg=TAGS[e.id]||[]; let f=1;
+  if(tg[1]==='Rz') f=1.5; else if(tg[1]==='A') f=1.25;
+  if(/Level 2/.test(e.lv||'')) f*=1.2; if(/Level 3/.test(e.lv||'')) f*=1.5;
+  return base*f*1000;
+}
+function analyzeQ(e){
+  const st=ST[e.id], thr=thrFor(e), L=st.log, n=L.length, quick=L.map(a=>a.dt<thr);
+  const norm=a=>String(a).toLowerCase().replace(/\s/g,'');
+  const wrong=L.filter(a=>!a.ok); const repeated=wrong.length>1 && new Set(wrong.map(a=>norm(a.ans))).size<wrong.length;
+  let key;
+  if(st.correct){ if(n===1) key='flu'; else { const qr=quick.slice(1).filter(Boolean).length; key= qr===0?'per':'gue'; } }
+  else { const q=quick.filter(Boolean).length; key= q===n?'rus' : q>=2?'gue':'str'; }
+  const tg=TAGS[e.id]||['smart','C'];
+  return {id:e.id, tab:st.tab, no:e.no, concept:tg[0], skill:tg[1], n, ok:st.correct, key, repeated, score:EFFORT[key].score, pts:(st.correct?4-n:0), log:L, thr};
+}
+function aggregate(rows){
+  const n=rows.length; if(!n) return null;
+  const sum=f=>rows.reduce((a,r)=>a+f(r),0);
+  const first=rows.filter(r=>r.ok&&r.n===1).length, rev=rows.filter(r=>!r.ok).length;
+  const rush=rows.filter(r=>r.key==='rus'||r.key==='gue').length;
+  const pts=sum(r=>r.pts), score=pts/(3*n);
+  const status= score>=0.8?'sec': score>=0.5?'dev':'need';
+  const by=[0,1,2,3].map(p=>rows.filter(r=>r.pts===p).length);
+  return {n, first, rev, rush, att:sum(r=>r.n)/n, score, pts, max:3*n, by, status, habit: rush/n>=0.34, str: rows.filter(r=>r.key==='str').length};
+}
+const STAT={sec:['Secure','b-sec'],dev:['Developing','b-dev'],need:['Needs support','b-need']};
+function pct(x){ return Math.round(x*100)+'%'; }
+function secs(ms){ return (ms/1000).toFixed(ms<10000?1:0)+'s'; }
+/* ============ KNOWLEDGE MAP  ============ */
+const KM_NODES={
+ su:[95,195,'Substitution and graphs'], el:[300,75,'Elimination'], fw:[300,315,'Forming simultaneous equations'],
+ cl:[550,195,'How many solutions?'], wn:[800,75,'Whole numbers and smart methods'], lq:[800,315,'A line and a quadratic (E)']
+};
+const KM_EDGES=[
+ ['su','el','Both methods remove one unknown and leave one equation'],
+ ['su','lq','Substitution is the way into a line and a quadratic'],
+ ['el','fw','Elimination solves most word-problem systems'],
+ ['su','fw','A story gives two equations which we solve together'],
+ ['el','cl','Elimination ends with 0 = 0 or 0 = a number when lines are parallel or equal'],
+ ['cl','wn','Too few independent equations means whole-number conditions are needed'],
+ ['fw','wn','Counts and values give whole-number problems'],
+ ['wn','lq','Sums and products connect to quadratic equations']
+];
+function kmWrap(s,n){ const w=s.split(' '), L=[]; let cur=''; w.forEach(x=>{ if((cur+' '+x).trim().length>n && cur){ L.push(cur); cur=x; } else cur=(cur+' '+x).trim(); }); if(cur) L.push(cur); return L; }
+function kmDownstream(c){ const out=new Set(), q=[c]; while(q.length){ const x=q.pop(); KM_EDGES.forEach(([a,b])=>{ if(a===x && !out.has(b)){ out.add(b); q.push(b); } }); } return [...out]; }
+function kmSupports(c){ const d=kmDownstream(c); if(!d.length) return ''; return `<p class="text-sm text-slate-700 mt-2"><strong>Why fix this first:</strong> this idea feeds ${d.map(x=>'<em>'+KM_NODES[x][2]+'</em>').join(', ')} on the knowledge map.</p>`; }
+function kmapHTML(agg){
+  const W=160, H=62;
+  const edge=(a,b)=>{
+    const [x1,y1]=KM_NODES[a], [x2,y2]=KM_NODES[b]; const dx=x2-x1, dy=y2-y1;
+    const t=Math.min((W/2)/Math.abs(dx||1e-9),(H/2)/Math.abs(dy||1e-9));
+    const sx=x1+dx*t, sy=y1+dy*t, ex=x2-dx*t-Math.sign(dx)*2, ey=y2-dy*t-Math.sign(dy)*2;
+    const risk=agg[a]&&agg[a].status==='need';
+    return `<line x1="${sx.toFixed(1)}" y1="${sy.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="${risk?'#dc2626':'#64748b'}" stroke-width="${risk?2.6:2}" ${risk?'stroke-dasharray="7 5"':''} marker-end="url(#${risk?'kmr':'kmg'})"><title>${KM_NODES[a][2]} leads to ${KM_NODES[b][2]}</title></line>`;
+  };
+  let svg=`<svg viewBox="0 0 1010 390" style="min-width:780px;width:100%" role="img" aria-label="Knowledge map: how the ideas of this section connect, coloured by your score"><defs><marker id="kmg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker><marker id="kmr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>`;
+  svg+=KM_EDGES.map(([a,b])=>edge(a,b)).join('');
+  Object.keys(KM_NODES).forEach(c=>{
+    const [x,y,label]=KM_NODES[c], g=agg[c]; const f=g?g.score:0, hue=Math.round(f*120);
+    const lines=kmWrap(label,19), total=lines.length+1, y0=y-(total*14)/2+11;
+    const stroke=g&&g.status==='need'?'#dc2626':`hsl(${hue},55%,32%)`;
+    svg+=`<g style="cursor:pointer" onclick="openTab(null,'${CONCEPTS[c].tab}')"><title>${CONCEPTS[c].label}: ${g?g.pts+' of '+g.max+' points':'no questions'}. Click to revisit ${CONCEPTS[c].where}.</title>
+      <rect x="${x-W/2}" y="${y-H/2}" width="${W}" height="${H}" rx="12" fill="hsl(${hue},70%,86%)" stroke="${stroke}" stroke-width="${g&&g.status==='need'?3.5:2}"/>`+
+      lines.map((l,i)=>`<text x="${x}" y="${y0+i*14}" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(${hue},60%,16%)" font-family="Inter,Arial,sans-serif">${l}</text>`).join('')+
+      `<text x="${x}" y="${y0+lines.length*14}" text-anchor="middle" font-size="12" font-weight="800" fill="hsl(${hue},65%,22%)" font-family="Inter,Arial,sans-serif">${g?pct(f)+' ('+g.pts+'/'+g.max+')':'-'}</text></g>`;
+  });
+  svg+='</svg>';
+  const weak=Object.keys(KM_NODES).filter(c=>agg[c]&&agg[c].status==='need');
+  const mid=Object.keys(KM_NODES).filter(c=>agg[c]&&agg[c].status==='dev');
+  let note='';
+  if(weak.length){
+    note=`<div class="warn text-sm text-slate-800 mb-3"><p class="font-bold">Where to start</p><p class="mt-1">The red dashed arrows leave a concept with a low score. Ideas further along those arrows are built on it, so improve the <strong>earliest</strong> red concept first: ${weak.map(c=>'<em>'+KM_NODES[c][2]+'</em>').join(', ')}.</p></div>`;
+  } else if(mid.length){
+    note=`<div class="key text-sm text-slate-800 mb-3"><strong>No concept is in the red.</strong> The amber-looking ones (${mid.map(c=>'<em>'+KM_NODES[c][2]+'</em>').join(', ')}) are the best place to gain more points.</div>`;
+  } else {
+    note=`<div class="key text-sm text-slate-800 mb-3"><strong>The whole network is green.</strong> Every idea is secure, and the ideas that depend on each other support each other.</div>`;
+  }
+  const legend=`<div class="flex items-center gap-2 flex-wrap text-xs text-slate-600 mb-2"><span>Node colour = your score:</span><span class="kmswatch" style="background:hsl(0,70%,86%)">low</span><span class="kmswatch" style="background:hsl(60,70%,86%)">middle</span><span class="kmswatch" style="background:hsl(120,70%,86%)">high</span><span>Arrow A &rarr; B means &ldquo;B builds on A&rdquo;. Click a concept to revisit it.</span></div>`;
+  const how=`<details class="mt-2"><summary class="cursor-pointer font-bold text-slate-800 text-sm">How the ideas connect</summary><ul class="list-disc pl-6 text-sm text-slate-700 mt-2 grid md:grid-cols-2 gap-x-6 gap-y-1">${KM_EDGES.map(([a,b,r])=>`<li><strong>${KM_NODES[a][2]} &rarr; ${KM_NODES[b][2]}:</strong> ${r}.</li>`).join('')}</ul></details>`;
+  return `<h3 class="text-lg font-bold text-slate-800 mt-2 mb-2">Your knowledge map</h3><p class="text-sm text-slate-600 mb-2">The ideas of this section form a network. Each box is a concept, coloured by how many points you earned on its questions. Arrows show which idea builds on which.</p>${legend}<div class="card mb-3 overflow-x-auto">${svg}</div>${note}${how}`;
+}
+/* ============ SCORE  ============ */
+function scoreHTML(rows,A){
+  const tot=rows.length, max=3*tot, st=STAT[A.status];
+  const cols=['#dc2626','#d97706','#0891b2','#059669'], labs=['0 points: not solved in 3 attempts','1 point: correct on attempt 3','2 points: correct on attempt 2','3 points: correct on attempt 1'];
+  let h=`<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">Your score</h3><div class="card mb-3">
+   <p class="text-sm text-slate-700 mb-3"><strong>How points work.</strong> Each question is worth up to <strong>3 points</strong>: <strong>3</strong> if you are correct on the first attempt, <strong>2</strong> on the second, <strong>1</strong> on the third, and <strong>0</strong> if all three attempts fail. Points show how securely you knew the idea. The effort check below shows <em>how</em> you worked.</p>
+   <div class="flex items-center gap-4 flex-wrap mb-3"><div class="rp-tile" style="min-width:13rem"><div class="v">${A.pts} / ${max}</div><div class="l">total points (${pct(A.score)})</div></div><div><span class="badge ${st[1]}">${st[0]}</span><div class="text-xs text-slate-600 mt-1">Secure from 80%, Developing from 50%</div></div></div>
+   <div class="rp-bar mb-2">${[3,2,1,0].filter(p=>A.by[p]).map(p=>`<div style="width:${A.by[p]/tot*100}%;background:${cols[p]}" title="${labs[p]}">${A.by[p]}</div>`).join('')}</div>
+   <div class="grid md:grid-cols-2 gap-x-6 gap-y-1 text-sm mb-3">${[3,2,1,0].map(p=>`<div><span class="pts p${p}">${p}</span> <strong>${A.by[p]}</strong> &nbsp;${labs[p].split(': ')[1]}</div>`).join('')}</div>
+   <table class="rp"><tr><th>Tab</th><th>Questions</th><th>Points</th><th>Score</th></tr>`;
+  Object.keys(EX).forEach(k=>{ const rs=rows.filter(r=>r.tab===k), p=rs.reduce((a,r)=>a+r.pts,0), m=3*rs.length, f=p/m, s=STAT[f>=0.8?'sec':f>=0.5?'dev':'need'];
+    h+=`<tr><td class="font-semibold">${TAB_NAMES[k]}</td><td>${rs.length}</td><td>${p} / ${m}</td><td>${pct(f)}<div class="meter mt-1"><div style="width:${f*100}%"></div></div></td></tr>`; });
+  return h+'</table></div>';
+}
+
+function reportPart(rows,title,note){
+  if(!rows.length) return `<h2 class="text-xl font-bold text-slate-800 mt-8 mb-2">${title}</h2><div class="card mb-3 text-slate-600">No questions finished in this part yet. ${note}</div>`;
+  const A=aggregate(rows), tot=rows.length;
+  const cnt={flu:0,per:0,gue:0,rus:0,str:0}; rows.forEach(r=>cnt[r.key]++);
+  const firstDt=rows.map(r=>r.log[0]?r.log[0].dt:0), avgThink=firstDt.reduce((a,b)=>a+b,0)/tot;
+  const habitShare=(cnt.rus+cnt.gue)/tot;
+  let h='';
+  h+=`<p class="text-slate-600 mb-4">This report is built automatically from what you did on the ${tot} questions you have finished in this part. It looks at <strong>what you got right</strong> and also at <strong>how you got there</strong>: how many attempts you used and whether each attempt showed real thinking. Timing is only a guide, so read the advice as suggestions, not a verdict.</p>`;
+  const concAggAll={}; Object.keys(CONCEPTS).forEach(c=>{ const rs=rows.filter(r=>r.concept===c); if(rs.length) concAggAll[c]=aggregate(rs); });
+  h+=kmapHTML(concAggAll);
+  h+=scoreHTML(rows,A);
+  h+='<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">At a glance</h3>';
+  h+=`<div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-5">
+    <div class="rp-tile"><div class="v">${tot}</div><div class="l">questions finished</div></div>
+    <div class="rp-tile"><div class="v">${pct(A.first/tot)}</div><div class="l">correct on the first attempt</div></div>
+    <div class="rp-tile"><div class="v">${A.att.toFixed(1)}</div><div class="l">average attempts per question</div></div>
+    <div class="rp-tile"><div class="v">${A.rev}</div><div class="l">solutions revealed after 3 attempts</div></div>
+    <div class="rp-tile"><div class="v">${secs(avgThink)}</div><div class="l">average thinking time before the first answer</div></div></div>`;
+  // effort
+  const order=['flu','per','gue','rus','str'], colors={flu:'#059669',per:'#0891b2',gue:'#d97706',rus:'#dc2626',str:'#7c3aed'};
+  h+=`<h3 class="text-lg font-bold text-slate-800 mb-2">1. Effort check: how you got your answers</h3><div class="card mb-3"><div class="rp-bar mb-3">${order.filter(k=>cnt[k]).map(k=>`<div style="width:${cnt[k]/tot*100}%;background:${colors[k]}" title="${EFFORT[k].label}">${cnt[k]}</div>`).join('')}</div>
+   <div class="grid md:grid-cols-2 gap-x-6 gap-y-1 text-sm">${order.map(k=>`<div><span class="badge ${EFFORT[k].cls}">${EFFORT[k].label}</span> <strong>${cnt[k]}</strong> &nbsp;${EFFORT[k].long}</div>`).join('')}</div></div>`;
+  if(habitShare>=0.2){
+    h+=`<div class="warn mb-4 text-sm text-slate-800"><p class="font-bold">Work habit to fix: slow down on retries</p><p class="mt-1">On ${cnt.rus+cnt.gue} of ${tot} questions (${pct(habitShare)}) your attempts came very quickly, one after another. The three attempts are there for <em>thinking</em>, not for trying the next answer. After a wrong answer, do this before you click again:</p>
+    <ol class="list-decimal pl-6 mt-1"><li>Re-read the question and underline what is asked.</li><li>Look back at the worked example in the tab and find the step you skipped.</li><li>Change something in your method, then answer.</li></ol></div>`;
+  } else if(cnt.rus+cnt.gue===0){
+    h+=`<div class="key mb-4 text-sm text-slate-800"><strong>Good work habits.</strong> You did not rush to a solution on any question. Where an answer was wrong, you took time between attempts.</div>`;
+  } else {
+    h+=`<div class="key mb-4 text-sm text-slate-800"><strong>Mostly steady.</strong> A few questions (${cnt.rus+cnt.gue}) had very quick retries. They are marked in the table below. Slow down on those and compare with the worked solution.</div>`;
+  }
+  // concept table
+  const concRows=Object.keys(CONCEPTS).map(c=>({c, rows:rows.filter(r=>r.concept===c)})).filter(x=>x.rows.length);
+  h+=`<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">2. Results by concept</h3><div class="card mb-3 overflow-x-auto"><table class="rp"><tr><th>Concept</th><th>Questions</th><th>Score</th><th>First attempt</th><th>Avg attempts</th><th>Effort flags</th><th>Understanding</th></tr>`;
+  const concAgg={};
+  concRows.forEach(({c,rows:rs})=>{ const g=aggregate(rs); concAgg[c]=g; const st=STAT[g.status];
+    h+=`<tr><td class="font-semibold">${CONCEPTS[c].label}</td><td>${g.n}</td><td>${g.pts} / ${g.max}<div class="meter mt-1"><div style="width:${g.score*100}%"></div></div></td><td>${g.first} of ${g.n}<div class="meter mt-1"><div style="width:${g.first/g.n*100}%"></div></div></td><td>${g.att.toFixed(1)}</td><td>${g.rush?`<span class="badge b-rus">${g.rush} quick</span>`:'<span class="text-slate-400">none</span>'}${g.str?` <span class="badge b-str">${g.str} struggled</span>`:''}</td><td><span class="badge ${st[1]}">${st[0]}</span></td></tr>`; });
+  h+='</table></div>';
+  // skills
+  h+=`<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">3. Results by skill</h3><div class="card mb-3 overflow-x-auto"><table class="rp"><tr><th>Skill</th><th>Questions</th><th>Score</th><th>First attempt</th><th>Avg attempts</th><th>Effort flags</th><th>Level</th></tr>`;
+  const skAgg={};
+  Object.keys(SKILLS).forEach(k=>{ const rs=rows.filter(r=>r.skill===k); if(!rs.length) return; const g=aggregate(rs); skAgg[k]=g; const st=STAT[g.status];
+    h+=`<tr><td class="font-semibold">${SKILLS[k].label}</td><td>${g.n}</td><td>${g.pts} / ${g.max}<div class="meter mt-1"><div style="width:${g.score*100}%"></div></div></td><td>${g.first} of ${g.n}<div class="meter mt-1"><div style="width:${g.first/g.n*100}%"></div></div></td><td>${g.att.toFixed(1)}</td><td>${g.rush?`<span class="badge b-rus">${g.rush} quick</span>`:'<span class="text-slate-400">none</span>'}</td><td><span class="badge ${st[1]}">${st[0]}</span></td></tr>`; });
+  h+='</table></div>';
+  // heat map
+  h+=`<p class="text-sm font-bold text-slate-700 mt-4 mb-1">Concept by skill (each cell: average score, number of questions)</p><div class="card mb-3 overflow-x-auto"><table class="rp heat"><tr><th>Concept</th>${Object.keys(SKILLS).map(k=>`<th>${SKILLS[k].label.split(' (')[0]}</th>`).join('')}</tr>`;
+  concRows.forEach(({c,rows:rs})=>{ h+=`<tr><td class="font-semibold">${CONCEPTS[c].label}</td>`+Object.keys(SKILLS).map(k=>{ const cell=rs.filter(r=>r.skill===k); if(!cell.length) return '<td class="h text-slate-300">&ndash;</td>'; const sc=cell.reduce((a,r)=>a+r.pts/3,0)/cell.length; const hue=Math.round(sc*120); return `<td class="h" style="background:hsl(${hue},70%,88%);color:hsl(${hue},60%,22%)">${Math.round(sc*100)}%<div class="text-xs font-semibold">${cell.length} q</div></td>`; }).join('')+'</tr>'; });
+  h+='</table></div>';
+  // study plan
+  const weak=concRows.map(x=>({c:x.c,g:concAgg[x.c]})).filter(x=>x.g.status!=='sec').sort((a,b)=>a.g.score-b.g.score);
+  h+=`<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">4. How to understand better: your study plan</h3>`;
+  if(!weak.length){
+    h+=`<div class="key text-sm text-slate-800 mb-3"><strong>Every concept looks secure.</strong> Next step: choose the skill with the lowest result in the table above and explain one solved <em>Reason</em> question aloud to a friend, step by step. Then try writing out the printable homework by hand.</div>`;
+  } else {
+    weak.forEach(({c,g})=>{ const cc=CONCEPTS[c], st=STAT[g.status];
+      h+=`<div class="card mb-3"><div class="flex items-center gap-2 flex-wrap mb-1"><span class="font-bold text-slate-800">${cc.label}</span><span class="badge ${st[1]}">${st[0]}</span><span class="text-xs text-slate-500">${g.first} of ${g.n} correct first time</span></div>`;
+      if(g.habit) h+=`<p class="text-sm text-amber-800 bg-amber-50 border-l-4 border-amber-400 rounded px-3 py-1 mb-2"><strong>First, slow down.</strong> Many attempts here were very quick, so the result may show haste more than a gap in understanding. Redo these questions carefully, writing each step.</p>`;
+      h+=`<ul class="list-disc pl-6 text-sm text-slate-700 space-y-1">${cc.tips.map(t=>`<li>${t}</li>`).join('')}</ul>
+        ${kmSupports(c)}<div class="mt-2 flex items-center gap-2 flex-wrap"><button class="btn-ghost" onclick="openTab(null,'${cc.tab}')">Revisit: ${cc.where}</button></div></div>`; });
+  }
+  const weakSk=Object.keys(skAgg).filter(k=>skAgg[k].status!=='sec');
+  if(weakSk.length){
+    h+=`<div class="card mb-3"><p class="font-bold text-slate-800 mb-1">Skill advice</p><ul class="list-disc pl-6 text-sm text-slate-700 space-y-1">${weakSk.map(k=>`<li><strong>${SKILLS[k].label}.</strong> ${SKILLS[k].tips[0]}</li>`).join('')}</ul></div>`;
+  }
+  // question table
+  h+=`<details class="mt-4"><summary class="cursor-pointer font-bold text-slate-800 text-lg">5. Question by question</summary><div class="card mt-2 overflow-x-auto"><table class="rp"><tr><th>Question</th><th>Concept</th><th>Skill</th><th>Attempts</th><th>Result</th><th>Points</th><th>Effort</th><th>Time before each attempt</th></tr>`;
+  rows.forEach(r=>{ const dots=r.log.map(a=>a.ok?'<span class="ok-t">&#10003;</span>':'<span class="bad-t">&#10007;</span>').join(' ');
+    h+=`<tr><td>${TAB_NAMES[r.tab].split(' ').slice(0,2).join(' ')} Q${r.no}</td><td>${CONCEPTS[r.concept].label}</td><td>${SKILLS[r.skill].label.split(' (')[0]}</td><td>${dots}</td><td>${r.ok?'Correct on attempt '+r.n:'Not solved (solution revealed)'}</td><td><span class="pts p${r.pts}">${r.pts} / 3</span></td><td><span class="badge ${EFFORT[r.key].cls}">${EFFORT[r.key].label}</span>${r.repeated?' <span class="text-xs text-slate-500">repeated the same wrong answer</span>':''}</td><td class="text-xs text-slate-600">${r.log.map(a=>secs(a.dt)).join(', ')}</td></tr>`; });
+  h+='</table></div></details>';
+  h+=``;
+  return `<h2 class="text-xl font-bold text-slate-800 mt-8 mb-2">${title}</h2><p class="text-sm text-slate-500 mb-3">${note}</p>`+h;
+}
+
+
+function isComp(e){ return /^C\. /.test(e.lv||'') || /^Level 3/.test(e.lv||'') || /Competition question/.test(e.q||''); }
+function buildReport(){
+  const root=document.getElementById('report-root');
+  const all=[]; Object.keys(EX).forEach(k=>EX[k].forEach(e=>{ if(ST[e.id]&&ST[e.id].done){ const r=analyzeQ(e); r.comp=isComp(Object.assign({tab:k},e)); all.push(r); } }));
+  const nCore=Object.keys(EX).reduce((n,k)=>n+EX[k].filter(e=>!isComp(Object.assign({tab:k},e))).length,0), nAll=Object.keys(EX).reduce((n,k)=>n+EX[k].length,0);
+  const core=all.filter(r=>!r.comp), comp=all.filter(r=>r.comp);
+  let h=`<div class="card mb-3"><p class="text-slate-700">Your report grows as you work. It is built from the questions you have <strong>finished</strong> (correct, or all 3 attempts used): how many attempts you used, whether you made a real effort on each try, and which ideas are secure. Finished so far: <strong>${all.length} of ${nAll}</strong>.</p>
+  <p class="text-slate-700 mt-2">It has two parts. <strong>Part A</strong> is the core knowledge of this section (Tabs 1 to 5 without the competition questions, and homework Levels 1 and 2). <strong>Part B</strong> is the competition side (every question marked &ldquo;Competition question&rdquo;, and homework Level 3). Your core result is not lowered by the competition questions.</p></div>`;
+  if(!all.length){ root.innerHTML=h+'<div class="card text-slate-600">Finish a few questions and come back: your report will start here.</div>'; return; }
+  h+=reportPart(core,'Part A · Core knowledge',`Tabs 1 to 5 without the competition questions, and homework Levels 1 and 2 (${core.length} of ${nCore} finished).`);
+  h+=reportPart(comp,'Part B · Competition thinking',`The competition questions of Tabs 1 to 5, and homework Level 3 (${comp.length} of ${nAll-nCore} finished). These questions go beyond the core: treat this part as a challenge.`);
+  h+=`<div class="mt-5 flex gap-2 flex-wrap no-print"><button class="btn" onclick="window.print()">Print or save this report</button><button class="btn-ghost" onclick="openTab(null,'t6')">Back to homework</button></div>`;
+  root.innerHTML=h; typeset(root);
+}
+
+window.addEventListener('DOMContentLoaded',()=>{
+  Object.keys(EX).forEach(mountEx);
+  Object.keys(EXMAP).forEach(id=>{ if(!TAGS[id]) console.error('missing tag for '+id); else if(!CONCEPTS[TAGS[id][0]]) console.error('bad concept '+id); });
+  Object.keys(TAGS).forEach(id=>{ if(!EXMAP[id]) console.error('tag without question '+id); });
+  initWidgets();
+  Object.keys(EX).forEach(k=>document.querySelectorAll('#ex-'+k+' .fprev').forEach(el=>{ const id=el.id.slice(5); algPreview(id); }));
+  refreshProgress(); buildReport(); typeset();
+});
+</script>
+<!-- table-scroll-fix --><style id="tblfix">.katex{position:relative}.tblwrap{position:relative;display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.tblwrap>table{display:table!important;overflow:visible!important;max-width:none!important}</style><script id="tblfix-js">(function(){function wrap(){document.querySelectorAll("table").forEach(function(t){var p=t.parentElement;if(!p||p.classList.contains("tblwrap"))return;var w=document.createElement("div");w.className="tblwrap";p.insertBefore(w,t);w.appendChild(t);});}function go(){wrap();new MutationObserver(wrap).observe(document.body,{childList:true,subtree:true});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();</script><!-- end table-scroll-fix -->
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4572b9e5c4984cd3a0d53765770f398c"}'></script><!-- End Cloudflare Web Analytics -->
+<script id="hz-stepper-data">/* Section 6.1 Simultaneous equations: "Let's do it together" steppers for Tabs 1-5 */
+window.HZ_STEPPERS = {
+  t1: {
+    title: 'Solve $y=4x-3$ and $3x+y=11$.',
+    steps: [
+      { q: 'Which equation already has a letter on its own?',
+        opts: [
+          ['$y=4x-3$', true],
+          ['$3x+y=11$', false, 'Here $y$ is not alone: $3x$ is on the same side. Use the equation where a letter is already the subject.']
+        ],
+        ok: '$y$ is already the subject of $y=4x-3$.' },
+      { q: 'Substitute it into the other equation. Which line is right?',
+        opts: [
+          ['$3x+(4x-3)=11$', true],
+          ['$3x+4x+3=11$', false, 'The $-3$ keeps its sign: put the whole expression in brackets (Technique 97).'],
+          ['$3(4x-3)+y=11$', false, 'Replace $y$, not $x$: $y$ is the letter you know as an expression.']
+        ],
+        ok: 'Now there is one equation in one letter: $7x-3=11$.' },
+      { q: 'Solve $7x-3=11$. What is $x$?',
+        opts: [
+          ['$x=2$', true],
+          ['$x=\\dfrac{8}{7}$', false, 'Undo $-3$ by adding $3$ to both sides: $7x=11+3=14$.'],
+          ['$x=14$', false, '$7x=14$ means $7$ times $x$ is $14$: divide by $7$.']
+        ],
+        ok: '$7x=14$, so $x=2$.' },
+      { q: 'Now find $y$ from $y=4x-3$.',
+        opts: [
+          ['$y=5$', true],
+          ['$y=11$', false, 'That is $4\\times2+3$. The formula says minus $3$.'],
+          ['$y=-1$', false, '$4\\times2=8$, and $8-3=5$.']
+        ],
+        ok: '$y=4(2)-3=5$.' },
+      { q: 'Is $(2,5)$ the solution?',
+        opts: [
+          ['Yes: $3(2)+5=11$ and $4(2)-3=5$', true],
+          ['No need to check', false, 'A solution must make both equations true (Theorem 39). Checking takes ten seconds (Technique 96).']
+        ],
+        ok: 'The pair $(2,5)$ makes both equations true.' }
+    ],
+    end: 'Done! <b>Method (Technique 97):</b> make one letter the subject (a letter with coefficient $1$ is easiest), substitute that expression in brackets into the other equation, solve for the letter left, put it back to find the other letter, and check the pair in both equations.'
+  },
+  t2: {
+    title: 'Solve $3x+2y=19$ and $2x-3y=4$.',
+    steps: [
+      { q: 'No coefficients match yet. Which multipliers make the $y$-terms the same size?',
+        opts: [
+          ['First $\\times3$, second $\\times2$', true],
+          ['First $\\times2$, second $\\times3$', false, 'That gives $4y$ and $-9y$: not the same size. Aim for the lowest common multiple of $2$ and $3$, which is $6$.'],
+          ['Add the equations as they are', false, 'That gives $5x-y=23$: both letters are still there.']
+        ],
+        ok: 'Both $y$-terms become $6y$ in size.' },
+      { q: 'Multiply the first equation by $3$. What do you get?',
+        opts: [
+          ['$9x+6y=57$', true],
+          ['$9x+6y=19$', false, 'Multiply every term, including the right-hand side (Technique 99).']
+        ],
+        ok: '$9x+6y=57$, and the second becomes $4x-6y=8$.' },
+      { q: 'Now you have $9x+6y=57$ and $4x-6y=8$. Add or subtract?',
+        opts: [
+          ['Add', true],
+          ['Subtract', false, '$6y-(-6y)=12y$: the $y$ stays. The signs are different, so add.']
+        ],
+        ok: 'Adding removes $y$: $13x=65$.' },
+      { q: 'Solve $13x=65$.',
+        opts: [
+          ['$x=5$', true],
+          ['$x=\\dfrac{49}{13}$', false, 'You subtracted $57-8$ on the right. When you add the equations, add both sides: $57+8=65$.']
+        ],
+        ok: '$x=65\\div13=5$.' },
+      { q: 'Put $x=5$ into $3x+2y=19$. What is $y$?',
+        opts: [
+          ['$y=2$', true],
+          ['$y=4$', false, '$15+2y=19$ gives $2y=4$. Divide by $2$: $y=2$.'],
+          ['$y=17$', false, '$3x$ is $3\\times5=15$, not $3+5$.']
+        ],
+        ok: '$15+2y=19$, so $2y=4$ and $y=2$.' },
+      { q: 'Check $(5,2)$ in the other equation, $2x-3y=4$.',
+        opts: [
+          ['$10-6=4$, so it works', true],
+          ['$10+6=16$, so it fails', false, 'The equation has $-3y$: $2(5)-3(2)=10-6$.']
+        ],
+        ok: 'The solution is $x=5$, $y=2$.' }
+    ],
+    end: 'Done! <b>Method (Technique 99):</b> multiply one or both equations (every term, both sides) so that one letter has the same size of coefficient; add if the signs are different, subtract if they are the same; solve, put the value back, and check in both equations.'
+  },
+  t3: {
+    title: 'Two coffees and three muffins cost $19$ dollars. One coffee and two muffins cost $11$ dollars. How much is a coffee?',
+    steps: [
+      { q: 'How should you name the unknowns?',
+        opts: [
+          ['Let $c$ be the price of a coffee and $m$ the price of a muffin, in dollars', true],
+          ['Let $c$ be coffee and $m$ be muffin', false, 'A letter stands for a number. Say what it measures and its unit: the price in dollars (Technique 100).']
+        ],
+        ok: 'Both unknowns have a name and a unit.' },
+      { q: 'The first sentence becomes which equation?',
+        opts: [
+          ['$2c+3m=19$', true],
+          ['$3c+2m=19$', false, 'Read it again: $2$ goes with the coffees and $3$ with the muffins.'],
+          ['$2c=3m+19$', false, 'The $19$ dollars is the total of both: coffees plus muffins.']
+        ],
+        ok: '$2c+3m=19$.' },
+      { q: 'The second sentence becomes which equation?',
+        opts: [
+          ['$c+2m=11$', true],
+          ['$2c+m=11$', false, 'One coffee and two muffins: the $2$ goes with $m$.']
+        ],
+        ok: '$c+2m=11$. Two sentences, two equations.' },
+      { q: 'From the second, $c=11-2m$. Substitute: $2(11-2m)+3m=19$. What is $m$?',
+        opts: [
+          ['$m=3$', true],
+          ['$m=-3$', false, '$22-4m+3m=19$ gives $22-m=19$, so $m=3$. Watch the sign when you move $22$.'],
+          ['$m=\\dfrac{3}{7}$', false, '$-4m+3m$ is $-m$, not $-7m$.']
+        ],
+        ok: '$22-m=19$, so $m=3$: a muffin is $3$ dollars.' },
+      { q: 'Now find $c=11-2m$.',
+        opts: [
+          ['$c=5$', true],
+          ['$c=8$', false, '$11-3$ forgets the $2$: $c=11-2\\times3=5$.']
+        ],
+        ok: '$c=5$.' },
+      { q: 'What is the answer to the question?',
+        opts: [
+          ['A coffee costs $5$ dollars: check $2(5)+3(3)=19$', true],
+          ['A coffee costs $3$ dollars', false, '$3$ is the muffin price. Read the question again: it asks for a coffee.']
+        ],
+        ok: 'Check in the story: $2(5)+3(3)=19$ and $5+2(3)=11$.' }
+    ],
+    end: 'Done! <b>Method (Technique 100):</b> name both unknowns with units, turn each sentence with a total into one equation, solve the pair, then read the question again and check your numbers in the story.'
+  },
+  t4: {
+    title: 'How many solutions does the system $6x-4y=8$ and $9x-6y=15$ have?',
+    steps: [
+      { q: 'Eliminate $x$. Which first move works?',
+        opts: [
+          ['First $\\times3$, second $\\times2$', true],
+          ['Add the equations as they are', false, 'That gives $15x-10y=23$: both letters are still there.'],
+          ['First $\\times2$, second $\\times3$', false, 'That gives $12x$ and $27x$: not the same. Aim for $18x$ in both.']
+        ],
+        ok: 'Both equations now start with $18x$.' },
+      { q: 'What are the two new equations?',
+        opts: [
+          ['$18x-12y=24$ and $18x-12y=30$', true],
+          ['$18x-12y=8$ and $18x-12y=15$', false, 'Multiply the right-hand side too (Technique 99).']
+        ],
+        ok: 'The left sides are the same; the right sides are not.' },
+      { q: 'Subtract the first from the second. What is left?',
+        opts: [
+          ['$0=6$', true],
+          ['$0=0$', false, 'The right sides are different: $30-24=6$, not $0$.'],
+          ['$y=6$', false, '$-12y-(-12y)=0$: the $y$ goes too, not only the $x$.']
+        ],
+        ok: 'Both letters went: $0x+0y=6$.' },
+      { q: 'What does $0=6$ tell you?',
+        opts: [
+          ['No solution', true],
+          ['Infinitely many solutions', false, 'That needs $0=0$, which is always true. $0=6$ is never true.'],
+          ['$x=0$ and $y=0$', false, 'Try it: $6(0)-4(0)=0$, not $8$. A false statement means no pair works.']
+        ],
+        ok: 'A false statement: no pair makes both equations true.' },
+      { q: 'Check with Theorem 41: what is $\\Delta=ae-bd$ here?',
+        opts: [
+          ['$0$', true],
+          ['$-72$', false, '$b$ is $-4$, so $-bd=-(-4)(9)=+36$, and $6\\times(-6)+36=0$.']
+        ],
+        ok: '$\\Delta=6(-6)-(-4)(9)=-36+36=0$.' },
+      { q: 'What do the two lines look like?',
+        opts: [
+          ['Parallel lines which never meet', true],
+          ['The same line drawn twice', false, 'The same line would give $0=0$. Here the right sides do not match, so the lines are different.']
+        ],
+        ok: 'Same direction, different lines: they never cross.' }
+    ],
+    end: 'Done! <b>Method (Technique 102):</b> eliminate one letter until you reach $kx=m$. If $k\\ne0$ there is exactly one solution; a false statement such as $0=6$ means no solution (parallel lines); $0=0$ means infinitely many (the same line).'
+  },
+  t5: {
+    title: 'Solve $y=x+4$ and $y=x^2-2$.',
+    steps: [
+      { q: 'The linear equation already gives $y$. Substitute it into the other. Which line is right?',
+        opts: [
+          ['$x+4=x^2-2$', true],
+          ['$x^2-2=0$', false, '$y$ is not $0$: replace $y$ by the whole expression $x+4$.'],
+          ['$x+4=x^2$', false, 'Keep the $-2$ of the curve: $y=x^2-2$.']
+        ],
+        ok: 'One equation in $x$ only.' },
+      { q: 'Rearrange to $\\ldots=0$.',
+        opts: [
+          ['$x^2-x-6=0$', true],
+          ['$x^2+x-6=0$', false, 'Subtract $x$ from both sides: that gives $-x$, not $+x$.'],
+          ['$x^2-x+2=0$', false, 'Subtract $4$ too: $-2-4=-6$.']
+        ],
+        ok: '$x^2-x-6=0$.' },
+      { q: 'Factorise $x^2-x-6$.',
+        opts: [
+          ['$(x-3)(x+2)$', true],
+          ['$(x+3)(x-2)$', false, 'That expands to $x^2+x-6$: the middle term must be $-x$ (Section 5.2).'],
+          ['$(x-6)(x+1)$', false, 'That expands to $x^2-5x-6$. You need two numbers which multiply to $-6$ and add to $-1$.']
+        ],
+        ok: '$-3\\times2=-6$ and $-3+2=-1$.' },
+      { q: 'So what are the values of $x$?',
+        opts: [
+          ['$x=3$ or $x=-2$', true],
+          ['$x=-3$ or $x=2$', false, '$x-3=0$ gives $x=+3$: the sign changes when you solve.']
+        ],
+        ok: '$x=3$ or $x=-2$.' },
+      { q: 'Use the linear equation $y=x+4$ to find each $y$. What are the solutions?',
+        opts: [
+          ['$(3,7)$ and $(-2,2)$', true],
+          ['$(3,7)$ only', false, 'Each $x$ gives its own point: a line can meet a quadratic curve twice (Theorem 42).'],
+          ['$(3,9)$ and $(-2,4)$', false, 'That uses $y=x^2$. The curve is $y=x^2-2$; the linear equation is the safe one to use.']
+        ],
+        ok: 'Check: $3^2-2=7$ and $(-2)^2-2=2$.' }
+    ],
+    end: 'Done! <b>Method (Technique 106):</b> make one letter the subject of the linear equation, substitute it in brackets into the other, rearrange to $\\ldots=0$ and factorise, then use the linear equation to find the matching value for each solution and write the answers as pairs.'
+  }
+};
+</script>
+<!-- hz-stepper engine --><style id="hz-stepper-css">
+.tutor{border:2px solid #3b4fa8;border-radius:18px;background:#fff;padding:1rem;margin:1.25rem 0}
+.tutor .who{font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#3b4fa8;margin-bottom:.15rem}
+.tutor .ttl{font-weight:700;color:#1c2230;margin-bottom:.4rem}
+.tutor .tq{font-size:1.05rem;margin:.5rem 0 .7rem;line-height:1.6}
+.tutor .tbtns{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.4rem}
+.tutor .tbtns button{background:#fff;color:#1c2230;border:2px solid #c9d0ef;border-radius:.5rem;padding:.4rem .9rem;font-weight:600;cursor:pointer}
+.tutor .tbtns button:hover{border-color:#3b4fa8;background:#eef0fa}
+.tutor .tbtns button:disabled{opacity:.45;color:#64748b;text-decoration:line-through;cursor:default}
+.tutor .tbtns button.primary{background:#3b4fa8;color:#fff;border-color:#3b4fa8}
+.tutor .tfb{border-radius:10px;padding:.5rem .8rem;margin:.4rem 0;font-size:.95rem}
+.tutor .tfb.ok{background:#e5f4ea;color:#24683b}.tutor .tfb.no{background:#fdecea;color:#9b2c2c}
+.tutor .dots{display:flex;gap:5px;margin:.3rem 0}.tutor .dots i{width:22px;height:6px;border-radius:3px;background:#dcd8e6}.tutor .dots i.on{background:#3b4fa8}
+</style><script id="hz-stepper-js">
+(function(){
+function tex(el){try{if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]);}catch(e){}}
+function run(box,S){var i=0,fb='',ok=true,solved=false;
+ function render(){var h='<div class="who">Let\'s do it together</div><div class="ttl">'+S.title+'</div>';
+  if(i>=S.steps.length){box.innerHTML=h+'<div class="tfb ok">'+S.end+'</div><div class="tbtns"><button type="button" data-again>Do it again</button></div>';
+   box.querySelector('[data-again]').onclick=function(){i=0;fb='';solved=false;render();};tex(box);return;}
+  var st=S.steps[i];h+='<div class="dots">'+S.steps.map(function(_,j){return '<i class="'+(j<=i?'on':'')+'"></i>';}).join('')+'</div>';
+  if(st.vis)h+='<div style="margin:.4rem 0">'+st.vis+'</div>';
+  h+='<div class="tq">'+st.q+'</div>';if(fb)h+='<div class="tfb '+(ok?'ok':'no')+'">'+fb+'</div>';
+  if(!solved){var n=st.opts.length,k=(i*2+1)%n;h+='<div class="tbtns">'+st.opts.map(function(_,j){return (j+k)%n;}).map(function(j){return '<button type="button" data-j="'+j+'"'+(st._off&&st._off[j]?' disabled':'')+'>'+st.opts[j][0]+'</button>';}).join('')+'</div>';}
+  else h+='<div class="tbtns"><button type="button" class="primary" data-next>'+(i<S.steps.length-1?'Next →':'Finish ✓')+'</button></div>';
+  box.innerHTML=h;
+  box.querySelectorAll('[data-j]').forEach(function(b){b.onclick=function(){var j=+b.dataset.j,o=st.opts[j];
+   if(o[1]){fb=st.ok;ok=true;solved=true;st._off=null;}else{fb=o[2]||'Not quite. Have another look.';ok=false;st._off=st._off||{};st._off[j]=1;}render();};});
+  var nx=box.querySelector('[data-next]');if(nx)nx.onclick=function(){i++;fb='';solved=false;render();};
+  tex(box);}
+ render();}
+function go(){var D=window.HZ_STEPPERS||{};document.querySelectorAll('.tutor[data-stepper]').forEach(function(box){var S=D[box.dataset.stepper];if(S)run(box,S);});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+</script><!-- end hz-stepper engine -->
+</body>
+</html>

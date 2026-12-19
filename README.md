@@ -49,6 +49,10 @@ Chapter 5 · Basic algebra, in `horizon/`:
 - `5-5-formulae.html`: 5.5 Formulae
 - `gate-5.html`: Horizon Gate V: The Unknown Letter
 
+Chapter 6 · Equations, in `horizon/`:
+- `6-1-simultaneous.html`: 6.1 Simultaneous equations
+- `6-2-quadratics.html`: 6.2 Quadratic equations
+
 Horizon sections are listed in `HORIZON` in `index.html`, not in `RESOURCES`.
 
 ## Workflow
