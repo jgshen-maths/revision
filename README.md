@@ -45,6 +45,7 @@ Chapter 5 · Basic algebra, in `horizon/`:
 - `5-1-expressions.html`: 5.1 Expressions
 - `5-2-factorising.html`: 5.2 Factorising
 - `5-3-indices.html`: 5.3 Indices
+- `5-4-fractional-indices.html`: 5.4 Fractional indices and exponential equations
 
 Horizon sections are listed in `HORIZON` in `index.html`, not in `RESOURCES`.
 
