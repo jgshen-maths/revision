@@ -67,7 +67,7 @@ window.HZ_STEPPERS = {
       { q: 'Can either bracket be factorised again?',
         opts: [
           ['No: $5x-2$ and $5x+2$ have no common factor', true],
-          ['Yes: $5x+2$ is a sum of squares', false, 'A <em>sum</em> does not split like a difference, and $5x+2$ is not even a sum of two squares.'],
+          ['Yes: $5x+2$ is a sum of squares', false, '$5x+2$ is not a sum of two squares, and it has no common factor.'],
           ['Yes: take out $5$ from each bracket', false, '$5$ does not divide $2$, so there is no common factor in the brackets.']
         ],
         ok: 'So $50x^2-8=2(5x-2)(5x+2)$.' },
@@ -93,11 +93,11 @@ window.HZ_STEPPERS = {
         ok: 'We want $p+q=-2$ and $pq=-24$.' },
       { q: 'What do the signs tell you about $p$ and $q$?',
         opts: [
-          ['Opposite signs; the bigger one is negative', true],
+          ['Opposite signs; the one further from $0$ is negative', true],
           ['Both negative', false, 'Two negatives multiply to a <em>positive</em>. The product $-24$ is negative, so the signs are opposite.'],
-          ['Opposite signs; the bigger one is positive', false, 'The sum $-2$ is negative, so the number further from $0$ must be the negative one.']
+          ['Opposite signs; the one further from $0$ is positive', false, 'The sum $-2$ is negative, so the number further from $0$ must be the negative one.']
         ],
-        ok: '$c<0$ gives opposite signs, and $b<0$ makes the bigger number negative.' },
+        ok: '$c<0$ gives opposite signs, and $b<0$ makes the number further from $0$ negative.' },
       { q: 'Go through the pairs: $(1,-24)$, $(2,-12)$, $(3,-8)$, $(4,-6)$. Which pair has sum $-2$?',
         opts: [
           ['$(4,-6)$', true],
