@@ -43,6 +43,7 @@ Chapter 4 · Real numbers, in `horizon/`:
 
 Chapter 5 · Basic algebra, in `horizon/`:
 - `5-1-expressions.html`: 5.1 Expressions
+- `5-2-factorising.html`: 5.2 Factorising
 
 Horizon sections are listed in `HORIZON` in `index.html`, not in `RESOURCES`.
 
