@@ -1,0 +1,2219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style id="tw">/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
+@layer properties;
+@layer theme, base, components, utilities;
+@layer theme {
+  :root, :host {
+    --font-sans: "Avenir Next","Segoe UI",system-ui,sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+    --color-red-700: oklch(50.5% 0.213 27.518);
+    --color-amber-50: oklch(98.7% 0.022 95.277);
+    --color-amber-400: oklch(82.8% 0.189 84.429);
+    --color-amber-700: oklch(55.5% 0.163 48.998);
+    --color-amber-800: oklch(47.3% 0.137 46.201);
+    --color-emerald-700: oklch(50.8% 0.118 165.612);
+    --color-teal-50: #f1f3fb;
+    --color-teal-200: #c9d0ef;
+    --color-teal-600: #3b4fa8;
+    --color-teal-700: #33449a;
+    --color-slate-100: oklch(96.8% 0.007 247.896);
+    --color-slate-300: oklch(86.9% 0.022 252.894);
+    --color-slate-400: oklch(70.4% 0.04 256.788);
+    --color-slate-500: oklch(55.4% 0.046 257.417);
+    --color-slate-600: oklch(44.6% 0.043 257.281);
+    --color-slate-700: oklch(37.2% 0.044 257.287);
+    --color-slate-800: oklch(27.9% 0.041 260.031);
+    --spacing: 0.25rem;
+    --text-xs: 0.75rem;
+    --text-xs--line-height: calc(1 / 0.75);
+    --text-sm: 0.875rem;
+    --text-sm--line-height: calc(1.25 / 0.875);
+    --text-lg: 1.125rem;
+    --text-lg--line-height: calc(1.75 / 1.125);
+    --text-xl: 1.25rem;
+    --text-xl--line-height: calc(1.75 / 1.25);
+    --text-2xl: 1.5rem;
+    --text-2xl--line-height: calc(2 / 1.5);
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --leading-relaxed: 1.625;
+    --radius-lg: 0.5rem;
+    --ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --default-font-family: var(--font-sans);
+    --default-mono-font-family: var(--font-mono);
+  }
+}
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+  html, :host {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    font-family: var(--default-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji');
+    font-feature-settings: var(--default-font-feature-settings, normal);
+    font-variation-settings: var(--default-font-variation-settings, normal);
+    -webkit-tap-highlight-color: transparent;
+  }
+  hr {
+    height: 0;
+    color: inherit;
+    border-top-width: 1px;
+  }
+  abbr:where([title]) {
+    -webkit-text-decoration: underline dotted;
+    text-decoration: underline dotted;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  a {
+    color: inherit;
+    -webkit-text-decoration: inherit;
+    text-decoration: inherit;
+  }
+  b, strong {
+    font-weight: bolder;
+  }
+  code, kbd, samp, pre {
+    font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace);
+    font-feature-settings: var(--default-mono-font-feature-settings, normal);
+    font-variation-settings: var(--default-mono-font-variation-settings, normal);
+    font-size: 1em;
+  }
+  small {
+    font-size: 80%;
+  }
+  sub, sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+  sub {
+    bottom: -0.25em;
+  }
+  sup {
+    top: -0.5em;
+  }
+  table {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+  :-moz-focusring:where(:not(iframe)) {
+    outline: auto;
+  }
+  progress {
+    vertical-align: baseline;
+  }
+  summary {
+    display: list-item;
+  }
+  ol, ul, menu {
+    list-style: none;
+  }
+  img, svg, video, canvas, audio, iframe, embed, object {
+    display: block;
+    vertical-align: middle;
+  }
+  img, video {
+    max-width: 100%;
+    height: auto;
+  }
+  button, input, select, optgroup, textarea, ::file-selector-button {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+  :where(select:is([multiple], [size])) optgroup {
+    font-weight: bolder;
+  }
+  :where(select:is([multiple], [size])) optgroup option {
+    padding-inline-start: 20px;
+  }
+  ::file-selector-button {
+    margin-inline-end: 4px;
+  }
+  ::placeholder {
+    opacity: 1;
+  }
+  @supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
+    ::placeholder {
+      color: currentcolor;
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, currentcolor 50%, transparent);
+      }
+    }
+  }
+  textarea {
+    resize: vertical;
+  }
+  ::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+  ::-webkit-date-and-time-value {
+    min-height: 1lh;
+    text-align: inherit;
+  }
+  ::-webkit-datetime-edit {
+    display: inline-flex;
+  }
+  ::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+  }
+  ::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field {
+    padding-block: 0;
+  }
+  ::-webkit-calendar-picker-indicator {
+    line-height: 1;
+  }
+  :-moz-ui-invalid {
+    box-shadow: none;
+  }
+  button, input:where([type='button'], [type='reset'], [type='submit']), ::file-selector-button {
+    appearance: button;
+  }
+  ::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
+    height: auto;
+  }
+  [hidden]:where(:not([hidden='until-found'])) {
+    display: none !important;
+  }
+}
+@layer utilities {
+  .mt-1 {
+    margin-top: var(--spacing);
+  }
+  .mt-2 {
+    margin-top: calc(var(--spacing) * 2);
+  }
+  .mt-3 {
+    margin-top: calc(var(--spacing) * 3);
+  }
+  .mt-4 {
+    margin-top: calc(var(--spacing) * 4);
+  }
+  .mt-5 {
+    margin-top: calc(var(--spacing) * 5);
+  }
+  .mt-6 {
+    margin-top: calc(var(--spacing) * 6);
+  }
+  .mt-8 {
+    margin-top: calc(var(--spacing) * 8);
+  }
+  .mb-1 {
+    margin-bottom: var(--spacing);
+  }
+  .mb-2 {
+    margin-bottom: calc(var(--spacing) * 2);
+  }
+  .mb-3 {
+    margin-bottom: calc(var(--spacing) * 3);
+  }
+  .mb-4 {
+    margin-bottom: calc(var(--spacing) * 4);
+  }
+  .mb-5 {
+    margin-bottom: calc(var(--spacing) * 5);
+  }
+  .block {
+    display: block;
+  }
+  .flex {
+    display: flex;
+  }
+  .grid {
+    display: grid;
+  }
+  .hidden {
+    display: none;
+  }
+  .inline-block {
+    display: inline-block;
+  }
+  .table {
+    display: table;
+  }
+  .min-w-0 {
+    min-width: 0px;
+  }
+  .flex-1 {
+    flex: 1;
+  }
+  .border-collapse {
+    border-collapse: collapse;
+  }
+  .cursor-pointer {
+    cursor: pointer;
+  }
+  .list-decimal {
+    list-style-type: decimal;
+  }
+  .list-disc {
+    list-style-type: disc;
+  }
+  .grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .flex-wrap {
+    flex-wrap: wrap;
+  }
+  .items-center {
+    align-items: center;
+  }
+  .items-start {
+    align-items: flex-start;
+  }
+  .gap-2 {
+    gap: calc(var(--spacing) * 2);
+  }
+  .gap-3 {
+    gap: calc(var(--spacing) * 3);
+  }
+  .gap-4 {
+    gap: calc(var(--spacing) * 4);
+  }
+  :where(.space-y-1 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(var(--spacing) * var(--tw-space-y-reverse));
+    margin-block-end: calc(var(--spacing) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  .gap-x-6 {
+    column-gap: calc(var(--spacing) * 6);
+  }
+  .gap-y-1 {
+    row-gap: var(--spacing);
+  }
+  .overflow-x-auto {
+    overflow-x: auto;
+  }
+  .rounded {
+    border-radius: 0.25rem;
+  }
+  .rounded-lg {
+    border-radius: var(--radius-lg);
+  }
+  .border {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
+  .border-b-4 {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 4px;
+  }
+  .border-l-4 {
+    border-left-style: var(--tw-border-style);
+    border-left-width: 4px;
+  }
+  .border-amber-400 {
+    border-color: var(--color-amber-400);
+  }
+  .border-teal-200 {
+    border-color: var(--color-teal-200);
+  }
+  .border-teal-600 {
+    border-color: var(--color-teal-600);
+  }
+  .bg-amber-50 {
+    background-color: var(--color-amber-50);
+  }
+  .bg-slate-100 {
+    background-color: var(--color-slate-100);
+  }
+  .bg-teal-50 {
+    background-color: var(--color-teal-50);
+  }
+  .p-3 {
+    padding: calc(var(--spacing) * 3);
+  }
+  .px-2 {
+    padding-inline: calc(var(--spacing) * 2);
+  }
+  .px-3 {
+    padding-inline: calc(var(--spacing) * 3);
+  }
+  .py-1 {
+    padding-block: var(--spacing);
+  }
+  .pl-5 {
+    padding-left: calc(var(--spacing) * 5);
+  }
+  .pl-6 {
+    padding-left: calc(var(--spacing) * 6);
+  }
+  .text-center {
+    text-align: center;
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+  .text-2xl {
+    font-size: var(--text-2xl);
+    line-height: var(--tw-leading, var(--text-2xl--line-height));
+  }
+  .text-lg {
+    font-size: var(--text-lg);
+    line-height: var(--tw-leading, var(--text-lg--line-height));
+  }
+  .text-sm {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+  .text-xl {
+    font-size: var(--text-xl);
+    line-height: var(--tw-leading, var(--text-xl--line-height));
+  }
+  .text-xs {
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+  }
+  .leading-relaxed {
+    --tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
+  }
+  .font-bold {
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+  }
+  .font-semibold {
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+  }
+  .text-amber-700 {
+    color: var(--color-amber-700);
+  }
+  .text-amber-800 {
+    color: var(--color-amber-800);
+  }
+  .text-emerald-700 {
+    color: var(--color-emerald-700);
+  }
+  .text-red-700 {
+    color: var(--color-red-700);
+  }
+  .text-slate-300 {
+    color: var(--color-slate-300);
+  }
+  .text-slate-400 {
+    color: var(--color-slate-400);
+  }
+  .text-slate-500 {
+    color: var(--color-slate-500);
+  }
+  .text-slate-600 {
+    color: var(--color-slate-600);
+  }
+  .text-slate-700 {
+    color: var(--color-slate-700);
+  }
+  .text-slate-800 {
+    color: var(--color-slate-800);
+  }
+  .text-teal-700 {
+    color: var(--color-teal-700);
+  }
+  .overline {
+    text-decoration-line: overline;
+  }
+  .underline {
+    text-decoration-line: underline;
+  }
+  .ease-out {
+    --tw-ease: var(--ease-out);
+    transition-timing-function: var(--ease-out);
+  }
+  @media (width >= 48rem) {
+    .md\:grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .md\:grid-cols-5 {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+}
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ease {
+  syntax: "*";
+  inherits: false;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-space-y-reverse: 0;
+      --tw-border-style: solid;
+      --tw-leading: initial;
+      --tw-font-weight: initial;
+      --tw-ease: initial;
+    }
+  }
+}
+</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Horizon · Section 6.2 · Quadratic equations</title>
+<style>
+  body { font-family: 'Inter', system-ui, sans-serif; background-color: #f1f5f9; color: #0f172a; overflow-x: hidden; }
+  .tab-content { display: none; animation: fadeIn 0.4s ease-out; }
+  .tab-content.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; background: transparent; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; height: 20px; width: 20px; border-radius: 50%; background: #059669; cursor: pointer; margin-top: -8px; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+  input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 6px; cursor: pointer; background: #cbd5e1; border-radius: 3px; }
+  .btn { background:#059669; color:#fff; font-weight:700; padding:.45rem 1rem; border-radius:.4rem; font-size:.875rem; transition:.15s; box-shadow:0 1px 2px rgba(0,0,0,.15); }
+  .btn:hover { background:#047857; } .btn:disabled { background:#94a3b8; cursor:not-allowed; }
+  .btn-ghost { background:#fff; color:#047857; border:2px solid #a7f3d0; font-weight:700; padding:.3rem .75rem; border-radius:.4rem; font-size:.8rem; transition:.15s; }
+  .btn-ghost:hover { background:#ecfdf5; border-color:#059669; } .btn-ghost.on { background:#059669; color:#fff; border-color:#059669; }
+  .card { background:#fff; border:1px solid #e2e8f0; border-radius:.75rem; padding:1.25rem; }
+  .key { background:#ecfdf5; border-left:5px solid #059669; border-radius:.5rem; padding:1rem 1.25rem; }
+  .warn { background:#fffbeb; border-left:5px solid #f59e0b; border-radius:.5rem; padding:1rem 1.25rem; }
+  .step-badge { display:inline-flex; align-items:center; justify-content:center; width:1.75rem; height:1.75rem; border-radius:9999px; background:#059669; color:#fff; font-weight:800; font-size:.85rem; flex-shrink:0; }
+  .ex-card { background:#fff; border:1px solid #cbd5e1; border-radius:.75rem; padding:1.1rem 1.25rem; margin-bottom:1rem; }
+  .ex-card.ok { border-color:#34d399; background:#f0fdf4; } .ex-card.bad { border-color:#fca5a5; background:#fef2f2; }
+  .qnum { width:2rem; height:2rem; border-radius:.5rem; background:#064e3b; color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .inp { border:2px solid #cbd5e1; border-radius:.4rem; padding:.45rem .7rem; font-family: ui-monospace, monospace; font-weight:700; width:100%; max-width:22rem; }
+  .inp:focus { outline:none; border-color:#059669; box-shadow:0 0 0 3px #a7f3d0; }
+  .opt { display:block; width:100%; text-align:left; border:2px solid #cbd5e1; background:#fff; border-radius:.5rem; padding:.5rem .8rem; margin-bottom:.4rem; font-size:.9rem; transition:.15s; }
+  .opt:hover { border-color:#059669; background:#ecfdf5; } .opt.sel { border-color:#059669; background:#d1fae5; font-weight:700; }
+  .opt.right { border-color:#10b981; background:#d1fae5; } .opt.wrong { border-color:#ef4444; background:#fee2e2; }
+  .chip { display:inline-flex; align-items:center; justify-content:center; min-width:2.6rem; height:2.4rem; padding:0 .5rem; border:2px solid #cbd5e1; border-radius:.5rem; background:#fff; font-weight:700; cursor:pointer; transition:.15s; user-select:none; }
+  .chip:hover { border-color:#059669; background:#ecfdf5; transform:translateY(-2px); }
+  .chip.selA { background:#a7f3d0; border-color:#059669; color:#064e3b; } .chip.selB { background:#fde68a; border-color:#d97706; color:#78350f; }
+  .chip.pos { background:#ecfeff; border-color:#22d3ee; color:#155e75; } .chip.neg { background:#fff1f2; border-color:#fb7185; color:#9f1239; }
+  .chip.pick { outline:4px solid #f59e0b; }
+  .chip.static { cursor:default; } .chip.static:hover { transform:none; }
+  .sol-box { background:#f0fdf4; border:1px solid #bbf7d0; border-radius:.6rem; padding:1rem 1.2rem; } .sol-box.fail { background:#fff7ed; border-color:#fed7aa; }
+  .lvl { background:#064e3b; color:#fff; border-radius:.6rem; padding:.6rem 1rem; font-weight:800; margin:1.5rem 0 .8rem; }
+  .tab-done::after { content:" ✓"; color:#10b981; }
+  .ok-t { color:#047857; font-weight:700; } .bad-t { color:#b91c1c; font-weight:700; }
+  table.tb { border-collapse:collapse; font-size:.85rem; } table.tb th, table.tb td { border:1px solid #cbd5e1; padding:.35rem .6rem; text-align:center; }
+  table.tb th { background:#ecfdf5; }
+  .tech { background:#fff; border:1px solid #a7f3d0; border-left:6px solid #059669; border-radius:.6rem; padding:1rem 1.2rem; margin-bottom:1rem; }
+  .tech .tt { font-weight:800; color:#047857; margin-bottom:.35rem; }
+  .eg { background:#f8fafc; border:1px dashed #94a3b8; border-radius:.5rem; padding:.6rem .9rem; margin-top:.5rem; font-size:.9rem; }
+  .turn { display:inline-block; background:#fef3c7; color:#92400e; font-weight:800; font-size:.72rem; padding:.1rem .5rem; border-radius:9999px; margin-bottom:.4rem; }
+  .chip.sm { min-width:2.1rem; height:2rem; font-size:.8rem; padding:0 .3rem; }
+  .chip.prime { background:#a7f3d0; border-color:#059669; color:#064e3b; }
+  .chip.struck { background:#f1f5f9; color:#94a3b8; text-decoration:line-through; border-color:#e2e8f0; }
+  .chip.one { background:#fee2e2; border-color:#f87171; color:#991b1b; }
+  .chip.oddd { background:#fef3c7; border-color:#f59e0b; color:#78350f; }
+  .dot { width:1.15rem; height:1.15rem; border-radius:9999px; background:#10b981; display:inline-block; }
+  .dot.b { background:#f59e0b; }
+  sup { font-size:.7em; }
+
+  /* ---- additions ---- */
+  .qtext p { margin:.4rem 0; } .qtext p:first-child { margin-top:0; } .qtext p:last-child { margin-bottom:0; }
+  .qtext ul { list-style:disc; padding-left:1.4rem; margin:.4rem 0; } .qtext li { margin:.15rem 0; }
+  .qlabel { display:inline-block; background:#d1fae5; color:#064e3b; font-weight:800; font-size:.78rem; letter-spacing:.02em; padding:.1rem .65rem; border-radius:9999px; }
+  .hint { background:#fffbeb; border-left:4px solid #f59e0b; padding:.4rem .75rem; border-radius:.35rem; font-size:.88rem; color:#78350f; }
+  .codetab { margin:.2rem 0 .5rem; } .codetab td, .codetab th { min-width:2.1rem; padding:.2rem .35rem; }
+  .codetab th { background:#d1fae5; }
+  mjx-container[display="true"] { overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .fprev { margin-top:.55rem; border:2px dashed #6ee7b7; background:#ecfdf5; border-radius:.5rem; padding:.4rem .8rem; min-height:3rem; max-width:34rem; }
+  .fprev .lab { font-size:.68rem; font-weight:800; color:#047857; text-transform:uppercase; letter-spacing:.05em; display:block; }
+  .fprev .msg { font-size:.85rem; color:#475569; }
+  kbd.k { background:#f1f5f9; border:1px solid #94a3b8; border-bottom-width:3px; border-radius:.3rem; padding:0 .4rem; font-family:ui-monospace,monospace; font-weight:700; font-size:.85em; }
+  .proof { background:#fff; border:2px solid #047857; border-radius:.75rem; padding:1.1rem 1.3rem; margin-bottom:1.2rem; }
+  .proof .ph { font-weight:800; color:#047857; font-size:1.05rem; margin-bottom:.4rem; }
+  .proof .ps { margin:.7rem 0; padding-left:.9rem; border-left:4px solid #a7f3d0; font-size:.92rem; color:#1e293b; }
+  .proof .ps b.n { color:#047857; }
+  .rp-tile { background:#f8fafc; border:1px solid #cbd5e1; border-radius:.6rem; padding:.7rem .9rem; text-align:center; }
+  .rp-tile .v { font-size:1.6rem; font-weight:800; color:#064e3b; } .rp-tile .l { font-size:.72rem; color:#475569; font-weight:700; }
+  .badge { display:inline-block; font-size:.72rem; font-weight:800; padding:.1rem .55rem; border-radius:9999px; white-space:nowrap; }
+  .b-sec { background:#d1fae5; color:#065f46; } .b-dev { background:#fef3c7; color:#92400e; } .b-need { background:#fee2e2; color:#991b1b; }
+  .b-flu { background:#d1fae5; color:#065f46; } .b-per { background:#cffafe; color:#155e75; } .b-gue { background:#fef3c7; color:#92400e; } .b-rus { background:#fee2e2; color:#991b1b; } .b-str { background:#ede9fe; color:#5b21b6; }
+  .rp-bar { display:flex; height:1.6rem; border-radius:.4rem; overflow:hidden; border:1px solid #cbd5e1; }
+  .rp-bar div { display:flex; align-items:center; justify-content:center; font-size:.72rem; font-weight:800; color:#fff; }
+  .meter { height:.6rem; background:#e2e8f0; border-radius:9999px; overflow:hidden; min-width:6rem; } .meter > div { height:100%; background:#059669; }
+  table.rp { border-collapse:collapse; width:100%; font-size:.84rem; } table.rp th, table.rp td { border-bottom:1px solid #e2e8f0; padding:.45rem .5rem; text-align:left; vertical-align:top; }
+  table.rp th { background:#ecfdf5; font-size:.75rem; text-transform:uppercase; letter-spacing:.03em; color:#047857; }
+  .heat td.h { text-align:center; font-weight:800; border-radius:.3rem; }
+  .toast { position:fixed; right:1rem; bottom:1rem; background:#064e3b; color:#fff; padding:.8rem 1.1rem; border-radius:.6rem; box-shadow:0 6px 18px rgba(0,0,0,.3); z-index:50; max-width:20rem; font-size:.9rem; }
+  @media print { body { background:#fff; } .toast, .tab-link, .no-print { display:none !important; } }
+
+  /* ---- additions ---- */
+  .chip.struck-lite { opacity:.55; }
+  select.inp { background:#fff; }
+  /* ---- additions: examples, proof drawers, scenes, scoring, map ---- */
+  .seeit { background:#fffbeb; border:2px solid #fcd34d; border-radius:.6rem; padding:.7rem 1rem; margin:.7rem 0; }
+  .seeit .sh { font-weight:800; color:#92400e; font-size:.95rem; margin-bottom:.35rem; }
+  .seg { margin:.55rem 0; padding:.1rem 0 .1rem .8rem; border-left:4px solid #f59e0b; font-size:.9rem; color:#1e293b; }
+  .seg .et { font-weight:800; color:#78350f; margin-bottom:.15rem; } .seg p { margin:.25rem 0; }
+  details.pf { border:1px dashed #6ee7b7; border-radius:.5rem; background:#f8fafc; padding:.45rem .8rem; margin:.6rem 0 .2rem; }
+  details.pf > summary { cursor:pointer; font-weight:800; color:#047857; font-size:.92rem; }
+  details.pf[open] > summary { margin-bottom:.4rem; }
+  .scene { border:2px solid #cbd5e1; border-radius:.75rem; padding:.9rem 1.15rem; margin-bottom:1rem; background:#fff; font-size:.92rem; color:#1e293b; }
+  .scene.bad { border-color:#fca5a5; background:#fef2f2; } .scene.good { border-color:#6ee7b7; background:#ecfdf5; }
+  .scene .sh { font-weight:800; color:#047857; font-size:.78rem; text-transform:uppercase; letter-spacing:.05em; margin-bottom:.4rem; }
+  .scene.bad .sh { color:#b91c1c; } .scene .ask { margin-top:.7rem; background:#fffbeb; border-left:4px solid #f59e0b; padding:.45rem .75rem; border-radius:.35rem; }
+  .machine { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.8rem; background:#0f172a; color:#a7f3d0; border-radius:.45rem; padding:.45rem .75rem; margin:.5rem 0; overflow-x:auto; }
+  .mono { font-family:ui-monospace,Menlo,Consolas,monospace; font-weight:700; background:#e2e8f0; padding:0 .3rem; border-radius:.25rem; }
+  .pts { display:inline-block; min-width:2.6rem; text-align:center; font-weight:800; font-size:.75rem; padding:.1rem .45rem; border-radius:9999px; color:#fff; }
+  .pts.p3 { background:#059669; } .pts.p2 { background:#0891b2; } .pts.p1 { background:#d97706; } .pts.p0 { background:#dc2626; }
+  .kmswatch { padding:.05rem .6rem; border-radius:9999px; border:1px solid #94a3b8; font-weight:700; }
+
+  .qlabel { display:inline-block; background:#4f46e5; color:#fff; font-weight:800; font-size:.7rem; letter-spacing:.04em; text-transform:uppercase; border-radius:.35rem; padding:.1rem .5rem; margin-bottom:.35rem; }
+  .good-m { color:#166534; background:#f0fdf4; border-left:4px solid #22c55e; padding:.3rem .6rem; border-radius:.25rem; }
+  .bad-m { color:#7c2d12; background:#fff7ed; border-left:4px solid #f97316; padding:.3rem .6rem; border-radius:.25rem; }
+  .mono { font-family:ui-monospace,Menlo,Consolas,monospace; background:#f1f5f9; border-radius:.25rem; padding:0 .25rem; }
+  @media (max-width:480px){ .card .inp{max-width:100% !important; width:100%; box-sizing:border-box;} }
+  .hint { font-size:.75rem; color:#64748b; margin-top:.25rem; }
+  .chip { display:inline-block; width:1.5rem; height:1.5rem; line-height:1.5rem; border-radius:9999px; background:#059669; color:#fff; font-weight:700; text-align:center; font-size:.8rem; margin:2px; }
+  .chip.b { background:#4f46e5; }
+  .chip.x { background:#e2e8f0; color:#94a3b8; text-decoration:line-through; }
+  .chiprow { display:flex; flex-wrap:wrap; align-items:center; }
+  .fline { border-top:2px solid #334155; margin:.25rem 0; width:100%; }
+  .mchip { display:inline-flex; align-items:center; padding:.15rem .6rem; border-radius:9999px; background:#ecfdf5; border:1px solid #a7f3d0; margin:2px; font-size:.95rem; }
+  .mchip.op { background:#eef2ff; border-color:#c7d2fe; }
+  .marr { color:#64748b; margin:0 .1rem; }
+  .eqline { margin:.15rem 0 .35rem .1rem; overflow-x:auto; }
+  .ckt { border-collapse:collapse; width:100%; font-size:.85rem; }
+  .ckt th, .ckt td { border:1px solid #e2e8f0; padding:.25rem .5rem; text-align:left; }
+  .ckt th { background:#f1f5f9; }
+  .plsvg { width:100%; max-width:340px; height:auto; display:block; border:1px solid #e2e8f0; border-radius:.5rem; background:#fff; }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+/* MathJax-compatible shim: the lesson code calls MathJax.typesetPromise; we render with KaTeX */
+window.MathJax={typesetPromise:function(els){try{(els&&els.length?els:[document.body]).forEach(function(e){if(e&&window.renderMathInElement)renderMathInElement(e,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}],throwOnError:false,ignoredClasses:['nomath']})})}catch(err){}return Promise.resolve()}};
+</script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%20role%3D%22img%22%20aria-label%3D%22%E7%94%B3%20Shen%20Studio%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2212%22%20fill%3D%22%23B3261E%22/%3E%3Cpath%20d%3D%22M41.57%2027.7V42.46H27.58V27.7ZM15.1%2025.34V70.78H16.95C22.18%2070.78%2027.58%2067.91%2027.58%2066.65V62.18H41.57V90H44.01C48.82%2090%2054.3%2086.88%2054.3%2085.62V62.18H68.97V68.93H71.07C75.37%2068.93%2081.53%2066.65%2081.61%2065.89V29.64C83.38%2029.3%2084.39%2028.55%2084.9%2027.87L73.69%2019.19L68.12%2025.34H54.3V13.96C56.74%2013.62%2057.33%2012.7%2057.5%2011.52L41.57%2010V25.34H28.42L15.1%2020.2ZM54.3%2027.7H68.97V42.46H54.3ZM41.57%2059.82H27.58V44.82H41.57ZM54.3%2059.82V44.82H68.97V59.82Z%22%20fill%3D%22%23FFFFFF%22/%3E%3C/svg%3E">
+<style id="shen-brand">
+.shen-footer{display:flex;align-items:center;justify-content:center;gap:8px;padding:18px 12px 26px;font:500 13px/1.3 Inter,"Helvetica Neue",Arial,sans-serif;color:#6B6458;letter-spacing:.03em;text-align:center}
+.shen-footer svg{width:20px;height:20px;flex-shrink:0}
+.shen-footer b{font-weight:600;color:#1A1A1A}
+.shen-print-mark{display:none}
+@media print{.shen-footer{display:none!important}
+.shen-print-mark{display:flex!important;position:fixed;right:0;bottom:0;align-items:center;gap:1.5mm;font:500 7.5pt/1 Inter,Arial,sans-serif;color:#555;opacity:.75;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.shen-print-mark svg{width:4mm;height:4mm}}
+</style>
+<style id="home-link">
+.homebtn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--line,#ddd);border-radius:999px;background:#fff;color:var(--ink,#1c2230);text-decoration:none;font:600 .88rem/1 Inter,system-ui,sans-serif;white-space:nowrap;flex-shrink:0}
+.homebtn:hover{background:#f1eff6}
+.homebtn svg{width:16px;height:16px}
+@media print{.homebtn{display:none!important}}
+</style>
+<style id="hz">/* ===== Horizon lessons on the Maths Atlas theme ===== */
+:root{--ink:#1c2230;--muted:#5b6475;--paper:#f7f6fb;--line:#e2e0ea;--a:#3b4fa8;--a-soft:#e8ebf8;--b:#b5487a;--hz:#d4693a;--hz-soft:#fdf0e8}
+html,body{margin:0;padding:0}
+body{background:var(--paper)!important;color:var(--ink);font:17px/1.62 "Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif!important;overflow-x:hidden}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif}
+h2{color:var(--ink)}
+header.top{position:sticky;top:0;z-index:30;background:rgba(247,246,251,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.topin{max-width:980px;margin:0 auto;padding:.55rem 1rem .35rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.brand{font-family:Georgia,serif;font-weight:600;font-size:1.02rem;flex:1;min-width:180px;line-height:1.3}
+.brand .hzk{display:inline-block;font:700 .66rem/1 "Avenir Next",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:linear-gradient(90deg,#2b2350,var(--hz));border-radius:999px;padding:.28rem .6rem;margin-right:.4rem;vertical-align:2px}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:.84rem}
+.prog{font-size:.82rem;color:var(--muted);text-align:right;white-space:nowrap}
+nav.tabs{max-width:980px;margin:0 auto;display:flex;gap:.35rem;overflow-x:auto;padding:.1rem 1rem .6rem;scrollbar-width:thin}
+nav.tabs .tab-link{flex:0 0 auto;border:1px solid var(--line)!important;background:#fff!important;color:var(--ink)!important;border-radius:999px!important;padding:.32rem .8rem!important;font:400 .9rem/1.4 "Avenir Next",system-ui,sans-serif!important;cursor:pointer;white-space:nowrap}
+nav.tabs .tab-link.border-teal-600{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
+nav.tabs .tab-link.tab-done::after{color:#2f8a4c}
+nav.tabs .tab-link.border-teal-600.tab-done::after{color:#9be3b0}
+main.hzmain{max-width:980px;margin:0 auto;padding:1.4rem 1rem 3rem}
+main.hzmain h2{font-size:1.65rem!important}
+main.hzmain .card{border-color:var(--line)}
+.katex{font-size:1.06em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+input,select,button,textarea{font-family:inherit}
+@media print{header.top{position:static}}
+
+.hzr h3{font-size:1.15rem;margin:1.4rem 0 .4rem;font-weight:600}
+.hzr .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.8rem 1rem;margin:.5rem 0}
+.hzr-t{overflow-x:auto}.hzr-t table{width:100%;border-collapse:collapse}
+.hzr-t td{padding:.3rem .35rem;vertical-align:middle;font-size:.95rem}
+.hzr-t td:last-child{white-space:nowrap;font-size:.82rem}
+.hzr-ul{list-style:disc;padding-left:1.2rem;margin:.2rem 0}.hzr-ul li{margin:.25rem 0}
+@media(max-width:480px){.hzr-t td:nth-child(2){min-width:70px}.hzr-t td:nth-child(2) div{min-width:60px!important}}
+.codetab,table.tb,table.rp{display:block;overflow-x:auto;max-width:100%}
+</style>
+<style>
+  /* page utilities (from 5.1): used by this page's grids and notes (site palette) */
+  .p-2{padding:.5rem} .pr-3{padding-right:.75rem} .w-full{width:100%} .self-center{align-self:center}
+  .text-left{text-align:left} .text-right{text-align:right}
+  .border-b-2{border-bottom-style:solid;border-bottom-width:2px} .border-r-2{border-right-style:solid;border-right-width:2px}
+  .bg-emerald-50{background-color:#f1f3fb} .border-emerald-200{border-color:#c9d0ef} .border-emerald-600{border-color:#3b4fa8}
+  .text-green-800{color:#166534}
+  .text-rose-700{color:#be123c} .mr-3{margin-right:.75rem} .gap-1{gap:.25rem}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin"><a class="homebtn" href="../index.html#horizon" aria-label="Back to the Maths Atlas home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Home</a><div class="brand"><span class="hzk">Horizon</span>Chapter 6 · Equations<small>Section 6.2 · Quadratic equations</small></div><div class="prog"><span id="prog-count">0</span> / <span id="prog-total">0</span> done</div></div><nav class="tabs" id="tabs"><button type="button" class="tab-link text-teal-700 border-b-4 border-teal-600 font-bold" data-tab="t1" onclick="openTab(event,'t1')">1. Factorise &amp; Solve</button><button type="button" class="tab-link" data-tab="t2" onclick="openTab(event,'t2')">2. Completing the Square</button><button type="button" class="tab-link" data-tab="t3" onclick="openTab(event,'t3')">3. Formula &amp; Discriminant</button><button type="button" class="tab-link" data-tab="t4" onclick="openTab(event,'t4')">4. Words &amp; Disguises</button><button type="button" class="tab-link" data-tab="t5" onclick="openTab(event,'t5')">5. Sum, Product &amp; Extremes (E)</button><button type="button" class="tab-link" data-tab="t6" onclick="openTab(event,'t6')">6. Homework</button><button type="button" class="tab-link" data-tab="t7" onclick="openTab(event,'t7')"><span id="t7-label">7. Learning Report</span></button></nav></header>
+<main class="hzmain">
+
+  <div id="t1" class="tab-content active">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 1: Factorise and Solve</h2>
+    <p class="text-slate-600 mb-5">In a linear equation, like those in Section 6.1, the unknown appears only to the first power. Now it appears squared. A <strong>quadratic equation</strong> is one which can be written $ax^2+bx+c=0$ with $a\ne0$. Quadratics describe thrown balls, areas and many puzzles, and the simplest way to solve them is to <strong>factorise</strong>.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">When does the ball hit the ground?</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: a ball thrown up from the ground</div>
+      <p>A ball is thrown straight up. Its height after $t$ seconds is $h=20t-5t^2$ metres. It is on the ground when $h=0$, that is when $20t-5t^2=0$. Factorise: $5t(4-t)=0$. Two things multiplied together give $0$, so one of them must <em>be</em> $0$: either $5t=0$, which is the moment it was thrown ($t=0$), or $4-t=0$, which is the moment it lands ($t=4$ seconds).</p>
+      <p class="mt-2">That is the whole idea of this step: <strong>if a product is zero, a factor is zero</strong>.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 43: the null factor law</div>
+      <p class="text-sm">If $A\times B=0$ then $A=0$ or $B=0$ (or both). In particular, $(x-p)(x-q)=0$ has exactly the solutions $x=p$ and $x=q$. This works <strong>only</strong> when the product equals $0$.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: two brackets</p><p>$(x-3)(x+5)=0$ gives $x-3=0$ or $x+5=0$, so $x=3$ or $x=-5$.</p></div>
+        <div class="seg"><p class="et">Example 2: a common factor, and the lost solution</p><p>$x(x-4)=0$ gives $x=0$ or $x=4$. If you divide both sides by $x$ you only find $x=4$ and <em>lose</em> $x=0$. Never divide by the unknown; factorise instead.</p></div>
+        <div class="seg"><p class="et">Example 3: a repeated factor</p><p>$(x-2)(x-2)=0$ gives only $x=2$ (a repeated solution, the curve just touches the axis).</p></div>
+        <div class="seg"><p class="et">Example 4: the law fails when the product is not zero</p><p>$(x-3)(x+5)=8$ does <em>not</em> mean $x-3=8$ or $x+5=8$. For instance $x=3$ would make the product $0$, not $8$. First move everything to one side so that the other side is $0$.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Set up.</b> Suppose $A\times B=0$. Either $A=0$, and we are done, or $A\ne0$.</div>
+      <div class="ps"><b class="n">The other case.</b> If $A\ne0$ we may divide both sides by $A$: $B=\dfrac0A=0$.</div>
+      <div class="ps"><b class="n">Conclusion.</b> In every case at least one of $A$, $B$ is $0$. Conversely, if $A=0$ or $B=0$ then $A\times B=0$. $\blacksquare$</div>
+      </details>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 108: solve a quadratic by factorising</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Move every term to one side so that the other side is exactly $0$: $ax^2+bx+c=0$.</li>
+        <li>Factorise the left side into brackets (Technique 109).</li>
+        <li>Use Theorem 43: set each bracket equal to $0$ and solve each little equation.</li>
+        <li>Check each answer in the <em>original</em> equation and state both solutions.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $x^2=4x+21$. Move all terms: $x^2-4x-21=0$. Factorise: $(x-7)(x+3)=0$. So $x=7$ or $x=-3$. Check $x=-3$: $9=-12+21=9$ &#10003;.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Four ways to factorise</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 2: a rectangle of tiles</div>
+      <p>You have $x^2+7x+12$ tiles: one big $x$-by-$x$ square, seven $x$-by-$1$ strips and twelve small $1$-by-$1$ squares. Can you arrange them into one rectangle? Yes: a rectangle $(x+3)$ by $(x+4)$. Check by expanding: $x^2+4x+3x+12$. The numbers $3$ and $4$ multiply to $12$ (the small squares) and add to $7$ (the strips). Factorising is the search for that rectangle.</p>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 109: four factorising patterns</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li><strong>Common factor.</strong> $6x^2-9x=3x(2x-3)$. Always look for this first.</li>
+        <li><strong>Difference of two squares.</strong> $a^2-b^2=(a-b)(a+b)$, so $x^2-49=(x-7)(x+7)$ and $4x^2-9=(2x-3)(2x+3)$.</li>
+        <li><strong>$x^2+bx+c$.</strong> Find two numbers which <em>multiply to $c$ and add to $b$</em>. For $x^2-7x+12$: $-3$ and $-4$, so $(x-3)(x-4)$.</li>
+        <li><strong>$ax^2+bx+c$ with $a\ne1$.</strong> Multiply $a\times c$. Find two numbers with that product which add to $b$. Split the middle term, then group.</li>
+      </ol>
+      <div class="eg"><p><strong>Example for pattern 4:</strong> $2x^2+5x-3$. Here $a\times c=-6$, and $6$ and $-1$ multiply to $-6$ and add to $5$. Split: $2x^2+6x-x-3=2x(x+3)-1(x+3)=(2x-1)(x+3)$. So $2x^2+5x-3=0$ gives $x=\dfrac12$ or $x=-3$.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">3</span><h3 class="text-lg font-bold text-slate-800">Try it: does it factorise?</h3></div>
+    <p class="text-sm text-slate-600 mb-2">Type the three numbers of $ax^2+bx+c=0$. The tool draws the curve $y=ax^2+bx+c$. <strong>The solutions are exactly where the curve crosses the $x$-axis</strong> (the orange dots). Try $x^2-5x+6$, then $x^2+x+1$, then $x^2+4x+4$.</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-1 flex-wrap mb-2"><input type="number" id="qf1-a" class="inp" style="max-width:4rem" value="1" oninput="qfUpdate()" aria-label="a"><span>x&sup2; +</span><input type="number" id="qf1-b" class="inp" style="max-width:4rem" value="-5" oninput="qfUpdate()" aria-label="b"><span>x +</span><input type="number" id="qf1-c" class="inp" style="max-width:4rem" value="6" oninput="qfUpdate()" aria-label="c"><span>= 0</span></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="qfSet(1,-5,6)">x&sup2;-5x+6</button><button class="btn-ghost" onclick="qfSet(2,5,-3)">2x&sup2;+5x-3</button><button class="btn-ghost" onclick="qfSet(1,4,4)">x&sup2;+4x+4</button><button class="btn-ghost" onclick="qfSet(1,1,1)">x&sup2;+x+1</button><button class="btn-ghost" onclick="qfSet(1,-2,-1)">x&sup2;-2x-1</button></div>
+      <svg id="qf1-svg" class="plsvg" viewBox="0 0 320 260" role="img" aria-label="graph of the quadratic"></svg>
+      <div id="qf1-out" class="text-sm mt-2"></div>
+    </div>
+
+    <div class="tutor" data-stepper="t1"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t1"></div>
+  </div>
+
+  <div id="t2" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 2: Completing the Square</h2>
+    <p class="text-slate-600 mb-5">Many quadratics do not factorise, for example $x^2+2x-1=0$. Completing the square solves <em>every</em> quadratic, and it also tells you the lowest or highest point of the curve.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">Finishing a square with tiles</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: the missing corner</div>
+      <p>You have a square tile of side $x$ and two strips, each $3$ wide and $x$ long. That is $x^2+6x$. Put the strips along two sides of the big square. There is a gap in the corner, a small $3$-by-$3$ square. Fill it with $9$ small tiles and the whole shape is a perfect square of side $x+3$. So $x^2+6x+9=(x+3)^2$, which means $x^2+6x=(x+3)^2-9$.</p>
+      <p class="mt-2">Notice the $3$: it is <em>half</em> of the $6$. The missing corner is always (half of the $x$ coefficient) squared.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 44: completing the square</div>
+      <p class="text-sm">For any numbers $p$ and $q$: $x^2+px+q=\left(x+\dfrac p2\right)^2+q-\dfrac{p^2}4$. Also, $(x+h)^2=k$ has two solutions $x=-h\pm\sqrt k$ if $k>0$, one solution $x=-h$ if $k=0$, and <strong>no real solution</strong> if $k<0$. Consequently every quadratic can be written as $a(x+h)^2+m$, and the number $m$ is the smallest value (if $a>0$) or largest value (if $a<0$) of the expression.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: rewrite</p><p>$x^2+6x+1=(x+3)^2-9+1=(x+3)^2-8$.</p></div>
+        <div class="seg"><p class="et">Example 2: negative middle term</p><p>$x^2-10x=(x-5)^2-25$. Half of $-10$ is $-5$.</p></div>
+        <div class="seg"><p class="et">Example 3: two square roots</p><p>$(x-2)^2=25$ gives $x-2=5$ or $x-2=-5$, so $x=7$ or $x=-3$. Do not forget the minus case.</p></div>
+        <div class="seg"><p class="et">Example 4: no solution</p><p>$(x+1)^2=-4$: a square is never negative, so there is no real $x$.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Expand the right side.</b> $\left(x+\dfrac p2\right)^2=x^2+px+\dfrac{p^2}4$.</div>
+      <div class="ps"><b class="n">Compare.</b> So $\left(x+\dfrac p2\right)^2+q-\dfrac{p^2}4=x^2+px+q$, which is the identity.</div>
+      <div class="ps"><b class="n">The square-root statement.</b> A real square is never negative, so $(x+h)^2=k$ is impossible for $k<0$. For $k\ge0$ the numbers whose square is $k$ are $\sqrt k$ and $-\sqrt k$, so $x+h=\pm\sqrt k$.</div>
+      <div class="ps"><b class="n">Smallest value.</b> In $a(x+h)^2+m$ with $a>0$ the square is $\ge0$, so the value is $\ge m$, with equality when $x=-h$. $\blacksquare$</div>
+      </details>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 110: solve by completing the square</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>If $a\ne1$, divide every term by $a$ so that the equation starts $x^2+px+q=0$.</li>
+        <li>Move $q$ to the right side.</li>
+        <li>Add $\left(\dfrac p2\right)^2$ to <strong>both</strong> sides. The left side becomes $\left(x+\dfrac p2\right)^2$.</li>
+        <li>Take the square root of both sides, <strong>with $\pm$</strong>, and solve for $x$. If the right side is negative, write &ldquo;no real solution&rdquo;.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $x^2+4x-5=0$. Then $x^2+4x=5$. Add $2^2=4$ to both sides: $(x+2)^2=9$. So $x+2=\pm3$ and $x=1$ or $x=-5$.</p>
+      <p class="mt-2"><strong>A surd answer:</strong> $x^2+2x-1=0$ gives $(x+1)^2=2$, so $x=-1\pm\sqrt2$. The answer is not a nice number, and factorising could never have found it.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 111: find the turning point and the least or greatest value</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Complete the square: write the expression as $a(x+h)^2+m$.</li>
+        <li>The turning point is $(-h,\,m)$. It is a <strong>minimum</strong> if $a>0$ and a <strong>maximum</strong> if $a<0$.</li>
+        <li>The least (or greatest) value of the expression is $m$, reached when $x=-h$.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> a ball has height $h=-5t^2+20t$. Then $h=-5(t^2-4t)=-5\left[(t-2)^2-4\right]=-5(t-2)^2+20$. The greatest height is $20$ m, at $t=2$ seconds.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Try it: watch the square being completed</h3></div>
+    <p class="text-sm text-slate-600 mb-2">Enter any $ax^2+bx+c$. The tool shows each step of Technique 110, the solutions, and the turning point (the red dot). Try $x^2+4x-5$, then $x^2+2x-1$, then $x^2+2x+5$.</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-1 flex-wrap mb-2"><input type="number" id="cs2-a" class="inp" style="max-width:4rem" value="1" oninput="csUpdate2()" aria-label="a"><span>x&sup2; +</span><input type="number" id="cs2-b" class="inp" style="max-width:4rem" value="4" oninput="csUpdate2()" aria-label="b"><span>x +</span><input type="number" id="cs2-c" class="inp" style="max-width:4rem" value="-5" oninput="csUpdate2()" aria-label="c"><span>= 0</span></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="csSet2(1,4,-5)">x&sup2;+4x-5</button><button class="btn-ghost" onclick="csSet2(1,2,-1)">x&sup2;+2x-1</button><button class="btn-ghost" onclick="csSet2(2,-12,10)">2x&sup2;-12x+10</button><button class="btn-ghost" onclick="csSet2(1,2,5)">x&sup2;+2x+5</button><button class="btn-ghost" onclick="csSet2(-1,6,-9)">-x&sup2;+6x-9</button></div>
+      <svg id="cs2-svg" class="plsvg" viewBox="0 0 320 260" role="img" aria-label="graph of the quadratic"></svg>
+      <div id="cs2-out" class="text-sm mt-2"></div>
+    </div>
+
+    <div class="tutor" data-stepper="t2"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t2"></div>
+  </div>
+
+  <div id="t3" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 3: The Formula and the Discriminant</h2>
+    <p class="text-slate-600 mb-5">Completing the square always works, but it takes several lines. Do it <em>once</em> with letters instead of numbers and you get a formula for every quadratic. The same work also tells you, before solving, how many solutions there are.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">One formula for every quadratic</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: a recipe card</div>
+      <p>A cook who makes the same sauce every day writes the recipe on a card instead of working it out each time. Completing the square is the same job every time, only the numbers change. So mathematicians did it once, with $a$, $b$ and $c$ in place of numbers, and wrote the result on a card: the <strong>quadratic formula</strong>.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 45: the quadratic formula</div>
+      <p class="text-sm">The solutions of $ax^2+bx+c=0$, with $a\ne0$, are $$x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}.$$ The number under the square root, $\Delta=b^2-4ac$, is called the <strong>discriminant</strong>.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: it agrees with factorising</p><p>$x^2+x-6=0$: $a=1,b=1,c=-6$, $\Delta=1+24=25$, so $x=\dfrac{-1\pm5}2$, that is $x=2$ or $x=-3$.</p></div>
+        <div class="seg"><p class="et">Example 2: signs matter</p><p>$2x^2-7x+3=0$: $b=-7$, so $-b=7$ and $\Delta=49-24=25$. Then $x=\dfrac{7\pm5}4$, so $x=3$ or $x=\dfrac12$.</p></div>
+        <div class="seg"><p class="et">Example 3: a surd answer</p><p>$x^2-4x-1=0$: $\Delta=16+4=20$, $\sqrt{20}=2\sqrt5$. So $x=\dfrac{4\pm2\sqrt5}2=2\pm\sqrt5$.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Divide by $a$.</b> $x^2+\dfrac bax+\dfrac ca=0$.</div>
+      <div class="ps"><b class="n">Complete the square (Theorem 44).</b> $\left(x+\dfrac b{2a}\right)^2=\dfrac{b^2}{4a^2}-\dfrac ca=\dfrac{b^2-4ac}{4a^2}$.</div>
+      <div class="ps"><b class="n">Take square roots.</b> $x+\dfrac b{2a}=\pm\dfrac{\sqrt{b^2-4ac}}{2a}$ (the denominator $\sqrt{4a^2}=2|a|$ and the $\pm$ absorbs the sign of $a$).</div>
+      <div class="ps"><b class="n">Solve for $x$.</b> $x=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}$. $\blacksquare$</div>
+      </details>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 112: use the formula without slips</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Write the equation as $ax^2+bx+c=0$ and write down $a$, $b$, $c$ <strong>with their signs</strong>.</li>
+        <li>Compute $\Delta=b^2-4ac$ <strong>first</strong>, using brackets for negative numbers: $(-7)^2=49$, not $-49$.</li>
+        <li>Substitute: $x=\dfrac{-b\pm\sqrt\Delta}{2a}$. Remember the whole numerator is divided by $2a$.</li>
+        <li>Simplify the surd and cancel, then check one solution in the original equation.</li>
+      </ol>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">The discriminant counts the solutions</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 2: a fountain and a paving slab</div>
+      <p>Water from a fountain follows a curve, and a paving slab lies on the ground. The curve may cross the slab's edge twice, just touch it, or miss it. Whether it reaches the ground at all is decided by the number under the square root. If that number is positive there are two landing points, if it is zero there is one, and if it is negative there are none, because you cannot take the square root of a negative number.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 46: the discriminant decides how many solutions</div>
+      <p class="text-sm">For $ax^2+bx+c=0$ with $\Delta=b^2-4ac$: if $\Delta>0$ there are <strong>two</strong> different real solutions, if $\Delta=0$ there is <strong>one</strong> (a repeated solution $x=-\dfrac b{2a}$), and if $\Delta<0$ there is <strong>no</strong> real solution. When $a,b,c$ are whole numbers and $\Delta$ is a perfect square, the solutions are fractions and the quadratic factorises.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: two solutions</p><p>$x^2-3x-4=0$: $\Delta=9+16=25>0$. Two solutions, $x=4$ and $x=-1$.</p></div>
+        <div class="seg"><p class="et">Example 2: one solution</p><p>$x^2+6x+9=0$: $\Delta=36-36=0$. One solution, $x=-3$ (it is $(x+3)^2=0$).</p></div>
+        <div class="seg"><p class="et">Example 3: none</p><p>$x^2+2x+5=0$: $\Delta=4-20=-16<0$. No real solution.</p></div>
+        <div class="seg"><p class="et">Example 4: not a perfect square</p><p>$x^2-4x-1=0$ has $\Delta=20$, which is positive but not a perfect square. Two solutions, but they are surds, so no integer factorisation exists.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Use the working of Theorem 45.</b> $\left(x+\dfrac b{2a}\right)^2=\dfrac{\Delta}{4a^2}$, and $4a^2>0$.</div>
+      <div class="ps"><b class="n">If $\Delta>0$.</b> The right side is positive, so there are two square roots and two values of $x$.</div>
+      <div class="ps"><b class="n">If $\Delta=0$.</b> The right side is $0$, so only $x+\dfrac b{2a}=0$.</div>
+      <div class="ps"><b class="n">If $\Delta<0$.</b> The right side is negative, but a real square is never negative: no solution. $\blacksquare$</div>
+      </details>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 113: find the unknown number which gives a chosen number of solutions</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Write $a$, $b$, $c$ (one of them contains the unknown letter, say $k$).</li>
+        <li>Write $\Delta=b^2-4ac$ as an expression in $k$.</li>
+        <li>Impose the condition: $\Delta=0$ for one solution, $\Delta>0$ for two, $\Delta<0$ for none, and solve for $k$.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> for which $k$ does $x^2+kx+25=0$ have exactly one solution? $\Delta=k^2-100=0$, so $k=10$ or $k=-10$.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">3</span><h3 class="text-lg font-bold text-slate-800">Try it: formula and discriminant</h3></div>
+    <p class="text-sm text-slate-600 mb-2">Enter $a$, $b$, $c$. The tool computes $\Delta$, says how many solutions there are, and uses the formula. Make $\Delta$ equal to $0$ by changing only $c$.</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-1 flex-wrap mb-2"><input type="number" id="fm3-a" class="inp" style="max-width:4rem" value="2" oninput="fmUpdate()" aria-label="a"><span>x&sup2; +</span><input type="number" id="fm3-b" class="inp" style="max-width:4rem" value="-7" oninput="fmUpdate()" aria-label="b"><span>x +</span><input type="number" id="fm3-c" class="inp" style="max-width:4rem" value="3" oninput="fmUpdate()" aria-label="c"><span>= 0</span></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="fmSet(2,-7,3)">2x&sup2;-7x+3</button><button class="btn-ghost" onclick="fmSet(1,-4,-1)">x&sup2;-4x-1</button><button class="btn-ghost" onclick="fmSet(1,6,9)">x&sup2;+6x+9</button><button class="btn-ghost" onclick="fmSet(3,-2,5)">3x&sup2;-2x+5</button><button class="btn-ghost" onclick="fmSet(1,-6,7)">x&sup2;-6x+7</button></div>
+      <svg id="fm3-svg" class="plsvg" viewBox="0 0 320 260" role="img" aria-label="graph of the quadratic"></svg>
+      <div id="fm3-out" class="text-sm mt-2"></div>
+    </div>
+
+    <div class="tutor" data-stepper="t3"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t3"></div>
+  </div>
+
+  <div id="t4" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 4: From Words, and Equations in Disguise</h2>
+    <p class="text-slate-600 mb-5">Real problems rarely arrive as $ax^2+bx+c=0$. Sometimes you must <strong>form</strong> the quadratic from a story. Sometimes an equation with fractions, a square root or a fourth power <strong>turns into</strong> a quadratic. Each case has a trap, and the traps are the point of this step.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">Forming a quadratic from a story</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: the garden path</div>
+      <p>A rectangular lawn is $3$ m longer than it is wide, and its area is $70$ m&sup2;. If the width is $w$ metres then the length is $w+3$, and area is length times width: $w(w+3)=70$. That is $w^2+3w-70=0$, so $(w+10)(w-7)=0$ and $w=7$ or $w=-10$. A width cannot be negative, so the lawn is $7$ m by $10$ m. The maths gave two answers; <strong>the story chose one</strong>.</p>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 114: form and solve a quadratic from a story</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Write &ldquo;Let $x$ be&hellip;&rdquo; with units. Express every other quantity using $x$.</li>
+        <li>Find the sentence which links them (area, product, sum, total) and write it as an equation.</li>
+        <li>Rearrange to $=0$ and solve (factorise, or use the formula).</li>
+        <li>Reject answers which do not fit the story (negative lengths, fractional people), then answer the question asked, with units.</li>
+      </ol>
+      <div class="eg"><p><strong>Example (consecutive numbers):</strong> two consecutive positive integers have product $56$. Let them be $n$ and $n+1$: $n(n+1)=56$, so $n^2+n-56=0$, $(n+8)(n-7)=0$. Since $n>0$, $n=7$ and the numbers are $7$ and $8$.</p>
+      <p class="mt-2"><strong>Example (a thrown ball):</strong> $h=-5t^2+10t+15$. It lands when $h=0$: $t^2-2t-3=0$, $(t-3)(t+1)=0$, so $t=3$ seconds ($t=-1$ is before the throw).</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Fractions and square roots in the equation</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 2: the sharing bill</div>
+      <p>Some friends share a $60$ dollar bill equally, and each pays $x$ dollars, so there are $\dfrac{60}x$ friends. Suppose we are told that the number of friends and the amount each pays add up to $16$: $x+\dfrac{60}x=16$. We cannot factorise this yet. Multiply every term by $x$ to remove the fraction, and it becomes the quadratic $x^2+60=16x$. But we multiplied by $x$, so we must make sure $x\ne0$ (we are not allowed to divide by zero in the original).</p>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 115: clear fractions, then solve</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Write down the values which make a denominator $0$: these are <strong>excluded</strong>.</li>
+        <li>Multiply <em>every</em> term, on both sides, by the common denominator.</li>
+        <li>Expand, move everything to one side, and solve the quadratic.</li>
+        <li>Cross out any solution which is an excluded value, and check one solution in the original.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $x+\dfrac{12}x=7$ with $x\ne0$. Multiply by $x$: $x^2+12=7x$, so $x^2-7x+12=0$ and $(x-3)(x-4)=0$. Both $3$ and $4$ are allowed. Check $x=4$: $4+3=7$ &#10003;.</p></div>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 47: squaring can create false solutions</div>
+      <p class="text-sm">If $A=B$ then $A^2=B^2$. But $A^2=B^2$ means only $A=B$ <strong>or</strong> $A=-B$. So after squaring both sides of an equation, every solution found must be <strong>checked in the original equation</strong>; some may be false (&ldquo;extraneous&rdquo;).</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: a tiny case</p><p>$x=3$ is a solution of $x=3$. Squaring gives $x^2=9$, with solutions $3$ <em>and</em> $-3$. The extra $-3$ is false for the original.</p></div>
+        <div class="seg"><p class="et">Example 2: a square-root equation</p><p>$\sqrt{x+6}=x$. Square: $x+6=x^2$, so $(x-3)(x+2)=0$. Check $x=3$: $\sqrt9=3$ &#10003;. Check $x=-2$: $\sqrt4=2\ne-2$ &#10007;. Only $x=3$.</p></div>
+        <div class="seg"><p class="et">Example 3: no false solution this time</p><p>$\sqrt{x+2}=x$ gives $x^2-x-2=0$, so $x=2$ or $x=-1$. Check: $\sqrt4=2$ &#10003;; $\sqrt1=1\ne-1$ &#10007;. Again one is false.</p></div>
+        <div class="seg"><p class="et">Example 4: why it matters</p><p>Without the check you would report two solutions where there is only one. A square root symbol means the <em>non-negative</em> root.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Forward.</b> If $A=B$ then $A\times A=B\times B$, so $A^2=B^2$.</div>
+      <div class="ps"><b class="n">Backward.</b> $A^2=B^2$ means $A^2-B^2=0$, that is $(A-B)(A+B)=0$. By Theorem 43, $A=B$ or $A=-B$.</div>
+      <div class="ps"><b class="n">Conclusion.</b> The second possibility $A=-B$ is not a solution of $A=B$ (unless both are $0$), so extra answers can appear and must be checked. $\blacksquare$</div>
+      </details>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 116: solve a square-root equation</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Get the square root alone on one side.</li>
+        <li>Square both sides and solve the resulting quadratic.</li>
+        <li><strong>Substitute every candidate back into the original equation</strong> and delete the ones which fail.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $x-1=\sqrt{x+5}$. Square: $x^2-2x+1=x+5$, so $x^2-3x-4=0$, $(x-4)(x+1)=0$. Check $x=4$: $3=\sqrt9$ &#10003;. Check $x=-1$: $-2=\sqrt4$ &#10007;. The solution is $x=4$.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">3</span><h3 class="text-lg font-bold text-slate-800">A quadratic hiding in $x^4$</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 3: the camera zoom</div>
+      <p>Look at $x^4-5x^2+4=0$. The powers are $x^4=(x^2)^2$ and $x^2$. If you &ldquo;zoom out&rdquo; and see $x^2$ as a single new unknown $u$, the equation reads $u^2-5u+4=0$, a quadratic you already know how to solve. Then zoom back in: $x^2=u$.</p>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 117: substitute $u=x^2$</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>If the equation has only $x^4$, $x^2$ and a number, let $u=x^2$ and solve the quadratic in $u$.</li>
+        <li>For each value of $u$, solve $x^2=u$: two solutions $\pm\sqrt u$ if $u>0$, one solution $x=0$ if $u=0$, and <strong>none</strong> if $u<0$.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $x^4-13x^2+36=0$. Then $u^2-13u+36=0$, $(u-4)(u-9)=0$, so $u=4$ or $u=9$. Hence $x=\pm2$ or $x=\pm3$: four solutions. In contrast $x^4-3x^2-4=0$ gives $u=4$ or $u=-1$, and $u=-1$ gives nothing, so only $x=\pm2$.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">4</span><h3 class="text-lg font-bold text-slate-800">Try it: reduce it to a quadratic</h3></div>
+    <p class="text-sm text-slate-600 mb-2">Choose an equation, then press <strong>Next step</strong> to reveal one line at a time. Before each step, try to predict it. Watch the check at the end of the square-root examples.</p>
+    <div class="card mb-5">
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="rdPick(0)">Fraction 1</button><button class="btn-ghost" onclick="rdPick(1)">Fraction 2</button><button class="btn-ghost" onclick="rdPick(2)">Root 1</button><button class="btn-ghost" onclick="rdPick(3)">Root 2</button><button class="btn-ghost" onclick="rdPick(4)">Fourth power 1</button><button class="btn-ghost" onclick="rdPick(5)">Fourth power 2</button></div>
+      <div id="rd4-out" class="text-sm"></div>
+      <button class="btn mt-2" id="rd4-next" onclick="rdNext()">Next step</button>
+    </div>
+
+    <div class="scene">
+      <div class="sh">A question about squares, from a competition</div>
+      <p>The next exercise set ends with a real olympiad problem. It needs one clever step: write a condition about squares as a quadratic idea. Take your time with it after the other questions.</p>
+    </div>
+
+    <div class="tutor" data-stepper="t4"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t4"></div>
+  </div>
+
+  <div id="t5" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 5: Sum, Product and Extreme Values (E)</h2>
+    <p class="text-slate-600 mb-5">This step is Cambridge Extended and olympiad style. You learn to work with the solutions of a quadratic <em>without finding them</em>, and to decide when a quadratic stays above zero for every value of $x$.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">Sum and product of the roots</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: two numbers and their secrets</div>
+      <p>Two friends each think of a secret number. They tell you only that the numbers add to $7$ and multiply to $12$. You can guess them: $3$ and $4$. Those two facts, the sum and the product, are exactly the clues which describe the quadratic $x^2-7x+12=0$, because $(x-3)(x-4)=x^2-7x+12$. The coefficients of a quadratic are made from the sum and product of its solutions.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 48: sum and product of roots</div>
+      <p class="text-sm">If $\alpha$ and $\beta$ are the solutions (roots) of $ax^2+bx+c=0$ then $$\alpha+\beta=-\frac ba,\qquad \alpha\beta=\frac ca.$$ Conversely, the quadratic with roots $\alpha$ and $\beta$ is $x^2-(\alpha+\beta)x+\alpha\beta=0$.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: read off</p><p>$2x^2-6x+1=0$: sum $=\dfrac62=3$, product $=\dfrac12$. No solving needed.</p></div>
+        <div class="seg"><p class="et">Example 2: find a missing number</p><p>$x^2-5x+k=0$ has a root $2$. The other root is $5-2=3$, and $k=2\times3=6$.</p></div>
+        <div class="seg"><p class="et">Example 3: expressions in the roots</p><p>For $x^2-7x+3=0$: $\alpha^2+\beta^2=(\alpha+\beta)^2-2\alpha\beta=49-6=43$, and $\dfrac1\alpha+\dfrac1\beta=\dfrac{\alpha+\beta}{\alpha\beta}=\dfrac73$.</p></div>
+        <div class="seg"><p class="et">Example 4: build an equation</p><p>Roots $3$ and $-2$ give $x^2-(1)x+(-6)=0$, that is $x^2-x-6=0$.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Use the formula.</b> The roots are $\alpha=\dfrac{-b+\sqrt\Delta}{2a}$ and $\beta=\dfrac{-b-\sqrt\Delta}{2a}$.</div>
+      <div class="ps"><b class="n">Sum.</b> $\alpha+\beta=\dfrac{-2b}{2a}=-\dfrac ba$.</div>
+      <div class="ps"><b class="n">Product.</b> $\alpha\beta=\dfrac{b^2-\Delta}{4a^2}=\dfrac{4ac}{4a^2}=\dfrac ca$.</div>
+      <div class="ps"><b class="n">Converse.</b> $(x-\alpha)(x-\beta)=x^2-(\alpha+\beta)x+\alpha\beta$ expands directly, and it is $0$ exactly at $\alpha$ and $\beta$. $\blacksquare$</div>
+      </details>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 118: use sum and product instead of solving</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Write $S=\alpha+\beta=-\dfrac ba$ and $P=\alpha\beta=\dfrac ca$.</li>
+        <li>Rewrite what you want using only $S$ and $P$: $\alpha^2+\beta^2=S^2-2P$, $\dfrac1\alpha+\dfrac1\beta=\dfrac SP$, $(\alpha-\beta)^2=S^2-4P$.</li>
+        <li>Substitute the numbers. To build an equation from two roots use $x^2-Sx+P=0$.</li>
+      </ol>
+    </div>
+    <p class="text-sm text-slate-600 mb-2">Try it: change the coefficients to see $S$ and $P$, and a check by solving. Then use the second tool to build an equation from two chosen roots.</p>
+    <div class="card mb-3">
+      <div class="flex items-center gap-1 flex-wrap mb-2"><input type="number" id="vt5-a" class="inp" style="max-width:4rem" value="2" oninput="vtUpdate()" aria-label="a"><span>x&sup2; +</span><input type="number" id="vt5-b" class="inp" style="max-width:4rem" value="-6" oninput="vtUpdate()" aria-label="b"><span>x +</span><input type="number" id="vt5-c" class="inp" style="max-width:4rem" value="1" oninput="vtUpdate()" aria-label="c"><span>= 0</span></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="vtSet(2,-6,1)">2x&sup2;-6x+1</button><button class="btn-ghost" onclick="vtSet(1,-7,3)">x&sup2;-7x+3</button><button class="btn-ghost" onclick="vtSet(3,5,-12)">3x&sup2;+5x-12</button></div>
+      <div id="vt5-out" class="text-sm"></div>
+    </div>
+    <div class="card mb-5">
+      <div class="flex items-center gap-1 flex-wrap mb-2"><span>Roots</span><input type="number" id="vb5-r" class="inp" style="max-width:4rem" value="3" oninput="vbUpdate()" aria-label="first root"><span>and</span><input type="number" id="vb5-s" class="inp" style="max-width:4rem" value="-2" oninput="vbUpdate()" aria-label="second root"></div>
+      <div id="vb5-out" class="text-sm"></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">When is a quadratic never negative?</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 2: a bridge that must stay above the river</div>
+      <p>The arch of a bridge is the curve $y=x^2-4x+k$. Engineers need the arch to stay above the river level $y=0$ everywhere, touching it at most once. The completed-square form $y=(x-2)^2+(k-4)$ shows the lowest point is $k-4$. For the arch never to dip below the river we need $k-4\ge0$. In the language of the discriminant, that is $\Delta=16-4k\le0$: the curve has no crossing point.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 49: a quadratic which is never negative</div>
+      <p class="text-sm">For $f(x)=ax^2+bx+c$ with $a\ne0$: $f(x)\ge0$ for <strong>all</strong> real $x$ exactly when $a>0$ and $\Delta=b^2-4ac\le0$. Also $f(x)>0$ for all $x$ exactly when $a>0$ and $\Delta<0$.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: it holds</p><p>$x^2+2x+5$: $a=1>0$, $\Delta=4-20=-16<0$. So $x^2+2x+5>0$ for every $x$.</p></div>
+        <div class="seg"><p class="et">Example 2: it just fails</p><p>$x^2+2x-1$: $\Delta=4+4=8>0$. The curve crosses the axis, so there are $x$ with $x^2+2x-1<0$ (for example $x=0$).</p></div>
+        <div class="seg"><p class="et">Example 3: finding the best constant</p><p>$x^2+kx+9\ge0$ for all $x$ needs $k^2-36\le0$, so $-6\le k\le6$.</p></div>
+        <div class="seg"><p class="et">Example 4: wrong sign of $a$</p><p>$-x^2+4x-5$ has $\Delta=16-20<0$ but $a=-1<0$, so it is <em>always negative</em>, not positive.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Complete the square.</b> $f(x)=a\left[\left(x+\dfrac b{2a}\right)^2-\dfrac{\Delta}{4a^2}\right]$.</div>
+      <div class="ps"><b class="n">If $a>0$ and $\Delta\le0$.</b> The bracket is a square plus a non-negative number, so it is $\ge0$, and $f(x)\ge0$.</div>
+      <div class="ps"><b class="n">If $a>0$ and $\Delta>0$.</b> At $x=-\dfrac b{2a}$ we get $f=-\dfrac\Delta{4a}<0$: it fails.</div>
+      <div class="ps"><b class="n">If $a<0$.</b> For very large $|x|$ the term $ax^2$ dominates and is negative, so $f(x)<0$: it fails. $\blacksquare$</div>
+      </details>
+    </div>
+
+    <div class="scene">
+      <div class="sh">Olympiad corner</div>
+      <p>The last exercises of this tab are real competition problems. They all use Theorems 48 and 49 and the idea of completing the square. Expect to use more than one step, and to check your answer with a small case.</p>
+    </div>
+
+    <div class="tutor" data-stepper="t5"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t5"></div>
+  </div>
+
+  <div id="t6" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Homework: Quadratic Equations</h2>
+    <p class="text-slate-600 mb-3">Six groups of questions, from factorising and completing the square to the formula, word problems, disguised equations and a challenge puzzle. Each question gives you 3 attempts, then shows the full solution. When every question in this section is finished, your <strong>Learning Report</strong> unlocks in Tab 7.</p>
+    <div class="card mb-3 bg-emerald-50 border-emerald-200"><p class="text-sm text-slate-800" id="hw-score">Homework status: 0 correct, 0 revealed, 0 remaining</p></div>
+    <div id="ex-t6"></div>
+  </div>
+
+  <div id="t7" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Your Learning Report</h2>
+    <div id="report-root"></div>
+  </div>
+
+
+  </main>
+<footer class="shen-footer"><svg viewBox="0 0 100 100" role="img" aria-label="申 Shen Studio"><rect width="100" height="100" rx="12" fill="#B3261E"/><path d="M41.57 27.7V42.46H27.58V27.7ZM15.1 25.34V70.78H16.95C22.18 70.78 27.58 67.91 27.58 66.65V62.18H41.57V90H44.01C48.82 90 54.3 86.88 54.3 85.62V62.18H68.97V68.93H71.07C75.37 68.93 81.53 66.65 81.61 65.89V29.64C83.38 29.3 84.39 28.55 84.9 27.87L73.69 19.19L68.12 25.34H54.3V13.96C56.74 13.62 57.33 12.7 57.5 11.52L41.57 10V25.34H28.42L15.1 20.2ZM54.3 27.7H68.97V42.46H54.3ZM41.57 59.82H27.58V44.82H41.57ZM54.3 59.82V44.82H68.97V59.82Z" fill="#FFFFFF"/></svg><span><b>Shen Studio</b> · Designed by Mr. Shen</span></footer>
+<div class="shen-print-mark" aria-hidden="true"><svg viewBox="0 0 100 100" role="img" aria-label="申 Shen Studio"><rect width="100" height="100" rx="12" fill="#B3261E"/><path d="M41.57 27.7V42.46H27.58V27.7ZM15.1 25.34V70.78H16.95C22.18 70.78 27.58 67.91 27.58 66.65V62.18H41.57V90H44.01C48.82 90 54.3 86.88 54.3 85.62V62.18H68.97V68.93H71.07C75.37 68.93 81.53 66.65 81.61 65.89V29.64C83.38 29.3 84.39 28.55 84.9 27.87L73.69 19.19L68.12 25.34H54.3V13.96C56.74 13.62 57.33 12.7 57.5 11.52L41.57 10V25.34H28.42L15.1 20.2ZM54.3 27.7H68.97V42.46H54.3ZM41.57 59.82H27.58V44.82H41.57ZM54.3 59.82V44.82H68.97V59.82Z" fill="#FFFFFF"/></svg><span>Shen Studio</span></div>
+
+
+<script>
+
+/* ============ helpers ============ */
+const R = String.raw;
+function typeset(el){ try{ if(window.MathJax && MathJax.typesetPromise){ MathJax.typesetPromise(el?[el]:undefined).catch(()=>{}); } }catch(e){} }
+function sorter(a,b){ const na=Number(a), nb=Number(b); if(!isNaN(na)&&!isNaN(nb)) return na-nb; return String(a)<String(b)?-1:String(a)>String(b)?1:0; }
+function fm(n){ return n<0 ? '−'+(-n) : ''+n; }
+function fp(n){ return n<0 ? '(−'+(-n)+')' : ''+n; }
+function range(a,b){ const r=[]; for(let i=a;i<=b;i++) r.push(i); return r; }
+function fmtSet(arr){ return arr.length? '{ '+arr.join(', ')+' }' : '∅'; }
+function cleanNum(s){ return String(s).replace(/[−–—]/g,'-'); }
+function gcd(a,b){ while(b){ [a,b]=[b,a%b]; } return a; }
+function isPrime(n){ if(n<2) return false; for(let i=2;i*i<=n;i++) if(n%i===0) return false; return true; }
+function factorize(n){ const f={}; let d=2; while(d*d<=n){ while(n%d===0){ f[d]=(f[d]||0)+1; n/=d; } d++; } if(n>1) f[n]=(f[n]||0)+1; return f; }
+function indexForm(f){ const ks=Object.keys(f).map(Number).sort((a,b)=>a-b); return ks.map(p=>f[p]>1? p+'<sup>'+f[p]+'</sup>' : ''+p).join(' × ') || '1'; }
+function divisorsOf(n){ const r=[]; for(let d=1; d<=n; d++) if(n%d===0) r.push(d); return r; }
+function clampInt(v,lo,hi){ v=parseInt(v); if(isNaN(v)) return lo; return Math.max(lo,Math.min(hi,v)); }
+
+function openTab(evt, id){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-link').forEach(b=>{ b.classList.remove('text-teal-700','border-b-4','border-teal-600','font-bold'); b.classList.add('text-slate-500','font-semibold'); });
+  document.getElementById(id).classList.add('active');
+  const btn=document.querySelector('.tab-link[data-tab="'+id+'"]'); btn.classList.remove('text-slate-500','font-semibold'); btn.classList.add('text-teal-700','border-b-4','border-teal-600','font-bold');
+  if(id==='t7') buildReport();
+  typeset(document.getElementById(id)); window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ============ modular helpers ============ */
+
+function S(steps){ return '<ol class="list-decimal pl-5 space-y-1 text-sm text-slate-700">'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol>'; }
+const EX={};
+const P=(...ps)=>ps.map(p=>`<p>${p}</p>`).join('');
+
+/* ============ ALGEBRA ENGINE: parse, evaluate, preview, form checks ============ */
+function algNorm(s){ return String(s).replace(/[−–—]/g,'-').replace(/[×·∗]/g,'*').replace(/÷/g,'/').replace(/²/g,'^2').replace(/³/g,'^3').replace(/\s+/g,''); }
+function algParse(src){
+  const s=algNorm(src), T=[]; let i=0;
+  while(i<s.length){ const c=s[i];
+    if(/[0-9.]/.test(c)){ let j=i; while(j<s.length&&/[0-9.]/.test(s[j])) j++; const str=s.slice(i,j); if(!/^(\d+\.?\d*|\.\d+)$/.test(str)) throw new Error('number'); T.push({k:'n',v:parseFloat(str),s:str}); i=j; }
+    else if(s.startsWith('sqrt',i)){ T.push({k:'f',v:'sqrt'}); i+=4; }
+    else if(s.startsWith('pi',i)){ T.push({k:'c',v:'pi'}); i+=2; }
+    else if(/[a-zA-Z]/.test(c)){ T.push({k:'v',v:c}); i++; }
+    else if('+-*/^()'.indexOf(c)>=0){ T.push({k:'o',v:c}); i++; }
+    else throw new Error('char');
+  }
+  let p=0; const isO=v=>T[p]&&T[p].k==='o'&&T[p].v===v;
+  function atom(){ const t=T[p]; if(!t) throw new Error('end');
+    if(t.k==='n'){ p++; return {t:'num',v:t.v,s:t.s}; }
+    if(t.k==='v'){ p++; return {t:'var',v:t.v}; }
+    if(t.k==='c'){ p++; return {t:'pi'}; }
+    if(t.k==='f'){ p++; if(!isO('(')) throw new Error('sqrt'); p++; const x=expr(); if(!isO(')')) throw new Error('paren'); p++; return {t:'sqrt',x}; }
+    if(isO('(')){ p++; const x=expr(); if(!isO(')')) throw new Error('paren'); p++; return {t:'par',x}; }
+    throw new Error('atom'); }
+  function power(){ const b=atom(); if(isO('^')){ p++; let neg=false; if(isO('-')){ p++; neg=true; } let e=atom(); if(neg) e={t:'neg',x:e}; if(isO('^')) throw new Error('chain'); return {t:'pow',b,e}; } return b; }
+  function unary(){ if(isO('-')){ p++; return {t:'neg',x:unary()}; } if(isO('+')){ p++; return unary(); } return power(); }
+  function term(){ let n=unary();
+    for(;;){
+      if(isO('*')){ p++; n={t:'mul',a:n,b:unary(),im:false}; }
+      else if(isO('/')){ p++; n={t:'div',a:n,b:unary()}; }
+      else if(T[p]&&(T[p].k==='v'||T[p].k==='c'||T[p].k==='f'||isO('('))){ n={t:'mul',a:n,b:power(),im:true}; }
+      else if(T[p]&&T[p].k==='n') throw new Error('implicit-number');
+      else break; }
+    return n; }
+  function expr(){ const a=[term()]; while(isO('+')||isO('-')){ const o=T[p++].v; const t=term(); a.push(o==='-'?{t:'neg',x:t}:t); } return a.length===1?a[0]:{t:'sum',a}; }
+  if(!T.length) throw new Error('empty');
+  const r=expr(); if(p<T.length) throw new Error('extra'); return r;
+}
+function algTry(src){ try{ return {ok:true,ast:algParse(src)}; }catch(e){ return {ok:false,err:String(e.message||e)}; } }
+function algEval(n,env){
+  switch(n.t){
+    case 'num': return n.v; case 'var': return env[n.v]===undefined?NaN:env[n.v];
+    case 'pi': return Math.PI; case 'sqrt': return Math.sqrt(algEval(n.x,env));
+    case 'neg': return -algEval(n.x,env); case 'par': return algEval(n.x,env);
+    case 'sum': return n.a.reduce((s,x)=>s+algEval(x,env),0);
+    case 'mul': return algEval(n.a,env)*algEval(n.b,env);
+    case 'div': return algEval(n.a,env)/algEval(n.b,env);
+    case 'pow': return Math.pow(algEval(n.b,env),algEval(n.e,env));
+  } return NaN; }
+function algVars(n,set){ set=set||new Set(); if(n.t==='var') set.add(n.v); ['x','a','b','e'].forEach(k=>{ if(n[k]&&typeof n[k]==='object'&&!Array.isArray(n[k])) algVars(n[k],set); }); if(n.t==='sum') n.a.forEach(x=>algVars(x,set)); return set; }
+function algVarList(n){ return [...algVars(n)].sort(); }
+let _algSeed=12345; function algRand(){ _algSeed=(_algSeed*1103515245+12345)&0x7fffffff; return _algSeed/0x7fffffff; }
+function algHasVarExp(n){ if(!n||typeof n!=='object') return false; if(n.t==='sqrt') return true; if(n.t==='pow'){ const e=algStrip(n.e); if(algVars(n.e).size>0||e.t==='div'||(e.t==='num'&&!Number.isInteger(e.v))) return true; }
+  if(n.t==='sum') return n.a.some(algHasVarExp); return ['x','a','b','e'].some(k=>n[k]&&typeof n[k]==='object'&&!Array.isArray(n[k])&&algHasVarExp(n[k])); }
+function algEquiv(a,b){
+  const vs=[...new Set([...algVars(a),...algVars(b)])]; let good=0; const posMode=algHasVarExp(a)||algHasVarExp(b);
+  for(let k=0;k<24;k++){ const env={}; vs.forEach(v=>{ if(posMode){ env[v]=0.6+Math.round(algRand()*40)/20; } else { env[v]=Math.round((algRand()*16-8)*4)/4+0.5*(k%3===0?0:0.37); if(Math.abs(env[v])<0.2) env[v]=1.3; } });
+    const x=algEval(a,env), y=algEval(b,env); if(!isFinite(x)||!isFinite(y)){ if(isFinite(x)!==isFinite(y)) return false; continue; }
+    if(Math.abs(x-y)>1e-7*Math.max(1,Math.abs(x),Math.abs(y))) return false; good++; }
+  return good>=6; }
+/* ---------- LaTeX ---------- */
+function algStrip(n){ while(n.t==='par') n=n.x; return n; }
+function algTex(n){
+  const par=x=>'\\left('+algTex(x)+'\\right)';
+  switch(n.t){
+    case 'num': return n.s.replace(/^\./,'0.');
+    case 'var': return n.v;
+    case 'pi': return '\\pi';
+    case 'sqrt': return '\\sqrt{'+algTex(n.x)+'}';
+    case 'par': return par(n.x);
+    case 'neg': return '-'+(n.x.t==='sum'?'\\left('+algTex(n.x)+'\\right)':algTex(n.x));
+    case 'sum': return n.a.map((x,i)=>{ if(x.t==='neg'){ const inner=algTex(x.x); return '-'+(x.x.t==='sum'?'\\left('+inner+'\\right)':inner); } return (i?'+':'')+algTex(x); }).join('');
+    case 'mul': { const L=n.a, R=n.b; const lt=L.t==='num'?'num':'o'; const rIsNum=algStrip(R).t==='num'&&R.t==='num';
+      const sep=(L.t==='num'&&R.t==='num')||(!n.im&&R.t==='num'&&L.t!=='num')? '\\times ':'';
+      const wrapL=(L.t==='neg'||L.t==='sum')?'\\left('+algTex(L)+'\\right)':algTex(L); const wrapR=(R.t==='neg'||R.t==='sum')?'\\left('+algTex(R)+'\\right)':algTex(R); const sp=(!sep&&/\\[A-Za-z]+$/.test(wrapL)&&/^[A-Za-z]/.test(wrapR))?' ':sep; return wrapL+sp+wrapR; }
+    case 'div': return '\\dfrac{'+algTex(algStrip(n.a))+'}{'+algTex(algStrip(n.b))+'}';
+    case 'pow': { const b=(n.b.t==='num'||n.b.t==='var'||n.b.t==='par'||n.b.t==='pi')?algTex(n.b):'\\left('+algTex(n.b)+'\\right)'; return b+'^{'+algTex(algStrip(n.e)).replace(/\\dfrac/g,'\\tfrac')+'}'; }
+  } return ''; }
+function algPreviewTex(raw){
+  const r=algTry(raw); if(r.ok) return {ok:true,tex:algTex(r.ast)};
+  const m=algNorm(raw).match(/^(.*?)([+\-*\/^]+)$/);
+  if(m&&m[1]&&m[2].length===1){ const r2=algTry(m[1]); if(r2.ok){ const o=m[2]==='*'?'\\times':m[2]; return {ok:true,tex:algTex(r2.ast)+(o==='/'?'\\div':o)+'\\square'}; } }
+  return {ok:false,err:r.err}; }
+const _alp={};
+function algPreview(id){
+  const el=document.getElementById('prev-'+id), inp=document.getElementById('inp-'+id); if(!el||!inp) return;
+  let h='<span class="lab">Preview</span>';
+  if(inp.value.trim()==='') h+='<span class="msg">Your answer will appear here as you type, for example $3x^{2}-5x+2$ is typed as 3x^2-5x+2.</span>';
+  else { const r=algPreviewTex(inp.value);
+    if(!r.ok){ let why='This cannot be read yet.'; if(r.err==='implicit-number') why='A number can only come in front of a letter or bracket: write 3x, not x3 (use ^ for powers, as in x^3).'; else if(r.err==='paren') why='A bracket is not closed or opened properly.'; else if(r.err==='chain') why='Use brackets for a power of a power, for example (x^2)^3.'; h+='<span class="msg">'+why+'</span>'; }
+    else h+='<span class="text-lg">$'+r.tex+'$</span>'; }
+  el.innerHTML=h; clearTimeout(_alp[id]); _alp[id]=setTimeout(()=>typeset(el),120);
+}
+/* ---------- form check: expanded and simplified ---------- */
+function algMono(n){
+  switch(n.t){
+    case 'num': return {c:n.v,v:{},nn:n.v===1?0:1,lit1:n.v===1};
+    case 'var': return {c:1,v:{[n.v]:1},nn:0};
+    case 'neg': { const m=algMono(n.x); if(!m) return null; return {c:-m.c,v:m.v,nn:m.nn,lit1:m.lit1}; }
+    case 'pow': { if(n.b.t!=='var') return null; const e=n.e.t==='num'?n.e.v:null; if(e===null||e<2||Math.floor(e)!==e) return null; return {c:1,v:{[n.b.v]:e},nn:0}; }
+    case 'mul': { const a=algMono(n.a), b=algMono(n.b); if(!a||!b) return null; if(a.nn+b.nn>1) return {bad:'tidy'}; if(a.bad||b.bad) return {bad:'tidy'};
+      const v=Object.assign({},a.v); for(const k in b.v){ if(v[k]) return {bad:'tidy'}; v[k]=b.v[k]; } return {c:a.c*b.c,v,nn:a.nn+b.nn,lit1:a.lit1||b.lit1}; }
+    case 'div': { const a=algMono(n.a); const d=algStrip(n.b); if(!a||a.bad||d.t!=='num'||d.v===0) return null; if(a.nn>1) return {bad:'tidy'};
+      const num=a.c, den=d.v; if(Number.isInteger(num)&&Number.isInteger(den)){ const g=gcd(Math.abs(num),den); if(g>1) return {bad:'frac'}; } return {c:a.c/den,v:a.v,nn:1}; }
+  } return null; }
+function algSimple(ast){
+  let n=algStrip(ast); const terms=[]; const flat=x=>{ if(x.t==='sum') x.a.forEach(flat); else terms.push(x); }; flat(n);
+  const seen={}; let nconst=0;
+  for(const t of terms){ const m=algMono(t); if(!m) return {ok:false,msg:'There are still brackets, or a form that is not a single term. Expand and simplify fully.'};
+    if(m.bad==='frac') return {ok:false,msg:'A fraction in your answer can still be simplified.'}; if(m.bad) return {ok:false,msg:'Tidy the numbers: multiply numbers together and write each letter once (use powers like x^2).'};
+    if(m.lit1&&Object.keys(m.v).length) return {ok:false,msg:'Write x instead of 1x (a coefficient of 1 is not written).'};
+    if(m.c===0) return {ok:false,msg:'A term with coefficient 0 should be left out.'};
+    const key=Object.keys(m.v).sort().map(k=>k+m.v[k]).join(''); if(seen[key]) return {ok:false,msg:'Some like terms are not collected yet.'}; seen[key]=1; }
+  return {ok:true}; }
+/* ---------- polynomials (for widgets) ---------- */
+function polyAdd(a,b,s){ const r=Object.assign({},a); for(const k in b){ r[k]=(r[k]||0)+(s||1)*b[k]; if(Math.abs(r[k])<1e-12) delete r[k]; } return r; }
+function polyMul(a,b){ const r={}; for(const ka in a) for(const kb in b){ const m={}; const pa=ka?ka.split(','):[], pb=kb?kb.split(','):[]; [...pa,...pb].forEach(t=>{ const c=t[0], e=+t.slice(1); m[c]=(m[c]||0)+e; }); const key=Object.keys(m).sort().map(c=>c+m[c]).join(','); r[key]=(r[key]||0)+a[ka]*b[kb]; if(Math.abs(r[key])<1e-12) delete r[key]; } return r; }
+function polyFrom(n){
+  switch(n.t){
+    case 'num': return n.v===0?{}:{'':n.v}; case 'var': return {[n.v+'1']:1};
+    case 'par': return polyFrom(n.x); case 'neg': return polyAdd({},polyFrom(n.x),-1);
+    case 'sum': return n.a.reduce((s,x)=>polyAdd(s,polyFrom(x)),{});
+    case 'mul': return polyMul(polyFrom(n.a),polyFrom(n.b));
+    case 'div': { const d=algStrip(n.b); if(d.t!=='num') throw new Error('div'); const p=polyFrom(n.a), r={}; for(const k in p) r[k]=p[k]/d.v; return r; }
+    case 'pow': { const e=algStrip(n.e); if(e.t!=='num'||e.v<0||Math.floor(e.v)!==e.v) throw new Error('pow'); let r={'':1}; const b=polyFrom(n.b); for(let i=0;i<e.v;i++) r=polyMul(r,b); return r; }
+  } throw new Error('poly'); }
+function polyFmtNum(c){ if(Number.isInteger(c)) return String(c); for(let d=2;d<=60;d++){ const nm=c*d; if(Math.abs(nm-Math.round(nm))<1e-9) return '\\dfrac{'+Math.round(nm)+'}{'+d+'}'; } return String(Math.round(c*1e6)/1e6); }
+function polyTex(p){
+  const keys=Object.keys(p); if(!keys.length) return '0';
+  const deg=k=>k?k.split(',').reduce((s,t)=>s+(+t.slice(1)),0):0;
+  keys.sort((a,b)=>deg(b)-deg(a)||(a<b?-1:1));
+  return keys.map((k,i)=>{ const c=p[k]; const mono=k?k.split(',').map(t=>t[0]+(+t.slice(1)>1?'^{'+t.slice(1)+'}':'')).join(''):''; const ac=Math.abs(c);
+    let body= (ac===1&&mono)?mono:polyFmtNum(ac)+mono; if(!Number.isInteger(c)&&mono&&body.indexOf('dfrac')>=0) body=body; return (c<0?'-':(i?'+':''))+body; }).join(''); }
+function polyKeyTex(k){ return k?k.split(',').map(t=>t[0]+(+t.slice(1)>1?'^{'+t.slice(1)+'}':'')).join(''):'1'; }
+/* ============ Section 5.2: factorising and algebraic-fraction checks ============ */
+function polyDeg(p){ let d=0; for(const k in p){ const e=k?k.split(',').reduce((s,t)=>s+(+t.slice(1)),0):0; if(e>d) d=e; } return d; }
+function polyIsInt(p){ return Object.values(p).every(c=>Math.abs(c-Math.round(c))<1e-9); }
+function polyContent(p){ let g=0; Object.values(p).forEach(c=>{ g=gcd(g,Math.abs(Math.round(c))); }); return g; }
+function polyLead(p){ const keys=Object.keys(p); const deg=k=>k?k.split(',').reduce((s,t)=>s+(+t.slice(1)),0):0; keys.sort((a,b)=>deg(b)-deg(a)||(a<b?-1:1)); return keys.length?p[keys[0]]:0; }
+function polyScale(p,s){ const r={}; for(const k in p) r[k]=p[k]*s; return r; }
+/* univariate helpers (variable v) */
+function polyUniVar(p){ const vs=new Set(); Object.keys(p).forEach(k=>k&&k.split(',').forEach(t=>vs.add(t[0]))); return vs.size===1?[...vs][0]:(vs.size===0?'x':null); }
+function polyToArr(p,v){ const a=[]; for(const k in p){ const e=k?+k.split(',')[0].slice(1):0; a[e]=p[k]; } for(let i=0;i<a.length;i++) if(a[i]===undefined) a[i]=0; return a; }
+function arrToPoly(a,v){ const p={}; a.forEach((c,e)=>{ if(Math.abs(c)>1e-12) p[e===0?'':v+e]=c; }); return p; }
+function divisorsPos(n){ n=Math.abs(n); const r=[]; for(let d=1;d<=n;d++) if(n%d===0) r.push(d); return r; }
+function arrFactorInt(a){ /* a: integer coefficients, low to high. returns list of primitive factor arrays (rational-root factors + leftover) */
+  const out=[]; a=a.slice(); while(a.length&&a[a.length-1]===0) a.pop();
+  while(a.length>2){
+    let found=false;
+    if(a[0]===0){ out.push([0,1]); a=a.slice(1); found=true; continue; }
+    const lead=a[a.length-1], c0=a[0], n=a.length-1;
+    for(const u of divisorsPos(c0)){ for(const v of divisorsPos(lead)){ for(const s of [1,-1]){
+      let val=0; for(let i=0;i<=n;i++) val+=a[i]*Math.pow(s*u,i)*Math.pow(v,n-i);
+      if(val===0){ /* factor (v x - s u): divide */
+        const q=[]; let rem=a.slice(); const dv=[-s*u,v];
+        for(let d=n; d>=1; d--){ const co=rem[d]/v; q[d-1]=co; rem[d]-=co*v; rem[d-1]-=co*(-s*u); }
+        if(Math.abs(rem[0])<1e-9 && q.every(x=>Math.abs(x-Math.round(x))<1e-9)){ out.push(dv); a=q.map(Math.round); found=true; } }
+      if(found) break; } if(found) break; } if(found) break; }
+    if(!found) break;
+  }
+  if(a.length>1 || (a.length===1&&a[0]!==1)) out.push(a); return out; }
+function polyFactorX(p){ /* returns {content, factors:[poly]} for univariate integer polys; null if not applicable */
+  const v=polyUniVar(p); if(v===null||!polyIsInt(p)) return null; let g=polyContent(p); if(g===0) return {content:0,factors:[]};
+  let a=polyToArr(polyScale(p,1/g),v); const fs=arrFactorInt(a); const sign=1;
+  return {content:g,v,factors:fs.map(f=>{ let q=f.slice(); const gg=q.reduce((s,c)=>gcd(s,Math.abs(c)),0)||1; q=q.map(c=>c/gg); if(q[q.length-1]<0) q=q.map(c=>-c); return arrToPoly(q,v); })}; }
+/* flatten a product expression into scalar + normalised factors */
+function facNorm(p){ /* normalise a factor polynomial: returns {tex,content,multi} */
+  const keys=Object.keys(p); if(keys.length===1){ return {mono:true}; }
+  const g=polyContent(p)||1; let q=polyScale(p,1/g); if(polyLead(q)<0) q=polyScale(q,-1); return {tex:polyTex(q),content:g,multi:true}; }
+function algFlat(n,out){
+  switch(n.t){
+    case 'par': return algFlat(n.x,out);
+    case 'neg': out.c*=-1; return algFlat(n.x,out);
+    case 'num': out.c*=n.v; return;
+    case 'mul': algFlat(n.a,out); algFlat(n.b,out); return;
+    case 'div': { const d=algStrip(n.b); if(d.t!=='num') throw new Error('frac'); out.c/=d.v; return algFlat(n.a,out); }
+    case 'pow': { const e=algStrip(n.e); if(e.t!=='num'||e.v<0||Math.floor(e.v)!==e.v) throw new Error('pow'); for(let i=0;i<e.v;i++) algFlat(n.b,out); return; }
+    case 'var': out.f.push({x:{[n.v+'1']:1}}); return;
+    default: out.f.push({p:polyFrom(n)}); }
+}
+function algFacList(ast){ const o={c:1,f:[]}; const n=algStrip(ast); if(n.t==='sum') throw new Error('sum'); algFlat(n,o); const list=[], bad=[];
+  o.f.forEach(x=>{ if(x.x){ list.push(Object.keys(x.x)[0][0]); return; } const p=x.p; const keys=Object.keys(p);
+    if(keys.length===0) return;
+    if(keys.length===1){ const k=keys[0]; if(k==='') return; k.split(',').forEach(t=>{ for(let i=0;i<+t.slice(1);i++) list.push(t[0]); }); return; }
+    const fn=facNorm(p); if(fn.content>1) bad.push(fn.tex); list.push(fn.tex); });
+  return {list:list.sort(),bad}; }
+function algFacCheck(ast,keyAst){
+  let s,k; try{ s=algFacList(ast); }catch(e){ if(e.message==='sum') return {ok:false,msg:'This is still a sum of terms. Write it as a product: brackets multiplied together.'}; return {ok:false,msg:'This cannot be read as a product of factors.'}; }
+  k=algFacList(keyAst);
+  if(s.bad.length) return {ok:false,msg:'A bracket still has a common number factor inside it. Take that out as well.'};
+  if(s.list.join('|')!==k.list.join('|')) return {ok:false,msg:'This is not fully factorised yet. Look for a common factor, or a bracket that can be factorised again (for example a difference of two squares).'};
+  return {ok:true}; }
+/* algebraic fraction: single fraction in lowest terms */
+function algNumDen(ast){ let n=ast, sign=1; for(;;){ if(n.t==='par') n=n.x; else if(n.t==='neg'){ sign*=-1; n=n.x; } else break; }
+  if(n.t==='div') return {N:n.a,D:n.b,sign}; return {N:n,D:{t:'num',v:1,s:'1'},sign}; }
+function algFracCheck(ast,keyAst){
+  const bad={ok:false,msg:'Write your answer as one fraction, with the numerator and the denominator each fully simplified (use brackets around the whole denominator, like 3/((x+1)(x+2))).'};
+  let s,k; try{ const a=algNumDen(ast), b=algNumDen(keyAst); s={N:polyFrom(a.N),D:polyFrom(a.D)}; k={N:polyFrom(b.N),D:polyFrom(b.D)}; }catch(e){ return bad; }
+  if(!polyIsInt(s.N)||!polyIsInt(s.D)) return bad;
+  if(polyDeg(s.N)!==polyDeg(k.N)||polyDeg(s.D)!==polyDeg(k.D)) return {ok:false,msg:'Your fraction has the right value but can still be simplified: cancel the common factor from the top and the bottom (factorise both first).'};
+  const g=gcd(polyContent(s.N),polyContent(s.D)); if(g>1) return {ok:false,msg:'The numbers in the numerator and denominator still have a common factor. Cancel it.'};
+  return {ok:true}; }
+/* ============ 6.2a: index-form checker and monomial collector ============ */
+function algFlatMulF(n,out){ n=n; if(n.t==='mul'){ algFlatMulF(n.a,out); algFlatMulF(n.b,out); } else out.push(n); return out; }
+function algIsNegExp(e){ e=algStrip(e); if(e.t==='neg') return true; if(e.t==='num') return false; return false; }
+function algIndSide(ast,opts){
+  let n=ast, neg=false; if(n.t==='neg'){ neg=true; n=n.x; }
+  const fs=algFlatMulF(n,[]); const coef=[]; const keys={}; let msg=null;
+  for(let f of fs){
+    if(f.t==='neg'){ if(!msg) msg='Put the minus sign only once, at the front.'; f=f.x; }
+    if(f.t==='par'){ return {msg:'There are still brackets to remove: apply the laws so that no bracket is raised to a power or multiplied out.'}; }
+    if(f.t==='div'){ return {msg:'Write your answer as one single fraction (or a single product), not a fraction inside a product.'}; }
+    if(f.t==='num'){ coef.push(f.v); continue; }
+    let key, ex=null;
+    if(f.t==='var'){ key=f.v; ex=1; }
+    else if(f.t==='pow'){
+      if(f.b.t==='par'||f.b.t==='pow') return {msg:'A bracket with a power on it is still there: give the power to every factor inside the bracket (and multiply the indices) so that no bracket remains.'};
+      if(f.b.t==='num'){ key='#'+f.b.v; } else if(f.b.t==='var'){ key=f.b.v; } else return {msg:'The answer is not in a simple form yet.'};
+      const e=algStrip(f.e);
+      if(algVars(e).size>0) ex='sym';
+      else { const val=algEval(e,{}); if(!isFinite(val)) return {msg:'The index cannot be worked out.'}; ex=val;
+        if(e.t==='div'&&algStrip(e.a).t==='num'&&algStrip(e.b).t==='num'){ const A=algStrip(e.a).v,Bv=algStrip(e.b).v; if(Number.isInteger(A)&&Number.isInteger(Bv)&&gcd(Math.abs(A),Bv)>1) return {msg:'Reduce the fraction in the index to its simplest form.'}; }
+        if(f.b.t==='num'&&Number.isInteger(ex)) return {msg:'Work out the number: a power of a number such as 2^3 should be written as its value.'};
+        if(ex===1) return {msg:'Write the power without the index 1 (write a, not a^1).'}; if(ex===0) return {msg:'A power with index 0 equals 1, so it should not appear.'};
+        if(ex<0&&opts.pos) return {msg:'Give your answer with positive indices only: a negative index means the letter belongs on the other side of the fraction line.'}; }
+    } else return {msg:'The answer is not in a simple form yet.'};
+    if(keys[key]) return {msg:'The letter '+key.replace('#','')+' appears more than once: combine the powers of the same base into one power.'};
+    keys[key]=ex;
+  }
+  if(msg) return {msg};
+  if(coef.length>1) return {msg:'Multiply the numbers together to give a single number in front.'};
+  return {coef:coef.length?coef[0]:1,keys,neg,explicit:coef.length>0};
+}
+function algIndSplit(ast){
+  let n=algStrip(ast), num=n, den=null;
+  if(n.t==='neg'&&algStrip(n.x).t==='div'){ const d=algStrip(n.x); num={t:'neg',x:algStrip(d.a)}; den=algStrip(d.b); }
+  else if(n.t==='div'){ num=algStrip(n.a); den=algStrip(n.b); }
+  return {num,den}; }
+function algIndCheck(ast,opts,key){
+  opts=opts||{}; const {num,den}=algIndSplit(ast);
+  const A=algIndSide(num,opts); if(A.msg) return {ok:false,msg:A.msg};
+  let B=null;
+  if(den){ B=algIndSide(den,opts); if(B.msg) return {ok:false,msg:B.msg};
+    for(const k in A.keys) if(k in B.keys) return {ok:false,msg:'The letter '+k.replace('#','')+' appears on the top and on the bottom: cancel it using the quotient law.'};
+    if(Number.isInteger(A.coef)&&Number.isInteger(B.coef)&&gcd(Math.abs(A.coef),Math.abs(B.coef))>1) return {ok:false,msg:'The numbers in your fraction can still be cancelled.'};
+    if(B.coef<0||B.neg) return {ok:false,msg:'Keep any minus sign at the front of the fraction.'};
+    if(B.coef===1&&Object.keys(B.keys).length===0) return {ok:false,msg:'Dividing by 1 is not needed: write the top only.'}; }
+  if(key){ try{ const K=algIndSplit(key); const KA=algIndSide(K.num,{}), KB=K.den?algIndSide(K.den,{}):null;
+    const symK=new Set(); [KA,KB].forEach(S=>{ if(S&&S.keys) for(const k in S.keys) if(S.keys[k]==='sym') symK.add(k); });
+    for(const S of [A,B]) if(S) for(const k in S.keys) if(S.keys[k]==='sym'&&!symK.has(k)) return {ok:false,msg:'The index can be simplified further: collect the letters and numbers in the index.'}; }catch(e){} }
+  return {ok:true}; }
+/* ----- monomial collector for the simplifier widget ----- */
+function msFail(m){ const e=new Error(m); e.ms=true; return e; }
+function msMono(n){
+  switch(n.t){
+    case 'num': { if(!Number.isInteger(n.v)) throw msFail('Use whole numbers for the number part.'); return {n:n.v,d:1,L:{}}; }
+    case 'var': return {n:1,d:1,L:{[n.v]:[1]}};
+    case 'par': return msMono(n.x);
+    case 'neg': { const m=msMono(n.x); return {n:-m.n,d:m.d,L:m.L}; }
+    case 'mul': { const a=msMono(n.a), b=msMono(n.b); const L={}; [a.L,b.L].forEach(l=>{ for(const k in l) L[k]=(L[k]||[]).concat(l[k]); }); return {n:a.n*b.n,d:a.d*b.d,L}; }
+    case 'div': { const a=msMono(n.a), b=msMono(n.b); if(b.n===0) throw msFail('Cannot divide by zero.'); const L={}; for(const k in a.L) L[k]=(L[k]||[]).concat(a.L[k]); for(const k in b.L) L[k]=(L[k]||[]).concat(b.L[k].map(v=>-v)); return {n:a.n*b.d*(b.n<0?-1:1),d:a.d*Math.abs(b.n),L}; }
+    case 'pow': { const e=algStrip(n.e); let k; if(e.t==='num'&&Number.isInteger(e.v)) k=e.v; else if(e.t==='neg'&&algStrip(e.x).t==='num'&&Number.isInteger(algStrip(e.x).v)) k=-algStrip(e.x).v; else throw msFail('Use whole-number indices (for example 3 or -2).');
+      const m=msMono(n.b); if(k>12||k<-12) throw msFail('Keep indices between -12 and 12.'); const L={}; for(const c in m.L) L[c]=m.L[c].map(v=>v*k);
+      let nn=m.n, dd=m.d; if(k>=0){ nn=Math.pow(m.n,k); dd=Math.pow(m.d,k); } else { if(m.n===0) throw msFail('Cannot divide by zero.'); nn=Math.pow(m.d,-k)*(m.n<0&&(-k)%2?-1:1); dd=Math.pow(Math.abs(m.n),-k); }
+      return {n:nn,d:dd,L}; }
+    case 'sum': throw msFail('Type a single product or quotient (no + or - between terms).');
+  } throw msFail('This cannot be read.'); }
+function msTexTerm(c,e){ return c+(e===1?'':'^{'+e+'}'); }
+
+/* ============ 6.2 widgets ============ */
+function gv(id){ return Number(document.getElementById(id).value); }
+function sv(id){ return document.getElementById(id).value; }
+function bad(out,msg){ out.innerHTML='<p class="text-amber-700 font-semibold">'+msg+'</p>'; typeset(out); }
+function done(out){ typeset(out); }
+function qf(n,d){ if(d<0){ n=-n; d=-d; } const g=gcd(Math.abs(n),d)||1; return {n:n/g,d:d/g}; }
+function qfromNum(x){ for(let d=1;d<=240;d++){ const n=Math.round(x*d); if(Math.abs(n/d-x)<1e-9) return qf(n,d); } return null; }
+function fmtN(x){ if(!isFinite(x)) return '?'; if(Math.abs(x-Math.round(x))<1e-9) return String(Math.round(x)); return String(Number(x.toPrecision(5))); }
+function nt(x){ const q=qfromNum(x); if(!q) return fmtN(x); if(q.d===1) return String(q.n); return (q.n<0?'-':'')+'\\dfrac{'+Math.abs(q.n)+'}{'+q.d+'}'; }
+function cx(p){ if(p===1) return ''; if(p===-1) return '-'; return nt(p); }
+function readN(ids){ const v=ids.map(i=>document.getElementById(i).value); if(v.some(s=>s.trim()===''||isNaN(Number(cleanNum(s))))) return null; return v.map(s=>Number(cleanNum(s))); }
+/* ax^2+bx+c as TeX */
+function quadTex(a,b,c){ let s=''; if(a!==0) s+=cx(a)+'x^2'; if(b!==0){ s+=(s===''?(b<0?'-':''):(b<0?'-':'+'))+(Math.abs(b)===1?'':nt(Math.abs(b)))+'x'; } if(c!==0||s===''){ s+=(s===''?(c<0?'-':''):(c<0?'-':'+'))+nt(Math.abs(c)); } return s; }
+function simpSqrt(n){ let k=1,m=n; for(let f=2;f*f<=m;f++){ while(m%(f*f)===0){ m/=f*f; k*=f; } } return {k,m}; }
+function radTex(n){ const s=simpSqrt(n); if(s.m===1) return String(s.k); return (s.k===1?'':String(s.k))+'\\sqrt{'+s.m+'}'; }
+/* parabola graph */
+function drawPar(svg,a,b,c){
+  const W=320,H=260; const vx=-b/(2*a), vy=c-b*b/(4*a), D=b*b-4*a*c; let half=4; if(D>=0) half=Math.max(half,Math.abs(Math.sqrt(D)/(2*a))+2);
+  const x0=vx-half, x1=vx+half; const ys=[]; for(let i=0;i<=60;i++){ const x=x0+(x1-x0)*i/60; ys.push(a*x*x+b*x+c); }
+  let y0=Math.min(0,vy,...ys.filter(v=>Math.abs(v)<4*half*half+30)), y1=Math.max(0,vy); if(a>0){ y1=Math.max(y1,Math.min(Math.max(...ys),vy+half*half*Math.abs(a)+1)); y0=Math.min(0,vy); } else { y0=Math.min(0,vy-half*half*Math.abs(a)-1,Math.min(...ys)); y1=Math.max(0,vy); }
+  const pad=(y1-y0)*0.1+0.5; y0-=pad; y1+=pad; const sx=t=>12+(t-x0)/(x1-x0)*(W-24), sy=t=>H-12-(t-y0)/(y1-y0)*(H-24);
+  let g='<rect width="'+W+'" height="'+H+'" fill="#fff"/>'; if(x0<0&&x1>0) g+='<line x1="'+sx(0)+'" y1="6" x2="'+sx(0)+'" y2="'+(H-6)+'" stroke="#94a3b8"/>'; g+='<line x1="6" y1="'+sy(0)+'" x2="'+(W-6)+'" y2="'+sy(0)+'" stroke="#94a3b8"/>';
+  let pts=''; for(let i=0;i<=120;i++){ const x=x0+(x1-x0)*i/120, y=a*x*x+b*x+c; pts+=sx(x)+','+Math.max(4,Math.min(H-4,sy(y)))+' '; }
+  g+='<polyline points="'+pts+'" fill="none" stroke="#059669" stroke-width="3"/>';
+  if(D>=-1e-12){ const r=Math.sqrt(Math.max(D,0)); [(-b-r)/(2*a),(-b+r)/(2*a)].forEach((x,i)=>{ if(i===1&&D<1e-12) return; g+='<circle cx="'+sx(x)+'" cy="'+sy(0)+'" r="6" fill="#f59e0b" stroke="#fff" stroke-width="2"/>'; }); }
+  g+='<circle cx="'+sx(vx)+'" cy="'+sy(vy)+'" r="4" fill="#e11d48"/>';
+  g+='<rect x="3" y="3" width="190" height="20" fill="#fff" fill-opacity=".9"/><text x="8" y="17" font-size="12" fill="#059669">y = '+(a===1?'':a===-1?'-':fmtN(a))+'x&sup2; '+(b<0?'- ':'+ ')+fmtN(Math.abs(b))+'x '+(c<0?'- ':'+ ')+fmtN(Math.abs(c))+'</text>';
+  svg.innerHTML=g;
+}
+function readQ(p){ const v=readN([p+'-a',p+'-b',p+'-c']); if(!v) return null; const [a,b,c]=v; if(a===0) return 'a'; return v; }
+/* ---- Factorise and solve (qf1) ---- */
+function qfSet(a,b,c){ ['a','b','c'].forEach((k,i)=>document.getElementById('qf1-'+k).value=[a,b,c][i]); qfUpdate(); }
+function qfUpdate(){
+  const out=document.getElementById('qf1-out'), v=readQ('qf1'); if(!v) return bad(out,'Fill in all three numbers.'); if(v==='a') return bad(out,'The number in front of $x^2$ must not be zero.');
+  const [a,b,c]=v; drawPar(document.getElementById('qf1-svg'),a,b,c); const D=b*b-4*a*c; let h='<p class="text-sm">Equation: $'+quadTex(a,b,c)+'=0$.</p>';
+  if(!Number.isInteger(a)||!Number.isInteger(b)||!Number.isInteger(c)) h+='<p class="text-sm text-amber-700">Use whole numbers for the factorising tool.</p>';
+  else if(D>=0&&Number.isInteger(Math.sqrt(D))){ const s=Math.sqrt(D); const r1=qf(-b+s,2*a), r2=qf(-b-s,2*a); const k=a/(r1.d*r2.d);
+    const f1='('+(r1.d===1?'':r1.d)+'x'+(r1.n<0?'+':'-')+Math.abs(r1.n)+')'; const f2='('+(r2.d===1?'':r2.d)+'x'+(r2.n<0?'+':'-')+Math.abs(r2.n)+')';
+    const f1t=r1.n===0?'('+(r1.d===1?'':r1.d)+'x)':f1, f2t=r2.n===0?'('+(r2.d===1?'':r2.d)+'x)':f2;
+    h+='<p class="good-m">It factorises: $'+(Math.abs(k-1)>1e-9?nt(k):'')+f1t+f2t+'=0$.</p><p class="text-sm mt-2">By the null factor law, one factor must be zero: $x='+nt(r1.n/r1.d)+'$ or $x='+nt(r2.n/r2.d)+'$'+(D===0?' (the same root twice)':'')+'.</p>'; }
+  else if(D>0) h+='<p class="bad-m">It does <strong>not</strong> factorise over the whole numbers (the discriminant $'+D+'$ is not a perfect square). The roots are not rational: $x\\approx'+fmtN((-b-Math.sqrt(D))/(2*a))+'$ and $x\\approx'+fmtN((-b+Math.sqrt(D))/(2*a))+'$. We need the methods of Tabs 2 and 3.</p>';
+  else h+='<p class="bad-m">The parabola never reaches the $x$-axis: there is <strong>no real solution</strong>.</p>';
+  out.innerHTML=h; done(out);
+}
+/* ---- Completing the square (cs2) ---- */
+function csSet2(a,b,c){ ['a','b','c'].forEach((k,i)=>document.getElementById('cs2-'+k).value=[a,b,c][i]); csUpdate2(); }
+function csUpdate2(){
+  const out=document.getElementById('cs2-out'), v=readQ('cs2'); if(!v) return bad(out,'Fill in all three numbers.'); if(v==='a') return bad(out,'The number in front of $x^2$ must not be zero.');
+  const [a,b,c]=v; drawPar(document.getElementById('cs2-svg'),a,b,c); const p=b/a, q=c/a, hp=p/2, R=hp*hp-q; const L=[]; const line=(tex,txt)=>L.push('<div class="eqline">$'+tex+'$</div>'+(txt?'<p class="hint" style="margin-top:-.1rem">'+txt+'</p>':''));
+  line(quadTex(a,b,c)+'=0','Start.');
+  if(a!==1) line('x^2'+(p<0?'-':'+')+nt(Math.abs(p))+'x'+(q<0?'-':'+')+nt(Math.abs(q))+'=0','Divide every term by $'+nt(a)+'$.');
+  line('x^2'+(p<0?'-':'+')+nt(Math.abs(p))+'x+\\left('+nt(hp)+'\\right)^2='+nt(-q)+'+\\left('+nt(hp)+'\\right)^2','Half of the $x$ coefficient is $'+nt(hp)+'$. Add its square to <em>both</em> sides.');
+  line('\\left(x'+(hp<0?'-':'+')+nt(Math.abs(hp))+'\\right)^2='+nt(R),'The left side is now a perfect square.');
+  let tail='';
+  if(R>1e-12){ const s=Math.sqrt(R); if(qfromNum(s)) { line('x'+(hp<0?'-':'+')+nt(Math.abs(hp))+'=\\pm'+nt(s),'Take the square root of both sides. Do not forget the $\\pm$.'); tail='<p class="good-m mt-2">$x='+nt(-hp+s)+'$ or $x='+nt(-hp-s)+'$.</p>'; } else { line('x=-'+(hp<0?'\\left('+nt(hp)+'\\right)':nt(hp))+'\\pm\\sqrt{'+nt(R)+'}','Take the square root of both sides.'); tail='<p class="good-m mt-2">$x\\approx'+fmtN(-hp+s)+'$ or $x\\approx'+fmtN(-hp-s)+'$ (the exact form is the line above).</p>'; } }
+  else if(Math.abs(R)<=1e-12) tail='<p class="good-m mt-2">The square equals $0$, so $x='+nt(-hp)+'$ is the only solution (a repeated root).</p>';
+  else tail='<p class="bad-m mt-2">A square cannot equal the negative number $'+nt(R)+'$. <strong>No real solution.</strong></p>';
+  const vx=-hp, vy=c-b*b/(4*a); tail+='<p class="text-sm mt-2">Turning point of $y='+quadTex(a,b,c)+'$: $('+nt(vx)+',\\,'+nt(vy)+')$, which is a '+(a>0?'minimum':'maximum')+'. Vertex form: $y='+(a===1?'':cx(a))+'\\left(x'+(hp<0?'-':'+')+nt(Math.abs(hp))+'\\right)^2'+(vy<0?'-':'+')+nt(Math.abs(vy))+'$.</p>';
+  out.innerHTML=L.join('')+tail; done(out);
+}
+/* ---- Formula and discriminant (fm3) ---- */
+function fmSet(a,b,c){ ['a','b','c'].forEach((k,i)=>document.getElementById('fm3-'+k).value=[a,b,c][i]); fmUpdate(); }
+function fmUpdate(){
+  const out=document.getElementById('fm3-out'), v=readQ('fm3'); if(!v) return bad(out,'Fill in all three numbers.'); if(v==='a') return bad(out,'The number in front of $x^2$ must not be zero.');
+  const [a,b,c]=v; drawPar(document.getElementById('fm3-svg'),a,b,c); const D=b*b-4*a*c; let h='<p class="text-sm">$a='+nt(a)+',\\ b='+nt(b)+',\\ c='+nt(c)+'$. Discriminant: $b^2-4ac=('+nt(b)+')^2-4('+nt(a)+')('+nt(c)+')=\\mathbf{'+nt(D)+'}$.</p>';
+  if(D>1e-12){ h+='<p class="good-m mt-2">$\\Delta&gt;0$: <strong>two different real solutions</strong> (the curve crosses the $x$-axis twice).</p>';
+    h+='<div class="eqline">$x=\\dfrac{-('+nt(b)+')\\pm\\sqrt{'+nt(D)+'}}{2('+nt(a)+')}$</div>';
+    if(Number.isInteger(a)&&Number.isInteger(b)&&Number.isInteger(c)){ if(Number.isInteger(Math.sqrt(D))){ h+='<p class="text-sm">$\\sqrt{'+D+'}='+Math.sqrt(D)+'$, so $x='+nt((-b+Math.sqrt(D))/(2*a))+'$ or $x='+nt((-b-Math.sqrt(D))/(2*a))+'$. A perfect square discriminant means the quadratic factorises.</p>'; } else { const s=simpSqrt(D), g=gcd(gcd(Math.abs(b),s.k),Math.abs(2*a))||1, den=2*a/g, sg=den<0?-1:1; h+='<p class="text-sm">$\\sqrt{'+D+'}='+radTex(D)+'$, so $x='+(Math.abs(den)===1?'':'\\dfrac{')+(-b*sg/g)+'\\pm'+(s.k*sg>0?'':'')+(s.k/g===1?'':s.k/g)+(s.m===1?'':'\\sqrt{'+s.m+'}')+(Math.abs(den)===1?'':'}{'+Math.abs(den)+'}')+'$, that is $x\\approx'+fmtN((-b+Math.sqrt(D))/(2*a))+'$ or $x\\approx'+fmtN((-b-Math.sqrt(D))/(2*a))+'$.</p>'; } } else h+='<p class="text-sm">$x\\approx'+fmtN((-b+Math.sqrt(D))/(2*a))+'$ or $x\\approx'+fmtN((-b-Math.sqrt(D))/(2*a))+'$.</p>'; }
+  else if(Math.abs(D)<=1e-12) h+='<p class="good-m mt-2">$\\Delta=0$: <strong>exactly one solution</strong>, $x=-\\dfrac b{2a}='+nt(-b/(2*a))+'$. The curve just touches the $x$-axis.</p>';
+  else h+='<p class="bad-m mt-2">$\\Delta&lt;0$: <strong>no real solution</strong>. The square root of a negative number is not a real number, and the curve never reaches the $x$-axis.</p>';
+  out.innerHTML=h; done(out);
+}
+/* ---- Reducer (rd4) ---- */
+const RD=[
+ {eq:'x+\\dfrac6x=5',note:'The unknown is in a denominator, so $x\\ne0$. Multiply every term by $x$.',steps:[['Multiply every term by $x$.','x^2+6=5x'],['Move everything to one side.','x^2-5x+6=0'],['Factorise.','(x-2)(x-3)=0'],['Solve.','x=2\\ \\text{or}\\ x=3']],chk:'Both are allowed. Check: $2+3=5$ and $3+2=5$.'},
+ {eq:'\\dfrac1x+\\dfrac1{x+2}=\\dfrac34',note:'Excluded values: $x=0$ and $x=-2$. Multiply every term by $4x(x+2)$.',steps:[['Multiply every term by $4x(x+2)$.','4(x+2)+4x=3x(x+2)'],['Expand.','8x+8=3x^2+6x'],['Move everything to one side.','3x^2-2x-8=0'],['Factorise.','(3x+4)(x-2)=0'],['Solve.','x=-\\dfrac43\\ \\text{or}\\ x=2']],chk:'Neither value is excluded. Check $x=2$: $\\dfrac12+\\dfrac14=\\dfrac34$.'},
+ {eq:'\\sqrt{x+6}=x',note:'A square root is never negative, so any solution must have $x\\ge0$. Square both sides.',steps:[['Square both sides.','x+6=x^2'],['Rearrange.','x^2-x-6=0'],['Factorise.','(x-3)(x+2)=0'],['Candidates.','x=3\\ \\text{or}\\ x=-2']],chk:'<strong>Check in the original.</strong> $x=3$: $\\sqrt9=3$ &#10003;. $x=-2$: $\\sqrt4=2\\ne-2$ &#10007;. So the only solution is $x=3$; squaring created a false solution.'},
+ {eq:'x-1=\\sqrt{x+5}',note:'The right side is never negative, so $x-1\\ge0$ is needed. Square both sides.',steps:[['Square both sides.','(x-1)^2=x+5'],['Expand and rearrange.','x^2-3x-4=0'],['Factorise.','(x-4)(x+1)=0'],['Candidates.','x=4\\ \\text{or}\\ x=-1']],chk:'$x=4$: $3=\\sqrt9$ &#10003;. $x=-1$: $-2=\\sqrt4$ &#10007;. The only solution is $x=4$.'},
+ {eq:'x^4-5x^2+4=0',note:'This is a quadratic in $x^2$. Let $u=x^2$.',steps:[['Substitute $u=x^2$.','u^2-5u+4=0'],['Factorise.','(u-1)(u-4)=0'],['Solve for $u$.','u=1\\ \\text{or}\\ u=4'],['Go back: $x^2=1$ or $x^2=4$.','x=\\pm1\\ \\text{or}\\ x=\\pm2']],chk:'Four solutions: $-2,-1,1,2$. (If $u$ had come out negative, there would be no real $x$ for it.)'},
+ {eq:'x^4-3x^2-4=0',note:'Let $u=x^2$. Remember $u=x^2$ can never be negative.',steps:[['Substitute.','u^2-3u-4=0'],['Factorise.','(u-4)(u+1)=0'],['Solve for $u$.','u=4\\ \\text{or}\\ u=-1'],['Go back.','x^2=4\\ \\text{gives}\\ x=\\pm2;\\ x^2=-1\\ \\text{is impossible}']],chk:'Two real solutions, $x=2$ and $x=-2$. The value $u=-1$ gives nothing.'}
+];
+let rdK=0, rdI=0;
+function rdPick(k){ rdK=k; rdI=0; rdRender(); }
+function rdNext(){ const p=RD[rdK]; if(rdI<p.steps.length) rdI++; rdRender(); }
+function rdRender(){
+  const p=RD[rdK], out=document.getElementById('rd4-out'); let h='<div class="eqline">$'+p.eq+'$</div><p class="hint">'+p.note+'</p>';
+  for(let i=0;i<rdI;i++) h+='<div class="eqline">$'+p.steps[i][1]+'$</div><p class="hint" style="margin-top:-.1rem">'+p.steps[i][0]+'</p>';
+  if(rdI===p.steps.length) h+='<p class="good-m mt-2">'+p.chk+'</p>';
+  out.innerHTML=h; document.getElementById('rd4-next').disabled=(rdI>=p.steps.length); done(out);
+}
+/* ---- Sum and product (vt5) ---- */
+function vtSet(a,b,c){ ['a','b','c'].forEach((k,i)=>document.getElementById('vt5-'+k).value=[a,b,c][i]); vtUpdate(); }
+function vtUpdate(){
+  const out=document.getElementById('vt5-out'), v=readQ('vt5'); if(!v) return bad(out,'Fill in all three numbers.'); if(v==='a') return bad(out,'The number in front of $x^2$ must not be zero.');
+  const [a,b,c]=v, S=-b/a, P=c/a, D=b*b-4*a*c; let h='<p class="text-sm">For $'+quadTex(a,b,c)+'=0$: sum of roots $=-\\dfrac ba='+nt(S)+'$, product of roots $=\\dfrac ca='+nt(P)+'$.</p>';
+  h+='<p class="text-sm">Without solving: $\\alpha^2+\\beta^2=(\\alpha+\\beta)^2-2\\alpha\\beta='+nt(S*S-2*P)+'$ and, when $\\alpha\\beta\\ne0$, $\\dfrac1\\alpha+\\dfrac1\\beta=\\dfrac{\\alpha+\\beta}{\\alpha\\beta}='+(P===0?'\\text{undefined}':nt(S/P))+'$.</p>';
+  if(D>=-1e-12){ const r=Math.sqrt(Math.max(D,0)), r1=(-b+r)/(2*a), r2=(-b-r)/(2*a); h+='<p class="good-m mt-2">Check by solving: the roots are $'+fmtN(r1)+'$ and $'+fmtN(r2)+'$. Their sum is $'+fmtN(r1+r2)+'$ and their product is $'+fmtN(r1*r2)+'$. They agree.</p>'; }
+  else h+='<p class="bad-m mt-2">The roots are not real here (discriminant $'+nt(D)+'&lt;0$), but the sum and product rules still hold for the complex roots you will meet later.</p>';
+  out.innerHTML=h; done(out);
+}
+function vbUpdate(){
+  const out=document.getElementById('vb5-out'), v=readN(['vb5-r','vb5-s']); if(!v) return bad(out,'Fill in both roots.');
+  const [r,s]=v; out.innerHTML='<p class="good-m">Roots $'+nt(r)+'$ and $'+nt(s)+'$ give $x^2-('+nt(r+s)+')x+('+nt(r*s)+')=0$, that is $'+quadTex(1,-(r+s),r*s)+'=0$. Check: $('+(r<0?'x+'+nt(-r):'x-'+nt(r))+')('+(s<0?'x+'+nt(-s):'x-'+nt(s))+')$ expands to this.</p>'; done(out);
+}
+function initWidgets(){ qfUpdate(); csUpdate2(); fmUpdate(); rdRender(); vtUpdate(); vbUpdate(); }
+
+const CQ=R`<span class="qlabel">Competition question</span>`;
+const NUMF=R`Give an exact answer: a whole number, a decimal, or a fraction such as 9/4.`;
+EX.t1=[
+ { level:'A. The null factor law', id:'t1q1', type:'mc', q:R`What are the solutions of $(x-3)(x+5)=0$?`, opts:[R`$x=3$ and $x=5$`,R`$x=3$ and $x=-5$`,R`$x=-3$ and $x=5$`,R`$x=-3$ and $x=-5$`], ans:1,
+   sol:S([R`By the null factor law (Theorem 43) one bracket must be zero.`,R`$x-3=0$ gives $x=3$, and $x+5=0$ gives $x=-5$. Check $x=-5$: $(-8)(0)=0$. &#10003;`]) },
+ { id:'t1q2', type:'set', q:R`Solve $x^2-7x+12=0$. Give the two solutions separated by a comma.`, ans:'3,4',
+   sol:S([R`Find two numbers which multiply to $12$ and add to $-7$ (Technique 109): $-3$ and $-4$.`,R`$(x-3)(x-4)=0$, so $x=\mathbf3$ or $x=\mathbf4$. Check $x=4$: $16-28+12=0$. &#10003;`]) },
+ { id:'t1q3', type:'set', q:R`Solve $x^2+2x-15=0$. Give the two solutions separated by a comma.`, ans:'3,-5',
+   sol:S([R`Two numbers which multiply to $-15$ and add to $2$: $5$ and $-3$.`,R`$(x+5)(x-3)=0$, so $x=\mathbf{-5}$ or $x=\mathbf3$.`]) },
+ { id:'t1q4', type:'set', q:R`Solve $x^2-9x=0$. Give the two solutions separated by a comma.`, ans:'0,9',
+   sol:S([R`Take out the common factor $x$: $x(x-9)=0$.`,R`So $x=\mathbf0$ or $x=\mathbf9$. (Dividing by $x$ would have lost the solution $x=0$.)`]) },
+ { id:'t1q5', type:'set', q:R`Solve $x^2-49=0$. Give the two solutions separated by a comma.`, ans:'7,-7',
+   sol:S([R`Difference of two squares: $x^2-49=(x-7)(x+7)=0$.`,R`So $x=\mathbf7$ or $x=\mathbf{-7}$.`]) },
+ { level:'B. Harder factorising and traps', id:'t1q6', type:'num', q:R`Solve $2x^2+5x-3=0$. What is the larger solution? ${NUMF}`, ans:0.5,
+   sol:S([R`Here $a\times c=-6$. The numbers $6$ and $-1$ multiply to $-6$ and add to $5$. Split the middle term: $2x^2+6x-x-3=2x(x+3)-(x+3)=(2x-1)(x+3)$.`,R`So $x=\dfrac12$ or $x=-3$. The larger one is $\mathbf{\dfrac12}$.`]) },
+ { id:'t1q7', type:'mc', q:R`A student solves $x(x-2)=3$ by writing &ldquo;$x=3$ or $x-2=3$&rdquo;. What is wrong?`, opts:[R`Nothing: the null factor law always applies`,R`The law needs the product to equal $0$, not $3$`,R`The value $x=3$ is never a solution of a quadratic`,R`She forgot to divide both sides by $x$`], ans:1,
+   sol:S([R`The null factor law (Theorem 43) says that if a product is <strong>zero</strong> then a factor is zero. A product equal to $3$ tells us nothing like that: $1\times3$, $\tfrac12\times6$ and so on all give $3$.`,R`The correct way: $x^2-2x-3=0$, so $(x-3)(x+1)=0$ and $x=3$ or $x=-1$. Dividing by $x$ is never the answer, because it can lose the solution $x=0$.`]) },
+ { id:'t1q8', type:'set', q:R`Solve $x^2=4x+21$. Give the two solutions separated by a comma.`, ans:'7,-3',
+   sol:S([R`Move everything to one side first: $x^2-4x-21=0$.`,R`$(x-7)(x+3)=0$, so $x=\mathbf7$ or $x=\mathbf{-3}$. Check $x=-3$: $9=-12+21$. &#10003;`]) },
+ { level:'C. Using quadratics', id:'t1q9', type:'num', q:R`A positive number added to its square gives $42$. What is the number? ${NUMF}`, ans:6,
+   sol:S([R`Let the number be $x$: $x+x^2=42$, so $x^2+x-42=0$.`,R`$(x+7)(x-6)=0$, so $x=6$ or $x=-7$. The number is positive, so it is $\mathbf6$. Check: $6+36=42$. &#10003;`]) },
+ { id:'t1q10', type:'num', q:R`The equation $x^2+bx+12=0$ has $x=3$ as one of its solutions. Find $b$. ${NUMF}`, ans:-7,
+   sol:S([R`If $x=3$ is a solution, substituting it must make the equation true: $9+3b+12=0$.`,R`So $3b=-21$ and $b=\mathbf{-7}$.`,R`Check: $x^2-7x+12=(x-3)(x-4)$ has the solution $x=3$. &#10003;`]) }
+];
+EX.t2=[
+ { level:'A. Perfect squares', id:'t2q1', type:'num', q:R`Complete the square: $x^2+6x=(x+3)^2-\square$. What number goes in the box? ${NUMF}`, ans:9,
+   sol:S([R`Half of $6$ is $3$, and $3^2=9$.`,R`$(x+3)^2=x^2+6x+9$, so $x^2+6x=(x+3)^2-\mathbf9$.`]) },
+ { id:'t2q2', type:'set', q:R`Solve $(x-2)^2=25$. Give the two solutions separated by a comma.`, ans:'7,-3',
+   sol:S([R`Take the square root of both sides, with $\pm$ (Theorem 44): $x-2=5$ or $x-2=-5$.`,R`So $x=\mathbf7$ or $x=\mathbf{-3}$.`]) },
+ { id:'t2q3', type:'set', q:R`Solve $x^2+4x-5=0$ by completing the square. Give the two solutions separated by a comma.`, ans:'1,-5',
+   sol:S([R`$x^2+4x=5$. Half of $4$ is $2$; add $2^2=4$ to both sides: $(x+2)^2=9$.`,R`So $x+2=\pm3$, which gives $x=\mathbf1$ or $x=\mathbf{-5}$.`]) },
+ { id:'t2q4', type:'set', q:R`Solve $x^2-6x+5=0$ by completing the square. Give the two solutions separated by a comma.`, ans:'5,1',
+   sol:S([R`$x^2-6x=-5$. Half of $-6$ is $-3$; add $9$ to both sides: $(x-3)^2=4$.`,R`So $x-3=\pm2$, which gives $x=\mathbf5$ or $x=\mathbf1$.`]) },
+ { level:'B. Surds, no solution, least values', id:'t2q5', type:'mc', q:R`What are the solutions of $x^2+2x-1=0$?`, opts:[R`$x=1\pm\sqrt2$`,R`$x=-1\pm\sqrt3$`,R`$x=-1\pm\sqrt2$`,R`$x=-2\pm\sqrt2$`], ans:2,
+   sol:S([R`$x^2+2x=1$. Add $1^2=1$ to both sides: $(x+1)^2=2$.`,R`So $x+1=\pm\sqrt2$ and $x=-1\pm\sqrt2$. Check with the formula: $\Delta=4+4=8$ and $x=\dfrac{-2\pm2\sqrt2}2$. &#10003;`]) },
+ { id:'t2q6', type:'num', q:R`What is the least value of $x^2+4x+9$? ${NUMF}`, ans:5,
+   sol:S([R`Complete the square: $x^2+4x+9=(x+2)^2-4+9=(x+2)^2+5$ (Technique 111).`,R`A square is at least $0$, so the least value is $\mathbf5$, reached when $x=-2$.`]) },
+ { id:'t2q7', type:'mc', q:R`Why does $x^2+6x+10=0$ have no real solution?`, opts:[R`Because $10$ is not a perfect square`,R`Because it becomes $(x+3)^2=-1$, and a square cannot be negative`,R`Because the coefficient of $x$ is positive`,R`Because it cannot be factorised into whole numbers`], ans:1,
+   sol:S([R`Complete the square: $x^2+6x+10=(x+3)^2-9+10=(x+3)^2+1$.`,R`So the equation says $(x+3)^2=-1$, which is impossible for real $x$. (Being unable to factorise only means the roots are not whole numbers: $x^2+2x-1=0$ also does not factorise but has solutions.)`]) },
+ { id:'t2q8', type:'num', q:R`What is the least value of $2x^2-12x+7$? ${NUMF}`, ans:-11,
+   sol:S([R`Take out $2$ from the $x$ terms: $2(x^2-6x)+7=2\left[(x-3)^2-9\right]+7$.`,R`$=2(x-3)^2-18+7=2(x-3)^2-11$. The square is at least $0$, so the least value is $\mathbf{-11}$, at $x=3$.`]) },
+ { level:'C. Applications', id:'t2q9', type:'num', q:R`A ball's height in metres after $t$ seconds is $h=-5t^2+20t$. What is its greatest height, in metres? ${NUMF}`, ans:20,
+   sol:S([R`$h=-5(t^2-4t)=-5\left[(t-2)^2-4\right]=-5(t-2)^2+20$.`,R`The coefficient $-5$ is negative, so $h$ has a <strong>greatest</strong> value: $\mathbf{20}$ m, when $t=2$ seconds.`]) },
+ { id:'t2q10', type:'num', q:R`${CQ} <strong>AMC 2024.</strong> Real numbers $x$ and $y$ satisfy $x^2+y^2-6x-8y=h$ and $x^2+y^2-10x+4y=k$ for some real numbers $h$ and $k$. What is the minimum possible value of $h+k$? ${NUMF}`, ans:-34,
+   sol:S([R`Add the two equations: $h+k=2x^2+2y^2-16x-4y$.`,R`Complete the square in each letter: $2x^2-16x=2(x-4)^2-32$ and $2y^2-4y=2(y-1)^2-2$.`,R`So $h+k=2(x-4)^2+2(y-1)^2-34\ge-34$, with equality at $x=4$, $y=1$.`,R`The minimum is $\mathbf{-34}$.`]) }
+];
+EX.t3=[
+ { level:'A. The discriminant', id:'t3q1', type:'num', q:R`Find the discriminant $b^2-4ac$ of $2x^2+3x-5=0$. ${NUMF}`, ans:49,
+   sol:S([R`$a=2$, $b=3$, $c=-5$. So $\Delta=3^2-4(2)(-5)=9+40=\mathbf{49}$.`]) },
+ { id:'t3q2', type:'mc', q:R`How many real solutions does $x^2+4x+4=0$ have?`, opts:[R`None`,R`Exactly one`,R`Exactly two`,R`Infinitely many`], ans:1,
+   sol:S([R`$\Delta=16-16=0$, so there is exactly one solution (Theorem 46): $x=-2$.`,R`Indeed $x^2+4x+4=(x+2)^2$.`]) },
+ { id:'t3q3', type:'num', q:R`Find the discriminant of $x^2-6x+10=0$. ${NUMF}`, ans:-4,
+   sol:S([R`$a=1$, $b=-6$, $c=10$. $\Delta=(-6)^2-4(1)(10)=36-40=\mathbf{-4}$.`,R`The discriminant is negative, so this equation has no real solution.`]) },
+ { level:'B. Using the formula', id:'t3q4', type:'set', q:R`Use the quadratic formula to solve $x^2+x-6=0$. Give the two solutions separated by a comma.`, ans:'2,-3',
+   sol:S([R`$a=1$, $b=1$, $c=-6$. $\Delta=1+24=25$.`,R`$x=\dfrac{-1\pm5}2$, so $x=\mathbf2$ or $x=\mathbf{-3}$.`]) },
+ { id:'t3q5', type:'num', q:R`Use the formula to solve $2x^2-7x+3=0$. What is the larger solution? ${NUMF}`, ans:3,
+   sol:S([R`$a=2$, $b=-7$, $c=3$. $\Delta=49-24=25$.`,R`$x=\dfrac{7\pm5}4$, so $x=3$ or $x=\dfrac12$. The larger one is $\mathbf3$.`]) },
+ { id:'t3q6', type:'mc', q:R`How many real solutions does $3x^2-2x+5=0$ have?`, opts:[R`None`,R`Exactly one`,R`Exactly two`,R`It cannot be decided`], ans:0,
+   sol:S([R`$\Delta=(-2)^2-4(3)(5)=4-60=-56<0$.`,R`By Theorem 46 there is <strong>no</strong> real solution.`]) },
+ { id:'t3q7', type:'num', q:R`The solutions of $x^2-4x-1=0$ are $x=2\pm\sqrt k$. Find $k$. ${NUMF}`, ans:5,
+   sol:S([R`$\Delta=16+4=20$ and $\sqrt{20}=2\sqrt5$.`,R`$x=\dfrac{4\pm2\sqrt5}2=2\pm\sqrt5$, so $k=\mathbf5$.`]) },
+ { level:'C. Choosing the unknown number', id:'t3q8', type:'num', q:R`For which positive value of $k$ does $x^2+kx+9=0$ have exactly one solution? ${NUMF}`, ans:6,
+   sol:S([R`Exactly one solution means $\Delta=0$ (Technique 113): $k^2-4(1)(9)=0$, so $k^2=36$.`,R`$k=6$ or $k=-6$. The positive value is $\mathbf6$. Check: $x^2+6x+9=(x+3)^2$. &#10003;`]) },
+ { id:'t3q9', type:'num', q:R`For how many whole numbers $k$ from $1$ to $20$ does $x^2+kx+k=0$ have at least one real solution? ${NUMF}`, ans:17,
+   sol:S([R`At least one solution means $\Delta\ge0$: $k^2-4k\ge0$, that is $k(k-4)\ge0$.`,R`Since $k>0$ this needs $k\ge4$.`,R`The values are $k=4,5,\dots,20$, which is $20-4+1=\mathbf{17}$ values. (At $k=4$, $\Delta=0$: one solution.)`]) },
+ { id:'t3q10', type:'num', q:R`${CQ} <strong>Romanian MO 2023.</strong> For positive integers $0\lt a\le b$ consider $x^2+(a+b-1)x+ab-a-b=0$. Its discriminant simplifies to $(a-b)^2+2(a+b)+1$, which is always positive, so there are always two different real solutions. For $a=2$, $b=5$, find the discriminant. ${NUMF}`, ans:24,
+   sol:S([R`Expand $\Delta=(a+b-1)^2-4(ab-a-b)=a^2+b^2+1+2ab-2a-2b-4ab+4a+4b=(a-b)^2+2(a+b)+1$.`,R`Each part is non-negative and $2(a+b)+1>0$, so $\Delta>0$: always two solutions (Theorem 46).`,R`For $a=2$, $b=5$: $\Delta=9+14+1=\mathbf{24}$. Direct check: the equation is $x^2+6x+3=0$ and $36-12=24$. &#10003;`]) }
+];
+EX.t4=[
+ { level:'A. Forming from a story', id:'t4q1', type:'num', q:R`Two consecutive positive integers have product $56$. What is the smaller one? ${NUMF}`, ans:7,
+   sol:S([R`Let them be $n$ and $n+1$: $n(n+1)=56$, so $n^2+n-56=0$.`,R`$(n+8)(n-7)=0$. Since $n>0$, $n=\mathbf7$ (the numbers are $7$ and $8$).`]) },
+ { id:'t4q2', type:'num', q:R`A rectangular lawn is $3$ m longer than it is wide, and its area is $70$ m&sup2;. How wide is it, in metres? ${NUMF}`, ans:7,
+   sol:S([R`Let the width be $w$ m: $w(w+3)=70$, so $w^2+3w-70=0$.`,R`$(w+10)(w-7)=0$. A width is positive, so $w=\mathbf7$ m (the length is $10$ m).`]) },
+ { id:'t4q3', type:'num', q:R`A ball's height is $h=-5t^2+10t+15$ metres after $t$ seconds. After how many seconds does it land? ${NUMF}`, ans:3,
+   sol:S([R`It lands when $h=0$: $-5t^2+10t+15=0$. Divide by $-5$: $t^2-2t-3=0$.`,R`$(t-3)(t+1)=0$, so $t=\mathbf3$ seconds (the value $t=-1$ is before the throw).`]) },
+ { level:'B. Fractions and square roots', id:'t4q4', type:'num', q:R`Solve $x+\dfrac{12}x=7$ (with $x\ne0$). What is the larger solution? ${NUMF}`, ans:4,
+   sol:S([R`Multiply every term by $x$ (Technique 115): $x^2+12=7x$, so $x^2-7x+12=0$.`,R`$(x-3)(x-4)=0$. Both are allowed (neither is $0$). The larger is $\mathbf4$. Check: $4+3=7$. &#10003;`]) },
+ { id:'t4q5', type:'num', q:R`Solve $\dfrac1x+\dfrac1{x+1}=\dfrac56$ for positive $x$. ${NUMF}`, ans:2,
+   sol:S([R`Excluded values: $x=0$ and $x=-1$. Multiply every term by $6x(x+1)$: $6(x+1)+6x=5x(x+1)$.`,R`$12x+6=5x^2+5x$, so $5x^2-7x-6=0$ and $(5x+3)(x-2)=0$.`,R`$x=-\dfrac35$ or $x=2$. The positive solution is $\mathbf2$. Check: $\dfrac12+\dfrac13=\dfrac56$. &#10003;`]) },
+ { id:'t4q6', type:'num', q:R`Solve $\sqrt{x+6}=x$. ${NUMF}`, ans:3,
+   sol:S([R`Square both sides (Technique 116): $x+6=x^2$, so $x^2-x-6=0$ and $(x-3)(x+2)=0$.`,R`Check $x=3$: $\sqrt9=3$ &#10003;. Check $x=-2$: $\sqrt4=2\ne-2$ &#10007;.`,R`The only solution is $x=\mathbf3$.`]) },
+ { id:'t4q7', type:'mc', q:R`Solve $\sqrt{x+2}=x$. Which statement is correct?`, opts:[R`The only solution is $x=2$`,R`The only solution is $x=-1$`,R`Both $x=2$ and $x=-1$ are solutions`,R`There is no solution`], ans:0,
+   sol:S([R`Squaring: $x+2=x^2$, so $x^2-x-2=0$ and $(x-2)(x+1)=0$, giving candidates $2$ and $-1$.`,R`Check $x=2$: $\sqrt4=2$ &#10003;. Check $x=-1$: $\sqrt1=1\ne-1$ &#10007; (a false solution created by squaring, Theorem 47).`]) },
+ { level:'C. Fourth powers and a competition', id:'t4q8', type:'set', q:R`Solve $x^4-13x^2+36=0$. Give all the solutions separated by commas.`, ans:'2,-2,3,-3',
+   sol:S([R`Let $u=x^2$ (Technique 117): $u^2-13u+36=0$, so $(u-4)(u-9)=0$ and $u=4$ or $u=9$.`,R`$x^2=4$ gives $x=\pm2$ and $x^2=9$ gives $x=\pm3$. There are four solutions: $\mathbf{2,-2,3,-3}$.`]) },
+ { id:'t4q9', type:'num', q:R`How many real solutions does $x^4-3x^2-4=0$ have? ${NUMF}`, ans:2,
+   sol:S([R`Let $u=x^2$: $u^2-3u-4=0$, so $(u-4)(u+1)=0$ and $u=4$ or $u=-1$.`,R`$x^2=4$ gives $x=\pm2$. But $x^2=-1$ is impossible. So there are $\mathbf2$ real solutions.`]) },
+ { id:'t4q10', type:'num', q:R`${CQ} <strong>Dutch MO 2022.</strong> For how many integers $n$ with $1\le n\le800$ is $8n+1$ a perfect square? ${NUMF}`, ans:39,
+   sol:S([R`If $8n+1=m^2$ then $m$ is odd (the left side is odd). Write $m=2k+1$ with $k\ge1$.`,R`$8n+1=4k^2+4k+1$, so $8n=4k(k+1)$ and $n=\dfrac{k(k+1)}2$.`,R`We need $n\le800$, that is $k(k+1)\le1600$. Since $39\times40=1560\le1600$ but $40\times41=1640>1600$, the values are $k=1,2,\dots,39$.`,R`Each $k$ gives a different $n$, so the answer is $\mathbf{39}$.`]) }
+];
+EX.t5=[
+ { level:'A. Sum and product of roots (E)', id:'t5q1', type:'num', q:R`(E) What is the sum of the roots of $2x^2-6x+1=0$? ${NUMF}`, ans:3,
+   sol:S([R`Sum $=-\dfrac ba=-\dfrac{-6}2=\mathbf3$ (Theorem 48). We did not need to solve the equation.`]) },
+ { id:'t5q2', type:'num', q:R`(E) What is the product of the roots of $3x^2+5x-12=0$? ${NUMF}`, ans:-4,
+   sol:S([R`Product $=\dfrac ca=\dfrac{-12}3=\mathbf{-4}$.`,R`Check by factorising: $(3x-4)(x+3)=0$ has roots $\dfrac43$ and $-3$, with product $-4$. &#10003;`]) },
+ { id:'t5q3', type:'num', q:R`(E) The equation $x^2-5x+k=0$ has $x=2$ as a root. Find $k$. ${NUMF}`, ans:6,
+   sol:S([R`The roots add to $5$, so the other root is $5-2=3$.`,R`The product of the roots is $k$, so $k=2\times3=\mathbf6$. Check: $4-10+6=0$. &#10003;`]) },
+ { id:'t5q4', type:'num', q:R`(E) The roots of $x^2-7x+3=0$ are $\alpha$ and $\beta$. Find $\alpha^2+\beta^2$ without solving. ${NUMF}`, ans:43,
+   sol:S([R`$\alpha+\beta=7$ and $\alpha\beta=3$.`,R`$\alpha^2+\beta^2=(\alpha+\beta)^2-2\alpha\beta=49-6=\mathbf{43}$ (Technique 118).`]) },
+ { id:'t5q5', type:'num', q:R`(E) A quadratic with leading coefficient $1$ has roots $3$ and $-2$. What is the coefficient of $x$? ${NUMF}`, ans:-1,
+   sol:S([R`The quadratic is $x^2-(\text{sum})x+(\text{product})$. The sum is $3+(-2)=1$ and the product is $-6$.`,R`So it is $x^2-x-6=0$, and the coefficient of $x$ is $\mathbf{-1}$. Check: $(x-3)(x+2)=x^2-x-6$. &#10003;`]) },
+ { level:'B. Quadratics which never go below zero (E)', id:'t5q6', type:'num', q:R`(E) What is the largest value of $k$ for which $x^2+kx+9\ge0$ for <strong>every</strong> real $x$? ${NUMF}`, ans:6,
+   sol:S([R`Here $a=1>0$, so by Theorem 49 we need $\Delta=k^2-36\le0$.`,R`That gives $-6\le k\le6$. The largest value is $\mathbf6$ (then $x^2+6x+9=(x+3)^2\ge0$).`]) },
+ { id:'t5q7', type:'num', q:R`${CQ} <strong>Italian MO 2024.</strong> Positive reals $a,b,c$ satisfy $ac=9$, and $\dfrac a{x^2}+\dfrac b{xy}+\dfrac c{y^2}\ge0$ for all real $x,y$ with $xy\ne0$. What is the largest possible value of $b$? ${NUMF}`, ans:6,
+   sol:S([R`Multiply the expression by $x^2>0$ and put $t=\dfrac xy$, which can be any non-zero real number: $a+bt+ct^2\ge0$ for all such $t$.`,R`This is the quadratic $ct^2+bt+a$ with $c>0$. If $\Delta>0$ it would dip below zero between its two roots (which have the same sign as $-b/2c<0$, so they include non-zero values of $t$). By Theorem 49 we need $\Delta=b^2-4ac\le0$.`,R`$b^2\le4ac=36$, so $b\le6$. The value $b=6$ works with $a=c=3$: $3t^2+6t+3=3(t+1)^2\ge0$.`,R`The largest possible $b$ is $\mathbf6$.`]) },
+ { level:'C. Competition questions (E)', id:'t5q8', type:'num', q:R`${CQ} <strong>Turkey IMO TST 2022.</strong> Let $c$ be a real number. For all real $a$ and $b$, the function $f(x)=x^2-2ax+b$ satisfies $f(c)\,f(-c)\ge f(a)$. Find the positive value of $c$. ${NUMF}`, ans:0.5,
+   sol:S([R`Expand: $f(c)f(-c)=(c^2+b-2ac)(c^2+b+2ac)=(c^2+b)^2-4a^2c^2$, and $f(a)=b-a^2$.`,R`The condition becomes $(c^2+b)^2-b+a^2(1-4c^2)\ge0$ for all $a,b$.`,R`<strong>Large $a$.</strong> If $1-4c^2<0$, taking $a$ large breaks it. So $1-4c^2\ge0$, that is $|c|\le\dfrac12$.`,R`<strong>Take $a=0$.</strong> Then $(c^2+b)^2-b=b^2+(2c^2-1)b+c^4\ge0$ for all $b$. By Theorem 49 we need $\Delta=(2c^2-1)^2-4c^4=1-4c^2\le0$, so $|c|\ge\dfrac12$.`,R`Together, $|c|=\dfrac12$. The positive value is $\mathbf{\dfrac12}$.`]) },
+ { id:'t5q9', type:'num', q:R`${CQ} <strong>HMMT 2023.</strong> Among all quadratics $f$ with $f(1)=16$ whose graph stays on or above both $y=(x+3)^2$ and $y=x^2+9$, find the minimum possible value of $f(0)$. ${NUMF}`, ans:10.5,
+   sol:S([R`$f(x)-(x+3)^2\ge0$ for all $x$, and it equals $16-16=0$ at $x=1$. A non-negative quadratic which is $0$ at $x=1$ must touch the axis there, so it has the form $k(x-1)^2$ with $k\ge0$. Thus $f(x)=(x+3)^2+k(x-1)^2$.`,R`Now we need $f(x)\ge x^2+9$: $(x+3)^2-x^2-9+k(x-1)^2=6x+k(x-1)^2\ge0$, that is $kx^2+(6-2k)x+k\ge0$ for all $x$.`,R`By Theorem 49: $k>0$ and $(6-2k)^2-4k^2\le0$, which simplifies to $36-24k\le0$, so $k\ge\dfrac32$.`,R`$f(0)=9+k\ge9+\dfrac32=\mathbf{\dfrac{21}2}$, reached when $k=\dfrac32$.`]) },
+ { id:'t5q10', type:'num', q:R`${CQ} <strong>Philippines MO 2022.</strong> What is the largest multiple of $7$ below $10000$ which is the sum of the squares of three consecutive integers? ${NUMF}`, ans:8750,
+   sol:S([R`The three integers are $n-1,\ n,\ n+1$. Their squares add to $(n-1)^2+n^2+(n+1)^2=3n^2+2$.`,R`Size: $3n^2+2<10000$ gives $n^2\le3332$, so $n\le57$ (since $57^2=3249$ and $58^2=3364$).`,R`Divisibility: $7\mid3n^2+2$ means $3n^2\equiv5\pmod 7$. Multiplying by $5$ (as $3\times5\equiv1$) gives $n^2\equiv25\equiv4$, so $n\equiv2$ or $5\pmod7$.`,R`Search downwards from $57$: $57\equiv1$, $56\equiv0$, $55\equiv6$, $54\equiv5$ &#10003;. So $n=54$.`,R`$3(54)^2+2=3(2916)+2=\mathbf{8750}=7\times1250$. &#10003;`]) }
+];
+EX.t6=[
+ { level:'A. Factorising', id:'h1', type:'set', q:R`Solve $x^2-8x+15=0$. Give the two solutions separated by a comma.`, ans:'3,5',
+   sol:S([R`Numbers which multiply to $15$ and add to $-8$: $-3$ and $-5$.`,R`$(x-3)(x-5)=0$, so $x=\mathbf3$ or $x=\mathbf5$.`]) },
+ { id:'h2', type:'set', q:R`Solve $x^2+3x-10=0$. Give the two solutions separated by a comma.`, ans:'2,-5',
+   sol:S([R`Numbers which multiply to $-10$ and add to $3$: $5$ and $-2$.`,R`$(x+5)(x-2)=0$, so $x=\mathbf{-5}$ or $x=\mathbf2$.`]) },
+ { id:'h3', type:'num', q:R`Solve $3x^2-x-2=0$. What is the larger solution? ${NUMF}`, ans:1,
+   sol:S([R`$a\times c=-6$; the numbers $-3$ and $2$ multiply to $-6$ and add to $-1$. Split: $3x^2-3x+2x-2=3x(x-1)+2(x-1)=(3x+2)(x-1)$.`,R`So $x=-\dfrac23$ or $x=\mathbf1$. The larger is $1$.`]) },
+ { id:'h4', type:'mc', q:R`Which equation has the solutions $x=2$ and $x=-7$?`, opts:[R`$(x+2)(x-7)=0$`,R`$(x-2)(x+7)=0$`,R`$(x-2)(x-7)=0$`,R`$(x+2)(x+7)=0$`], ans:1,
+   sol:S([R`The bracket $(x-p)$ is zero at $x=p$. For $x=2$ we need $(x-2)$, and for $x=-7$ we need $(x+7)$.`,R`So the equation is $(x-2)(x+7)=0$.`]) },
+ { level:'B. Completing the square', id:'h5', type:'set', q:R`Solve $x^2-10x+16=0$ by completing the square. Give the two solutions separated by a comma.`, ans:'8,2',
+   sol:S([R`$x^2-10x=-16$. Add $25$ to both sides: $(x-5)^2=9$.`,R`$x-5=\pm3$, so $x=\mathbf8$ or $x=\mathbf2$.`]) },
+ { id:'h6', type:'num', q:R`What is the least value of $x^2+8x+3$? ${NUMF}`, ans:-13,
+   sol:S([R`$x^2+8x+3=(x+4)^2-16+3=(x+4)^2-13$.`,R`The least value is $\mathbf{-13}$, at $x=-4$.`]) },
+ { id:'h7', type:'mc', q:R`Why does $x^2-4x+7=0$ have no real solution?`, opts:[R`It equals $(x-2)^2+3$, which is never $0$`,R`Because $7$ is a prime number`,R`Because $-4$ is negative`,R`Because the equation has a repeated root`], ans:0,
+   sol:S([R`$x^2-4x+7=(x-2)^2-4+7=(x-2)^2+3\ge3$.`,R`A value which is always at least $3$ is never $0$, so there is no real solution.`]) },
+ { level:'C. Formula and discriminant', id:'h8', type:'num', q:R`Find the discriminant of $3x^2-4x-4=0$. ${NUMF}`, ans:64,
+   sol:S([R`$a=3$, $b=-4$, $c=-4$. $\Delta=16-4(3)(-4)=16+48=\mathbf{64}$.`,R`The discriminant is a perfect square, so the equation factorises: $(3x+2)(x-2)=0$.`]) },
+ { id:'h9', type:'num', q:R`Use the formula to solve $2x^2+x-6=0$. What is the larger solution? ${NUMF}`, ans:1.5,
+   sol:S([R`$a=2$, $b=1$, $c=-6$. $\Delta=1+48=49$.`,R`$x=\dfrac{-1\pm7}4$, so $x=\dfrac32$ or $x=-2$. The larger is $\mathbf{\dfrac32}$.`]) },
+ { id:'h10', type:'num', q:R`For which value of $k$ does $x^2-8x+k=0$ have exactly one solution? ${NUMF}`, ans:16,
+   sol:S([R`One solution means $\Delta=0$: $64-4k=0$, so $k=\mathbf{16}$.`,R`Check: $x^2-8x+16=(x-4)^2$. &#10003;`]) },
+ { id:'h11', type:'num', q:R`For how many <strong>integer</strong> values of $m$ does $x^2+mx+1=0$ have <strong>no</strong> real solution? ${NUMF}`, ans:3,
+   sol:S([R`No real solution means $\Delta<0$: $m^2-4<0$, so $m^2\lt4$, that is $-2\lt m\lt2$.`,R`The integers are $-1,0,1$: $\mathbf3$ values. (At $m=\pm2$, $\Delta=0$, which gives one solution.)`]) },
+ { level:'D. Forming and disguised equations', id:'h12', type:'num', q:R`A rectangle has perimeter $30$ m and area $56$ m&sup2;. How long, in metres, is its longer side? ${NUMF}`, ans:8,
+   sol:S([R`Let the sides be $x$ and $15-x$ (the perimeter $30$ gives a sum of $15$). Area: $x(15-x)=56$, so $x^2-15x+56=0$.`,R`$(x-7)(x-8)=0$. The sides are $7$ and $8$. The longer side is $\mathbf8$ m.`]) },
+ { id:'h13', type:'num', q:R`A triangle's base is $4$ cm longer than its height, and its area is $30$ cm&sup2;. What is the height, in cm? ${NUMF}`, ans:6,
+   sol:S([R`Let the height be $h$: $\tfrac12h(h+4)=30$, so $h^2+4h-60=0$.`,R`$(h+10)(h-6)=0$. A height is positive, so $h=\mathbf6$ cm (the base is $10$ cm; area $\tfrac12\times10\times6=30$). &#10003;`]) },
+ { id:'h14', type:'num', q:R`Solve $\dfrac2x+\dfrac3{x+1}=2$ for positive $x$. ${NUMF}`, ans:2,
+   sol:S([R`Excluded: $x=0,-1$. Multiply by $x(x+1)$: $2(x+1)+3x=2x(x+1)$.`,R`$5x+2=2x^2+2x$, so $2x^2-3x-2=0$ and $(2x+1)(x-2)=0$.`,R`$x=-\dfrac12$ or $x=2$. The positive one is $\mathbf2$. Check: $1+1=2$. &#10003;`]) },
+ { id:'h15', type:'num', q:R`Solve $x^4-10x^2+9=0$. What is the sum of the <strong>positive</strong> solutions? ${NUMF}`, ans:4,
+   sol:S([R`Let $u=x^2$: $u^2-10u+9=0$, so $(u-1)(u-9)=0$ and $u=1$ or $u=9$.`,R`$x=\pm1$ or $x=\pm3$. The positive solutions are $1$ and $3$, with sum $\mathbf4$.`]) },
+ { level:'E. Roots and extreme values (E)', id:'h16', type:'num', q:R`(E) One root of $x^2-9x+k=0$ is twice the other root. Find $k$. ${NUMF}`, ans:18,
+   sol:S([R`Let the roots be $r$ and $2r$. Their sum is $3r=9$, so $r=3$ and the roots are $3$ and $6$.`,R`The product is $k=3\times6=\mathbf{18}$. Check: $x^2-9x+18=(x-3)(x-6)$. &#10003;`]) },
+ { id:'h17', type:'num', q:R`(E) What is the greatest value of $5+8x-2x^2$? ${NUMF}`, ans:13,
+   sol:S([R`$5+8x-2x^2=5-2(x^2-4x)=5-2\left[(x-2)^2-4\right]=13-2(x-2)^2$.`,R`The square is at least $0$, so the greatest value is $\mathbf{13}$, at $x=2$.`]) },
+ { level:'F. Challenge', id:'h18', type:'num', q:R`At a party everyone shakes hands with everyone else exactly once. There were $105$ handshakes in total. How many people were at the party? ${NUMF}`, ans:15,
+   sol:S([R`With $n$ people, each of the $n$ people shakes $n-1$ hands, but every handshake is counted twice. So the number of handshakes is $\dfrac{n(n-1)}2=105$.`,R`$n^2-n-210=0$, so $(n-15)(n+14)=0$. A number of people is positive, so $n=\mathbf{15}$. Check: $\dfrac{15\times14}2=105$. &#10003;`]) }
+];
+const CONCEPTS={
+ fa:{label:'Factorising and the null factor law',tab:'t1',where:'Tab 1, Theorem 43 and Techniques 108 and 109',
+   tips:['A quadratic must equal <strong>zero</strong> before you factorise: move every term to one side first.','Find two numbers with the right <strong>product and sum</strong>. For $ax^2+bx+c$ use the product $a\\times c$ and split the middle term.','Never divide by $x$: take out $x$ as a factor, or you will lose the solution $x=0$.']},
+ cs:{label:'Completing the square',tab:'t2',where:'Tab 2, Theorem 44 and Techniques 110 and 111',
+   tips:['Half of the $x$ coefficient, squared, is the missing corner. Add it to <strong>both</strong> sides.','Taking a square root always gives <strong>plus and minus</strong>. A square can never equal a negative number.','Write the expression as $a(x+h)^2+m$: then $m$ is the least value if $a&gt;0$ and the greatest if $a&lt;0$.']},
+ fm:{label:'The formula and the discriminant',tab:'t3',where:'Tab 3, Theorems 45 and 46 and Techniques 112 and 113',
+   tips:['Write $a$, $b$, $c$ with their signs, and compute $b^2-4ac$ first, using a bracket for a negative $b$.','$\\Delta&gt;0$: two solutions. $\\Delta=0$: one solution. $\\Delta&lt;0$: none.','For a condition on an unknown number $k$, write $\\Delta$ as an expression in $k$ and set the right condition.']},
+ fo:{label:'Forming and disguised quadratics',tab:'t4',where:'Tab 4, Theorem 47 and Techniques 114 to 117',
+   tips:['Write &ldquo;Let $x$ be&hellip;&rdquo; with units, build the equation, then <strong>reject</strong> answers which do not fit the story.','Multiply every term to clear fractions, and list the excluded values first.','After squaring, <strong>check every candidate in the original equation</strong>. For $x^4$ equations let $u=x^2$ and remember $u$ cannot be negative.']},
+ vt:{label:'Sum, product and never-negative quadratics (E)',tab:'t5',where:'Tab 5, Theorems 48 and 49 and Technique 118',
+   tips:['Sum of roots $=-\\dfrac ba$, product $=\\dfrac ca$. Rewrite expressions like $\\alpha^2+\\beta^2$ using only these.','$f(x)\\ge0$ for all $x$ needs $a&gt;0$ <strong>and</strong> $\\Delta\\le0$. Check the sign of $a$ as well.','For a competition problem, try a special value (such as $a=0$) first, then use the discriminant on what is left.']}
+};
+const SKILLS={
+ U:{label:'Understand (definitions and properties)',tips:['Before choosing an answer, <strong>explain the idea in one full sentence</strong> in your own words, then match it to an option.']},
+ C:{label:'Compute (carry out a method)',tips:['Cover the worked example, redo it yourself, then compare line by line. <strong>Write every step</strong> rather than doing it in your head.']},
+ A:{label:'Apply (use it in a problem or context)',tips:['Underline what is <strong>given</strong> and what is <strong>asked</strong>, turn the story into a maths sentence, and only then calculate. Check that the answer makes sense in the story.']},
+ Rz:{label:'Reason (multi-step and challenge problems)',tips:['Break the problem into small steps. After each step ask &ldquo;what does this tell me?&rdquo; and test a small case before the big one.']}
+};
+const TAGS={
+ t1q1:['fa','U'],t1q2:['fa','C'],t1q3:['fa','C'],t1q4:['fa','C'],t1q5:['fa','C'],t1q6:['fa','C'],t1q7:['fa','U'],t1q8:['fa','C'],t1q9:['fa','A'],t1q10:['fa','Rz'],
+ t2q1:['cs','U'],t2q2:['cs','C'],t2q3:['cs','C'],t2q4:['cs','C'],t2q5:['cs','C'],t2q6:['cs','C'],t2q7:['cs','U'],t2q8:['cs','C'],t2q9:['cs','A'],t2q10:['cs','Rz'],
+ t3q1:['fm','C'],t3q2:['fm','U'],t3q3:['fm','C'],t3q4:['fm','C'],t3q5:['fm','C'],t3q6:['fm','U'],t3q7:['fm','C'],t3q8:['fm','C'],t3q9:['fm','Rz'],t3q10:['fm','Rz'],
+ t4q1:['fo','A'],t4q2:['fo','A'],t4q3:['fo','A'],t4q4:['fo','C'],t4q5:['fo','C'],t4q6:['fo','C'],t4q7:['fo','U'],t4q8:['fo','C'],t4q9:['fo','U'],t4q10:['fo','Rz'],
+ t5q1:['vt','C'],t5q2:['vt','C'],t5q3:['vt','C'],t5q4:['vt','C'],t5q5:['vt','U'],t5q6:['vt','C'],t5q7:['vt','Rz'],t5q8:['vt','Rz'],t5q9:['vt','Rz'],t5q10:['vt','Rz'],
+ h1:['fa','C'],h2:['fa','C'],h3:['fa','C'],h4:['fa','U'],h5:['cs','C'],h6:['cs','C'],h7:['cs','U'],h8:['fm','C'],h9:['fm','C'],h10:['fm','C'],h11:['fm','Rz'],h12:['fo','A'],h13:['fo','A'],h14:['fo','C'],h15:['fo','C'],h16:['vt','C'],h17:['vt','C'],h18:['fo','Rz']
+};
+const TAB_NAMES={t1:'Tab 1 Factorise and Solve',t2:'Tab 2 Completing the Square',t3:'Tab 3 The Formula and the Discriminant',t4:'Tab 4 From Words, and Equations in Disguise',t5:'Tab 5 Sum, Product and Extreme Values',t6:'Tab 6 Homework'};
+
+/* ============ EXERCISE ENGINE ============ */
+const EXMAP={}, ST={};
+const now=()=>Date.now()+(window.__skew||0);
+function normSet(s){
+  s=cleanNum(s).toLowerCase().trim();
+  if(/∅|empty|^\{\s*\}$/.test(s)) return '';
+  s=s.replace(/[{}\s]/g,''); const arr=s.split(',').filter(x=>x!==''); arr.sort(sorter); return arr.join(',');
+}
+function parseFact(s){
+  s=String(s).toLowerCase().replace(/[×x·\*]/g,'*').replace(/²/g,'^2').replace(/³/g,'^3').replace(/\s/g,'');
+  if(!s) return null; const m={};
+  for(const t of s.split('*')){ const mm=t.match(/^(\d+)(?:\^(\d+))?$/); if(!mm) return null; const p=+mm[1], k=mm[2]?+mm[2]:1; m[p]=(m[p]||0)+k; }
+  return m;
+}
+function sameFact(a,b){ const ka=Object.keys(a), kb=Object.keys(b); return ka.length===kb.length && ka.every(k=>a[k]===b[k]); }
+
+/* live LaTeX preview of a typed factorisation */
+function factToLatex(raw){
+  const s0=String(raw).trim(); if(!s0) return {state:'empty'};
+  let t=s0.toLowerCase().replace(/[×x·]/g,'*').replace(/²/g,'^2').replace(/³/g,'^3').replace(/\s/g,'');
+  const tm=t.match(/[*^]+$/); let dang='';
+  if(tm){ if(tm[0].length>1) return {state:'bad'}; dang=tm[0]; t=t.slice(0,-1); }
+  if(!t) return {state:'bad'};
+  const out=[], bases=[];
+  for(const p of t.split('*')){ const m=p.match(/^(\d+)(?:\^(\d+))?$/); if(!m) return {state:'bad'}; bases.push(+m[1]); out.push(m[2]!==undefined? m[1]+'^{'+m[2]+'}' : m[1]); }
+  if(dang==='^') out[out.length-1]+='^{\\square}';
+  let tex=out.join('\\times ');
+  if(dang==='*') tex+='\\times\\,\\square';
+  const notPrime=[...new Set(bases.filter(b=>!isPrime(b)))];
+  return {state:'ok',tex,notPrime};
+}
+const _pt={};
+function factPreview(id){
+  const el=document.getElementById('prev-'+id), inp=document.getElementById('inp-'+id); if(!el||!inp) return;
+  const r=factToLatex(inp.value); let h='<span class="lab">Preview</span>';
+  if(r.state==='empty') h+='<span class="msg">Your answer will appear here as you type, for example $2^3\\times3\\times5$.</span>';
+  else if(r.state==='bad') h+='<span class="msg">This cannot be read yet. Use numbers, <kbd class="k">^</kbd> and <kbd class="k">*</kbd> only.</span>';
+  else { h+='<span class="text-lg">$'+r.tex+'$</span>'; if(r.notPrime.length) h+='<span class="block text-xs text-amber-700 font-semibold mt-1">Not all factors are prime yet: '+r.notPrime.map(b=>'$'+b+'$').join(', ')+' can be split further.</span>'; }
+  el.innerHTML=h; clearTimeout(_pt[id]); _pt[id]=setTimeout(()=>typeset(el),120);
+}
+
+function exHTML(e,n){
+  let inp='';
+  const enter=`onkeydown="if(event.key==='Enter')checkEx('${e.id}')"`;
+  if(e.type==='num') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="Your answer" ${enter}>`;
+  else if(e.type==='set') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="e.g. 2, 3, 5" ${enter}><p class="text-xs text-slate-500 mt-1">Type the elements separated by commas.</p>`;
+  else if(e.type==='fact') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="Type your factorisation" oninput="factPreview('${e.id}')" ${enter}><p class="text-xs text-slate-500 mt-1">Use <kbd class="k">^</kbd> for a power and <kbd class="k">*</kbd> for $\\times$. Primes only.</p><div class="fprev" id="prev-${e.id}"></div>`;
+  else if(e.type==='alg') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="Type your answer" autocomplete="off" oninput="algPreview('${e.id}')" ${enter}><p class="text-xs text-slate-500 mt-1">Use <kbd class="k">^</kbd> for powers, <kbd class="k">/</kbd> for fractions and brackets where needed (3x, x^2, (y+5)/3, sqrt(A/pi)).</p><div class="fprev" id="prev-${e.id}"></div>`;
+  else if(e.type==='text') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="Your answer" ${enter}>`;
+  else if(e.type==='mc') inp=e.opts.map((o,i)=>`<button class="opt" id="opt-${e.id}-${i}" onclick="pickOpt('${e.id}',${i})">${o}</button>`).join('');
+  return `<div class="ex-card" id="card-${e.id}" onfocusin="markSeen('${e.id}')" onclick="markSeen('${e.id}')"><div class="flex items-start gap-3"><div class="qnum">${n}</div><div class="flex-1 min-w-0">
+    <div class="qtext text-slate-800 leading-relaxed">${e.q}</div>
+    <div class="mt-3">${inp}</div>
+    <div class="mt-3 flex items-center gap-3 flex-wrap"><button class="btn" id="btn-${e.id}" onclick="checkEx('${e.id}')">Check answer</button><span id="att-${e.id}" class="text-xs font-semibold text-slate-500">Attempts left: 3</span></div>
+    <div id="fb-${e.id}" class="mt-2 text-sm font-semibold"></div>
+    <div id="sol-${e.id}" class="hidden mt-3 sol-box"><h4 class="font-bold text-slate-800 mb-1" id="solh-${e.id}">Step-by-step solution</h4>${e.sol}</div>
+  </div></div></div>`;
+}
+function markSeen(id){ const st=ST[id]; if(st && !st.t0 && !st.done){ st.t0=st.last=now(); } }
+function mountEx(key){
+  const box=document.getElementById('ex-'+key); let h='', lv='', n=0;
+  EX[key].forEach(e=>{ if(e.level&&e.level!==lv){ lv=e.level; h+=`<div class="lvl">${lv}</div>`; } e.lv=lv; n++; e.no=n; h+=exHTML(e,n); });
+  box.innerHTML=h;
+  EX[key].forEach(e=>{ EXMAP[e.id]=e; ST[e.id]={tries:0,done:false,pick:null,tab:key,correct:false,t0:null,last:null,log:[]}; });
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting && (en.intersectionRatio>=0.15 || en.intersectionRect.height>=180)) markSeen(en.target.id.slice(5)); }),{threshold:[0.05,0.15,0.3,0.5]});
+    box.querySelectorAll('.ex-card').forEach(c=>io.observe(c));
+  }
+}
+function pickOpt(id,i){ const st=ST[id]; if(st.done) return; markSeen(id); st.pick=i; EXMAP[id].opts.forEach((_,k)=>document.getElementById(`opt-${id}-${k}`).classList.toggle('sel',k===i)); }
+function checkEx(id){
+  const e=EXMAP[id], st=ST[id]; if(st.done) return;
+  const fb=document.getElementById('fb-'+id); let correct=false, ansText=''; const warn=m=>{ fb.className='mt-2 text-sm font-semibold text-amber-700'; fb.textContent=m; };
+  if(e.type==='num'){
+    const raw=document.getElementById('inp-'+id).value; const v=cleanNum(raw).replace(/[, ]/g,''); let val=NaN; const fq=v.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/); if(fq) val=Number(fq[1])/Number(fq[2]); else if(v!=='') val=Number(v); if(v===''||isNaN(val)||!isFinite(val)) return warn('Type a number first (a decimal or a fraction such as 9/4).');
+    ansText=raw.trim(); correct=Math.abs(val-e.ans)<1e-9*Math.max(1,Math.abs(e.ans));
+  } else if(e.type==='alg'){
+    const raw=document.getElementById('inp-'+id).value; if(raw.trim()==='') return warn('Type your answer first.');
+    const r=algTry(raw); if(!r.ok) return warn(r.err==='implicit-number'?'A number goes in front of a letter: write 3x, not x3. This does not use up an attempt.':'This cannot be read yet (see the preview). This does not use up an attempt.');
+    const t=algParse(e.ans); const vs=algVarList(t).join(''), vr=algVarList(r.ast).join('');
+    if(vs!==vr && algVarList(r.ast).length>0 && !(algVarList(t).length===0)) { /* different letters: just wrong, but warn when letter missing entirely */ }
+    ansText=raw.trim(); correct=algEquiv(r.ast,t);
+    if(correct && e.form==='simp'){ const why=algSimple(r.ast); if(!why.ok) return warn('Your expression has the right value, but it is not in the required form yet: '+why.msg+' This does not use up an attempt.'); }
+    if(correct && e.form==='fac'){ const fc=algFacCheck(r.ast,t); if(!fc.ok) return warn(fc.msg+' This does not use up an attempt.'); }
+    if(correct && e.form==='frac'){ const fc=algFracCheck(r.ast,t); if(!fc.ok) return warn(fc.msg+' This does not use up an attempt.'); }
+    if(correct && (e.form==='ind'||e.form==='pos')){ const ic=algIndCheck(r.ast,{pos:e.form==='pos'},t); if(!ic.ok) return warn('Your answer has the right value, but it is not in the required form yet: '+ic.msg+' This does not use up an attempt.'); }
+  } else if(e.type==='set'){
+    const v=document.getElementById('inp-'+id).value; if(v.trim()==='') return warn('Type your answer first.'); ansText=v.trim(); correct=normSet(v)===normSet(e.ans);
+  } else if(e.type==='fact'){
+    const v=document.getElementById('inp-'+id).value; if(v.trim()==='') return warn('Type your answer first.');
+    const pf=parseFact(v); if(!pf) return warn('This cannot be read yet. Use numbers, ^ and * only (see the preview).');
+    ansText=v.trim(); correct = sameFact(pf, parseFact(e.ans)) && Object.keys(pf).every(k=>isPrime(+k));
+  } else if(e.type==='text'){
+    const v=document.getElementById('inp-'+id).value.toLowerCase().replace(/\s/g,''); if(v==='') return warn('Type your answer first.'); ansText=v; correct=e.ans.includes(v);
+  } else if(e.type==='mc'){
+    if(st.pick===null) return warn('Choose an option first.'); ansText=String(e.opts[st.pick]); correct=st.pick===e.ans;
+  }
+  const t=now(); if(!st.t0){ st.t0=st.last=t; }
+  st.log.push({dt:t-st.last, ans:ansText, ok:correct}); st.last=t;
+  st.tries++; const left=3-st.tries; document.getElementById('att-'+id).textContent='Attempts left: '+Math.max(left,0);
+  if(correct) finishEx(id,true); else if(left<=0) finishEx(id,false);
+  else { fb.className='mt-2 text-sm font-semibold text-red-700'; fb.textContent='Not quite. Try again: '+left+' attempt'+(left===1?'':'s')+' left.'; const c=document.getElementById('card-'+id); c.classList.add('bad'); setTimeout(()=>{ if(!st.done) c.classList.remove('bad'); },900); }
+}
+function finishEx(id,ok){
+  const e=EXMAP[id], st=ST[id]; st.done=true; st.correct=ok;
+  const card=document.getElementById('card-'+id), fb=document.getElementById('fb-'+id), sol=document.getElementById('sol-'+id);
+  card.classList.remove('bad'); if(ok) card.classList.add('ok');
+  fb.className='mt-2 text-sm font-bold '+(ok?'text-emerald-700':'text-red-700');
+  { const pts=ok?4-st.tries:0; fb.textContent= ok?`Correct! You earned ${pts} point${pts>1?'s':''} (correct on attempt ${st.tries} of 3).`:'All 3 attempts used: 0 points. Study the full solution below.'; }
+  sol.classList.remove('hidden'); if(!ok) sol.classList.add('fail');
+  document.getElementById('solh-'+id).textContent= ok?'Full solution (compare with your method)':'Full step-by-step solution';
+  document.getElementById('btn-'+id).disabled=true;
+  if(e.type==='mc') e.opts.forEach((_,k)=>{ const b=document.getElementById(`opt-${id}-${k}`); b.disabled=true; b.classList.remove('sel'); if(k===e.ans) b.classList.add('right'); else if(k===st.pick) b.classList.add('wrong'); });
+  else document.getElementById('inp-'+id).disabled=true;
+  typeset(sol); refreshProgress();
+}
+let reportUnlocked=false;
+function allDone(){ return Object.keys(EX).every(k=>EX[k].every(e=>ST[e.id]&&ST[e.id].done)); }
+function refreshProgress(){
+  let done=0,total=0;
+  Object.keys(EX).forEach(k=>{ let d=0; EX[k].forEach(e=>{ total++; if(ST[e.id]&&ST[e.id].done){done++;d++;} }); const b=document.querySelector('.tab-link[data-tab="'+k+'"]'); if(b) b.classList.toggle('tab-done',d===EX[k].length); });
+  document.getElementById('prog-count').textContent=done; document.getElementById('prog-total').textContent=total;
+  let c=0,r=0; EX.t6.forEach(e=>{ if(ST[e.id].done){ ST[e.id].correct?c++:r++; } });
+  document.getElementById('hw-score').textContent=`Homework status: ${c} correct, ${r} revealed after 3 attempts, ${EX.t6.length-c-r} remaining`;
+  const ready=allDone(); const lab=document.getElementById('t7-label');
+  if(lab) lab.textContent='7. Learning Report';
+  if(ready && !reportUnlocked){ reportUnlocked=true; showToast(); }
+  if(document.getElementById('t7').classList.contains('active')) buildReport();
+}
+function showToast(){
+  const t=document.createElement('div'); t.className='toast no-print'; t.id='report-toast';
+  t.innerHTML='<strong>All questions finished.</strong> Your Learning Report is ready.<div class="mt-2"><button class="btn" style="background:#fff;color:#1c2230" onclick="document.getElementById(\'report-toast\').remove();openTab(null,\'t7\')">View my report</button></div>';
+  document.body.appendChild(t);
+}
+
+/* ============ LEARNING REPORT ============ */
+const EFFORT={
+ flu:{label:'Secure',long:'Correct first time',cls:'b-flu',score:1},
+ per:{label:'Persistent',long:'Corrected with real thought between attempts',cls:'b-per',score:0.8},
+ gue:{label:'Guess-and-check',long:'Quick retries, close to guessing',cls:'b-gue',score:0.45},
+ rus:{label:'Rushed',long:'Used the attempts quickly to reach the solution',cls:'b-rus',score:0},
+ str:{label:'Needs support',long:'Real effort, but the idea is not secure yet',cls:'b-str',score:0.2}
+};
+function thrFor(e){
+  const base={mc:4,num:7,set:9,fact:10,text:5,alg:12}[e.type]||7; const tg=TAGS[e.id]||[]; let f=1;
+  if(tg[1]==='Rz') f=1.5; else if(tg[1]==='A') f=1.25;
+  if(/Level 2/.test(e.lv||'')) f*=1.2; if(/Level 3/.test(e.lv||'')) f*=1.5;
+  return base*f*1000;
+}
+function analyzeQ(e){
+  const st=ST[e.id], thr=thrFor(e), L=st.log, n=L.length, quick=L.map(a=>a.dt<thr);
+  const norm=a=>String(a).toLowerCase().replace(/\s/g,'');
+  const wrong=L.filter(a=>!a.ok); const repeated=wrong.length>1 && new Set(wrong.map(a=>norm(a.ans))).size<wrong.length;
+  let key;
+  if(st.correct){ if(n===1) key='flu'; else { const qr=quick.slice(1).filter(Boolean).length; key= qr===0?'per':'gue'; } }
+  else { const q=quick.filter(Boolean).length; key= q===n?'rus' : q>=2?'gue':'str'; }
+  const tg=TAGS[e.id]||['smart','C'];
+  return {id:e.id, tab:st.tab, no:e.no, concept:tg[0], skill:tg[1], n, ok:st.correct, key, repeated, score:EFFORT[key].score, pts:(st.correct?4-n:0), log:L, thr};
+}
+function aggregate(rows){
+  const n=rows.length; if(!n) return null;
+  const sum=f=>rows.reduce((a,r)=>a+f(r),0);
+  const first=rows.filter(r=>r.ok&&r.n===1).length, rev=rows.filter(r=>!r.ok).length;
+  const rush=rows.filter(r=>r.key==='rus'||r.key==='gue').length;
+  const pts=sum(r=>r.pts), score=pts/(3*n);
+  const status= score>=0.8?'sec': score>=0.5?'dev':'need';
+  const by=[0,1,2,3].map(p=>rows.filter(r=>r.pts===p).length);
+  return {n, first, rev, rush, att:sum(r=>r.n)/n, score, pts, max:3*n, by, status, habit: rush/n>=0.34, str: rows.filter(r=>r.key==='str').length};
+}
+const STAT={sec:['Secure','b-sec'],dev:['Developing','b-dev'],need:['Needs support','b-need']};
+function pct(x){ return Math.round(x*100)+'%'; }
+function secs(ms){ return (ms/1000).toFixed(ms<10000?1:0)+'s'; }
+/* ============ KNOWLEDGE MAP  ============ */
+const KM_NODES={
+ fa:[95,195,'Factorising and the null factor law'], cs:[300,75,'Completing the square'], fm:[300,315,'The formula and the discriminant'],
+ fo:[560,195,'Forming and disguised quadratics'], vt:[810,195,'Sum, product and never-negative quadratics (E)']
+};
+const KM_EDGES=[
+ ['fa','cs','Completing the square solves what factorising cannot'],
+ ['cs','fm','The formula is completing the square done once with letters'],
+ ['fa','fo','Most formed equations are solved by factorising'],
+ ['fm','fo','The formula solves the disguised equations that do not factorise'],
+ ['cs','vt','Completing the square shows when a quadratic stays above zero'],
+ ['fm','vt','The formula gives the sum and product of the roots']
+];
+function kmWrap(s,n){ const w=s.split(' '), L=[]; let cur=''; w.forEach(x=>{ if((cur+' '+x).trim().length>n && cur){ L.push(cur); cur=x; } else cur=(cur+' '+x).trim(); }); if(cur) L.push(cur); return L; }
+function kmDownstream(c){ const out=new Set(), q=[c]; while(q.length){ const x=q.pop(); KM_EDGES.forEach(([a,b])=>{ if(a===x && !out.has(b)){ out.add(b); q.push(b); } }); } return [...out]; }
+function kmSupports(c){ const d=kmDownstream(c); if(!d.length) return ''; return `<p class="text-sm text-slate-700 mt-2"><strong>Why fix this first:</strong> this idea feeds ${d.map(x=>'<em>'+KM_NODES[x][2]+'</em>').join(', ')} on the knowledge map.</p>`; }
+function kmapHTML(agg){
+  const W=160, H=62;
+  const edge=(a,b)=>{
+    const [x1,y1]=KM_NODES[a], [x2,y2]=KM_NODES[b]; const dx=x2-x1, dy=y2-y1;
+    const t=Math.min((W/2)/Math.abs(dx||1e-9),(H/2)/Math.abs(dy||1e-9));
+    const sx=x1+dx*t, sy=y1+dy*t, ex=x2-dx*t-Math.sign(dx)*2, ey=y2-dy*t-Math.sign(dy)*2;
+    const risk=agg[a]&&agg[a].status==='need';
+    return `<line x1="${sx.toFixed(1)}" y1="${sy.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="${risk?'#dc2626':'#64748b'}" stroke-width="${risk?2.6:2}" ${risk?'stroke-dasharray="7 5"':''} marker-end="url(#${risk?'kmr':'kmg'})"><title>${KM_NODES[a][2]} leads to ${KM_NODES[b][2]}</title></line>`;
+  };
+  let svg=`<svg viewBox="0 0 1010 390" style="min-width:780px;width:100%" role="img" aria-label="Knowledge map: how the ideas of this section connect, coloured by your score"><defs><marker id="kmg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker><marker id="kmr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>`;
+  svg+=KM_EDGES.map(([a,b])=>edge(a,b)).join('');
+  Object.keys(KM_NODES).forEach(c=>{
+    const [x,y,label]=KM_NODES[c], g=agg[c]; const f=g?g.score:0, hue=Math.round(f*120);
+    const lines=kmWrap(label,19), total=lines.length+1, y0=y-(total*14)/2+11;
+    const stroke=g&&g.status==='need'?'#dc2626':`hsl(${hue},55%,32%)`;
+    svg+=`<g style="cursor:pointer" onclick="openTab(null,'${CONCEPTS[c].tab}')"><title>${CONCEPTS[c].label}: ${g?g.pts+' of '+g.max+' points':'no questions'}. Click to revisit ${CONCEPTS[c].where}.</title>
+      <rect x="${x-W/2}" y="${y-H/2}" width="${W}" height="${H}" rx="12" fill="hsl(${hue},70%,86%)" stroke="${stroke}" stroke-width="${g&&g.status==='need'?3.5:2}"/>`+
+      lines.map((l,i)=>`<text x="${x}" y="${y0+i*14}" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(${hue},60%,16%)" font-family="Inter,Arial,sans-serif">${l}</text>`).join('')+
+      `<text x="${x}" y="${y0+lines.length*14}" text-anchor="middle" font-size="12" font-weight="800" fill="hsl(${hue},65%,22%)" font-family="Inter,Arial,sans-serif">${g?pct(f)+' ('+g.pts+'/'+g.max+')':'-'}</text></g>`;
+  });
+  svg+='</svg>';
+  const weak=Object.keys(KM_NODES).filter(c=>agg[c]&&agg[c].status==='need');
+  const mid=Object.keys(KM_NODES).filter(c=>agg[c]&&agg[c].status==='dev');
+  let note='';
+  if(weak.length){
+    note=`<div class="warn text-sm text-slate-800 mb-3"><p class="font-bold">Where to start</p><p class="mt-1">The red dashed arrows leave a concept with a low score. Ideas further along those arrows are built on it, so improve the <strong>earliest</strong> red concept first: ${weak.map(c=>'<em>'+KM_NODES[c][2]+'</em>').join(', ')}.</p></div>`;
+  } else if(mid.length){
+    note=`<div class="key text-sm text-slate-800 mb-3"><strong>No concept is in the red.</strong> The amber-looking ones (${mid.map(c=>'<em>'+KM_NODES[c][2]+'</em>').join(', ')}) are the best place to gain more points.</div>`;
+  } else {
+    note=`<div class="key text-sm text-slate-800 mb-3"><strong>The whole network is green.</strong> Every idea is secure, and the ideas that depend on each other support each other.</div>`;
+  }
+  const legend=`<div class="flex items-center gap-2 flex-wrap text-xs text-slate-600 mb-2"><span>Node colour = your score:</span><span class="kmswatch" style="background:hsl(0,70%,86%)">low</span><span class="kmswatch" style="background:hsl(60,70%,86%)">middle</span><span class="kmswatch" style="background:hsl(120,70%,86%)">high</span><span>Arrow A &rarr; B means &ldquo;B builds on A&rdquo;. Click a concept to revisit it.</span></div>`;
+  const how=`<details class="mt-2"><summary class="cursor-pointer font-bold text-slate-800 text-sm">How the ideas connect</summary><ul class="list-disc pl-6 text-sm text-slate-700 mt-2 grid md:grid-cols-2 gap-x-6 gap-y-1">${KM_EDGES.map(([a,b,r])=>`<li><strong>${KM_NODES[a][2]} &rarr; ${KM_NODES[b][2]}:</strong> ${r}.</li>`).join('')}</ul></details>`;
+  return `<h3 class="text-lg font-bold text-slate-800 mt-2 mb-2">Your knowledge map</h3><p class="text-sm text-slate-600 mb-2">The ideas of this section form a network. Each box is a concept, coloured by how many points you earned on its questions. Arrows show which idea builds on which.</p>${legend}<div class="card mb-3 overflow-x-auto">${svg}</div>${note}${how}`;
+}
+/* ============ SCORE  ============ */
+function scoreHTML(rows,A){
+  const tot=rows.length, max=3*tot, st=STAT[A.status];
+  const cols=['#dc2626','#d97706','#0891b2','#059669'], labs=['0 points: not solved in 3 attempts','1 point: correct on attempt 3','2 points: correct on attempt 2','3 points: correct on attempt 1'];
+  let h=`<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">Your score</h3><div class="card mb-3">
+   <p class="text-sm text-slate-700 mb-3"><strong>How points work.</strong> Each question is worth up to <strong>3 points</strong>: <strong>3</strong> if you are correct on the first attempt, <strong>2</strong> on the second, <strong>1</strong> on the third, and <strong>0</strong> if all three attempts fail. Points show how securely you knew the idea. The effort check below shows <em>how</em> you worked.</p>
+   <div class="flex items-center gap-4 flex-wrap mb-3"><div class="rp-tile" style="min-width:13rem"><div class="v">${A.pts} / ${max}</div><div class="l">total points (${pct(A.score)})</div></div><div><span class="badge ${st[1]}">${st[0]}</span><div class="text-xs text-slate-600 mt-1">Secure from 80%, Developing from 50%</div></div></div>
+   <div class="rp-bar mb-2">${[3,2,1,0].filter(p=>A.by[p]).map(p=>`<div style="width:${A.by[p]/tot*100}%;background:${cols[p]}" title="${labs[p]}">${A.by[p]}</div>`).join('')}</div>
+   <div class="grid md:grid-cols-2 gap-x-6 gap-y-1 text-sm mb-3">${[3,2,1,0].map(p=>`<div><span class="pts p${p}">${p}</span> <strong>${A.by[p]}</strong> &nbsp;${labs[p].split(': ')[1]}</div>`).join('')}</div>
+   <table class="rp"><tr><th>Tab</th><th>Questions</th><th>Points</th><th>Score</th></tr>`;
+  Object.keys(EX).forEach(k=>{ const rs=rows.filter(r=>r.tab===k), p=rs.reduce((a,r)=>a+r.pts,0), m=3*rs.length, f=p/m, s=STAT[f>=0.8?'sec':f>=0.5?'dev':'need'];
+    h+=`<tr><td class="font-semibold">${TAB_NAMES[k]}</td><td>${rs.length}</td><td>${p} / ${m}</td><td>${pct(f)}<div class="meter mt-1"><div style="width:${f*100}%"></div></div></td></tr>`; });
+  return h+'</table></div>';
+}
+
+function reportPart(rows,title,note){
+  if(!rows.length) return `<h2 class="text-xl font-bold text-slate-800 mt-8 mb-2">${title}</h2><div class="card mb-3 text-slate-600">No questions finished in this part yet. ${note}</div>`;
+  const A=aggregate(rows), tot=rows.length;
+  const cnt={flu:0,per:0,gue:0,rus:0,str:0}; rows.forEach(r=>cnt[r.key]++);
+  const firstDt=rows.map(r=>r.log[0]?r.log[0].dt:0), avgThink=firstDt.reduce((a,b)=>a+b,0)/tot;
+  const habitShare=(cnt.rus+cnt.gue)/tot;
+  let h='';
+  h+=`<p class="text-slate-600 mb-4">This report is built automatically from what you did on the ${tot} questions you have finished in this part. It looks at <strong>what you got right</strong> and also at <strong>how you got there</strong>: how many attempts you used and whether each attempt showed real thinking. Timing is only a guide, so read the advice as suggestions, not a verdict.</p>`;
+  const concAggAll={}; Object.keys(CONCEPTS).forEach(c=>{ const rs=rows.filter(r=>r.concept===c); if(rs.length) concAggAll[c]=aggregate(rs); });
+  h+=kmapHTML(concAggAll);
+  h+=scoreHTML(rows,A);
+  h+='<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">At a glance</h3>';
+  h+=`<div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-5">
+    <div class="rp-tile"><div class="v">${tot}</div><div class="l">questions finished</div></div>
+    <div class="rp-tile"><div class="v">${pct(A.first/tot)}</div><div class="l">correct on the first attempt</div></div>
+    <div class="rp-tile"><div class="v">${A.att.toFixed(1)}</div><div class="l">average attempts per question</div></div>
+    <div class="rp-tile"><div class="v">${A.rev}</div><div class="l">solutions revealed after 3 attempts</div></div>
+    <div class="rp-tile"><div class="v">${secs(avgThink)}</div><div class="l">average thinking time before the first answer</div></div></div>`;
+  // effort
+  const order=['flu','per','gue','rus','str'], colors={flu:'#059669',per:'#0891b2',gue:'#d97706',rus:'#dc2626',str:'#7c3aed'};
+  h+=`<h3 class="text-lg font-bold text-slate-800 mb-2">1. Effort check: how you got your answers</h3><div class="card mb-3"><div class="rp-bar mb-3">${order.filter(k=>cnt[k]).map(k=>`<div style="width:${cnt[k]/tot*100}%;background:${colors[k]}" title="${EFFORT[k].label}">${cnt[k]}</div>`).join('')}</div>
+   <div class="grid md:grid-cols-2 gap-x-6 gap-y-1 text-sm">${order.map(k=>`<div><span class="badge ${EFFORT[k].cls}">${EFFORT[k].label}</span> <strong>${cnt[k]}</strong> &nbsp;${EFFORT[k].long}</div>`).join('')}</div></div>`;
+  if(habitShare>=0.2){
+    h+=`<div class="warn mb-4 text-sm text-slate-800"><p class="font-bold">Work habit to fix: slow down on retries</p><p class="mt-1">On ${cnt.rus+cnt.gue} of ${tot} questions (${pct(habitShare)}) your attempts came very quickly, one after another. The three attempts are there for <em>thinking</em>, not for trying the next answer. After a wrong answer, do this before you click again:</p>
+    <ol class="list-decimal pl-6 mt-1"><li>Re-read the question and underline what is asked.</li><li>Look back at the worked example in the tab and find the step you skipped.</li><li>Change something in your method, then answer.</li></ol></div>`;
+  } else if(cnt.rus+cnt.gue===0){
+    h+=`<div class="key mb-4 text-sm text-slate-800"><strong>Good work habits.</strong> You did not rush to a solution on any question. Where an answer was wrong, you took time between attempts.</div>`;
+  } else {
+    h+=`<div class="key mb-4 text-sm text-slate-800"><strong>Mostly steady.</strong> A few questions (${cnt.rus+cnt.gue}) had very quick retries. They are marked in the table below. Slow down on those and compare with the worked solution.</div>`;
+  }
+  // concept table
+  const concRows=Object.keys(CONCEPTS).map(c=>({c, rows:rows.filter(r=>r.concept===c)})).filter(x=>x.rows.length);
+  h+=`<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">2. Results by concept</h3><div class="card mb-3 overflow-x-auto"><table class="rp"><tr><th>Concept</th><th>Questions</th><th>Score</th><th>First attempt</th><th>Avg attempts</th><th>Effort flags</th><th>Understanding</th></tr>`;
+  const concAgg={};
+  concRows.forEach(({c,rows:rs})=>{ const g=aggregate(rs); concAgg[c]=g; const st=STAT[g.status];
+    h+=`<tr><td class="font-semibold">${CONCEPTS[c].label}</td><td>${g.n}</td><td>${g.pts} / ${g.max}<div class="meter mt-1"><div style="width:${g.score*100}%"></div></div></td><td>${g.first} of ${g.n}<div class="meter mt-1"><div style="width:${g.first/g.n*100}%"></div></div></td><td>${g.att.toFixed(1)}</td><td>${g.rush?`<span class="badge b-rus">${g.rush} quick</span>`:'<span class="text-slate-400">none</span>'}${g.str?` <span class="badge b-str">${g.str} struggled</span>`:''}</td><td><span class="badge ${st[1]}">${st[0]}</span></td></tr>`; });
+  h+='</table></div>';
+  // skills
+  h+=`<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">3. Results by skill</h3><div class="card mb-3 overflow-x-auto"><table class="rp"><tr><th>Skill</th><th>Questions</th><th>Score</th><th>First attempt</th><th>Avg attempts</th><th>Effort flags</th><th>Level</th></tr>`;
+  const skAgg={};
+  Object.keys(SKILLS).forEach(k=>{ const rs=rows.filter(r=>r.skill===k); if(!rs.length) return; const g=aggregate(rs); skAgg[k]=g; const st=STAT[g.status];
+    h+=`<tr><td class="font-semibold">${SKILLS[k].label}</td><td>${g.n}</td><td>${g.pts} / ${g.max}<div class="meter mt-1"><div style="width:${g.score*100}%"></div></div></td><td>${g.first} of ${g.n}<div class="meter mt-1"><div style="width:${g.first/g.n*100}%"></div></div></td><td>${g.att.toFixed(1)}</td><td>${g.rush?`<span class="badge b-rus">${g.rush} quick</span>`:'<span class="text-slate-400">none</span>'}</td><td><span class="badge ${st[1]}">${st[0]}</span></td></tr>`; });
+  h+='</table></div>';
+  // heat map
+  h+=`<p class="text-sm font-bold text-slate-700 mt-4 mb-1">Concept by skill (each cell: average score, number of questions)</p><div class="card mb-3 overflow-x-auto"><table class="rp heat"><tr><th>Concept</th>${Object.keys(SKILLS).map(k=>`<th>${SKILLS[k].label.split(' (')[0]}</th>`).join('')}</tr>`;
+  concRows.forEach(({c,rows:rs})=>{ h+=`<tr><td class="font-semibold">${CONCEPTS[c].label}</td>`+Object.keys(SKILLS).map(k=>{ const cell=rs.filter(r=>r.skill===k); if(!cell.length) return '<td class="h text-slate-300">&ndash;</td>'; const sc=cell.reduce((a,r)=>a+r.pts/3,0)/cell.length; const hue=Math.round(sc*120); return `<td class="h" style="background:hsl(${hue},70%,88%);color:hsl(${hue},60%,22%)">${Math.round(sc*100)}%<div class="text-xs font-semibold">${cell.length} q</div></td>`; }).join('')+'</tr>'; });
+  h+='</table></div>';
+  // study plan
+  const weak=concRows.map(x=>({c:x.c,g:concAgg[x.c]})).filter(x=>x.g.status!=='sec').sort((a,b)=>a.g.score-b.g.score);
+  h+=`<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">4. How to understand better: your study plan</h3>`;
+  if(!weak.length){
+    h+=`<div class="key text-sm text-slate-800 mb-3"><strong>Every concept looks secure.</strong> Next step: choose the skill with the lowest result in the table above and explain one solved <em>Reason</em> question aloud to a friend, step by step. Then try writing out the printable homework by hand.</div>`;
+  } else {
+    weak.forEach(({c,g})=>{ const cc=CONCEPTS[c], st=STAT[g.status];
+      h+=`<div class="card mb-3"><div class="flex items-center gap-2 flex-wrap mb-1"><span class="font-bold text-slate-800">${cc.label}</span><span class="badge ${st[1]}">${st[0]}</span><span class="text-xs text-slate-500">${g.first} of ${g.n} correct first time</span></div>`;
+      if(g.habit) h+=`<p class="text-sm text-amber-800 bg-amber-50 border-l-4 border-amber-400 rounded px-3 py-1 mb-2"><strong>First, slow down.</strong> Many attempts here were very quick, so the result may show haste more than a gap in understanding. Redo these questions carefully, writing each step.</p>`;
+      h+=`<ul class="list-disc pl-6 text-sm text-slate-700 space-y-1">${cc.tips.map(t=>`<li>${t}</li>`).join('')}</ul>
+        ${kmSupports(c)}<div class="mt-2 flex items-center gap-2 flex-wrap"><button class="btn-ghost" onclick="openTab(null,'${cc.tab}')">Revisit: ${cc.where}</button></div></div>`; });
+  }
+  const weakSk=Object.keys(skAgg).filter(k=>skAgg[k].status!=='sec');
+  if(weakSk.length){
+    h+=`<div class="card mb-3"><p class="font-bold text-slate-800 mb-1">Skill advice</p><ul class="list-disc pl-6 text-sm text-slate-700 space-y-1">${weakSk.map(k=>`<li><strong>${SKILLS[k].label}.</strong> ${SKILLS[k].tips[0]}</li>`).join('')}</ul></div>`;
+  }
+  // question table
+  h+=`<details class="mt-4"><summary class="cursor-pointer font-bold text-slate-800 text-lg">5. Question by question</summary><div class="card mt-2 overflow-x-auto"><table class="rp"><tr><th>Question</th><th>Concept</th><th>Skill</th><th>Attempts</th><th>Result</th><th>Points</th><th>Effort</th><th>Time before each attempt</th></tr>`;
+  rows.forEach(r=>{ const dots=r.log.map(a=>a.ok?'<span class="ok-t">&#10003;</span>':'<span class="bad-t">&#10007;</span>').join(' ');
+    h+=`<tr><td>${TAB_NAMES[r.tab].split(' ').slice(0,2).join(' ')} Q${r.no}</td><td>${CONCEPTS[r.concept].label}</td><td>${SKILLS[r.skill].label.split(' (')[0]}</td><td>${dots}</td><td>${r.ok?'Correct on attempt '+r.n:'Not solved (solution revealed)'}</td><td><span class="pts p${r.pts}">${r.pts} / 3</span></td><td><span class="badge ${EFFORT[r.key].cls}">${EFFORT[r.key].label}</span>${r.repeated?' <span class="text-xs text-slate-500">repeated the same wrong answer</span>':''}</td><td class="text-xs text-slate-600">${r.log.map(a=>secs(a.dt)).join(', ')}</td></tr>`; });
+  h+='</table></div></details>';
+  h+=``;
+  return `<h2 class="text-xl font-bold text-slate-800 mt-8 mb-2">${title}</h2><p class="text-sm text-slate-500 mb-3">${note}</p>`+h;
+}
+
+
+function isComp(e){ return /Competition question/.test(e.q||'') || /^F\. Challenge/.test(e.lv||''); }
+function buildReport(){
+  const root=document.getElementById('report-root');
+  const all=[]; Object.keys(EX).forEach(k=>EX[k].forEach(e=>{ if(ST[e.id]&&ST[e.id].done){ const r=analyzeQ(e); r.comp=isComp(Object.assign({tab:k},e)); all.push(r); } }));
+  const nCore=Object.keys(EX).reduce((n,k)=>n+EX[k].filter(e=>!isComp(Object.assign({tab:k},e))).length,0), nAll=Object.keys(EX).reduce((n,k)=>n+EX[k].length,0);
+  const core=all.filter(r=>!r.comp), comp=all.filter(r=>r.comp);
+  let h=`<div class="card mb-3"><p class="text-slate-700">Your report grows as you work. It is built from the questions you have <strong>finished</strong> (correct, or all 3 attempts used): how many attempts you used, whether you made a real effort on each try, and which ideas are secure. Finished so far: <strong>${all.length} of ${nAll}</strong>.</p>
+  <p class="text-slate-700 mt-2">It has two parts. <strong>Part A</strong> is the core knowledge of this section (Tabs 1 to 5 without the competition questions, and homework Levels 1 and 2). <strong>Part B</strong> is the competition side (every question marked &ldquo;Competition question&rdquo;, and the homework Challenge (F)). Your core result is not lowered by the competition questions.</p></div>`;
+  if(!all.length){ root.innerHTML=h+'<div class="card text-slate-600">Finish a few questions and come back: your report will start here.</div>'; return; }
+  h+=reportPart(core,'Part A · Core knowledge',`Tabs 1 to 5 without the competition questions, and homework Levels 1 and 2 (${core.length} of ${nCore} finished).`);
+  h+=reportPart(comp,'Part B · Competition thinking',`The competition questions of Tabs 1 to 5, and the homework Challenge (F) (${comp.length} of ${nAll-nCore} finished). These questions go beyond the core: treat this part as a challenge.`);
+  h+=`<div class="mt-5 flex gap-2 flex-wrap no-print"><button class="btn" onclick="window.print()">Print or save this report</button><button class="btn-ghost" onclick="openTab(null,'t6')">Back to homework</button></div>`;
+  root.innerHTML=h; typeset(root);
+}
+
+window.addEventListener('DOMContentLoaded',()=>{
+  Object.keys(EX).forEach(mountEx);
+  Object.keys(EXMAP).forEach(id=>{ if(!TAGS[id]) console.error('missing tag for '+id); else if(!CONCEPTS[TAGS[id][0]]) console.error('bad concept '+id); });
+  Object.keys(TAGS).forEach(id=>{ if(!EXMAP[id]) console.error('tag without question '+id); });
+  initWidgets();
+  Object.keys(EX).forEach(k=>document.querySelectorAll('#ex-'+k+' .fprev').forEach(el=>{ const id=el.id.slice(5); algPreview(id); }));
+  refreshProgress(); buildReport(); typeset();
+});
+</script>
+<!-- table-scroll-fix --><style id="tblfix">.katex{position:relative}.tblwrap{position:relative;display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.tblwrap>table{display:table!important;overflow:visible!important;max-width:none!important}</style><script id="tblfix-js">(function(){function wrap(){document.querySelectorAll("table").forEach(function(t){var p=t.parentElement;if(!p||p.classList.contains("tblwrap"))return;var w=document.createElement("div");w.className="tblwrap";p.insertBefore(w,t);w.appendChild(t);});}function go(){wrap();new MutationObserver(wrap).observe(document.body,{childList:true,subtree:true});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();</script><!-- end table-scroll-fix -->
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4572b9e5c4984cd3a0d53765770f398c"}'></script><!-- End Cloudflare Web Analytics -->
+<script id="hz-stepper-data">/* Section 6.2 Quadratic equations: "Let's do it together" steppers for Tabs 1-5 */
+window.HZ_STEPPERS = {
+  t1: {
+    title: 'Solve $x^2=2x+24$.',
+    steps: [
+      { q: 'First move every term to one side. Which equation do you get?',
+        opts: [
+          ['$x^2-2x-24=0$', true],
+          ['$x^2+2x+24=0$', false, 'Moving a term across changes its sign: subtract $2x$ and subtract $24$.'],
+          ['$x^2-2x+24=0$', false, 'Subtract $24$ from both sides too: it becomes $-24$.']
+        ],
+        ok: 'One side is exactly $0$: $x^2-2x-24=0$.' },
+      { q: 'Find two numbers which multiply to $-24$ and add to $-2$.',
+        opts: [
+          ['$-6$ and $4$', true],
+          ['$6$ and $-4$', false, '$6\\times(-4)=-24$, but $6+(-4)=+2$. You need the sum $-2$.'],
+          ['$-8$ and $3$', false, '$-8+3=-5$, not $-2$.']
+        ],
+        ok: '$(-6)\\times4=-24$ and $-6+4=-2$.' },
+      { q: 'So which is the factorised equation?',
+        opts: [
+          ['$(x-6)(x+4)=0$', true],
+          ['$(x+6)(x-4)=0$', false, 'That expands to $x^2+2x-24$: the middle term has the wrong sign.']
+        ],
+        ok: '$(x-6)(x+4)=0$.' },
+      { q: 'Use the null factor law (Theorem 43). What are the solutions?',
+        opts: [
+          ['$x=6$ or $x=-4$', true],
+          ['$x=-6$ or $x=4$', false, '$x-6=0$ gives $x=+6$: the sign changes when you solve each bracket.']
+        ],
+        ok: '$x=6$ or $x=-4$.' },
+      { q: 'Check $x=-4$ in the original equation $x^2=2x+24$.',
+        opts: [
+          ['$16=16$, so it works', true],
+          ['$-16=16$, so it fails', false, '$(-4)^2=(-4)\\times(-4)=+16$: a square is never negative.']
+        ],
+        ok: 'Both $x=6$ ($36=36$) and $x=-4$ ($16=16$) work.' }
+    ],
+    end: 'Done! <b>Method (Technique 108):</b> move every term to one side so the other side is $0$, factorise (Technique 109), set each bracket equal to $0$ (Theorem 43), and check both answers in the original equation.'
+  },
+  t2: {
+    title: 'Solve $x^2+12x+20=0$ by completing the square.',
+    steps: [
+      { q: 'Move the number to the right side.',
+        opts: [
+          ['$x^2+12x=-20$', true],
+          ['$x^2+12x=20$', false, 'Subtract $20$ from both sides: the right side is $-20$.']
+        ],
+        ok: '$x^2+12x=-20$.' },
+      { q: 'What do you add to both sides?',
+        opts: [
+          ['$36$', true],
+          ['$144$', false, 'Halve the coefficient of $x$ first, then square: $\\left(\\dfrac{12}{2}\\right)^2=36$.'],
+          ['$6$', false, 'Half of $12$ is $6$, and you add its square: $6^2=36$.']
+        ],
+        ok: 'Add $\\left(\\dfrac{12}{2}\\right)^2=36$ to both sides.' },
+      { q: 'What does the equation become?',
+        opts: [
+          ['$(x+6)^2=16$', true],
+          ['$(x+6)^2=-56$', false, 'Add $36$ to the right side as well: $-20+36=16$.'],
+          ['$(x+12)^2=16$', false, 'The bracket uses half the coefficient: $x^2+12x+36=(x+6)^2$.']
+        ],
+        ok: '$x^2+12x+36=(x+6)^2$ and $-20+36=16$.' },
+      { q: 'Take the square root of both sides.',
+        opts: [
+          ['$x+6=\\pm4$', true],
+          ['$x+6=4$', false, 'A positive number has two square roots: write $\\pm$, or you lose a solution.']
+        ],
+        ok: '$x+6=4$ or $x+6=-4$.' },
+      { q: 'So what are the solutions?',
+        opts: [
+          ['$x=-2$ or $x=-10$', true],
+          ['$x=10$ or $x=2$', false, 'Subtract $6$, do not add it: $x=-6\\pm4$.']
+        ],
+        ok: '$x=-6+4=-2$ or $x=-6-4=-10$.' }
+    ],
+    end: 'Done! <b>Method (Technique 110):</b> get $x^2+px$ alone on the left, add $\\left(\\dfrac p2\\right)^2$ to both sides, write the left side as $\\left(x+\\dfrac p2\\right)^2$, take the square root with $\\pm$, and solve. A negative right side means no real solution.'
+  },
+  t3: {
+    title: 'Solve $x^2-6x+4=0$ with the quadratic formula.',
+    steps: [
+      { q: 'Write down $a$, $b$ and $c$ with their signs.',
+        opts: [
+          ['$a=1$, $b=-6$, $c=4$', true],
+          ['$a=1$, $b=6$, $c=4$', false, 'The sign belongs to the number: the middle term is $-6x$, so $b=-6$.']
+        ],
+        ok: '$a=1$, $b=-6$, $c=4$.' },
+      { q: 'Compute the discriminant $\\Delta=b^2-4ac$.',
+        opts: [
+          ['$20$', true],
+          ['$-52$', false, 'Use brackets: $(-6)^2=+36$, not $-36$. So $\\Delta=36-16$.'],
+          ['$52$', false, '$-4ac=-4(1)(4)=-16$: subtract it. $\\Delta=36-16$.']
+        ],
+        ok: '$\\Delta=36-16=20>0$: two real solutions.' },
+      { q: 'Substitute into $x=\\dfrac{-b\\pm\\sqrt\\Delta}{2a}$.',
+        opts: [
+          ['$x=\\dfrac{6\\pm\\sqrt{20}}{2}$', true],
+          ['$x=\\dfrac{-6\\pm\\sqrt{20}}{2}$', false, '$-b$ means minus $b$: $-(-6)=+6$.'],
+          ['$x=6\\pm\\dfrac{\\sqrt{20}}{2}$', false, 'The whole numerator is divided by $2a$, not only the root.']
+        ],
+        ok: '$x=\\dfrac{6\\pm\\sqrt{20}}{2}$.' },
+      { q: 'Simplify $\\sqrt{20}$.',
+        opts: [
+          ['$2\\sqrt5$', true],
+          ['$4\\sqrt5$', false, '$20=4\\times5$ and $\\sqrt4=2$, not $4$.'],
+          ['$10\\sqrt2$', false, '$\\sqrt{20}$ is less than $5$. Look for a square factor: $20=4\\times5$.']
+        ],
+        ok: '$\\sqrt{20}=\\sqrt4\\times\\sqrt5=2\\sqrt5$.' },
+      { q: 'So what are the solutions?',
+        opts: [
+          ['$x=3\\pm\\sqrt5$', true],
+          ['$x=3\\pm2\\sqrt5$', false, 'Divide every term of the numerator by $2$: $\\dfrac{6\\pm2\\sqrt5}{2}=3\\pm\\sqrt5$.']
+        ],
+        ok: '$x=3+\\sqrt5$ or $x=3-\\sqrt5$.' }
+    ],
+    end: 'Done! <b>Method (Technique 112):</b> write $a$, $b$, $c$ with their signs, compute $\\Delta=b^2-4ac$ first (brackets for negatives), substitute into $x=\\dfrac{-b\\pm\\sqrt\\Delta}{2a}$ with the whole numerator over $2a$, then simplify the surd and cancel.'
+  },
+  t4: {
+    title: 'A photo is $4$ cm longer than it is wide. Its area is $96$ cm². How wide is it?',
+    steps: [
+      { q: 'How should you name the unknown?',
+        opts: [
+          ['Let $x$ be the width in cm; the length is $x+4$', true],
+          ['Let $x$ be the length in cm; the width is $x+4$', false, 'The photo is longer than it is wide, so the length is the bigger one.']
+        ],
+        ok: 'Width $x$ cm, length $(x+4)$ cm.' },
+      { q: 'Which sentence links them, and what equation does it give?',
+        opts: [
+          ['$x(x+4)=96$', true],
+          ['$x+(x+4)=96$', false, 'Area means length times width: multiply, do not add.'],
+          ['$2x+2(x+4)=96$', false, 'That is the perimeter. The story gives the area.']
+        ],
+        ok: 'Area: $x(x+4)=96$.' },
+      { q: 'Expand and rearrange to $\\ldots=0$.',
+        opts: [
+          ['$x^2+4x-96=0$', true],
+          ['$x^2+4-96=0$', false, '$x(x+4)=x^2+4x$: multiply both terms in the bracket by $x$.']
+        ],
+        ok: '$x^2+4x-96=0$.' },
+      { q: 'Factorise and solve.',
+        opts: [
+          ['$(x+12)(x-8)=0$, so $x=-12$ or $x=8$', true],
+          ['$(x-12)(x+8)=0$, so $x=12$ or $x=-8$', false, 'That expands to $x^2-4x-96$: the middle term must be $+4x$.']
+        ],
+        ok: '$12\\times(-8)=-96$ and $12-8=4$.' },
+      { q: 'What is the answer to the question?',
+        opts: [
+          ['$8$ cm wide; reject $-12$, a width cannot be negative', true],
+          ['$x=8$ or $x=-12$', false, 'Read the story again: a width is a length, so it must be positive (Technique 114).']
+        ],
+        ok: 'Check: $8\\times12=96$ cm².' }
+    ],
+    end: 'Done! <b>Method (Technique 114):</b> write "Let $x$ be…" with units, express the other quantities with $x$, turn the linking sentence into an equation, rearrange to $=0$ and solve, then reject answers which do not fit the story and answer with units.'
+  },
+  t5: {
+    title: 'The roots of $x^2-5x+2=0$ are $\\alpha$ and $\\beta$. Find $\\alpha^2+\\beta^2$ without solving.',
+    steps: [
+      { q: 'What is the sum $S=\\alpha+\\beta=-\\dfrac ba$?',
+        opts: [
+          ['$S=5$', true],
+          ['$S=-5$', false, '$b=-5$, so $-\\dfrac ba=-\\dfrac{-5}{1}=+5$.']
+        ],
+        ok: '$S=5$.' },
+      { q: 'What is the product $P=\\alpha\\beta=\\dfrac ca$?',
+        opts: [
+          ['$P=2$', true],
+          ['$P=-2$', false, 'There is no minus sign in $\\dfrac ca$: $P=\\dfrac21=2$.']
+        ],
+        ok: '$P=2$.' },
+      { q: 'Write $\\alpha^2+\\beta^2$ using only $S$ and $P$.',
+        opts: [
+          ['$S^2-2P$', true],
+          ['$S^2$', false, '$(\\alpha+\\beta)^2=\\alpha^2+2\\alpha\\beta+\\beta^2$: take away the $2\\alpha\\beta$.'],
+          ['$S^2+2P$', false, 'You want to remove $2\\alpha\\beta$ from $(\\alpha+\\beta)^2$, so subtract it.']
+        ],
+        ok: '$\\alpha^2+\\beta^2=(\\alpha+\\beta)^2-2\\alpha\\beta=S^2-2P$.' },
+      { q: 'Substitute the numbers.',
+        opts: [
+          ['$21$', true],
+          ['$29$', false, 'Subtract $2P$: $25-4$, not $25+4$.'],
+          ['$23$', false, '$2P=2\\times2=4$, so $25-4=21$.']
+        ],
+        ok: '$5^2-2\\times2=25-4=21$.' },
+      { q: 'With the same $S$ and $P$, what is $\\dfrac1\\alpha+\\dfrac1\\beta$?',
+        opts: [
+          ['$\\dfrac52$', true],
+          ['$\\dfrac25$', false, '$\\dfrac1\\alpha+\\dfrac1\\beta=\\dfrac{\\alpha+\\beta}{\\alpha\\beta}=\\dfrac SP$: the sum goes on top.']
+        ],
+        ok: '$\\dfrac SP=\\dfrac52$, still without solving.' }
+    ],
+    end: 'Done! <b>Method (Technique 118):</b> write $S=-\\dfrac ba$ and $P=\\dfrac ca$, rewrite what you want using only $S$ and $P$ (for example $\\alpha^2+\\beta^2=S^2-2P$ and $\\dfrac1\\alpha+\\dfrac1\\beta=\\dfrac SP$), then substitute the numbers.'
+  }
+};
+</script>
+<!-- hz-stepper engine --><style id="hz-stepper-css">
+.tutor{border:2px solid #3b4fa8;border-radius:18px;background:#fff;padding:1rem;margin:1.25rem 0}
+.tutor .who{font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#3b4fa8;margin-bottom:.15rem}
+.tutor .ttl{font-weight:700;color:#1c2230;margin-bottom:.4rem}
+.tutor .tq{font-size:1.05rem;margin:.5rem 0 .7rem;line-height:1.6}
+.tutor .tbtns{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.4rem}
+.tutor .tbtns button{background:#fff;color:#1c2230;border:2px solid #c9d0ef;border-radius:.5rem;padding:.4rem .9rem;font-weight:600;cursor:pointer}
+.tutor .tbtns button:hover{border-color:#3b4fa8;background:#eef0fa}
+.tutor .tbtns button:disabled{opacity:.45;color:#64748b;text-decoration:line-through;cursor:default}
+.tutor .tbtns button.primary{background:#3b4fa8;color:#fff;border-color:#3b4fa8}
+.tutor .tfb{border-radius:10px;padding:.5rem .8rem;margin:.4rem 0;font-size:.95rem}
+.tutor .tfb.ok{background:#e5f4ea;color:#24683b}.tutor .tfb.no{background:#fdecea;color:#9b2c2c}
+.tutor .dots{display:flex;gap:5px;margin:.3rem 0}.tutor .dots i{width:22px;height:6px;border-radius:3px;background:#dcd8e6}.tutor .dots i.on{background:#3b4fa8}
+</style><script id="hz-stepper-js">
+(function(){
+function tex(el){try{if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]);}catch(e){}}
+function run(box,S){var i=0,fb='',ok=true,solved=false;
+ function render(){var h='<div class="who">Let\'s do it together</div><div class="ttl">'+S.title+'</div>';
+  if(i>=S.steps.length){box.innerHTML=h+'<div class="tfb ok">'+S.end+'</div><div class="tbtns"><button type="button" data-again>Do it again</button></div>';
+   box.querySelector('[data-again]').onclick=function(){i=0;fb='';solved=false;render();};tex(box);return;}
+  var st=S.steps[i];h+='<div class="dots">'+S.steps.map(function(_,j){return '<i class="'+(j<=i?'on':'')+'"></i>';}).join('')+'</div>';
+  if(st.vis)h+='<div style="margin:.4rem 0">'+st.vis+'</div>';
+  h+='<div class="tq">'+st.q+'</div>';if(fb)h+='<div class="tfb '+(ok?'ok':'no')+'">'+fb+'</div>';
+  if(!solved){var n=st.opts.length,k=(i*2+1)%n;h+='<div class="tbtns">'+st.opts.map(function(_,j){return (j+k)%n;}).map(function(j){return '<button type="button" data-j="'+j+'"'+(st._off&&st._off[j]?' disabled':'')+'>'+st.opts[j][0]+'</button>';}).join('')+'</div>';}
+  else h+='<div class="tbtns"><button type="button" class="primary" data-next>'+(i<S.steps.length-1?'Next →':'Finish ✓')+'</button></div>';
+  box.innerHTML=h;
+  box.querySelectorAll('[data-j]').forEach(function(b){b.onclick=function(){var j=+b.dataset.j,o=st.opts[j];
+   if(o[1]){fb=st.ok;ok=true;solved=true;st._off=null;}else{fb=o[2]||'Not quite. Have another look.';ok=false;st._off=st._off||{};st._off[j]=1;}render();};});
+  var nx=box.querySelector('[data-next]');if(nx)nx.onclick=function(){i++;fb='';solved=false;render();};
+  tex(box);}
+ render();}
+function go(){var D=window.HZ_STEPPERS||{};document.querySelectorAll('.tutor[data-stepper]').forEach(function(box){var S=D[box.dataset.stepper];if(S)run(box,S);});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+</script><!-- end hz-stepper engine -->
+</body>
+</html>
