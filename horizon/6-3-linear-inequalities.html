@@ -1,0 +1,2277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style id="tw">/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
+@layer properties;
+@layer theme, base, components, utilities;
+@layer theme {
+  :root, :host {
+    --font-sans: "Avenir Next","Segoe UI",system-ui,sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+    --color-red-700: oklch(50.5% 0.213 27.518);
+    --color-amber-50: oklch(98.7% 0.022 95.277);
+    --color-amber-400: oklch(82.8% 0.189 84.429);
+    --color-amber-700: oklch(55.5% 0.163 48.998);
+    --color-amber-800: oklch(47.3% 0.137 46.201);
+    --color-emerald-700: oklch(50.8% 0.118 165.612);
+    --color-teal-50: #f1f3fb;
+    --color-teal-200: #c9d0ef;
+    --color-teal-600: #3b4fa8;
+    --color-teal-700: #33449a;
+    --color-slate-100: oklch(96.8% 0.007 247.896);
+    --color-slate-300: oklch(86.9% 0.022 252.894);
+    --color-slate-400: oklch(70.4% 0.04 256.788);
+    --color-slate-500: oklch(55.4% 0.046 257.417);
+    --color-slate-600: oklch(44.6% 0.043 257.281);
+    --color-slate-700: oklch(37.2% 0.044 257.287);
+    --color-slate-800: oklch(27.9% 0.041 260.031);
+    --spacing: 0.25rem;
+    --text-xs: 0.75rem;
+    --text-xs--line-height: calc(1 / 0.75);
+    --text-sm: 0.875rem;
+    --text-sm--line-height: calc(1.25 / 0.875);
+    --text-lg: 1.125rem;
+    --text-lg--line-height: calc(1.75 / 1.125);
+    --text-xl: 1.25rem;
+    --text-xl--line-height: calc(1.75 / 1.25);
+    --text-2xl: 1.5rem;
+    --text-2xl--line-height: calc(2 / 1.5);
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --leading-relaxed: 1.625;
+    --radius-lg: 0.5rem;
+    --ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --default-font-family: var(--font-sans);
+    --default-mono-font-family: var(--font-mono);
+  }
+}
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+  html, :host {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    font-family: var(--default-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji');
+    font-feature-settings: var(--default-font-feature-settings, normal);
+    font-variation-settings: var(--default-font-variation-settings, normal);
+    -webkit-tap-highlight-color: transparent;
+  }
+  hr {
+    height: 0;
+    color: inherit;
+    border-top-width: 1px;
+  }
+  abbr:where([title]) {
+    -webkit-text-decoration: underline dotted;
+    text-decoration: underline dotted;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  a {
+    color: inherit;
+    -webkit-text-decoration: inherit;
+    text-decoration: inherit;
+  }
+  b, strong {
+    font-weight: bolder;
+  }
+  code, kbd, samp, pre {
+    font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace);
+    font-feature-settings: var(--default-mono-font-feature-settings, normal);
+    font-variation-settings: var(--default-mono-font-variation-settings, normal);
+    font-size: 1em;
+  }
+  small {
+    font-size: 80%;
+  }
+  sub, sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+  sub {
+    bottom: -0.25em;
+  }
+  sup {
+    top: -0.5em;
+  }
+  table {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+  :-moz-focusring:where(:not(iframe)) {
+    outline: auto;
+  }
+  progress {
+    vertical-align: baseline;
+  }
+  summary {
+    display: list-item;
+  }
+  ol, ul, menu {
+    list-style: none;
+  }
+  img, svg, video, canvas, audio, iframe, embed, object {
+    display: block;
+    vertical-align: middle;
+  }
+  img, video {
+    max-width: 100%;
+    height: auto;
+  }
+  button, input, select, optgroup, textarea, ::file-selector-button {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+  :where(select:is([multiple], [size])) optgroup {
+    font-weight: bolder;
+  }
+  :where(select:is([multiple], [size])) optgroup option {
+    padding-inline-start: 20px;
+  }
+  ::file-selector-button {
+    margin-inline-end: 4px;
+  }
+  ::placeholder {
+    opacity: 1;
+  }
+  @supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
+    ::placeholder {
+      color: currentcolor;
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, currentcolor 50%, transparent);
+      }
+    }
+  }
+  textarea {
+    resize: vertical;
+  }
+  ::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+  ::-webkit-date-and-time-value {
+    min-height: 1lh;
+    text-align: inherit;
+  }
+  ::-webkit-datetime-edit {
+    display: inline-flex;
+  }
+  ::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+  }
+  ::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field {
+    padding-block: 0;
+  }
+  ::-webkit-calendar-picker-indicator {
+    line-height: 1;
+  }
+  :-moz-ui-invalid {
+    box-shadow: none;
+  }
+  button, input:where([type='button'], [type='reset'], [type='submit']), ::file-selector-button {
+    appearance: button;
+  }
+  ::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
+    height: auto;
+  }
+  [hidden]:where(:not([hidden='until-found'])) {
+    display: none !important;
+  }
+}
+@layer utilities {
+  .mt-1 {
+    margin-top: var(--spacing);
+  }
+  .mt-2 {
+    margin-top: calc(var(--spacing) * 2);
+  }
+  .mt-3 {
+    margin-top: calc(var(--spacing) * 3);
+  }
+  .mt-4 {
+    margin-top: calc(var(--spacing) * 4);
+  }
+  .mt-5 {
+    margin-top: calc(var(--spacing) * 5);
+  }
+  .mt-6 {
+    margin-top: calc(var(--spacing) * 6);
+  }
+  .mt-8 {
+    margin-top: calc(var(--spacing) * 8);
+  }
+  .mb-1 {
+    margin-bottom: var(--spacing);
+  }
+  .mb-2 {
+    margin-bottom: calc(var(--spacing) * 2);
+  }
+  .mb-3 {
+    margin-bottom: calc(var(--spacing) * 3);
+  }
+  .mb-4 {
+    margin-bottom: calc(var(--spacing) * 4);
+  }
+  .mb-5 {
+    margin-bottom: calc(var(--spacing) * 5);
+  }
+  .block {
+    display: block;
+  }
+  .flex {
+    display: flex;
+  }
+  .grid {
+    display: grid;
+  }
+  .hidden {
+    display: none;
+  }
+  .inline-block {
+    display: inline-block;
+  }
+  .table {
+    display: table;
+  }
+  .min-w-0 {
+    min-width: 0px;
+  }
+  .flex-1 {
+    flex: 1;
+  }
+  .border-collapse {
+    border-collapse: collapse;
+  }
+  .cursor-pointer {
+    cursor: pointer;
+  }
+  .list-decimal {
+    list-style-type: decimal;
+  }
+  .list-disc {
+    list-style-type: disc;
+  }
+  .grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .flex-wrap {
+    flex-wrap: wrap;
+  }
+  .items-center {
+    align-items: center;
+  }
+  .items-start {
+    align-items: flex-start;
+  }
+  .gap-2 {
+    gap: calc(var(--spacing) * 2);
+  }
+  .gap-3 {
+    gap: calc(var(--spacing) * 3);
+  }
+  .gap-4 {
+    gap: calc(var(--spacing) * 4);
+  }
+  :where(.space-y-1 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(var(--spacing) * var(--tw-space-y-reverse));
+    margin-block-end: calc(var(--spacing) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  .gap-x-6 {
+    column-gap: calc(var(--spacing) * 6);
+  }
+  .gap-y-1 {
+    row-gap: var(--spacing);
+  }
+  .overflow-x-auto {
+    overflow-x: auto;
+  }
+  .rounded {
+    border-radius: 0.25rem;
+  }
+  .rounded-lg {
+    border-radius: var(--radius-lg);
+  }
+  .border {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
+  .border-b-4 {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 4px;
+  }
+  .border-l-4 {
+    border-left-style: var(--tw-border-style);
+    border-left-width: 4px;
+  }
+  .border-amber-400 {
+    border-color: var(--color-amber-400);
+  }
+  .border-teal-200 {
+    border-color: var(--color-teal-200);
+  }
+  .border-teal-600 {
+    border-color: var(--color-teal-600);
+  }
+  .bg-amber-50 {
+    background-color: var(--color-amber-50);
+  }
+  .bg-slate-100 {
+    background-color: var(--color-slate-100);
+  }
+  .bg-teal-50 {
+    background-color: var(--color-teal-50);
+  }
+  .p-3 {
+    padding: calc(var(--spacing) * 3);
+  }
+  .px-2 {
+    padding-inline: calc(var(--spacing) * 2);
+  }
+  .px-3 {
+    padding-inline: calc(var(--spacing) * 3);
+  }
+  .py-1 {
+    padding-block: var(--spacing);
+  }
+  .pl-5 {
+    padding-left: calc(var(--spacing) * 5);
+  }
+  .pl-6 {
+    padding-left: calc(var(--spacing) * 6);
+  }
+  .text-center {
+    text-align: center;
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+  .text-2xl {
+    font-size: var(--text-2xl);
+    line-height: var(--tw-leading, var(--text-2xl--line-height));
+  }
+  .text-lg {
+    font-size: var(--text-lg);
+    line-height: var(--tw-leading, var(--text-lg--line-height));
+  }
+  .text-sm {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+  .text-xl {
+    font-size: var(--text-xl);
+    line-height: var(--tw-leading, var(--text-xl--line-height));
+  }
+  .text-xs {
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+  }
+  .leading-relaxed {
+    --tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
+  }
+  .font-bold {
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+  }
+  .font-semibold {
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+  }
+  .text-amber-700 {
+    color: var(--color-amber-700);
+  }
+  .text-amber-800 {
+    color: var(--color-amber-800);
+  }
+  .text-emerald-700 {
+    color: var(--color-emerald-700);
+  }
+  .text-red-700 {
+    color: var(--color-red-700);
+  }
+  .text-slate-300 {
+    color: var(--color-slate-300);
+  }
+  .text-slate-400 {
+    color: var(--color-slate-400);
+  }
+  .text-slate-500 {
+    color: var(--color-slate-500);
+  }
+  .text-slate-600 {
+    color: var(--color-slate-600);
+  }
+  .text-slate-700 {
+    color: var(--color-slate-700);
+  }
+  .text-slate-800 {
+    color: var(--color-slate-800);
+  }
+  .text-teal-700 {
+    color: var(--color-teal-700);
+  }
+  .overline {
+    text-decoration-line: overline;
+  }
+  .underline {
+    text-decoration-line: underline;
+  }
+  .ease-out {
+    --tw-ease: var(--ease-out);
+    transition-timing-function: var(--ease-out);
+  }
+  @media (width >= 48rem) {
+    .md\:grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .md\:grid-cols-5 {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+}
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ease {
+  syntax: "*";
+  inherits: false;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-space-y-reverse: 0;
+      --tw-border-style: solid;
+      --tw-leading: initial;
+      --tw-font-weight: initial;
+      --tw-ease: initial;
+    }
+  }
+}
+</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Horizon · Section 6.3 · Linear inequalities</title>
+<style>
+  body { font-family: 'Inter', system-ui, sans-serif; background-color: #f1f5f9; color: #0f172a; overflow-x: hidden; }
+  .tab-content { display: none; animation: fadeIn 0.4s ease-out; }
+  .tab-content.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; background: transparent; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; height: 20px; width: 20px; border-radius: 50%; background: #059669; cursor: pointer; margin-top: -8px; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+  input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 6px; cursor: pointer; background: #cbd5e1; border-radius: 3px; }
+  .btn { background:#059669; color:#fff; font-weight:700; padding:.45rem 1rem; border-radius:.4rem; font-size:.875rem; transition:.15s; box-shadow:0 1px 2px rgba(0,0,0,.15); }
+  .btn:hover { background:#047857; } .btn:disabled { background:#94a3b8; cursor:not-allowed; }
+  .btn-ghost { background:#fff; color:#047857; border:2px solid #a7f3d0; font-weight:700; padding:.3rem .75rem; border-radius:.4rem; font-size:.8rem; transition:.15s; }
+  .btn-ghost:hover { background:#ecfdf5; border-color:#059669; } .btn-ghost.on { background:#059669; color:#fff; border-color:#059669; }
+  .card { background:#fff; border:1px solid #e2e8f0; border-radius:.75rem; padding:1.25rem; }
+  .key { background:#ecfdf5; border-left:5px solid #059669; border-radius:.5rem; padding:1rem 1.25rem; }
+  .warn { background:#fffbeb; border-left:5px solid #f59e0b; border-radius:.5rem; padding:1rem 1.25rem; }
+  .step-badge { display:inline-flex; align-items:center; justify-content:center; width:1.75rem; height:1.75rem; border-radius:9999px; background:#059669; color:#fff; font-weight:800; font-size:.85rem; flex-shrink:0; }
+  .ex-card { background:#fff; border:1px solid #cbd5e1; border-radius:.75rem; padding:1.1rem 1.25rem; margin-bottom:1rem; }
+  .ex-card.ok { border-color:#34d399; background:#f0fdf4; } .ex-card.bad { border-color:#fca5a5; background:#fef2f2; }
+  .qnum { width:2rem; height:2rem; border-radius:.5rem; background:#064e3b; color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .inp { border:2px solid #cbd5e1; border-radius:.4rem; padding:.45rem .7rem; font-family: ui-monospace, monospace; font-weight:700; width:100%; max-width:22rem; }
+  .inp:focus { outline:none; border-color:#059669; box-shadow:0 0 0 3px #a7f3d0; }
+  .opt { display:block; width:100%; text-align:left; border:2px solid #cbd5e1; background:#fff; border-radius:.5rem; padding:.5rem .8rem; margin-bottom:.4rem; font-size:.9rem; transition:.15s; }
+  .opt:hover { border-color:#059669; background:#ecfdf5; } .opt.sel { border-color:#059669; background:#d1fae5; font-weight:700; }
+  .opt.right { border-color:#10b981; background:#d1fae5; } .opt.wrong { border-color:#ef4444; background:#fee2e2; }
+  .chip { display:inline-flex; align-items:center; justify-content:center; min-width:2.6rem; height:2.4rem; padding:0 .5rem; border:2px solid #cbd5e1; border-radius:.5rem; background:#fff; font-weight:700; cursor:pointer; transition:.15s; user-select:none; }
+  .chip:hover { border-color:#059669; background:#ecfdf5; transform:translateY(-2px); }
+  .chip.selA { background:#a7f3d0; border-color:#059669; color:#064e3b; } .chip.selB { background:#fde68a; border-color:#d97706; color:#78350f; }
+  .chip.pos { background:#ecfeff; border-color:#22d3ee; color:#155e75; } .chip.neg { background:#fff1f2; border-color:#fb7185; color:#9f1239; }
+  .chip.pick { outline:4px solid #f59e0b; }
+  .chip.static { cursor:default; } .chip.static:hover { transform:none; }
+  .sol-box { background:#f0fdf4; border:1px solid #bbf7d0; border-radius:.6rem; padding:1rem 1.2rem; } .sol-box.fail { background:#fff7ed; border-color:#fed7aa; }
+  .lvl { background:#064e3b; color:#fff; border-radius:.6rem; padding:.6rem 1rem; font-weight:800; margin:1.5rem 0 .8rem; }
+  .tab-done::after { content:" ✓"; color:#10b981; }
+  .ok-t { color:#047857; font-weight:700; } .bad-t { color:#b91c1c; font-weight:700; }
+  table.tb { border-collapse:collapse; font-size:.85rem; } table.tb th, table.tb td { border:1px solid #cbd5e1; padding:.35rem .6rem; text-align:center; }
+  table.tb th { background:#ecfdf5; }
+  .tech { background:#fff; border:1px solid #a7f3d0; border-left:6px solid #059669; border-radius:.6rem; padding:1rem 1.2rem; margin-bottom:1rem; }
+  .tech .tt { font-weight:800; color:#047857; margin-bottom:.35rem; }
+  .eg { background:#f8fafc; border:1px dashed #94a3b8; border-radius:.5rem; padding:.6rem .9rem; margin-top:.5rem; font-size:.9rem; }
+  .turn { display:inline-block; background:#fef3c7; color:#92400e; font-weight:800; font-size:.72rem; padding:.1rem .5rem; border-radius:9999px; margin-bottom:.4rem; }
+  .chip.sm { min-width:2.1rem; height:2rem; font-size:.8rem; padding:0 .3rem; }
+  .chip.prime { background:#a7f3d0; border-color:#059669; color:#064e3b; }
+  .chip.struck { background:#f1f5f9; color:#94a3b8; text-decoration:line-through; border-color:#e2e8f0; }
+  .chip.one { background:#fee2e2; border-color:#f87171; color:#991b1b; }
+  .chip.oddd { background:#fef3c7; border-color:#f59e0b; color:#78350f; }
+  .dot { width:1.15rem; height:1.15rem; border-radius:9999px; background:#10b981; display:inline-block; }
+  .dot.b { background:#f59e0b; }
+  sup { font-size:.7em; }
+
+  /* ---- additions ---- */
+  .qtext p { margin:.4rem 0; } .qtext p:first-child { margin-top:0; } .qtext p:last-child { margin-bottom:0; }
+  .qtext ul { list-style:disc; padding-left:1.4rem; margin:.4rem 0; } .qtext li { margin:.15rem 0; }
+  .qlabel { display:inline-block; background:#d1fae5; color:#064e3b; font-weight:800; font-size:.78rem; letter-spacing:.02em; padding:.1rem .65rem; border-radius:9999px; }
+  .hint { background:#fffbeb; border-left:4px solid #f59e0b; padding:.4rem .75rem; border-radius:.35rem; font-size:.88rem; color:#78350f; }
+  .codetab { margin:.2rem 0 .5rem; } .codetab td, .codetab th { min-width:2.1rem; padding:.2rem .35rem; }
+  .codetab th { background:#d1fae5; }
+  mjx-container[display="true"] { overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .fprev { margin-top:.55rem; border:2px dashed #6ee7b7; background:#ecfdf5; border-radius:.5rem; padding:.4rem .8rem; min-height:3rem; max-width:34rem; }
+  .fprev .lab { font-size:.68rem; font-weight:800; color:#047857; text-transform:uppercase; letter-spacing:.05em; display:block; }
+  .fprev .msg { font-size:.85rem; color:#475569; }
+  kbd.k { background:#f1f5f9; border:1px solid #94a3b8; border-bottom-width:3px; border-radius:.3rem; padding:0 .4rem; font-family:ui-monospace,monospace; font-weight:700; font-size:.85em; }
+  .proof { background:#fff; border:2px solid #047857; border-radius:.75rem; padding:1.1rem 1.3rem; margin-bottom:1.2rem; }
+  .proof .ph { font-weight:800; color:#047857; font-size:1.05rem; margin-bottom:.4rem; }
+  .proof .ps { margin:.7rem 0; padding-left:.9rem; border-left:4px solid #a7f3d0; font-size:.92rem; color:#1e293b; }
+  .proof .ps b.n { color:#047857; }
+  .rp-tile { background:#f8fafc; border:1px solid #cbd5e1; border-radius:.6rem; padding:.7rem .9rem; text-align:center; }
+  .rp-tile .v { font-size:1.6rem; font-weight:800; color:#064e3b; } .rp-tile .l { font-size:.72rem; color:#475569; font-weight:700; }
+  .badge { display:inline-block; font-size:.72rem; font-weight:800; padding:.1rem .55rem; border-radius:9999px; white-space:nowrap; }
+  .b-sec { background:#d1fae5; color:#065f46; } .b-dev { background:#fef3c7; color:#92400e; } .b-need { background:#fee2e2; color:#991b1b; }
+  .b-flu { background:#d1fae5; color:#065f46; } .b-per { background:#cffafe; color:#155e75; } .b-gue { background:#fef3c7; color:#92400e; } .b-rus { background:#fee2e2; color:#991b1b; } .b-str { background:#ede9fe; color:#5b21b6; }
+  .rp-bar { display:flex; height:1.6rem; border-radius:.4rem; overflow:hidden; border:1px solid #cbd5e1; }
+  .rp-bar div { display:flex; align-items:center; justify-content:center; font-size:.72rem; font-weight:800; color:#fff; }
+  .meter { height:.6rem; background:#e2e8f0; border-radius:9999px; overflow:hidden; min-width:6rem; } .meter > div { height:100%; background:#059669; }
+  table.rp { border-collapse:collapse; width:100%; font-size:.84rem; } table.rp th, table.rp td { border-bottom:1px solid #e2e8f0; padding:.45rem .5rem; text-align:left; vertical-align:top; }
+  table.rp th { background:#ecfdf5; font-size:.75rem; text-transform:uppercase; letter-spacing:.03em; color:#047857; }
+  .heat td.h { text-align:center; font-weight:800; border-radius:.3rem; }
+  .toast { position:fixed; right:1rem; bottom:1rem; background:#064e3b; color:#fff; padding:.8rem 1.1rem; border-radius:.6rem; box-shadow:0 6px 18px rgba(0,0,0,.3); z-index:50; max-width:20rem; font-size:.9rem; }
+  @media print { body { background:#fff; } .toast, .tab-link, .no-print { display:none !important; } }
+
+  /* ---- additions ---- */
+  .chip.struck-lite { opacity:.55; }
+  select.inp { background:#fff; }
+  /* ---- additions: examples, proof drawers, scenes, scoring, map ---- */
+  .seeit { background:#fffbeb; border:2px solid #fcd34d; border-radius:.6rem; padding:.7rem 1rem; margin:.7rem 0; }
+  .seeit .sh { font-weight:800; color:#92400e; font-size:.95rem; margin-bottom:.35rem; }
+  .seg { margin:.55rem 0; padding:.1rem 0 .1rem .8rem; border-left:4px solid #f59e0b; font-size:.9rem; color:#1e293b; }
+  .seg .et { font-weight:800; color:#78350f; margin-bottom:.15rem; } .seg p { margin:.25rem 0; }
+  details.pf { border:1px dashed #6ee7b7; border-radius:.5rem; background:#f8fafc; padding:.45rem .8rem; margin:.6rem 0 .2rem; }
+  details.pf > summary { cursor:pointer; font-weight:800; color:#047857; font-size:.92rem; }
+  details.pf[open] > summary { margin-bottom:.4rem; }
+  .scene { border:2px solid #cbd5e1; border-radius:.75rem; padding:.9rem 1.15rem; margin-bottom:1rem; background:#fff; font-size:.92rem; color:#1e293b; }
+  .scene.bad { border-color:#fca5a5; background:#fef2f2; } .scene.good { border-color:#6ee7b7; background:#ecfdf5; }
+  .scene .sh { font-weight:800; color:#047857; font-size:.78rem; text-transform:uppercase; letter-spacing:.05em; margin-bottom:.4rem; }
+  .scene.bad .sh { color:#b91c1c; } .scene .ask { margin-top:.7rem; background:#fffbeb; border-left:4px solid #f59e0b; padding:.45rem .75rem; border-radius:.35rem; }
+  .machine { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.8rem; background:#0f172a; color:#a7f3d0; border-radius:.45rem; padding:.45rem .75rem; margin:.5rem 0; overflow-x:auto; }
+  .mono { font-family:ui-monospace,Menlo,Consolas,monospace; font-weight:700; background:#e2e8f0; padding:0 .3rem; border-radius:.25rem; }
+  .pts { display:inline-block; min-width:2.6rem; text-align:center; font-weight:800; font-size:.75rem; padding:.1rem .45rem; border-radius:9999px; color:#fff; }
+  .pts.p3 { background:#059669; } .pts.p2 { background:#0891b2; } .pts.p1 { background:#d97706; } .pts.p0 { background:#dc2626; }
+  .kmswatch { padding:.05rem .6rem; border-radius:9999px; border:1px solid #94a3b8; font-weight:700; }
+
+  .qlabel { display:inline-block; background:#4f46e5; color:#fff; font-weight:800; font-size:.7rem; letter-spacing:.04em; text-transform:uppercase; border-radius:.35rem; padding:.1rem .5rem; margin-bottom:.35rem; }
+  .good-m { color:#166534; background:#f0fdf4; border-left:4px solid #22c55e; padding:.3rem .6rem; border-radius:.25rem; }
+  .bad-m { color:#7c2d12; background:#fff7ed; border-left:4px solid #f97316; padding:.3rem .6rem; border-radius:.25rem; }
+  .mono { font-family:ui-monospace,Menlo,Consolas,monospace; background:#f1f5f9; border-radius:.25rem; padding:0 .25rem; }
+  @media (max-width:480px){ .card .inp{max-width:100% !important; width:100%; box-sizing:border-box;} }
+  .hint { font-size:.75rem; color:#64748b; margin-top:.25rem; }
+  .chip { display:inline-block; width:1.5rem; height:1.5rem; line-height:1.5rem; border-radius:9999px; background:#059669; color:#fff; font-weight:700; text-align:center; font-size:.8rem; margin:2px; }
+  .chip.b { background:#4f46e5; }
+  .chip.x { background:#e2e8f0; color:#94a3b8; text-decoration:line-through; }
+  .chiprow { display:flex; flex-wrap:wrap; align-items:center; }
+  .fline { border-top:2px solid #334155; margin:.25rem 0; width:100%; }
+  .mchip { display:inline-flex; align-items:center; padding:.15rem .6rem; border-radius:9999px; background:#ecfdf5; border:1px solid #a7f3d0; margin:2px; font-size:.95rem; }
+  .mchip.op { background:#eef2ff; border-color:#c7d2fe; }
+  .marr { color:#64748b; margin:0 .1rem; }
+  .eqline { margin:.15rem 0 .35rem .1rem; overflow-x:auto; }
+  .ckt { border-collapse:collapse; width:100%; font-size:.85rem; }
+  .ckt th, .ckt td { border:1px solid #e2e8f0; padding:.25rem .5rem; text-align:left; }
+  .ckt th { background:#f1f5f9; }
+  .plsvg { width:100%; max-width:340px; height:auto; display:block; border:1px solid #e2e8f0; border-radius:.5rem; background:#fff; }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+/* MathJax-compatible shim: the lesson code calls MathJax.typesetPromise; we render with KaTeX */
+window.MathJax={typesetPromise:function(els){try{(els&&els.length?els:[document.body]).forEach(function(e){if(e&&window.renderMathInElement)renderMathInElement(e,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}],throwOnError:false,ignoredClasses:['nomath']})})}catch(err){}return Promise.resolve()}};
+</script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%20role%3D%22img%22%20aria-label%3D%22%E7%94%B3%20Shen%20Studio%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2212%22%20fill%3D%22%23B3261E%22/%3E%3Cpath%20d%3D%22M41.57%2027.7V42.46H27.58V27.7ZM15.1%2025.34V70.78H16.95C22.18%2070.78%2027.58%2067.91%2027.58%2066.65V62.18H41.57V90H44.01C48.82%2090%2054.3%2086.88%2054.3%2085.62V62.18H68.97V68.93H71.07C75.37%2068.93%2081.53%2066.65%2081.61%2065.89V29.64C83.38%2029.3%2084.39%2028.55%2084.9%2027.87L73.69%2019.19L68.12%2025.34H54.3V13.96C56.74%2013.62%2057.33%2012.7%2057.5%2011.52L41.57%2010V25.34H28.42L15.1%2020.2ZM54.3%2027.7H68.97V42.46H54.3ZM41.57%2059.82H27.58V44.82H41.57ZM54.3%2059.82V44.82H68.97V59.82Z%22%20fill%3D%22%23FFFFFF%22/%3E%3C/svg%3E">
+<style id="shen-brand">
+.shen-footer{display:flex;align-items:center;justify-content:center;gap:8px;padding:18px 12px 26px;font:500 13px/1.3 Inter,"Helvetica Neue",Arial,sans-serif;color:#6B6458;letter-spacing:.03em;text-align:center}
+.shen-footer svg{width:20px;height:20px;flex-shrink:0}
+.shen-footer b{font-weight:600;color:#1A1A1A}
+.shen-print-mark{display:none}
+@media print{.shen-footer{display:none!important}
+.shen-print-mark{display:flex!important;position:fixed;right:0;bottom:0;align-items:center;gap:1.5mm;font:500 7.5pt/1 Inter,Arial,sans-serif;color:#555;opacity:.75;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.shen-print-mark svg{width:4mm;height:4mm}}
+</style>
+<style id="home-link">
+.homebtn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--line,#ddd);border-radius:999px;background:#fff;color:var(--ink,#1c2230);text-decoration:none;font:600 .88rem/1 Inter,system-ui,sans-serif;white-space:nowrap;flex-shrink:0}
+.homebtn:hover{background:#f1eff6}
+.homebtn svg{width:16px;height:16px}
+@media print{.homebtn{display:none!important}}
+</style>
+<style id="hz">/* ===== Horizon lessons on the Maths Atlas theme ===== */
+:root{--ink:#1c2230;--muted:#5b6475;--paper:#f7f6fb;--line:#e2e0ea;--a:#3b4fa8;--a-soft:#e8ebf8;--b:#b5487a;--hz:#d4693a;--hz-soft:#fdf0e8}
+html,body{margin:0;padding:0}
+body{background:var(--paper)!important;color:var(--ink);font:17px/1.62 "Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif!important;overflow-x:hidden}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif}
+h2{color:var(--ink)}
+header.top{position:sticky;top:0;z-index:30;background:rgba(247,246,251,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.topin{max-width:980px;margin:0 auto;padding:.55rem 1rem .35rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.brand{font-family:Georgia,serif;font-weight:600;font-size:1.02rem;flex:1;min-width:180px;line-height:1.3}
+.brand .hzk{display:inline-block;font:700 .66rem/1 "Avenir Next",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:linear-gradient(90deg,#2b2350,var(--hz));border-radius:999px;padding:.28rem .6rem;margin-right:.4rem;vertical-align:2px}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:.84rem}
+.prog{font-size:.82rem;color:var(--muted);text-align:right;white-space:nowrap}
+nav.tabs{max-width:980px;margin:0 auto;display:flex;gap:.35rem;overflow-x:auto;padding:.1rem 1rem .6rem;scrollbar-width:thin}
+nav.tabs .tab-link{flex:0 0 auto;border:1px solid var(--line)!important;background:#fff!important;color:var(--ink)!important;border-radius:999px!important;padding:.32rem .8rem!important;font:400 .9rem/1.4 "Avenir Next",system-ui,sans-serif!important;cursor:pointer;white-space:nowrap}
+nav.tabs .tab-link.border-teal-600{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
+nav.tabs .tab-link.tab-done::after{color:#2f8a4c}
+nav.tabs .tab-link.border-teal-600.tab-done::after{color:#9be3b0}
+main.hzmain{max-width:980px;margin:0 auto;padding:1.4rem 1rem 3rem}
+main.hzmain h2{font-size:1.65rem!important}
+main.hzmain .card{border-color:var(--line)}
+.katex{font-size:1.06em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+input,select,button,textarea{font-family:inherit}
+@media print{header.top{position:static}}
+
+.hzr h3{font-size:1.15rem;margin:1.4rem 0 .4rem;font-weight:600}
+.hzr .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.8rem 1rem;margin:.5rem 0}
+.hzr-t{overflow-x:auto}.hzr-t table{width:100%;border-collapse:collapse}
+.hzr-t td{padding:.3rem .35rem;vertical-align:middle;font-size:.95rem}
+.hzr-t td:last-child{white-space:nowrap;font-size:.82rem}
+.hzr-ul{list-style:disc;padding-left:1.2rem;margin:.2rem 0}.hzr-ul li{margin:.25rem 0}
+@media(max-width:480px){.hzr-t td:nth-child(2){min-width:70px}.hzr-t td:nth-child(2) div{min-width:60px!important}}
+.codetab,table.tb,table.rp{display:block;overflow-x:auto;max-width:100%}
+</style>
+<style>
+  /* page utilities (from 5.1): used by this page's grids and notes (site palette) */
+  .p-2{padding:.5rem} .pr-3{padding-right:.75rem} .w-full{width:100%} .self-center{align-self:center}
+  .text-left{text-align:left} .text-right{text-align:right}
+  .border-b-2{border-bottom-style:solid;border-bottom-width:2px} .border-r-2{border-right-style:solid;border-right-width:2px}
+  .bg-emerald-50{background-color:#f1f3fb} .border-emerald-200{border-color:#c9d0ef} .border-emerald-600{border-color:#3b4fa8}
+  .text-green-800{color:#166534}
+  .text-rose-700{color:#be123c} .mr-3{margin-right:.75rem} .ml-3{margin-left:.75rem} .gap-1{gap:.25rem}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin"><a class="homebtn" href="../index.html#horizon" aria-label="Back to the Maths Atlas home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Home</a><div class="brand"><span class="hzk">Horizon</span>Chapter 6 · Equations<small>Section 6.3 · Linear inequalities</small></div><div class="prog"><span id="prog-count">0</span> / <span id="prog-total">0</span> done</div></div><nav class="tabs" id="tabs"><button type="button" class="tab-link text-teal-700 border-b-4 border-teal-600 font-bold" data-tab="t1" onclick="openTab(event,'t1')">1. Language of Inequalities</button><button type="button" class="tab-link" data-tab="t2" onclick="openTab(event,'t2')">2. Solving</button><button type="button" class="tab-link" data-tab="t3" onclick="openTab(event,'t3')">3. And, Or, Double</button><button type="button" class="tab-link" data-tab="t4" onclick="openTab(event,'t4')">4. Distance &amp; Words</button><button type="button" class="tab-link" data-tab="t5" onclick="openTab(event,'t5')">5. Bounds &amp; Extremes (E)</button><button type="button" class="tab-link" data-tab="t6" onclick="openTab(event,'t6')">6. Homework</button><button type="button" class="tab-link" data-tab="t7" onclick="openTab(event,'t7')"><span id="t7-label">7. Learning Report</span></button></nav></header>
+<main class="hzmain">
+
+  <div id="t1" class="tab-content active">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 1: The Language of Inequalities</h2>
+    <p class="text-slate-600 mb-5">An equation says two things are <em>equal</em>. Real life is usually looser: &ldquo;at most $8$ people&rdquo;, &ldquo;at least $120$ cm tall&rdquo;, &ldquo;less than $30$ dollars&rdquo;. An <strong>inequality</strong> says one number is smaller or larger than another, and its solution is usually a whole <em>range</em> of numbers, not a single one.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">Signs in the real world</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: the lift and the roller coaster</div>
+      <p>A lift has a sign: <em>maximum $8$ people</em>. If $n$ is the number of people, the rule is $n\le8$. Eight is allowed, so the sign is &ldquo;less than or equal to&rdquo;. At a theme park a ride says <em>you must be taller than $120$ cm</em>. If your height is $h$, the rule is $h&gt;120$. A child who is exactly $120$ cm is <em>not</em> allowed, so the sign is strict.</p>
+      <p class="mt-2">Four signs cover everything: $&lt;$ (less than), $\le$ (less than or equal to), $&gt;$ (greater than), $\ge$ (greater than or equal to). The small bar under the sign means &ldquo;or equal&rdquo;, and it decides whether the end number itself is allowed.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 50: how order works</div>
+      <p class="text-sm">For any two numbers $a$ and $b$, <strong>exactly one</strong> of $a&lt;b$, $a=b$, $a&gt;b$ is true. Moreover $a&lt;b$ means exactly that $b-a$ is <strong>positive</strong>, and $a&lt;b$ is the same statement as $b&gt;a$. Finally order is <strong>transitive</strong>: if $a&lt;b$ and $b&lt;c$ then $a&lt;c$.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: negative numbers</p><p>Is $-7&lt;-3$? Compute $-3-(-7)=4$, which is positive, so yes. On the number line $-7$ lies to the left of $-3$. A bigger debt is a smaller number.</p></div>
+        <div class="seg"><p class="et">Example 2: exactly one of three</p><p>For $a=5$, $b=9$ only $5&lt;9$ is true; $5=9$ and $5&gt;9$ are both false.</p></div>
+        <div class="seg"><p class="et">Example 3: chains</p><p>$2&lt;5$ and $5&lt;9$ give $2&lt;9$ without calculating $9-2$. We can write the chain $2&lt;5&lt;9$.</p></div>
+        <div class="seg"><p class="et">Example 4: reading both ways</p><p>&ldquo;$x$ is greater than $3$&rdquo; is $x&gt;3$, and it is also $3&lt;x$. The sign always points at the <em>smaller</em> number.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Exactly one.</b> The number $b-a$ is either positive, zero or negative, and only one of these holds. Positive means $a&lt;b$, zero means $a=b$, negative means $a&gt;b$.</div>
+      <div class="ps"><b class="n">Same statement.</b> $b-a&gt;0$ and $a-b&lt;0$ are the same fact, so $a&lt;b$ and $b&gt;a$ say the same thing.</div>
+      <div class="ps"><b class="n">Transitive.</b> If $b-a&gt;0$ and $c-b&gt;0$ then $c-a=(c-b)+(b-a)$ is the sum of two positive numbers, so it is positive. Hence $a&lt;c$. $\blacksquare$</div>
+      </details>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 119: read an inequality and draw it on a number line</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Mark the end number on the line.</li>
+        <li>Use a <strong>filled</strong> circle if the end number is allowed ($\le$ or $\ge$) and an <strong>open</strong> circle if it is not ($&lt;$ or $&gt;$).</li>
+        <li>Shade the side where the true numbers are: to the left for &ldquo;less&rdquo;, to the right for &ldquo;greater&rdquo;. Test one number in the shaded part to be sure.</li>
+        <li>Write it in set notation, for example $\{x:\ x&gt;2\}$ (the set of all $x$ such that $x&gt;2$).</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $-2&lt;x\le3$ has an open circle at $-2$, a filled circle at $3$, and shading between. In set notation $\{x:\ -2&lt;x\le3\}$.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 120: list or count the whole-number solutions</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Find the <strong>smallest</strong> whole number allowed (skip the end number if the circle is open).</li>
+        <li>Find the <strong>largest</strong> whole number allowed in the same way.</li>
+        <li>List everything between. The count is $\text{largest}-\text{smallest}+1$.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> whole numbers $n$ with $-3&lt;n\le2$: the smallest is $-2$ (not $-3$), the largest is $2$. The list is $-2,-1,0,1,2$, and the count is $2-(-2)+1=5$.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Try it: draw it on the number line</h3></div>
+    <p class="text-sm text-slate-600 mb-2">Choose a sign and a number. The tool draws the number line, lists the whole-number solutions and writes the set and interval notation. Type a test number to check it. Try the four signs with the same number and watch the circle change.</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-1 flex-wrap mb-2"><span>x</span><select id="nl1-op" class="inp" style="max-width:5rem" onchange="nlUpdate()" aria-label="sign"><option value="lt">&lt;</option><option value="le">&le;</option><option value="gt" selected>&gt;</option><option value="ge">&ge;</option></select><input type="number" id="nl1-a" class="inp" style="max-width:5rem" value="2" oninput="nlUpdate()" aria-label="number"><span class="text-sm ml-3">Test a number:</span><input type="text" id="nl1-t" class="inp" style="max-width:5rem" oninput="nlUpdate()" aria-label="test number"></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="nlSet('lt',3)">x &lt; 3</button><button class="btn-ghost" onclick="nlSet('le',3)">x &le; 3</button><button class="btn-ghost" onclick="nlSet('gt',-2)">x &gt; -2</button><button class="btn-ghost" onclick="nlSet('ge',-2)">x &ge; -2</button><button class="btn-ghost" onclick="nlSet('lt',2.5)">x &lt; 2.5</button></div>
+      <svg id="nl1-svg" class="plsvg" viewBox="0 0 360 88" role="img" aria-label="number line"></svg>
+      <div id="nl1-out" class="text-sm mt-2"></div>
+    </div>
+
+    <div class="tutor" data-stepper="t1"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t1"></div>
+  </div>
+
+  <div id="t2" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 2: Solving Linear Inequalities</h2>
+    <p class="text-slate-600 mb-5">Solving $3x-4\ge11$ works almost exactly like solving an equation: do the same thing to both sides. There is <strong>one</strong> trap, and it is the most important idea of this step.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">What may we do to both sides?</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: the bank balance mirror</div>
+      <p>Ana has $2$ dollars and Ben has $5$ dollars, so $2&lt;5$. If both receive $10$ dollars more, Ana has $12$ and Ben $15$: still $12&lt;15$. If both spend $1$ dollar, still Ana is behind. If both <em>double</em> their money, $4&lt;10$: still true. Now turn the story into debts. Ana <em>owes</em> $2$ and Ben <em>owes</em> $5$, which is $-2$ and $-5$. Now $-2&gt;-5$, because owing less is better. Multiplying by $-1$ has turned the line around like a mirror, and the inequality sign must turn around with it.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 51: what we may do to both sides of an inequality</div>
+      <p class="text-sm">Suppose $a&lt;b$. Then $a+c&lt;b+c$ and $a-c&lt;b-c$ for every $c$. If $c&gt;0$ then $ac&lt;bc$ and $\dfrac ac&lt;\dfrac bc$ (direction <strong>unchanged</strong>). If $c&lt;0$ then $ac&gt;bc$ and $\dfrac ac&gt;\dfrac bc$ (direction <strong>reversed</strong>).</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: add or subtract</p><p>$3&lt;7$. Add $5$: $8&lt;12$. Subtract $10$: $-7&lt;-3$. The direction never changes.</p></div>
+        <div class="seg"><p class="et">Example 2: multiply by a positive</p><p>$3&lt;7$ times $2$ gives $6&lt;14$. True and the same direction.</p></div>
+        <div class="seg"><p class="et">Example 3: multiply by a negative</p><p>$3&lt;7$ times $-2$ gives $-6$ and $-14$, and now $-6&gt;-14$. The sign is <strong>reversed</strong>.</p></div>
+        <div class="seg"><p class="et">Example 4: why we never multiply by an unknown</p><p>Starting from $x&lt;5$ we cannot &ldquo;multiply by $x$&rdquo;, because we do not know if $x$ is positive or negative. A different method is needed (Tab 5).</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Add and subtract.</b> $(b+c)-(a+c)=b-a&gt;0$, so $a+c&lt;b+c$. Subtracting $c$ is adding $-c$.</div>
+      <div class="ps"><b class="n">Positive multiplier.</b> $bc-ac=c(b-a)$ is a positive times a positive, so it is positive: $ac&lt;bc$. Dividing by $c&gt;0$ is multiplying by $\dfrac1c&gt;0$.</div>
+      <div class="ps"><b class="n">Negative multiplier.</b> $ac-bc=c(a-b)=(-c)(b-a)$. Here $-c&gt;0$ and $b-a&gt;0$, so the product is positive: $ac&gt;bc$. $\blacksquare$</div>
+      </details>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 121: solve a linear inequality</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Collect the terms with $x$ on one side and the plain numbers on the other, by adding or subtracting (direction unchanged).</li>
+        <li>Divide both sides by the coefficient of $x$.</li>
+        <li>Write the answer as $x&gt;\ldots$ or $x&lt;\ldots$ and draw it on the number line (Technique 119).</li>
+        <li><strong>Test</strong> one number from your answer in the original inequality.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $3x-4\ge11$. Add $4$: $3x\ge15$. Divide by $3$ (positive): $x\ge5$. Test $x=6$: $18-4=14\ge11$ &#10003;. The boundary $x=5$ gives $11\ge11$, which is allowed.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 122: a negative coefficient, and the safe way round</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>If you must divide (or multiply) by a <strong>negative</strong> number, <strong>reverse the sign</strong> at that moment.</li>
+        <li>Or avoid the trap: move the $x$ terms to the side where the coefficient of $x$ ends up <em>positive</em>, then divide by that positive number.</li>
+        <li>Always test a number.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $5-2x&gt;1$. Subtract $5$: $-2x&gt;-4$. Divide by $-2$ and <strong>flip</strong>: $x&lt;2$. <strong>Safe way:</strong> add $2x$ to both sides, $5&gt;1+2x$; subtract $1$, $4&gt;2x$; so $2&gt;x$. Same answer, and no flipping needed. Test $x=0$: $5&gt;1$ &#10003;.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 123: brackets and fractions</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Expand every bracket, taking care with minus signs.</li>
+        <li>To remove fractions multiply <em>every</em> term by a <strong>positive</strong> common denominator: the direction does not change.</li>
+        <li>Then continue as in Technique 121.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $\dfrac{x+1}3&lt;\dfrac{2x-1}2$. Multiply by $6$ (positive): $2(x+1)&lt;3(2x-1)$, so $2x+2&lt;6x-3$, so $5&lt;4x$, so $x&gt;\dfrac54$.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Try it: watch each step</h3></div>
+    <p class="text-sm text-slate-600 mb-2">The tool solves $ax+b$ ? $cx+d$ for the numbers you choose. Look for the moment the sign flips (a negative divisor) and for the test of one number. Try $5-2x&gt;1$, then $x$ on both sides.</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-1 flex-wrap mb-2"><input type="number" id="ine2-a" class="inp" style="max-width:4rem" value="3" oninput="ineUpdate()" aria-label="a"><span>x +</span><input type="number" id="ine2-b" class="inp" style="max-width:4rem" value="-4" oninput="ineUpdate()" aria-label="b"><select id="ine2-op" class="inp" style="max-width:4.5rem" onchange="ineUpdate()" aria-label="sign"><option value="lt">&lt;</option><option value="le">&le;</option><option value="gt">&gt;</option><option value="ge" selected>&ge;</option></select><input type="number" id="ine2-c" class="inp" style="max-width:4rem" value="0" oninput="ineUpdate()" aria-label="c"><span>x +</span><input type="number" id="ine2-d" class="inp" style="max-width:4rem" value="11" oninput="ineUpdate()" aria-label="d"></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="ineSet(3,-4,'ge',0,11)">3x-4 &ge; 11</button><button class="btn-ghost" onclick="ineSet(-2,5,'gt',0,1)">5-2x &gt; 1</button><button class="btn-ghost" onclick="ineSet(4,-3,'lt',1,9)">4x-3 &lt; x+9</button><button class="btn-ghost" onclick="ineSet(2,1,'gt',2,5)">2x+1 &gt; 2x+5</button><button class="btn-ghost" onclick="ineSet(1,3,'le',-2,-6)">x+3 &le; -2x-6</button></div>
+      <svg id="ine2-svg" class="plsvg" viewBox="0 0 360 88" role="img" aria-label="number line"></svg>
+      <div id="ine2-out" class="text-sm mt-2"></div>
+    </div>
+
+    <div class="tutor" data-stepper="t2"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t2"></div>
+  </div>
+
+  <div id="t3" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 3: &ldquo;And&rdquo;, &ldquo;Or&rdquo; and Double Inequalities</h2>
+    <p class="text-slate-600 mb-5">Rules in real life often come in pairs: you must be <em>tall enough</em> <strong>and</strong> <em>not too tall</em>; a shop is open on weekdays <strong>or</strong> on public holidays. Chapter 1 gave us the language for this: &ldquo;and&rdquo; is the <strong>intersection</strong> $\cap$ of two sets, and &ldquo;or&rdquo; is their <strong>union</strong> $\cup$.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">Both at once, or at least one</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: the ride and the shop</div>
+      <p>A ride says: <em>height at least $120$ cm and less than $195$ cm</em>. Both rules must hold at the same time, so the allowed heights are the <strong>overlap</strong> of $h\ge120$ and $h&lt;195$, written $120\le h&lt;195$. A shop says: <em>open on weekdays or on public holidays</em>. It is open if <strong>at least one</strong> of the two is true, so the open days are everything covered by either list.</p>
+      <p class="mt-2">With sets: let $A=\{x:\ x\ge120\}$ and $B=\{x:\ x&lt;195\}$. &ldquo;And&rdquo; is $A\cap B$ (the overlap), &ldquo;or&rdquo; is $A\cup B$ (everything covered).</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 52: &ldquo;and&rdquo; is overlap, &ldquo;or&rdquo; is union</div>
+      <p class="text-sm">A number satisfies &ldquo;$P$ <strong>and</strong> $Q$&rdquo; exactly when it lies in the <strong>intersection</strong> of the solution set of $P$ and the solution set of $Q$. It satisfies &ldquo;$P$ <strong>or</strong> $Q$&rdquo; exactly when it lies in the <strong>union</strong>. The double inequality $a&lt;f(x)&lt;b$ means &ldquo;$f(x)&gt;a$ <strong>and</strong> $f(x)&lt;b$&rdquo;. If the two sets do not overlap, the &ldquo;and&rdquo; has <strong>no solution</strong> (the empty set $\varnothing$).</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: and, with an overlap</p><p>$x&gt;1$ and $x\le4$: the overlap is $1&lt;x\le4$.</p></div>
+        <div class="seg"><p class="et">Example 2: and, with no overlap</p><p>$x&gt;5$ and $x&lt;2$: no number is above $5$ and below $2$, so there is no solution.</p></div>
+        <div class="seg"><p class="et">Example 3: or</p><p>$x\le-1$ or $x\ge4$: two separate pieces of the line. The number $0$ satisfies neither.</p></div>
+        <div class="seg"><p class="et">Example 4: or can cover everything</p><p>$x&lt;3$ or $x&gt;1$: every number is below $3$ or above $1$ (and some are both), so every real number works.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Definition of the sets.</b> Let $S_P$ and $S_Q$ be the sets of numbers satisfying $P$ and $Q$.</div>
+      <div class="ps"><b class="n">And.</b> A number satisfies both exactly when it belongs to $S_P$ and to $S_Q$, which is the definition of $S_P\cap S_Q$.</div>
+      <div class="ps"><b class="n">Or.</b> A number satisfies at least one exactly when it belongs to $S_P$ or to $S_Q$ (or both), which is the definition of $S_P\cup S_Q$. A double inequality is the &ldquo;and&rdquo; of its two parts by definition. $\blacksquare$</div>
+      </details>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 124: solve a double inequality</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Do the <strong>same operation to all three parts</strong> (left, middle, right) at once.</li>
+        <li>Divide by a negative number only if you also reverse <em>both</em> signs, and then rewrite it with the smaller number on the left.</li>
+        <li>Test a number in the middle of your answer.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $-5&lt;2x-1\le7$. Add $1$ to all three parts: $-4&lt;2x\le8$. Divide by $2$: $-2&lt;x\le4$. Test $x=0$: $-5&lt;-1\le7$ &#10003;.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 125: combine two inequalities on a number line</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Solve each inequality separately and draw each on its own line.</li>
+        <li>For <strong>and</strong>: shade only where both lines are shaded. For <strong>or</strong>: shade everything shaded on either line.</li>
+        <li>Check the end circles: an end is filled only if it is allowed in the combined answer.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $2x-1&gt;3$ and $x+4\le9$. The first gives $x&gt;2$, the second $x\le5$. Overlap: $2&lt;x\le5$. The whole numbers are $3,4,5$.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 126: count the whole numbers in an interval</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Find the smallest whole number at or above the left end (strictly above if the circle is open) and the largest at or below the right end.</li>
+        <li>Count: $\text{largest}-\text{smallest}+1$. If the interval contains no whole number, the count is $0$.</li>
+        <li>When the interval depends on an unknown $n$, make a small table of values of $n$ and check each. Do not trust the length alone: an interval of length $2.9$ may hold $2$ or $3$ whole numbers depending on where it sits.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> how many whole numbers are in $4.5\le x\le8$? The smallest is $5$, the largest is $8$: $8-5+1=4$ numbers.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Try it: combine two inequalities</h3></div>
+    <p class="text-sm text-slate-600 mb-2">Blue and orange are the two inequalities, green is the result. Switch between AND and OR for the same two inequalities and watch the green change.</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-1 flex-wrap mb-2"><span>x</span><select id="cb3-o1" class="inp" style="max-width:4.5rem" onchange="cbUpdate()" aria-label="sign 1"><option value="lt">&lt;</option><option value="le">&le;</option><option value="gt" selected>&gt;</option><option value="ge">&ge;</option></select><input type="number" id="cb3-a1" class="inp" style="max-width:4rem" value="1" oninput="cbUpdate()" aria-label="number 1"><select id="cb3-j" class="inp" style="max-width:5rem" onchange="cbUpdate()" aria-label="and or"><option value="and" selected>AND</option><option value="or">OR</option></select><span>x</span><select id="cb3-o2" class="inp" style="max-width:4.5rem" onchange="cbUpdate()" aria-label="sign 2"><option value="lt">&lt;</option><option value="le" selected>&le;</option><option value="gt">&gt;</option><option value="ge">&ge;</option></select><input type="number" id="cb3-a2" class="inp" style="max-width:4rem" value="4" oninput="cbUpdate()" aria-label="number 2"></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="cbSet('gt',1,'and','le',4)">x&gt;1 AND x&le;4</button><button class="btn-ghost" onclick="cbSet('gt',5,'and','lt',2)">x&gt;5 AND x&lt;2</button><button class="btn-ghost" onclick="cbSet('le',-1,'or','ge',4)">x&le;-1 OR x&ge;4</button><button class="btn-ghost" onclick="cbSet('lt',3,'or','gt',1)">x&lt;3 OR x&gt;1</button></div>
+      <svg id="cb3-svg" class="plsvg" viewBox="0 0 360 140" role="img" aria-label="number lines"></svg>
+      <div id="cb3-out" class="text-sm mt-2"></div>
+    </div>
+
+    <div class="tutor" data-stepper="t3"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t3"></div>
+  </div>
+
+  <div id="t4" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 4: Distance Inequalities and Words</h2>
+    <p class="text-slate-600 mb-5">Many rules say &ldquo;within $5$ km&rdquo; or &ldquo;no more than $0.3$ mm out&rdquo;. These talk about <strong>distance</strong>, and distance is written with the absolute value bars $|\ \ |$. This step also practises turning everyday phrases into inequalities.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">&ldquo;Within&rdquo; means distance</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: the delivery radius</div>
+      <p>A pizza shop on Main Street (position $0$) delivers to any house within $5$ km along the street. A house at position $x$ is $|x|$ km away, so the rule is $|x|\le5$, which means $-5\le x\le5$: up to $5$ km to the left or to the right. If the shop is at position $2$ instead, the distance is $|x-2|$ and the rule $|x-2|\le5$ means $-3\le x\le7$: the same $5$ km each way, but centred on $2$. The opposite rule, &ldquo;more than $5$ km away&rdquo;, gives two separate pieces: too far left <em>or</em> too far right.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 53: absolute value inequalities</div>
+      <p class="text-sm">For $r&gt;0$: $|x-a|&lt;r$ means $a-r&lt;x&lt;a+r$ (<strong>and</strong>, one piece), and $|x-a|&gt;r$ means $x&lt;a-r$ <strong>or</strong> $x&gt;a+r$ (two pieces). The same holds with $\le$ and $\ge$, with filled circles. In words, $|x-a|$ is the distance from $x$ to $a$.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: less than</p><p>$|x-3|&lt;2$: distance from $3$ is less than $2$, so $1&lt;x&lt;5$.</p></div>
+        <div class="seg"><p class="et">Example 2: greater than</p><p>$|x-3|&gt;2$: $x&lt;1$ or $x&gt;5$. Note that the number $3$ itself fails.</p></div>
+        <div class="seg"><p class="et">Example 3: a plus sign inside</p><p>$|x+2|\le5$ is $|x-(-2)|\le5$, the distance from $-2$ is at most $5$: $-7\le x\le3$.</p></div>
+        <div class="seg"><p class="et">Example 4: a distance can never be negative</p><p>$|x|&lt;-1$ has no solution, and $|x|&gt;-1$ is true for every $x$.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Two cases.</b> If $x\ge a$ then $|x-a|=x-a$, so $|x-a|&lt;r$ means $x&lt;a+r$. If $x&lt;a$ then $|x-a|=a-x$, so $a-x&lt;r$, which gives $x&gt;a-r$.</div>
+      <div class="ps"><b class="n">Together.</b> In the first case $a\le x&lt;a+r$ and in the second $a-r&lt;x&lt;a$ (we know $r&gt;0$). Joining them gives $a-r&lt;x&lt;a+r$.</div>
+      <div class="ps"><b class="n">Greater than.</b> $|x-a|&gt;r$ is exactly the opposite: every number not in $a-r\le x\le a+r$, that is $x&lt;a-r$ or $x&gt;a+r$. $\blacksquare$</div>
+      </details>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 127: solve $|ax+b|&lt;c$ (a double inequality)</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Rewrite as $-c&lt;ax+b&lt;c$.</li>
+        <li>Solve it as a double inequality (Technique 124).</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $|3x-2|&lt;10$. So $-10&lt;3x-2&lt;10$, then $-8&lt;3x&lt;12$, then $-\dfrac83&lt;x&lt;4$. The whole numbers are $-2,-1,0,1,2,3$.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 128: solve $|ax+b|&gt;c$ (an &ldquo;or&rdquo;)</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Rewrite as $ax+b&lt;-c$ <strong>or</strong> $ax+b&gt;c$.</li>
+        <li>Solve each part (reverse the sign when dividing by a negative) and keep <em>both</em> pieces.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $|2x-1|\ge5$. So $2x-1\le-5$ or $2x-1\ge5$, that is $x\le-2$ or $x\ge3$.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 129: turn a sentence into an inequality</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Say what the letter means, with units.</li>
+        <li>Translate the key phrase: &ldquo;at most / no more than / not exceeding&rdquo; is $\le$; &ldquo;at least / no less than&rdquo; is $\ge$; &ldquo;less than / under&rdquo; is $&lt;$; &ldquo;more than / over&rdquo; is $&gt;$; &ldquo;between $a$ and $b$&rdquo; is a double inequality; &ldquo;within $r$ of $a$&rdquo; is $|x-a|\le r$.</li>
+        <li>Solve, and answer the question in the story (a whole number of people, a sensible length).</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> a taxi charges $3$ dollars plus $2$ dollars per km. With $25$ dollars, the distance $d$ km satisfies $3+2d\le25$, so $d\le11$. At most $11$ whole kilometres.</p>
+      <p class="mt-2"><strong>Example (tolerance):</strong> a rod must be $50$ mm long, correct to within $0.3$ mm, so $|L-50|\le0.3$ and $49.7\le L\le50.3$.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Try it: the distance meter</h3></div>
+    <p class="text-sm text-slate-600 mb-2">Choose the centre $a$, the sign and the distance $r$. The red dot is the centre. Try $|x-4|&lt;3$ and then change &lsquo;less than&rsquo; to &lsquo;more than&rsquo;.</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-1 flex-wrap mb-2"><span>|x &minus;</span><input type="number" id="ab4-a" class="inp" style="max-width:4rem" value="4" oninput="abUpdate()" aria-label="centre"><span>|</span><select id="ab4-op" class="inp" style="max-width:4.5rem" onchange="abUpdate()" aria-label="sign"><option value="lt" selected>&lt;</option><option value="le">&le;</option><option value="gt">&gt;</option><option value="ge">&ge;</option></select><input type="number" id="ab4-r" class="inp" style="max-width:4rem" value="3" oninput="abUpdate()" aria-label="distance"></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="abSet(4,'lt',3)">|x-4|&lt;3</button><button class="btn-ghost" onclick="abSet(4,'gt',3)">|x-4|&gt;3</button><button class="btn-ghost" onclick="abSet(-2,'le',5)">|x+2|&le;5</button><button class="btn-ghost" onclick="abSet(0,'lt',-1)">|x|&lt;-1</button></div>
+      <svg id="ab4-svg" class="plsvg" viewBox="0 0 360 88" role="img" aria-label="number line"></svg>
+      <div id="ab4-out" class="text-sm mt-2"></div>
+    </div>
+
+    <div class="tutor" data-stepper="t4"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t4"></div>
+  </div>
+
+  <div id="t5" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 5: Bounds, Cases and Extremes (E)</h2>
+    <p class="text-slate-600 mb-5">This step is Cambridge Extended and olympiad style. You learn to <em>add</em> inequalities to bound new quantities, to handle an unknown denominator by splitting into cases, and to find the <strong>least possible largest</strong> number by an extremal argument.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">Bounds on sums and differences</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: the two parcels</div>
+      <p>A courier weighs two parcels on a scale which only tells you each weighs between certain limits. Parcel A is between $2$ kg and $5$ kg. Parcel B is between $1$ kg and $4$ kg. Together they weigh at least $2+1=3$ kg and at most $5+4=9$ kg: the lower limits add and the upper limits add. But for the <em>difference</em> A minus B, the biggest possible difference is the heaviest A with the lightest B: $5-1=4$. The smallest is the lightest A with the heaviest B: $2-4=-2$.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 54: adding inequalities, and reciprocals (E)</div>
+      <p class="text-sm">If $a&lt;b$ and $c&lt;d$ then $a+c&lt;b+d$. If $p&lt;x&lt;q$ and $r&lt;y&lt;s$ then $p+r&lt;x+y&lt;q+s$ and $p-s&lt;x-y&lt;q-r$. If $0&lt;a&lt;b$ then $\dfrac1a&gt;\dfrac1b$ (the reciprocal <strong>reverses</strong> the order of positive numbers).</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: adding</p><p>$2&lt;x&lt;5$ and $1&lt;y&lt;4$ give $3&lt;x+y&lt;9$.</p></div>
+        <div class="seg"><p class="et">Example 2: subtracting</p><p>The same ranges give $2-4&lt;x-y&lt;5-1$, that is $-2&lt;x-y&lt;4$. (Do <em>not</em> subtract the inequalities directly.)</p></div>
+        <div class="seg"><p class="et">Example 3: reciprocals</p><p>$2&lt;x&lt;4$ gives $\dfrac14&lt;\dfrac1x&lt;\dfrac12$. Test: $x=3$ gives $\dfrac13$, which is between.</p></div>
+        <div class="seg"><p class="et">Example 4: reciprocals can fail for negatives</p><p>$-2&lt;3$ but $\dfrac1{-2}=-0.5$ is <em>less</em> than $\dfrac13$. The reversal needs both numbers positive.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Adding.</b> $(b+d)-(a+c)=(b-a)+(d-c)$ is a sum of two positives, so positive.</div>
+      <div class="ps"><b class="n">Difference.</b> $y&lt;s$ gives $-y&gt;-s$ (Theorem 51), so $x-y&gt;p-s$ by adding. Likewise $y&gt;r$ gives $-y&lt;-r$, so $x-y&lt;q-r$.</div>
+      <div class="ps"><b class="n">Reciprocal.</b> $\dfrac1a-\dfrac1b=\dfrac{b-a}{ab}$ and here $b-a&gt;0$ and $ab&gt;0$, so it is positive: $\dfrac1a&gt;\dfrac1b$. $\blacksquare$</div>
+      </details>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 130: bound a new quantity</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Write each given quantity as a range.</li>
+        <li>For $x+y$ add the lower limits and the upper limits.</li>
+        <li>For $x-y$ use (lower $x$ minus upper $y$) and (upper $x$ minus lower $y$).</li>
+        <li>For positive quantities, products and quotients use the extreme corners, and a reciprocal reverses the order.</li>
+      </ol>
+    </div>
+    <p class="text-sm text-slate-600 mb-2">Try it: enter the limits of $x$ and $y$ and read off the bounds.</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-1 flex-wrap mb-2"><input type="number" id="bd5-xl" class="inp" style="max-width:4rem" value="2" oninput="bdUpdate()" aria-label="x lower"><span>&lt; x &lt;</span><input type="number" id="bd5-xh" class="inp" style="max-width:4rem" value="5" oninput="bdUpdate()" aria-label="x upper"><span class="ml-3"></span><input type="number" id="bd5-yl" class="inp" style="max-width:4rem" value="1" oninput="bdUpdate()" aria-label="y lower"><span>&lt; y &lt;</span><input type="number" id="bd5-yh" class="inp" style="max-width:4rem" value="4" oninput="bdUpdate()" aria-label="y upper"></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="bdSet(2,5,1,4)">2&lt;x&lt;5, 1&lt;y&lt;4</button><button class="btn-ghost" onclick="bdSet(-3,2,0,6)">-3&lt;x&lt;2, 0&lt;y&lt;6</button></div>
+      <div id="bd5-out" class="text-sm"></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">An unknown denominator: split into cases</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 2: dividing by something whose sign you do not know</div>
+      <p>Suppose a rule says $\dfrac6x&gt;2$. To clear the fraction you would multiply by $x$, but if $x$ is positive the sign stays, and if $x$ is negative it flips. Since we do not know which, we handle the two possibilities <em>separately</em>. If $x&gt;0$: $6&gt;2x$, so $x&lt;3$, and with $x&gt;0$ this gives $0&lt;x&lt;3$. If $x&lt;0$: multiplying flips the sign, $6&lt;2x$, so $x&gt;3$, which contradicts $x&lt;0$, so there is no solution here. Answer: $0&lt;x&lt;3$. (A negative number can never be greater than $2$ when it is $6$ divided by a negative: it is negative.)</p>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 131: case analysis on the sign of an unknown multiplier</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Name the expression you want to multiply by, say $k$ (it must not be $0$).</li>
+        <li><strong>Case $k&gt;0$:</strong> multiply, keep the sign, then keep only answers with $k&gt;0$.</li>
+        <li><strong>Case $k&lt;0$:</strong> multiply, <strong>reverse</strong> the sign, then keep only answers with $k&lt;0$.</li>
+        <li>Combine the two cases with &ldquo;or&rdquo;, and check one number from each case.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $\dfrac{12}x\le4$ with $x$ a whole number. If $x&gt;0$: $12\le4x$, so $x\ge3$. If $x&lt;0$: the left side is negative, so $\dfrac{12}x\le4$ is always true. So all negative numbers and all $x\ge3$ work (and $x=0$ is not allowed).</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">3</span><h3 class="text-lg font-bold text-slate-800">The extreme principle: the least possible largest</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 3: the prize podium</div>
+      <p>A school gives $6$ prizes to $6$ different students, and the prize values are different whole numbers of dollars adding up to $40$. What is the <em>smallest</em> that the biggest prize can be? To keep the biggest prize small, the other prizes should be as big as possible, but they must be different and smaller than the biggest. If the biggest is $m$, the others are at most $m-1$, $m-2$, $\dots$, $m-5$, so the total is at most $6m-15$. That must reach $40$: $6m\ge55$, so $m\ge9.17$, hence $m\ge10$.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 55: sums of different positive whole numbers (E)</div>
+      <p class="text-sm">If $k$ different positive whole numbers have total $S$ and largest number $m$, then $$\frac{k(k+1)}2\le S\le km-\frac{k(k-1)}2.$$ The left bound is the smallest possible total (it needs the numbers $1,2,\dots,k$). The right bound is the largest total with a given largest $m$.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: the smallest total</p><p>Five different positive whole numbers add to at least $1+2+3+4+5=15$.</p></div>
+        <div class="seg"><p class="et">Example 2: the largest total with $m=10$</p><p>Four numbers with largest $10$: at most $10+9+8+7=34$, and the formula gives $4(10)-6=34$. &#10003;</p></div>
+        <div class="seg"><p class="et">Example 3: the least possible largest</p><p>Six numbers with total $40$: $6m-15\ge40$ gives $m\ge10$. And $m=10$ works: $10,9,8,7,5,1$ adds to $40$.</p></div>
+        <div class="seg"><p class="et">Example 4: impossible</p><p>Five different positive whole numbers cannot add to $14$, because $14&lt;15$.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Order them.</b> Write the numbers as $a_1&lt;a_2&lt;\dots&lt;a_k=m$. Different whole numbers increase by at least $1$ each step.</div>
+      <div class="ps"><b class="n">Lower bound.</b> $a_1\ge1$, and each next number is at least $1$ bigger, so $a_i\ge i$. Adding: $S\ge1+2+\dots+k=\dfrac{k(k+1)}2$.</div>
+      <div class="ps"><b class="n">Upper bound.</b> Going down from the largest, $a_{k-j}\le m-j$. Adding: $S\le m+(m-1)+\dots+(m-k+1)=km-\dfrac{k(k-1)}2$. $\blacksquare$</div>
+      </details>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 132: find the least possible largest (or the greatest possible smallest)</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Call the largest number $m$ and write the biggest total allowed: $km-\dfrac{k(k-1)}2$.</li>
+        <li>Require that this is at least the given total $S$, and solve for $m$ (round <em>up</em> to a whole number).</li>
+        <li><strong>Show it can be done:</strong> build an actual list with that $m$ and total $S$. Without this step the answer is only a bound.</li>
+      </ol>
+    </div>
+    <p class="text-sm text-slate-600 mb-2">Try it: choose how many numbers and the total.</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-1 flex-wrap mb-2"><span>Numbers:</span><input type="number" id="sk5-k" class="inp" style="max-width:4rem" value="6" oninput="skUpdate()" aria-label="how many"><span class="ml-3">Total:</span><input type="number" id="sk5-s" class="inp" style="max-width:5rem" value="40" oninput="skUpdate()" aria-label="total"></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="skSet(6,40)">6 numbers, total 40</button><button class="btn-ghost" onclick="skSet(5,14)">5 numbers, total 14</button><button class="btn-ghost" onclick="skSet(40,2025)">40 numbers, total 2025</button></div>
+      <div id="sk5-out" class="text-sm"></div>
+    </div>
+
+    <div class="scene">
+      <div class="sh">Olympiad corner</div>
+      <p>The last two exercises are real competition problems. One needs the case analysis of Technique 131, the other the extreme principle of Technique 132. Take your time, and test small cases.</p>
+    </div>
+
+    <div class="tutor" data-stepper="t5"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t5"></div>
+  </div>
+
+  <div id="t6" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Homework: Linear Inequalities</h2>
+    <p class="text-slate-600 mb-3">Six groups of questions, from signs and the number line to solving, combining, distance inequalities, bounds and a challenge puzzle. Each question gives you 3 attempts, then shows the full solution. When every question in this section is finished, your <strong>Learning Report</strong> unlocks in Tab 7.</p>
+    <div class="card mb-3 bg-emerald-50 border-emerald-200"><p class="text-sm text-slate-800" id="hw-score">Homework status: 0 correct, 0 revealed, 0 remaining</p></div>
+    <div id="ex-t6"></div>
+  </div>
+
+  <div id="t7" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Your Learning Report</h2>
+    <div id="report-root"></div>
+  </div>
+
+
+  </main>
+<footer class="shen-footer"><svg viewBox="0 0 100 100" role="img" aria-label="申 Shen Studio"><rect width="100" height="100" rx="12" fill="#B3261E"/><path d="M41.57 27.7V42.46H27.58V27.7ZM15.1 25.34V70.78H16.95C22.18 70.78 27.58 67.91 27.58 66.65V62.18H41.57V90H44.01C48.82 90 54.3 86.88 54.3 85.62V62.18H68.97V68.93H71.07C75.37 68.93 81.53 66.65 81.61 65.89V29.64C83.38 29.3 84.39 28.55 84.9 27.87L73.69 19.19L68.12 25.34H54.3V13.96C56.74 13.62 57.33 12.7 57.5 11.52L41.57 10V25.34H28.42L15.1 20.2ZM54.3 27.7H68.97V42.46H54.3ZM41.57 59.82H27.58V44.82H41.57ZM54.3 59.82V44.82H68.97V59.82Z" fill="#FFFFFF"/></svg><span><b>Shen Studio</b> · Designed by Mr. Shen</span></footer>
+<div class="shen-print-mark" aria-hidden="true"><svg viewBox="0 0 100 100" role="img" aria-label="申 Shen Studio"><rect width="100" height="100" rx="12" fill="#B3261E"/><path d="M41.57 27.7V42.46H27.58V27.7ZM15.1 25.34V70.78H16.95C22.18 70.78 27.58 67.91 27.58 66.65V62.18H41.57V90H44.01C48.82 90 54.3 86.88 54.3 85.62V62.18H68.97V68.93H71.07C75.37 68.93 81.53 66.65 81.61 65.89V29.64C83.38 29.3 84.39 28.55 84.9 27.87L73.69 19.19L68.12 25.34H54.3V13.96C56.74 13.62 57.33 12.7 57.5 11.52L41.57 10V25.34H28.42L15.1 20.2ZM54.3 27.7H68.97V42.46H54.3ZM41.57 59.82H27.58V44.82H41.57ZM54.3 59.82V44.82H68.97V59.82Z" fill="#FFFFFF"/></svg><span>Shen Studio</span></div>
+
+
+<script>
+
+/* ============ helpers ============ */
+const R = String.raw;
+function typeset(el){ try{ if(window.MathJax && MathJax.typesetPromise){ MathJax.typesetPromise(el?[el]:undefined).catch(()=>{}); } }catch(e){} }
+function sorter(a,b){ const na=Number(a), nb=Number(b); if(!isNaN(na)&&!isNaN(nb)) return na-nb; return String(a)<String(b)?-1:String(a)>String(b)?1:0; }
+function fm(n){ return n<0 ? '−'+(-n) : ''+n; }
+function fp(n){ return n<0 ? '(−'+(-n)+')' : ''+n; }
+function range(a,b){ const r=[]; for(let i=a;i<=b;i++) r.push(i); return r; }
+function fmtSet(arr){ return arr.length? '{ '+arr.join(', ')+' }' : '∅'; }
+function cleanNum(s){ return String(s).replace(/[−–—]/g,'-'); }
+function gcd(a,b){ while(b){ [a,b]=[b,a%b]; } return a; }
+function isPrime(n){ if(n<2) return false; for(let i=2;i*i<=n;i++) if(n%i===0) return false; return true; }
+function factorize(n){ const f={}; let d=2; while(d*d<=n){ while(n%d===0){ f[d]=(f[d]||0)+1; n/=d; } d++; } if(n>1) f[n]=(f[n]||0)+1; return f; }
+function indexForm(f){ const ks=Object.keys(f).map(Number).sort((a,b)=>a-b); return ks.map(p=>f[p]>1? p+'<sup>'+f[p]+'</sup>' : ''+p).join(' × ') || '1'; }
+function divisorsOf(n){ const r=[]; for(let d=1; d<=n; d++) if(n%d===0) r.push(d); return r; }
+function clampInt(v,lo,hi){ v=parseInt(v); if(isNaN(v)) return lo; return Math.max(lo,Math.min(hi,v)); }
+
+function openTab(evt, id){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-link').forEach(b=>{ b.classList.remove('text-teal-700','border-b-4','border-teal-600','font-bold'); b.classList.add('text-slate-500','font-semibold'); });
+  document.getElementById(id).classList.add('active');
+  const btn=document.querySelector('.tab-link[data-tab="'+id+'"]'); btn.classList.remove('text-slate-500','font-semibold'); btn.classList.add('text-teal-700','border-b-4','border-teal-600','font-bold');
+  if(id==='t7') buildReport();
+  typeset(document.getElementById(id)); window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ============ modular helpers ============ */
+
+function S(steps){ return '<ol class="list-decimal pl-5 space-y-1 text-sm text-slate-700">'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol>'; }
+const EX={};
+const P=(...ps)=>ps.map(p=>`<p>${p}</p>`).join('');
+
+/* ============ ALGEBRA ENGINE: parse, evaluate, preview, form checks ============ */
+function algNorm(s){ return String(s).replace(/[−–—]/g,'-').replace(/[×·∗]/g,'*').replace(/÷/g,'/').replace(/²/g,'^2').replace(/³/g,'^3').replace(/\s+/g,''); }
+function algParse(src){
+  const s=algNorm(src), T=[]; let i=0;
+  while(i<s.length){ const c=s[i];
+    if(/[0-9.]/.test(c)){ let j=i; while(j<s.length&&/[0-9.]/.test(s[j])) j++; const str=s.slice(i,j); if(!/^(\d+\.?\d*|\.\d+)$/.test(str)) throw new Error('number'); T.push({k:'n',v:parseFloat(str),s:str}); i=j; }
+    else if(s.startsWith('sqrt',i)){ T.push({k:'f',v:'sqrt'}); i+=4; }
+    else if(s.startsWith('pi',i)){ T.push({k:'c',v:'pi'}); i+=2; }
+    else if(/[a-zA-Z]/.test(c)){ T.push({k:'v',v:c}); i++; }
+    else if('+-*/^()'.indexOf(c)>=0){ T.push({k:'o',v:c}); i++; }
+    else throw new Error('char');
+  }
+  let p=0; const isO=v=>T[p]&&T[p].k==='o'&&T[p].v===v;
+  function atom(){ const t=T[p]; if(!t) throw new Error('end');
+    if(t.k==='n'){ p++; return {t:'num',v:t.v,s:t.s}; }
+    if(t.k==='v'){ p++; return {t:'var',v:t.v}; }
+    if(t.k==='c'){ p++; return {t:'pi'}; }
+    if(t.k==='f'){ p++; if(!isO('(')) throw new Error('sqrt'); p++; const x=expr(); if(!isO(')')) throw new Error('paren'); p++; return {t:'sqrt',x}; }
+    if(isO('(')){ p++; const x=expr(); if(!isO(')')) throw new Error('paren'); p++; return {t:'par',x}; }
+    throw new Error('atom'); }
+  function power(){ const b=atom(); if(isO('^')){ p++; let neg=false; if(isO('-')){ p++; neg=true; } let e=atom(); if(neg) e={t:'neg',x:e}; if(isO('^')) throw new Error('chain'); return {t:'pow',b,e}; } return b; }
+  function unary(){ if(isO('-')){ p++; return {t:'neg',x:unary()}; } if(isO('+')){ p++; return unary(); } return power(); }
+  function term(){ let n=unary();
+    for(;;){
+      if(isO('*')){ p++; n={t:'mul',a:n,b:unary(),im:false}; }
+      else if(isO('/')){ p++; n={t:'div',a:n,b:unary()}; }
+      else if(T[p]&&(T[p].k==='v'||T[p].k==='c'||T[p].k==='f'||isO('('))){ n={t:'mul',a:n,b:power(),im:true}; }
+      else if(T[p]&&T[p].k==='n') throw new Error('implicit-number');
+      else break; }
+    return n; }
+  function expr(){ const a=[term()]; while(isO('+')||isO('-')){ const o=T[p++].v; const t=term(); a.push(o==='-'?{t:'neg',x:t}:t); } return a.length===1?a[0]:{t:'sum',a}; }
+  if(!T.length) throw new Error('empty');
+  const r=expr(); if(p<T.length) throw new Error('extra'); return r;
+}
+function algTry(src){ try{ return {ok:true,ast:algParse(src)}; }catch(e){ return {ok:false,err:String(e.message||e)}; } }
+function algEval(n,env){
+  switch(n.t){
+    case 'num': return n.v; case 'var': return env[n.v]===undefined?NaN:env[n.v];
+    case 'pi': return Math.PI; case 'sqrt': return Math.sqrt(algEval(n.x,env));
+    case 'neg': return -algEval(n.x,env); case 'par': return algEval(n.x,env);
+    case 'sum': return n.a.reduce((s,x)=>s+algEval(x,env),0);
+    case 'mul': return algEval(n.a,env)*algEval(n.b,env);
+    case 'div': return algEval(n.a,env)/algEval(n.b,env);
+    case 'pow': return Math.pow(algEval(n.b,env),algEval(n.e,env));
+  } return NaN; }
+function algVars(n,set){ set=set||new Set(); if(n.t==='var') set.add(n.v); ['x','a','b','e'].forEach(k=>{ if(n[k]&&typeof n[k]==='object'&&!Array.isArray(n[k])) algVars(n[k],set); }); if(n.t==='sum') n.a.forEach(x=>algVars(x,set)); return set; }
+function algVarList(n){ return [...algVars(n)].sort(); }
+let _algSeed=12345; function algRand(){ _algSeed=(_algSeed*1103515245+12345)&0x7fffffff; return _algSeed/0x7fffffff; }
+function algHasVarExp(n){ if(!n||typeof n!=='object') return false; if(n.t==='sqrt') return true; if(n.t==='pow'){ const e=algStrip(n.e); if(algVars(n.e).size>0||e.t==='div'||(e.t==='num'&&!Number.isInteger(e.v))) return true; }
+  if(n.t==='sum') return n.a.some(algHasVarExp); return ['x','a','b','e'].some(k=>n[k]&&typeof n[k]==='object'&&!Array.isArray(n[k])&&algHasVarExp(n[k])); }
+function algEquiv(a,b){
+  const vs=[...new Set([...algVars(a),...algVars(b)])]; let good=0; const posMode=algHasVarExp(a)||algHasVarExp(b);
+  for(let k=0;k<24;k++){ const env={}; vs.forEach(v=>{ if(posMode){ env[v]=0.6+Math.round(algRand()*40)/20; } else { env[v]=Math.round((algRand()*16-8)*4)/4+0.5*(k%3===0?0:0.37); if(Math.abs(env[v])<0.2) env[v]=1.3; } });
+    const x=algEval(a,env), y=algEval(b,env); if(!isFinite(x)||!isFinite(y)){ if(isFinite(x)!==isFinite(y)) return false; continue; }
+    if(Math.abs(x-y)>1e-7*Math.max(1,Math.abs(x),Math.abs(y))) return false; good++; }
+  return good>=6; }
+/* ---------- LaTeX ---------- */
+function algStrip(n){ while(n.t==='par') n=n.x; return n; }
+function algTex(n){
+  const par=x=>'\\left('+algTex(x)+'\\right)';
+  switch(n.t){
+    case 'num': return n.s.replace(/^\./,'0.');
+    case 'var': return n.v;
+    case 'pi': return '\\pi';
+    case 'sqrt': return '\\sqrt{'+algTex(n.x)+'}';
+    case 'par': return par(n.x);
+    case 'neg': return '-'+(n.x.t==='sum'?'\\left('+algTex(n.x)+'\\right)':algTex(n.x));
+    case 'sum': return n.a.map((x,i)=>{ if(x.t==='neg'){ const inner=algTex(x.x); return '-'+(x.x.t==='sum'?'\\left('+inner+'\\right)':inner); } return (i?'+':'')+algTex(x); }).join('');
+    case 'mul': { const L=n.a, R=n.b; const lt=L.t==='num'?'num':'o'; const rIsNum=algStrip(R).t==='num'&&R.t==='num';
+      const sep=(L.t==='num'&&R.t==='num')||(!n.im&&R.t==='num'&&L.t!=='num')? '\\times ':'';
+      const wrapL=(L.t==='neg'||L.t==='sum')?'\\left('+algTex(L)+'\\right)':algTex(L); const wrapR=(R.t==='neg'||R.t==='sum')?'\\left('+algTex(R)+'\\right)':algTex(R); const sp=(!sep&&/\\[A-Za-z]+$/.test(wrapL)&&/^[A-Za-z]/.test(wrapR))?' ':sep; return wrapL+sp+wrapR; }
+    case 'div': return '\\dfrac{'+algTex(algStrip(n.a))+'}{'+algTex(algStrip(n.b))+'}';
+    case 'pow': { const b=(n.b.t==='num'||n.b.t==='var'||n.b.t==='par'||n.b.t==='pi')?algTex(n.b):'\\left('+algTex(n.b)+'\\right)'; return b+'^{'+algTex(algStrip(n.e)).replace(/\\dfrac/g,'\\tfrac')+'}'; }
+  } return ''; }
+function algPreviewTex(raw){
+  const r=algTry(raw); if(r.ok) return {ok:true,tex:algTex(r.ast)};
+  const m=algNorm(raw).match(/^(.*?)([+\-*\/^]+)$/);
+  if(m&&m[1]&&m[2].length===1){ const r2=algTry(m[1]); if(r2.ok){ const o=m[2]==='*'?'\\times':m[2]; return {ok:true,tex:algTex(r2.ast)+(o==='/'?'\\div':o)+'\\square'}; } }
+  return {ok:false,err:r.err}; }
+const _alp={};
+function algPreview(id){
+  const el=document.getElementById('prev-'+id), inp=document.getElementById('inp-'+id); if(!el||!inp) return;
+  let h='<span class="lab">Preview</span>';
+  if(inp.value.trim()==='') h+='<span class="msg">Your answer will appear here as you type, for example $3x^{2}-5x+2$ is typed as 3x^2-5x+2.</span>';
+  else { const r=algPreviewTex(inp.value);
+    if(!r.ok){ let why='This cannot be read yet.'; if(r.err==='implicit-number') why='A number can only come in front of a letter or bracket: write 3x, not x3 (use ^ for powers, as in x^3).'; else if(r.err==='paren') why='A bracket is not closed or opened properly.'; else if(r.err==='chain') why='Use brackets for a power of a power, for example (x^2)^3.'; h+='<span class="msg">'+why+'</span>'; }
+    else h+='<span class="text-lg">$'+r.tex+'$</span>'; }
+  el.innerHTML=h; clearTimeout(_alp[id]); _alp[id]=setTimeout(()=>typeset(el),120);
+}
+/* ---------- form check: expanded and simplified ---------- */
+function algMono(n){
+  switch(n.t){
+    case 'num': return {c:n.v,v:{},nn:n.v===1?0:1,lit1:n.v===1};
+    case 'var': return {c:1,v:{[n.v]:1},nn:0};
+    case 'neg': { const m=algMono(n.x); if(!m) return null; return {c:-m.c,v:m.v,nn:m.nn,lit1:m.lit1}; }
+    case 'pow': { if(n.b.t!=='var') return null; const e=n.e.t==='num'?n.e.v:null; if(e===null||e<2||Math.floor(e)!==e) return null; return {c:1,v:{[n.b.v]:e},nn:0}; }
+    case 'mul': { const a=algMono(n.a), b=algMono(n.b); if(!a||!b) return null; if(a.nn+b.nn>1) return {bad:'tidy'}; if(a.bad||b.bad) return {bad:'tidy'};
+      const v=Object.assign({},a.v); for(const k in b.v){ if(v[k]) return {bad:'tidy'}; v[k]=b.v[k]; } return {c:a.c*b.c,v,nn:a.nn+b.nn,lit1:a.lit1||b.lit1}; }
+    case 'div': { const a=algMono(n.a); const d=algStrip(n.b); if(!a||a.bad||d.t!=='num'||d.v===0) return null; if(a.nn>1) return {bad:'tidy'};
+      const num=a.c, den=d.v; if(Number.isInteger(num)&&Number.isInteger(den)){ const g=gcd(Math.abs(num),den); if(g>1) return {bad:'frac'}; } return {c:a.c/den,v:a.v,nn:1}; }
+  } return null; }
+function algSimple(ast){
+  let n=algStrip(ast); const terms=[]; const flat=x=>{ if(x.t==='sum') x.a.forEach(flat); else terms.push(x); }; flat(n);
+  const seen={}; let nconst=0;
+  for(const t of terms){ const m=algMono(t); if(!m) return {ok:false,msg:'There are still brackets, or a form that is not a single term. Expand and simplify fully.'};
+    if(m.bad==='frac') return {ok:false,msg:'A fraction in your answer can still be simplified.'}; if(m.bad) return {ok:false,msg:'Tidy the numbers: multiply numbers together and write each letter once (use powers like x^2).'};
+    if(m.lit1&&Object.keys(m.v).length) return {ok:false,msg:'Write x instead of 1x (a coefficient of 1 is not written).'};
+    if(m.c===0) return {ok:false,msg:'A term with coefficient 0 should be left out.'};
+    const key=Object.keys(m.v).sort().map(k=>k+m.v[k]).join(''); if(seen[key]) return {ok:false,msg:'Some like terms are not collected yet.'}; seen[key]=1; }
+  return {ok:true}; }
+/* ---------- polynomials (for widgets) ---------- */
+function polyAdd(a,b,s){ const r=Object.assign({},a); for(const k in b){ r[k]=(r[k]||0)+(s||1)*b[k]; if(Math.abs(r[k])<1e-12) delete r[k]; } return r; }
+function polyMul(a,b){ const r={}; for(const ka in a) for(const kb in b){ const m={}; const pa=ka?ka.split(','):[], pb=kb?kb.split(','):[]; [...pa,...pb].forEach(t=>{ const c=t[0], e=+t.slice(1); m[c]=(m[c]||0)+e; }); const key=Object.keys(m).sort().map(c=>c+m[c]).join(','); r[key]=(r[key]||0)+a[ka]*b[kb]; if(Math.abs(r[key])<1e-12) delete r[key]; } return r; }
+function polyFrom(n){
+  switch(n.t){
+    case 'num': return n.v===0?{}:{'':n.v}; case 'var': return {[n.v+'1']:1};
+    case 'par': return polyFrom(n.x); case 'neg': return polyAdd({},polyFrom(n.x),-1);
+    case 'sum': return n.a.reduce((s,x)=>polyAdd(s,polyFrom(x)),{});
+    case 'mul': return polyMul(polyFrom(n.a),polyFrom(n.b));
+    case 'div': { const d=algStrip(n.b); if(d.t!=='num') throw new Error('div'); const p=polyFrom(n.a), r={}; for(const k in p) r[k]=p[k]/d.v; return r; }
+    case 'pow': { const e=algStrip(n.e); if(e.t!=='num'||e.v<0||Math.floor(e.v)!==e.v) throw new Error('pow'); let r={'':1}; const b=polyFrom(n.b); for(let i=0;i<e.v;i++) r=polyMul(r,b); return r; }
+  } throw new Error('poly'); }
+function polyFmtNum(c){ if(Number.isInteger(c)) return String(c); for(let d=2;d<=60;d++){ const nm=c*d; if(Math.abs(nm-Math.round(nm))<1e-9) return '\\dfrac{'+Math.round(nm)+'}{'+d+'}'; } return String(Math.round(c*1e6)/1e6); }
+function polyTex(p){
+  const keys=Object.keys(p); if(!keys.length) return '0';
+  const deg=k=>k?k.split(',').reduce((s,t)=>s+(+t.slice(1)),0):0;
+  keys.sort((a,b)=>deg(b)-deg(a)||(a<b?-1:1));
+  return keys.map((k,i)=>{ const c=p[k]; const mono=k?k.split(',').map(t=>t[0]+(+t.slice(1)>1?'^{'+t.slice(1)+'}':'')).join(''):''; const ac=Math.abs(c);
+    let body= (ac===1&&mono)?mono:polyFmtNum(ac)+mono; if(!Number.isInteger(c)&&mono&&body.indexOf('dfrac')>=0) body=body; return (c<0?'-':(i?'+':''))+body; }).join(''); }
+function polyKeyTex(k){ return k?k.split(',').map(t=>t[0]+(+t.slice(1)>1?'^{'+t.slice(1)+'}':'')).join(''):'1'; }
+/* ============ Section 5.2: factorising and algebraic-fraction checks ============ */
+function polyDeg(p){ let d=0; for(const k in p){ const e=k?k.split(',').reduce((s,t)=>s+(+t.slice(1)),0):0; if(e>d) d=e; } return d; }
+function polyIsInt(p){ return Object.values(p).every(c=>Math.abs(c-Math.round(c))<1e-9); }
+function polyContent(p){ let g=0; Object.values(p).forEach(c=>{ g=gcd(g,Math.abs(Math.round(c))); }); return g; }
+function polyLead(p){ const keys=Object.keys(p); const deg=k=>k?k.split(',').reduce((s,t)=>s+(+t.slice(1)),0):0; keys.sort((a,b)=>deg(b)-deg(a)||(a<b?-1:1)); return keys.length?p[keys[0]]:0; }
+function polyScale(p,s){ const r={}; for(const k in p) r[k]=p[k]*s; return r; }
+/* univariate helpers (variable v) */
+function polyUniVar(p){ const vs=new Set(); Object.keys(p).forEach(k=>k&&k.split(',').forEach(t=>vs.add(t[0]))); return vs.size===1?[...vs][0]:(vs.size===0?'x':null); }
+function polyToArr(p,v){ const a=[]; for(const k in p){ const e=k?+k.split(',')[0].slice(1):0; a[e]=p[k]; } for(let i=0;i<a.length;i++) if(a[i]===undefined) a[i]=0; return a; }
+function arrToPoly(a,v){ const p={}; a.forEach((c,e)=>{ if(Math.abs(c)>1e-12) p[e===0?'':v+e]=c; }); return p; }
+function divisorsPos(n){ n=Math.abs(n); const r=[]; for(let d=1;d<=n;d++) if(n%d===0) r.push(d); return r; }
+function arrFactorInt(a){ /* a: integer coefficients, low to high. returns list of primitive factor arrays (rational-root factors + leftover) */
+  const out=[]; a=a.slice(); while(a.length&&a[a.length-1]===0) a.pop();
+  while(a.length>2){
+    let found=false;
+    if(a[0]===0){ out.push([0,1]); a=a.slice(1); found=true; continue; }
+    const lead=a[a.length-1], c0=a[0], n=a.length-1;
+    for(const u of divisorsPos(c0)){ for(const v of divisorsPos(lead)){ for(const s of [1,-1]){
+      let val=0; for(let i=0;i<=n;i++) val+=a[i]*Math.pow(s*u,i)*Math.pow(v,n-i);
+      if(val===0){ /* factor (v x - s u): divide */
+        const q=[]; let rem=a.slice(); const dv=[-s*u,v];
+        for(let d=n; d>=1; d--){ const co=rem[d]/v; q[d-1]=co; rem[d]-=co*v; rem[d-1]-=co*(-s*u); }
+        if(Math.abs(rem[0])<1e-9 && q.every(x=>Math.abs(x-Math.round(x))<1e-9)){ out.push(dv); a=q.map(Math.round); found=true; } }
+      if(found) break; } if(found) break; } if(found) break; }
+    if(!found) break;
+  }
+  if(a.length>1 || (a.length===1&&a[0]!==1)) out.push(a); return out; }
+function polyFactorX(p){ /* returns {content, factors:[poly]} for univariate integer polys; null if not applicable */
+  const v=polyUniVar(p); if(v===null||!polyIsInt(p)) return null; let g=polyContent(p); if(g===0) return {content:0,factors:[]};
+  let a=polyToArr(polyScale(p,1/g),v); const fs=arrFactorInt(a); const sign=1;
+  return {content:g,v,factors:fs.map(f=>{ let q=f.slice(); const gg=q.reduce((s,c)=>gcd(s,Math.abs(c)),0)||1; q=q.map(c=>c/gg); if(q[q.length-1]<0) q=q.map(c=>-c); return arrToPoly(q,v); })}; }
+/* flatten a product expression into scalar + normalised factors */
+function facNorm(p){ /* normalise a factor polynomial: returns {tex,content,multi} */
+  const keys=Object.keys(p); if(keys.length===1){ return {mono:true}; }
+  const g=polyContent(p)||1; let q=polyScale(p,1/g); if(polyLead(q)<0) q=polyScale(q,-1); return {tex:polyTex(q),content:g,multi:true}; }
+function algFlat(n,out){
+  switch(n.t){
+    case 'par': return algFlat(n.x,out);
+    case 'neg': out.c*=-1; return algFlat(n.x,out);
+    case 'num': out.c*=n.v; return;
+    case 'mul': algFlat(n.a,out); algFlat(n.b,out); return;
+    case 'div': { const d=algStrip(n.b); if(d.t!=='num') throw new Error('frac'); out.c/=d.v; return algFlat(n.a,out); }
+    case 'pow': { const e=algStrip(n.e); if(e.t!=='num'||e.v<0||Math.floor(e.v)!==e.v) throw new Error('pow'); for(let i=0;i<e.v;i++) algFlat(n.b,out); return; }
+    case 'var': out.f.push({x:{[n.v+'1']:1}}); return;
+    default: out.f.push({p:polyFrom(n)}); }
+}
+function algFacList(ast){ const o={c:1,f:[]}; const n=algStrip(ast); if(n.t==='sum') throw new Error('sum'); algFlat(n,o); const list=[], bad=[];
+  o.f.forEach(x=>{ if(x.x){ list.push(Object.keys(x.x)[0][0]); return; } const p=x.p; const keys=Object.keys(p);
+    if(keys.length===0) return;
+    if(keys.length===1){ const k=keys[0]; if(k==='') return; k.split(',').forEach(t=>{ for(let i=0;i<+t.slice(1);i++) list.push(t[0]); }); return; }
+    const fn=facNorm(p); if(fn.content>1) bad.push(fn.tex); list.push(fn.tex); });
+  return {list:list.sort(),bad}; }
+function algFacCheck(ast,keyAst){
+  let s,k; try{ s=algFacList(ast); }catch(e){ if(e.message==='sum') return {ok:false,msg:'This is still a sum of terms. Write it as a product: brackets multiplied together.'}; return {ok:false,msg:'This cannot be read as a product of factors.'}; }
+  k=algFacList(keyAst);
+  if(s.bad.length) return {ok:false,msg:'A bracket still has a common number factor inside it. Take that out as well.'};
+  if(s.list.join('|')!==k.list.join('|')) return {ok:false,msg:'This is not fully factorised yet. Look for a common factor, or a bracket that can be factorised again (for example a difference of two squares).'};
+  return {ok:true}; }
+/* algebraic fraction: single fraction in lowest terms */
+function algNumDen(ast){ let n=ast, sign=1; for(;;){ if(n.t==='par') n=n.x; else if(n.t==='neg'){ sign*=-1; n=n.x; } else break; }
+  if(n.t==='div') return {N:n.a,D:n.b,sign}; return {N:n,D:{t:'num',v:1,s:'1'},sign}; }
+function algFracCheck(ast,keyAst){
+  const bad={ok:false,msg:'Write your answer as one fraction, with the numerator and the denominator each fully simplified (use brackets around the whole denominator, like 3/((x+1)(x+2))).'};
+  let s,k; try{ const a=algNumDen(ast), b=algNumDen(keyAst); s={N:polyFrom(a.N),D:polyFrom(a.D)}; k={N:polyFrom(b.N),D:polyFrom(b.D)}; }catch(e){ return bad; }
+  if(!polyIsInt(s.N)||!polyIsInt(s.D)) return bad;
+  if(polyDeg(s.N)!==polyDeg(k.N)||polyDeg(s.D)!==polyDeg(k.D)) return {ok:false,msg:'Your fraction has the right value but can still be simplified: cancel the common factor from the top and the bottom (factorise both first).'};
+  const g=gcd(polyContent(s.N),polyContent(s.D)); if(g>1) return {ok:false,msg:'The numbers in the numerator and denominator still have a common factor. Cancel it.'};
+  return {ok:true}; }
+/* ============ Section 5.3: index-form checker and monomial collector ============ */
+function algFlatMulF(n,out){ n=n; if(n.t==='mul'){ algFlatMulF(n.a,out); algFlatMulF(n.b,out); } else out.push(n); return out; }
+function algIsNegExp(e){ e=algStrip(e); if(e.t==='neg') return true; if(e.t==='num') return false; return false; }
+function algIndSide(ast,opts){
+  let n=ast, neg=false; if(n.t==='neg'){ neg=true; n=n.x; }
+  const fs=algFlatMulF(n,[]); const coef=[]; const keys={}; let msg=null;
+  for(let f of fs){
+    if(f.t==='neg'){ if(!msg) msg='Put the minus sign only once, at the front.'; f=f.x; }
+    if(f.t==='par'){ return {msg:'There are still brackets to remove: apply the laws so that no bracket is raised to a power or multiplied out.'}; }
+    if(f.t==='div'){ return {msg:'Write your answer as one single fraction (or a single product), not a fraction inside a product.'}; }
+    if(f.t==='num'){ coef.push(f.v); continue; }
+    let key, ex=null;
+    if(f.t==='var'){ key=f.v; ex=1; }
+    else if(f.t==='pow'){
+      if(f.b.t==='par'||f.b.t==='pow') return {msg:'A bracket with a power on it is still there: give the power to every factor inside the bracket (and multiply the indices) so that no bracket remains.'};
+      if(f.b.t==='num'){ key='#'+f.b.v; } else if(f.b.t==='var'){ key=f.b.v; } else return {msg:'The answer is not in a simple form yet.'};
+      const e=algStrip(f.e);
+      if(algVars(e).size>0) ex='sym';
+      else { const val=algEval(e,{}); if(!isFinite(val)) return {msg:'The index cannot be worked out.'}; ex=val;
+        if(e.t==='div'&&algStrip(e.a).t==='num'&&algStrip(e.b).t==='num'){ const A=algStrip(e.a).v,Bv=algStrip(e.b).v; if(Number.isInteger(A)&&Number.isInteger(Bv)&&gcd(Math.abs(A),Bv)>1) return {msg:'Reduce the fraction in the index to its simplest form.'}; }
+        if(f.b.t==='num'&&Number.isInteger(ex)) return {msg:'Work out the number: a power of a number such as 2^3 should be written as its value.'};
+        if(ex===1) return {msg:'Write the power without the index 1 (write a, not a^1).'}; if(ex===0) return {msg:'A power with index 0 equals 1, so it should not appear.'};
+        if(ex<0&&opts.pos) return {msg:'Give your answer with positive indices only: a negative index means the letter belongs on the other side of the fraction line.'}; }
+    } else return {msg:'The answer is not in a simple form yet.'};
+    if(keys[key]) return {msg:'The letter '+key.replace('#','')+' appears more than once: combine the powers of the same base into one power.'};
+    keys[key]=ex;
+  }
+  if(msg) return {msg};
+  if(coef.length>1) return {msg:'Multiply the numbers together to give a single number in front.'};
+  return {coef:coef.length?coef[0]:1,keys,neg,explicit:coef.length>0};
+}
+function algIndSplit(ast){
+  let n=algStrip(ast), num=n, den=null;
+  if(n.t==='neg'&&algStrip(n.x).t==='div'){ const d=algStrip(n.x); num={t:'neg',x:algStrip(d.a)}; den=algStrip(d.b); }
+  else if(n.t==='div'){ num=algStrip(n.a); den=algStrip(n.b); }
+  return {num,den}; }
+function algIndCheck(ast,opts,key){
+  opts=opts||{}; const {num,den}=algIndSplit(ast);
+  const A=algIndSide(num,opts); if(A.msg) return {ok:false,msg:A.msg};
+  let B=null;
+  if(den){ B=algIndSide(den,opts); if(B.msg) return {ok:false,msg:B.msg};
+    for(const k in A.keys) if(k in B.keys) return {ok:false,msg:'The letter '+k.replace('#','')+' appears on the top and on the bottom: cancel it using the quotient law.'};
+    if(Number.isInteger(A.coef)&&Number.isInteger(B.coef)&&gcd(Math.abs(A.coef),Math.abs(B.coef))>1) return {ok:false,msg:'The numbers in your fraction can still be cancelled.'};
+    if(B.coef<0||B.neg) return {ok:false,msg:'Keep any minus sign at the front of the fraction.'};
+    if(B.coef===1&&Object.keys(B.keys).length===0) return {ok:false,msg:'Dividing by 1 is not needed: write the top only.'}; }
+  if(key){ try{ const K=algIndSplit(key); const KA=algIndSide(K.num,{}), KB=K.den?algIndSide(K.den,{}):null;
+    const symK=new Set(); [KA,KB].forEach(S=>{ if(S&&S.keys) for(const k in S.keys) if(S.keys[k]==='sym') symK.add(k); });
+    for(const S of [A,B]) if(S) for(const k in S.keys) if(S.keys[k]==='sym'&&!symK.has(k)) return {ok:false,msg:'The index can be simplified further: collect the letters and numbers in the index.'}; }catch(e){} }
+  return {ok:true}; }
+/* ----- monomial collector for the simplifier widget ----- */
+function msFail(m){ const e=new Error(m); e.ms=true; return e; }
+function msMono(n){
+  switch(n.t){
+    case 'num': { if(!Number.isInteger(n.v)) throw msFail('Use whole numbers for the number part.'); return {n:n.v,d:1,L:{}}; }
+    case 'var': return {n:1,d:1,L:{[n.v]:[1]}};
+    case 'par': return msMono(n.x);
+    case 'neg': { const m=msMono(n.x); return {n:-m.n,d:m.d,L:m.L}; }
+    case 'mul': { const a=msMono(n.a), b=msMono(n.b); const L={}; [a.L,b.L].forEach(l=>{ for(const k in l) L[k]=(L[k]||[]).concat(l[k]); }); return {n:a.n*b.n,d:a.d*b.d,L}; }
+    case 'div': { const a=msMono(n.a), b=msMono(n.b); if(b.n===0) throw msFail('Cannot divide by zero.'); const L={}; for(const k in a.L) L[k]=(L[k]||[]).concat(a.L[k]); for(const k in b.L) L[k]=(L[k]||[]).concat(b.L[k].map(v=>-v)); return {n:a.n*b.d*(b.n<0?-1:1),d:a.d*Math.abs(b.n),L}; }
+    case 'pow': { const e=algStrip(n.e); let k; if(e.t==='num'&&Number.isInteger(e.v)) k=e.v; else if(e.t==='neg'&&algStrip(e.x).t==='num'&&Number.isInteger(algStrip(e.x).v)) k=-algStrip(e.x).v; else throw msFail('Use whole-number indices (for example 3 or -2).');
+      const m=msMono(n.b); if(k>12||k<-12) throw msFail('Keep indices between -12 and 12.'); const L={}; for(const c in m.L) L[c]=m.L[c].map(v=>v*k);
+      let nn=m.n, dd=m.d; if(k>=0){ nn=Math.pow(m.n,k); dd=Math.pow(m.d,k); } else { if(m.n===0) throw msFail('Cannot divide by zero.'); nn=Math.pow(m.d,-k)*(m.n<0&&(-k)%2?-1:1); dd=Math.pow(Math.abs(m.n),-k); }
+      return {n:nn,d:dd,L}; }
+    case 'sum': throw msFail('Type a single product or quotient (no + or - between terms).');
+  } throw msFail('This cannot be read.'); }
+function msTexTerm(c,e){ return c+(e===1?'':'^{'+e+'}'); }
+
+/* ============ 6.3 widgets ============ */
+function gv(id){ return Number(document.getElementById(id).value); }
+function sv(id){ return document.getElementById(id).value; }
+function bad(out,msg){ out.innerHTML='<p class="text-amber-700 font-semibold">'+msg+'</p>'; typeset(out); }
+function done(out){ typeset(out); }
+function qf(n,d){ if(d<0){ n=-n; d=-d; } const g=gcd(Math.abs(n),d)||1; return {n:n/g,d:d/g}; }
+function qfromNum(x){ for(let d=1;d<=240;d++){ const n=Math.round(x*d); if(Math.abs(n/d-x)<1e-9) return qf(n,d); } return null; }
+function fmtN(x){ if(!isFinite(x)) return '?'; if(Math.abs(x-Math.round(x))<1e-9) return String(Math.round(x)); return String(Number(x.toPrecision(5))); }
+function nt(x){ const q=qfromNum(x); if(!q) return fmtN(x); if(q.d===1) return String(q.n); return (q.n<0?'-':'')+'\\dfrac{'+Math.abs(q.n)+'}{'+q.d+'}'; }
+function cx(p){ if(p===1) return ''; if(p===-1) return '-'; return nt(p); }
+function readN(ids){ const v=ids.map(i=>document.getElementById(i).value); if(v.some(s=>s.trim()===''||isNaN(Number(cleanNum(s))))) return null; return v.map(s=>Number(cleanNum(s))); }
+/* ax^2+bx+c as TeX */
+function quadTex(a,b,c){ let s=''; if(a!==0) s+=cx(a)+'x^2'; if(b!==0){ s+=(s===''?(b<0?'-':''):(b<0?'-':'+'))+(Math.abs(b)===1?'':nt(Math.abs(b)))+'x'; } if(c!==0||s===''){ s+=(s===''?(c<0?'-':''):(c<0?'-':'+'))+nt(Math.abs(c)); } return s; }
+/* ---- interval helpers ---- */
+const INF=Infinity;
+const OPT={lt:'\\lt ',le:'\\le ',gt:'\\gt ',ge:'\\ge '}, OFL={lt:'gt',le:'ge',gt:'lt',ge:'le'};
+function opIv(op,a){ return op==='lt'?{l:-INF,lc:false,r:a,rc:false}:op==='le'?{l:-INF,lc:false,r:a,rc:true}:op==='gt'?{l:a,lc:false,r:INF,rc:false}:{l:a,lc:true,r:INF,rc:false}; }
+function ivOK(i){ return i.l<i.r || (i.l===i.r && i.lc && i.rc); }
+function ivMeet(a,b){ let l,lc,r,rc; if(a.l>b.l){l=a.l;lc=a.lc;} else if(a.l<b.l){l=b.l;lc=b.lc;} else {l=a.l;lc=a.lc&&b.lc;}
+  if(a.r<b.r){r=a.r;rc=a.rc;} else if(a.r>b.r){r=b.r;rc=b.rc;} else {r=a.r;rc=a.rc&&b.rc;}
+  const o={l,lc,r,rc}; return ivOK(o)?o:null; }
+function ivMerge(L){ L=L.filter(ivOK).sort((x,y)=>(x.l<y.l?-1:x.l>y.l?1:0)||((y.lc?1:0)-(x.lc?1:0))); const out=[];
+  for(const i of L){ const t=out[out.length-1]; if(t && (i.l<t.r || (i.l===t.r && (i.lc||t.rc)))){ if(i.r>t.r||(i.r===t.r&&i.rc)){ t.r=i.r; t.rc=i.rc; } } else out.push({l:i.l,lc:i.lc,r:i.r,rc:i.rc}); } return out; }
+function inIv(x,A){ const e=1e-9; return A.some(i=>(x>i.l+e||(Math.abs(x-i.l)<e&&i.lc))&&(x<i.r-e||(Math.abs(x-i.r)<e&&i.rc))); }
+function ivTex(i){ const {l,r,lc,rc}=i; if(l===-INF&&r===INF) return '\\text{all real }x'; if(l===-INF) return 'x'+(rc?'\\le ':'\\lt ')+nt(r); if(r===INF) return 'x'+(lc?'\\ge ':'\\gt ')+nt(l); if(l===r) return 'x='+nt(l); return nt(l)+(lc?'\\le ':'\\lt ')+'x'+(rc?'\\le ':'\\lt ')+nt(r); }
+function ivsTex(A){ return A.length?A.map(ivTex).join('\\ \\text{or}\\ '):'\\text{no solution}'; }
+function ivNote(i){ const f=v=>v===-INF?'-\\infty':v===INF?'\\infty':nt(v); return (i.lc&&i.l!==-INF?'[':'(')+f(i.l)+',\\ '+f(i.r)+(i.rc&&i.r!==INF?']':')'); }
+function ivsNote(A){ return A.length?A.map(ivNote).join('\\ \\cup\\ '):'\\varnothing'; }
+function intsIn(A,lo,hi){ const o=[]; for(let k=lo;k<=hi;k++) if(inIv(k,A)) o.push(k); return o; }
+/* number line with several rows: rows=[{A:[...],c:'#059669',w:5}] */
+function drawRows(svg,rows,extra){
+  const W=360, n=rows.length, H=36+n*26+26, ay=H-26; let lo=-6,hi=6; const vals=[];
+  rows.forEach(r=>r.A.forEach(i=>{ if(isFinite(i.l)) vals.push(i.l); if(isFinite(i.r)) vals.push(i.r); })); (extra||[]).forEach(v=>vals.push(v));
+  if(vals.length){ lo=Math.min(lo,Math.floor(Math.min(...vals))-2); hi=Math.max(hi,Math.ceil(Math.max(...vals))+2); } lo=Math.max(lo,-60); hi=Math.min(hi,60);
+  const sx=v=>14+(v-lo)/(hi-lo)*(W-28), step=Math.max(1,Math.ceil((hi-lo)/16)); let g='<rect width="'+W+'" height="'+H+'" fill="#fff"/>';
+  g+='<line x1="6" y1="'+ay+'" x2="'+(W-6)+'" y2="'+ay+'" stroke="#64748b" stroke-width="2"/>';
+  for(let k=Math.ceil(lo/step)*step;k<=hi;k+=step){ g+='<line x1="'+sx(k)+'" y1="'+(ay-5)+'" x2="'+sx(k)+'" y2="'+(ay+5)+'" stroke="#64748b"/><text x="'+sx(k)+'" y="'+(ay+19)+'" font-size="11" text-anchor="middle" fill="#334155">'+k+'</text>'; }
+  rows.forEach((r,ri)=>{ const y=18+ri*26, c=r.c||'#059669', w=r.w||5;
+    r.A.forEach(i=>{ const x1=i.l===-INF?8:sx(Math.max(i.l,lo)), x2=i.r===INF?W-8:sx(Math.min(i.r,hi)); g+='<line x1="'+x1+'" y1="'+y+'" x2="'+x2+'" y2="'+y+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="butt"/>';
+      if(i.l===-INF) g+='<polygon points="2,'+y+' 12,'+(y-6)+' 12,'+(y+6)+'" fill="'+c+'"/>'; if(i.r===INF) g+='<polygon points="'+(W-2)+','+y+' '+(W-12)+','+(y-6)+' '+(W-12)+','+(y+6)+'" fill="'+c+'"/>';
+      [[i.l,i.lc],[i.r,i.rc]].forEach(([v,cl])=>{ if(isFinite(v)) g+='<circle cx="'+sx(v)+'" cy="'+y+'" r="6" fill="'+(cl?c:'#fff')+'" stroke="'+c+'" stroke-width="3"/>'; }); });
+    if(r.label) g+='<text x="'+(W-6)+'" y="'+(y-9)+'" font-size="10" text-anchor="end" fill="'+c+'">'+r.label+'</text>'; });
+  (extra||[]).forEach(v=>{ g+='<line x1="'+sx(v)+'" y1="4" x2="'+sx(v)+'" y2="'+ay+'" stroke="#e11d48" stroke-dasharray="3,3"/><circle cx="'+sx(v)+'" cy="'+ay+'" r="4" fill="#e11d48"/>'; });
+  svg.innerHTML=g; svg.setAttribute('viewBox','0 0 '+W+' '+H);
+}
+function intList(A,lo,hi){ const L=intsIn(A,lo,hi); return L.length?L.join(', '):'none'; }
+/* ---- Tab 1: number line (nl1) ---- */
+function nlSet(op,a){ document.getElementById('nl1-op').value=op; document.getElementById('nl1-a').value=a; nlUpdate(); }
+function nlUpdate(){
+  const out=document.getElementById('nl1-out'), v=readN(['nl1-a']); if(!v) return bad(out,'Type a number.'); const a=v[0], op=sv('nl1-op'), A=[opIv(op,a)];
+  drawRows(document.getElementById('nl1-svg'),[{A,label:'x '+({lt:'<',le:'\u2264',gt:'>',ge:'\u2265'})[op]+' '+fmtN(a)}]);
+  let h='<p class="text-sm">Inequality: $x'+OPT[op]+nt(a)+'$.</p><p class="text-sm">Circle: '+((op==='le'||op==='ge')?'<strong>filled</strong>, because $'+nt(a)+'$ itself is allowed.':'<strong>open</strong>, because $'+nt(a)+'$ itself is <em>not</em> allowed.')+'</p>';
+  h+='<p class="text-sm">Set notation: $\\{x:\\ '+ivTex(A[0])+'\\}$. Interval notation: $'+ivNote(A[0])+'$.</p><p class="text-sm">Whole numbers from $-10$ to $10$ which satisfy it: '+intList(A,-10,10)+'.</p>';
+  const t=document.getElementById('nl1-t').value.trim(); if(t!==''&&!isNaN(Number(cleanNum(t)))){ const tv=Number(cleanNum(t)); const ok=inIv(tv,A); h+='<p class="'+(ok?'good-m':'bad-m')+' mt-2">Test $x='+nt(tv)+'$: $'+nt(tv)+OPT[op]+nt(a)+'$ is '+(ok?'<strong>true</strong>':'<strong>false</strong>')+'.</p>'; }
+  out.innerHTML=h; done(out);
+}
+/* ---- Tab 2: solver (ine2) ---- */
+function ineSet(a,b,op,c,d){ document.getElementById('ine2-a').value=a; document.getElementById('ine2-b').value=b; document.getElementById('ine2-op').value=op; document.getElementById('ine2-c').value=c; document.getElementById('ine2-d').value=d; ineUpdate(); }
+function ineUpdate(){
+  const out=document.getElementById('ine2-out'), v=readN(['ine2-a','ine2-b','ine2-c','ine2-d']); if(!v) return bad(out,'Fill in all four numbers.'); const [a,b,c,d]=v, op=sv('ine2-op'), T=OPT[op];
+  const L=[]; const line=(tex,txt)=>L.push('<div class="eqline">$'+tex+'$</div>'+(txt?'<p class="hint" style="margin-top:-.1rem">'+txt+'</p>':''));
+  line(quadTex(0,a,b)+T+quadTex(0,c,d),'Start.');
+  const k=a-c, m=d-b; if(c!==0) line(quadTex(0,k,b)+T+nt(d),'Subtract $'+(c===1?'':nt(c))+'x$ from both sides (direction unchanged).');
+  if(b!==0||c!==0) line((k===0?'0':quadTex(0,k,0))+T+nt(m),(b!==0?'Subtract $'+nt(b)+'$ from both sides (direction unchanged).':'Nothing to subtract.'));
+  let A;
+  if(k===0){ const ok=(op==='lt'?0<m:op==='le'?0<=m:op==='gt'?0>m:0>=m); A=ok?[{l:-INF,lc:false,r:INF,rc:false}]:[]; L.push('<p class="'+(ok?'good-m':'bad-m')+' mt-2">The $x$ has cancelled: the statement $0'+T+nt(m)+'$ is '+(ok?'always true, so <strong>every</strong> $x$ works.':'never true, so there is <strong>no solution</strong>.')+'</p>'); }
+  else { const o2=k>0?op:OFL[op], bound=m/k; A=[opIv(o2,bound)]; line('x'+OPT[o2]+nt(bound),k>0?'Divide both sides by the <strong>positive</strong> number $'+nt(k)+'$: the direction stays.':'Divide both sides by the <strong>negative</strong> number $'+nt(k)+'$: <strong>the direction flips</strong>.'); L.push('<p class="good-m mt-2">Solution: $'+ivTex(A[0])+'$.</p>');
+    let tx=null; for(let s=0;s<=60&&tx===null;s++){ if(inIv(s,A)) tx=s; else if(inIv(-s,A)) tx=-s; }
+    if(tx!==null){ const lv=a*tx+b, rv=c*tx+d; L.push('<p class="text-sm mt-2">Test $x='+tx+'$: left side $='+nt(lv)+'$, right side $='+nt(rv)+'$, and $'+nt(lv)+T+nt(rv)+'$ is true. &#10003;</p>'); }
+    L.push('<p class="text-sm">At the boundary $x='+nt(bound)+'$ both sides equal $'+nt(a*bound+b)+'$.</p>'); }
+  drawRows(document.getElementById('ine2-svg'),A.length?[{A}]:[{A:[]}]); out.innerHTML=L.join(''); done(out);
+}
+/* ---- Tab 3: combiner (cb3) ---- */
+function cbSet(o1,a1,j,o2,a2){ document.getElementById('cb3-o1').value=o1; document.getElementById('cb3-a1').value=a1; document.getElementById('cb3-j').value=j; document.getElementById('cb3-o2').value=o2; document.getElementById('cb3-a2').value=a2; cbUpdate(); }
+function cbUpdate(){
+  const out=document.getElementById('cb3-out'), v=readN(['cb3-a1','cb3-a2']); if(!v) return bad(out,'Fill in both numbers.'); const [a1,a2]=v, o1=sv('cb3-o1'), o2=sv('cb3-o2'), j=sv('cb3-j');
+  const I1=opIv(o1,a1), I2=opIv(o2,a2); let R; if(j==='and'){ const m=ivMeet(I1,I2); R=m?[m]:[]; } else R=ivMerge([I1,I2]);
+  drawRows(document.getElementById('cb3-svg'),[{A:[I1],c:'#6366f1',w:3},{A:[I2],c:'#f59e0b',w:3},{A:R,c:'#059669',w:6}]);
+  let h='<p class="text-sm">Blue: $x'+OPT[o1]+nt(a1)+'$. Orange: $x'+OPT[o2]+nt(a2)+'$. Green: the result of <strong>'+(j==='and'?'AND (both true: the overlap, the intersection $\\cap$)':'OR (at least one true: everything covered, the union $\\cup$)')+'</strong>.</p>';
+  h+='<p class="good-m mt-2">Result: $'+ivsTex(R)+'$. Interval notation: $'+ivsNote(R)+'$.</p>'+(R.length&&R.every(i=>i.l===-INF||i.r===INF)?'':'<p class="text-sm">Whole numbers from $-10$ to $10$: '+intList(R,-10,10)+'.</p>');
+  if(j==='and'&&!R.length) h+='<p class="bad-m mt-2">The two conditions never hold together: the solution set is empty.</p>'; if(j==='or'&&R.length===1&&R[0].l===-INF&&R[0].r===INF) h+='<p class="hint">Every real number satisfies at least one of the two.</p>';
+  out.innerHTML=h; done(out);
+}
+/* ---- Tab 4: absolute value (ab4) ---- */
+function abSet(a,op,r){ document.getElementById('ab4-a').value=a; document.getElementById('ab4-op').value=op; document.getElementById('ab4-r').value=r; abUpdate(); }
+function abUpdate(){
+  const out=document.getElementById('ab4-out'), v=readN(['ab4-a','ab4-r']); if(!v) return bad(out,'Fill in both numbers.'); const [a,r]=v, op=sv('ab4-op'); let A;
+  if(op==='lt') A=r>0?[{l:a-r,lc:false,r:a+r,rc:false}]:[]; else if(op==='le') A=r>=0?[{l:a-r,lc:true,r:a+r,rc:true}]:[];
+  else if(op==='gt') A=r<0?[{l:-INF,lc:false,r:INF,rc:false}]:[{l:-INF,lc:false,r:a-r,rc:false},{l:a+r,lc:false,r:INF,rc:false}];
+  else A=r<=0?[{l:-INF,lc:false,r:INF,rc:false}]:[{l:-INF,lc:false,r:a-r,rc:true},{l:a+r,lc:true,r:INF,rc:false}];
+  A=ivMerge(A); drawRows(document.getElementById('ab4-svg'),[{A}],[a]);
+  const word={lt:'less than',le:'at most',gt:'more than',ge:'at least'}[op];
+  let h='<p class="text-sm">$|x'+(a===0?'':(a<0?'+'+nt(-a):'-'+nt(a)))+'|'+OPT[op]+nt(r)+'$ means: the distance from $x$ to $'+nt(a)+'$ is <strong>'+word+'</strong> $'+nt(r)+'$ (the red dot is $'+nt(a)+'$).</p>';
+  h+='<p class="good-m mt-2">Solution: $'+ivsTex(A)+'$.</p><p class="text-sm">Whole numbers from $-20$ to $20$: '+intList(A,-20,20)+'.</p>'; out.innerHTML=h; done(out);
+}
+/* ---- Tab 5: bounds (bd5) and extreme sums (sk5) ---- */
+function bdSet(a,b,c,d){ ['xl','xh','yl','yh'].forEach((k,i)=>document.getElementById('bd5-'+k).value=[a,b,c,d][i]); bdUpdate(); }
+function bdUpdate(){
+  const out=document.getElementById('bd5-out'), v=readN(['bd5-xl','bd5-xh','bd5-yl','bd5-yh']); if(!v) return bad(out,'Fill in all four numbers.'); const [xl,xh,yl,yh]=v; if(xl>=xh||yl>=yh) return bad(out,'Each lower bound must be smaller than its upper bound.');
+  let h='<p class="text-sm">Given $'+nt(xl)+'\\lt x\\lt'+nt(xh)+'$ and $'+nt(yl)+'\\lt y\\lt'+nt(yh)+'$.</p>';
+  h+='<p class="text-sm">Add the lower bounds and the upper bounds: $'+nt(xl+yl)+'\\lt x+y\\lt'+nt(xh+yh)+'$.</p>';
+  h+='<p class="text-sm">For $x-y$ take the smallest $x$ with the <em>largest</em> $y$ and the reverse: $'+nt(xl-yh)+'\\lt x-y\\lt'+nt(xh-yl)+'$.</p>';
+  if(xl>0&&yl>0){ h+='<p class="text-sm">Everything is positive, so $'+nt(xl*yl)+'\\lt xy\\lt'+nt(xh*yh)+'$, $\\dfrac1x$ lies between $'+nt(1/xh)+'$ and $'+nt(1/xl)+'$ (the order <em>reverses</em>), and $\\dfrac xy$ lies between $'+nt(xl/yh)+'$ and $'+nt(xh/yl)+'$.</p>'; } else h+='<p class="hint">Products and reciprocals need extra care when a lower bound is not positive.</p>';
+  out.innerHTML=h; done(out);
+}
+function skSet(k,s){ document.getElementById('sk5-k').value=k; document.getElementById('sk5-s').value=s; skUpdate(); }
+function skUpdate(){
+  const out=document.getElementById('sk5-out'), v=readN(['sk5-k','sk5-s']); if(!v) return bad(out,'Fill in both numbers.'); const [k,S]=v; if(!Number.isInteger(k)||k<1||k>60||!Number.isInteger(S)) return bad(out,'Use a whole number of numbers (1 to 60) and a whole-number total.');
+  const mn=k*(k+1)/2; let h='<p class="text-sm">$'+k+'$ different positive whole numbers: the smallest possible total is $1+2+\\dots+'+k+'='+mn+'$.</p>';
+  if(S<mn) h+='<p class="bad-m mt-2">A total of $'+S+'$ is below $'+mn+'$, so it is impossible.</p>';
+  else { let m=k; while(k*m-k*(k-1)/2<S) m++; h+='<p class="text-sm">If the largest is $m$, the total is at most $m+(m-1)+\\dots+(m-'+(k-1)+')='+k+'m-'+(k*(k-1)/2)+'$.</p><p class="good-m mt-2">We need $'+k+'m-'+(k*(k-1)/2)+'\\ge'+S+'$, so the <strong>least possible largest number</strong> is $m='+m+'$ (at $m='+(m-1)+'$ the largest total is only $'+(k*(m-1)-k*(k-1)/2)+'$).</p>'; }
+  out.innerHTML=h; done(out);
+}
+function initWidgets(){ nlUpdate(); ineUpdate(); cbUpdate(); abUpdate(); bdUpdate(); skUpdate(); }
+
+const CQ=R`<span class="qlabel">Competition question</span>`;
+const NUMF=R`Give an exact answer: a whole number, a decimal, or a fraction such as 9/4.`;
+EX.t1=[
+ { level:'A. Signs and the number line', id:'t1q1', type:'mc', q:R`Which inequality says &ldquo;$x$ is at least $5$&rdquo;?`, opts:[R`$x&gt;5$`,R`$x\ge5$`,R`$x&lt;5$`,R`$x\le5$`], ans:1,
+   sol:S([R`&ldquo;At least $5$&rdquo; means $5$ or more, so $5$ itself is allowed: the sign is $\ge$.`,R`$x&gt;5$ would exclude $5$, and $x&lt;5$, $x\le5$ point the wrong way.`]) },
+ { id:'t1q2', type:'mc', q:R`A number line has an <strong>open</strong> circle at $-1$ and the line is shaded to the <strong>left</strong>. Which inequality does it show?`, opts:[R`$x&lt;-1$`,R`$x\le-1$`,R`$x&gt;-1$`,R`$x\ge-1$`], ans:0,
+   sol:S([R`Shading to the left means smaller numbers, so the sign is $&lt;$ or $\le$.`,R`An open circle means $-1$ itself is not allowed, so the sign is strict: $x&lt;-1$ (Technique 119).`]) },
+ { id:'t1q3', type:'set', q:R`List the whole numbers $n$ with $-3&lt;n\le2$. Give them separated by commas.`, ans:'-2,-1,0,1,2',
+   sol:S([R`The circle at $-3$ is open, so $-3$ is not allowed: the smallest whole number is $-2$. The circle at $2$ is filled, so $2$ is allowed.`,R`The list is $\mathbf{-2,-1,0,1,2}$ (Technique 120).`]) },
+ { id:'t1q4', type:'num', q:R`How many whole numbers $n$ satisfy $-4\le n&lt;3$? ${NUMF}`, ans:7,
+   sol:S([R`The smallest is $-4$ (allowed) and the largest is $2$ (since $3$ is not allowed).`,R`Count: $2-(-4)+1=\mathbf7$. The numbers are $-4,-3,-2,-1,0,1,2$.`]) },
+ { id:'t1q5', type:'set', q:R`$A=\{n:\ n\text{ is a whole number},\ -2\le n&lt;3\}$ and $B=\{n:\ n\text{ is a whole number},\ 0&lt;n\le5\}$. List the elements of $A\cap B$, separated by commas.`, ans:'1,2',
+   sol:S([R`$A=\{-2,-1,0,1,2\}$ and $B=\{1,2,3,4,5\}$.`,R`The numbers in both sets: $A\cap B=\{\mathbf{1,2}\}$.`]) },
+ { level:'B. Order and sets', id:'t1q6', type:'num', q:R`With $A$ and $B$ as in the previous question, how many elements are in $A\cup B$? ${NUMF}`, ans:8,
+   sol:S([R`$A\cup B$ contains everything in either set: $\{-2,-1,0,1,2,3,4,5\}$.`,R`The element $1$ and $2$ are in both sets but are counted once. Count: $\mathbf8$. (Check: $5+5-2=8$.)`]) },
+ { id:'t1q7', type:'mc', q:R`Which of these inequalities is true?`, opts:[R`$-8&gt;-3$`,R`$-8&lt;-3$`,R`$0&lt;-3$`,R`$-3&lt;-8$`], ans:1,
+   sol:S([R`Use Theorem 50: $a&lt;b$ exactly when $b-a$ is positive. For $-8&lt;-3$: $-3-(-8)=5&gt;0$, so it is true.`,R`On the number line $-8$ is to the left of $-3$. The others are false.`]) },
+ { id:'t1q8', type:'num', q:R`What is the smallest whole number $n$ with $n&gt;3.5$? ${NUMF}`, ans:4,
+   sol:S([R`The whole numbers above $3.5$ are $4,5,6,\dots$ The smallest is $\mathbf4$.`]) },
+ { level:'C. Using inequalities', id:'t1q9', type:'num', q:R`A lift has the sign &ldquo;maximum $8$ people&rdquo;. How many different whole numbers of people (including $0$) are allowed? ${NUMF}`, ans:9,
+   sol:S([R`With $n$ people the rule is $n\le8$, and $n\ge0$ is a whole number.`,R`The allowed values are $0,1,\dots,8$: that is $8-0+1=\mathbf9$ values.`]) },
+ { id:'t1q10', type:'num', q:R`How many whole numbers $n$ satisfy $n^2&lt;20$? (Remember that $n$ can be negative.) ${NUMF}`, ans:9,
+   sol:S([R`Test values: $4^2=16&lt;20$ but $5^2=25&gt;20$, so $n=0,1,2,3,4$ work.`,R`Negative numbers also work, because $(-4)^2=16&lt;20$ too: $-1,-2,-3,-4$.`,R`The list is $-4,-3,\dots,4$, which is $\mathbf9$ whole numbers.`]) }
+];
+EX.t2=[
+ { level:'A. One-step and two-step', id:'t2q1', type:'num', q:R`Solve $x+5&lt;12$. What is the largest whole number solution? ${NUMF}`, ans:6,
+   sol:S([R`Subtract $5$ from both sides: $x&lt;7$ (Technique 121).`,R`The whole numbers below $7$: the largest is $\mathbf6$ (since $7$ is not allowed).`]) },
+ { id:'t2q2', type:'num', q:R`Solve $3x-4\ge11$. What is the smallest whole number solution? ${NUMF}`, ans:5,
+   sol:S([R`Add $4$: $3x\ge15$. Divide by $3$ (positive, direction unchanged): $x\ge5$.`,R`The smallest whole number is $\mathbf5$ (it is allowed). Test: $3(5)-4=11\ge11$. &#10003;`]) },
+ { id:'t2q3', type:'mc', q:R`Solve $-2x&lt;8$.`, opts:[R`$x&lt;-4$`,R`$x&gt;-4$`,R`$x&lt;4$`,R`$x&gt;4$`], ans:1,
+   sol:S([R`Divide both sides by $-2$. A negative divisor <strong>reverses</strong> the sign (Theorem 51): $x&gt;-4$.`,R`Test $x=0$: $-2(0)=0&lt;8$ &#10003;. Test $x=-5$: $10&lt;8$ is false, so $x&lt;-4$ is wrong.`]) },
+ { id:'t2q4', type:'num', q:R`Solve $5-2x&gt;1$. What is the largest whole number solution? ${NUMF}`, ans:1,
+   sol:S([R`Subtract $5$: $-2x&gt;-4$. Divide by $-2$ and flip: $x&lt;2$ (Technique 122).`,R`The largest whole number below $2$ is $\mathbf1$. Test $x=1$: $5-2=3&gt;1$. &#10003;`]) },
+ { id:'t2q5', type:'num', q:R`Solve $2(x-3)\le x+4$. What is the largest whole number solution? ${NUMF}`, ans:10,
+   sol:S([R`Expand the bracket: $2x-6\le x+4$. Subtract $x$: $x-6\le4$. Add $6$: $x\le10$.`,R`The largest whole number is $\mathbf{10}$ (allowed). Test: $2(7)=14\le14$. &#10003;`]) },
+ { level:'B. Fractions and the sign trap', id:'t2q6', type:'num', q:R`Solve $\dfrac x2-1&lt;3$. What is the largest whole number solution? ${NUMF}`, ans:7,
+   sol:S([R`Add $1$: $\dfrac x2&lt;4$. Multiply by $2$ (positive): $x&lt;8$ (Technique 123).`,R`The largest whole number is $\mathbf7$. Test: $\dfrac72-1=2.5&lt;3$. &#10003;`]) },
+ { id:'t2q7', type:'mc', q:R`A student solves $-4x\ge12$ and writes $x\ge-3$. What is wrong?`, opts:[R`Nothing is wrong`,R`The sign must be reversed: $x\le-3$`,R`The answer should be $x\ge3$`,R`The answer should be $x\le3$`], ans:1,
+   sol:S([R`Dividing by $-4$, a negative number, reverses the sign: $x\le-3$.`,R`Test with $x=0$ from the student&rsquo;s answer: $-4(0)=0\ge12$ is false, so $x\ge-3$ cannot be right. Test $x=-5$: $20\ge12$ &#10003;.`]) },
+ { id:'t2q8', type:'num', q:R`Solve $4-3x\le2x-11$. What is the smallest whole number solution? ${NUMF}`, ans:3,
+   sol:S([R`Add $3x$ to both sides: $4\le5x-11$. Add $11$: $15\le5x$, so $x\ge3$. (Collecting on the right keeps the coefficient positive.)`,R`The smallest whole number is $\mathbf3$. Test: $4-9=-5\le6-11=-5$. &#10003;`]) },
+ { level:'C. Applications', id:'t2q9', type:'num', q:R`A taxi charges $3$ dollars plus $2$ dollars per kilometre. Lena has $25$ dollars. What is the greatest whole number of kilometres she can travel? ${NUMF}`, ans:11,
+   sol:S([R`Let $d$ be the distance in km: $3+2d\le25$ (Technique 129).`,R`$2d\le22$, so $d\le11$. The greatest whole number is $\mathbf{11}$ km. Cost: $3+22=25$ dollars exactly. &#10003;`]) },
+ { id:'t2q10', type:'num', q:R`Solve $\dfrac{x-1}2&lt;\dfrac{2x+1}3$. What is the smallest whole number solution? ${NUMF}`, ans:-4,
+   sol:S([R`Multiply both sides by $6$ (positive): $3(x-1)&lt;2(2x+1)$.`,R`$3x-3&lt;4x+2$. Subtract $3x$: $-3&lt;x+2$. Subtract $2$: $-5&lt;x$, so $x&gt;-5$.`,R`The number $-5$ is not allowed, so the smallest whole number is $\mathbf{-4}$. Test: $\dfrac{-5}2=-2.5&lt;\dfrac{-7}3\approx-2.33$. &#10003;`]) }
+];
+EX.t3=[
+ { level:'A. Double inequalities and overlaps', id:'t3q1', type:'set', q:R`List the whole numbers $x$ with $-5&lt;2x-1\le7$. Give them separated by commas.`, ans:'-1,0,1,2,3,4',
+   sol:S([R`Add $1$ to all three parts: $-4&lt;2x\le8$. Divide all parts by $2$: $-2&lt;x\le4$ (Technique 124).`,R`The whole numbers are $\mathbf{-1,0,1,2,3,4}$ ($-2$ is not allowed, $4$ is).`]) },
+ { id:'t3q2', type:'num', q:R`How many whole numbers $x$ satisfy $3\le2x+1&lt;12$? ${NUMF}`, ans:5,
+   sol:S([R`Subtract $1$: $2\le2x&lt;11$. Divide by $2$: $1\le x&lt;5.5$.`,R`The whole numbers are $1,2,3,4,5$: $\mathbf5$ of them (Technique 126).`]) },
+ { id:'t3q3', type:'set', q:R`List the whole numbers which satisfy <strong>both</strong> $x&gt;-2$ <strong>and</strong> $x\le2$. Give them separated by commas.`, ans:'-1,0,1,2',
+   sol:S([R`&ldquo;And&rdquo; means the overlap (Theorem 52): $-2&lt;x\le2$.`,R`The whole numbers are $\mathbf{-1,0,1,2}$.`]) },
+ { id:'t3q4', type:'mc', q:R`Which of these numbers satisfies &ldquo;$x\le-1$ <strong>or</strong> $x\ge4$&rdquo;?`, opts:[R`$0$`,R`$1$`,R`$3$`,R`$-2$`], ans:3,
+   sol:S([R`Test each number. $0$, $1$ and $3$ are above $-1$ and below $4$, so they satisfy neither part.`,R`$-2\le-1$ is true, so $-2$ satisfies the &ldquo;or&rdquo;.`]) },
+ { id:'t3q5', type:'mc', q:R`What is the solution of &ldquo;$x&gt;5$ <strong>and</strong> $x&lt;2$&rdquo;?`, opts:[R`$x&gt;5$`,R`$x&lt;2$`,R`There is no solution`,R`Every number`], ans:2,
+   sol:S([R`The two conditions do not overlap: nothing is above $5$ and below $2$ at the same time.`,R`The solution set is empty, $\varnothing$ (Theorem 52).`]) },
+ { level:'B. Combining and counting', id:'t3q6', type:'num', q:R`Find the sum of the whole numbers which satisfy both $2x-1&gt;3$ and $x+4\le9$. ${NUMF}`, ans:12,
+   sol:S([R`The first gives $x&gt;2$; the second gives $x\le5$. The overlap is $2&lt;x\le5$ (Technique 125).`,R`The whole numbers are $3,4,5$, and $3+4+5=\mathbf{12}$.`]) },
+ { id:'t3q7', type:'num', q:R`How many whole numbers $n$ from $-10$ to $10$ (inclusive) satisfy $n&lt;-6$ <strong>or</strong> $n&gt;5$? ${NUMF}`, ans:9,
+   sol:S([R`$n&lt;-6$ in the range gives $-10,-9,-8,-7$: $4$ numbers. $n&gt;5$ gives $6,7,8,9,10$: $5$ numbers.`,R`The two pieces do not overlap, so the total is $4+5=\mathbf9$.`]) },
+ { id:'t3q8', type:'num', q:R`Find the sum of all whole numbers $x$ with $1&lt;3x-2&lt;20$. ${NUMF}`, ans:27,
+   sol:S([R`Add $2$: $3&lt;3x&lt;22$. Divide by $3$: $1&lt;x&lt;7.33\dots$`,R`The whole numbers are $2,3,4,5,6,7$, and their sum is $2+3+4+5+6+7=\mathbf{27}$.`]) },
+ { level:'C. Applications and a competition', id:'t3q9', type:'num', q:R`A film is for viewers who are at least $13$ years old <strong>and</strong> at most $17$ years old. How many different whole-number ages are allowed? ${NUMF}`, ans:5,
+   sol:S([R`With age $a$: $13\le a\le17$ (both ends allowed).`,R`The ages are $13,14,15,16,17$: $17-13+1=\mathbf5$.`]) },
+ { id:'t3q10', type:'num', q:R`${CQ} <strong>Slovenian MO 2023.</strong> What is the smallest natural number $n$ for which the interval $\left[\dfrac{n+8}2,\ \dfrac{2n+14}3\right]$ contains at least $4$ natural numbers? ${NUMF}`, ans:14,
+   sol:S([R`The length of the interval is $\dfrac{2n+14}3-\dfrac{n+8}2=\dfrac{n+4}6$. Length alone is not enough: we must check where the interval sits (Technique 126), so make a table.`,R`$n=8$: $[8,10]$ holds $8,9,10$: only $3$. $n=10$: $[9,11.33]$ holds $9,10,11$: $3$. $n=11$: $[9.5,12]$ holds $10,11,12$: $3$. $n=12$: $[10,12.67]$: $3$. $n=13$: $[10.5,13.33]$ holds $11,12,13$: $3$.`,R`$n=14$: $[11,14]$ holds $11,12,13,14$: $\mathbf4$. Every smaller $n$ gives at most $3$ (the table above and the short intervals before $n=8$), so the answer is $\mathbf{14}$.`,R`(The printed answer options $16$ to $19$ in the original are all too large; $14$ is correct.)`]) }
+];
+EX.t4=[
+ { level:'A. Distance and absolute value', id:'t4q1', type:'mc', q:R`What does $|x-3|&lt;2$ mean?`, opts:[R`$x&lt;1$ or $x&gt;5$`,R`$1&lt;x&lt;5$`,R`$-1&lt;x&lt;5$`,R`$1&lt;x&lt;3$`], ans:1,
+   sol:S([R`It says the distance from $x$ to $3$ is less than $2$, so $x$ is within $2$ of $3$ on either side: $3-2&lt;x&lt;3+2$ (Theorem 53).`,R`That is $1&lt;x&lt;5$.`]) },
+ { id:'t4q2', type:'set', q:R`List the whole numbers $x$ with $|x|\le3$. Give them separated by commas.`, ans:'-3,-2,-1,0,1,2,3',
+   sol:S([R`$|x|\le3$ means $-3\le x\le3$ (the distance from $0$ is at most $3$).`,R`The whole numbers are $\mathbf{-3,-2,-1,0,1,2,3}$.`]) },
+ { id:'t4q3', type:'num', q:R`How many whole numbers $x$ satisfy $|x-4|&lt;3$? ${NUMF}`, ans:5,
+   sol:S([R`$-3&lt;x-4&lt;3$, so $1&lt;x&lt;7$ (Technique 127).`,R`The whole numbers are $2,3,4,5,6$: $\mathbf5$ of them. (Both $1$ and $7$ are excluded.)`]) },
+ { id:'t4q4', type:'mc', q:R`Solve $|2x-1|\ge5$.`, opts:[R`$-2\le x\le3$`,R`$x\le-2$ or $x\ge3$`,R`$x\le-3$ or $x\ge2$`,R`$-3\le x\le2$`], ans:1,
+   sol:S([R`&ldquo;Greater than&rdquo; gives two pieces (Technique 128): $2x-1\le-5$ or $2x-1\ge5$.`,R`$2x\le-4$ gives $x\le-2$; $2x\ge6$ gives $x\ge3$.`]) },
+ { id:'t4q5', type:'num', q:R`How many whole numbers $x$ satisfy $|x+2|\le5$? ${NUMF}`, ans:11,
+   sol:S([R`$-5\le x+2\le5$, so $-7\le x\le3$.`,R`The whole numbers run from $-7$ to $3$: $3-(-7)+1=\mathbf{11}$.`]) },
+ { level:'B. Competition and tolerance', id:'t4q6', type:'num', q:R`${CQ} <strong>Near 10 (NRICH).</strong> How many integers $n$ exist such that the difference between $n$ and $10$ is less than $1$? ${NUMF}`, ans:1,
+   sol:S([R`The difference between $n$ and $10$ is $|n-10|$, and we need $|n-10|&lt;1$, that is $9&lt;n&lt;11$ (Theorem 53).`,R`Both ends are <strong>excluded</strong> (strict), so $9$ and $11$ do not count. The only integer is $n=10$: the answer is $\mathbf1$.`]) },
+ { id:'t4q7', type:'num', q:R`${CQ} <strong>AMC 2024.</strong> For how many integer values of $x$ is $|2x|\le7\pi$? ${NUMF}`, ans:21,
+   sol:S([R`Divide by $2$: $|x|\le3.5\pi$. Estimate $\pi\approx3.14159$, so $3.5\pi\approx10.996$.`,R`So $-10.996\le x\le10.996$, and the integers are $-10,-9,\dots,10$. We must be careful that $11$ is <em>not</em> included: $11&gt;10.996$.`,R`The count is $10-(-10)+1=\mathbf{21}$.`]) },
+ { id:'t4q8', type:'num', q:R`Solve $|3x-2|&lt;10$. What is the largest whole number solution? ${NUMF}`, ans:3,
+   sol:S([R`$-10&lt;3x-2&lt;10$. Add $2$: $-8&lt;3x&lt;12$. Divide by $3$: $-\dfrac83&lt;x&lt;4$.`,R`The largest whole number below $4$ is $\mathbf3$. (The smallest is $-2$.)`]) },
+ { level:'C. Applications', id:'t4q9', type:'num', q:R`A metal rod must be $50$ mm long, correct to within $0.3$ mm, so $|L-50|\le0.3$. What is the greatest allowed length $L$, in mm? ${NUMF}`, ans:50.3,
+   sol:S([R`$|L-50|\le0.3$ means $-0.3\le L-50\le0.3$ (Technique 127).`,R`Add $50$: $49.7\le L\le50.3$. The greatest allowed length is $\mathbf{50.3}$ mm.`]) },
+ { id:'t4q10', type:'num', q:R`How many whole numbers $x$ satisfy <strong>both</strong> $|x-2|&lt;5$ <strong>and</strong> $|x+1|&gt;2$? ${NUMF}`, ans:5,
+   sol:S([R`$|x-2|&lt;5$ gives $-3&lt;x&lt;7$. $|x+1|&gt;2$ gives $x+1&lt;-2$ or $x+1&gt;2$, that is $x&lt;-3$ or $x&gt;1$.`,R`Overlap (Technique 125): $x&lt;-3$ does not meet $-3&lt;x&lt;7$, but $1&lt;x&lt;7$ does.`,R`The whole numbers are $2,3,4,5,6$: $\mathbf5$ of them.`]) }
+];
+EX.t5=[
+ { level:'A. Bounds and reciprocals (E)', id:'t5q1', type:'num', q:R`(E) Given $2&lt;x&lt;5$ and $1&lt;y&lt;4$, what is the smallest number $N$ such that $x+y&lt;N$ is certain? ${NUMF}`, ans:9,
+   sol:S([R`Add the upper limits (Theorem 54): $x+y&lt;5+4=\mathbf9$.`,R`(And adding the lower limits, $x+y&gt;3$.)`]) },
+ { id:'t5q2', type:'num', q:R`(E) Given $3&lt;x&lt;6$ and $2&lt;y&lt;5$, what is the smallest number $N$ such that $x-y&lt;N$ is certain? ${NUMF}`, ans:4,
+   sol:S([R`The biggest difference uses the largest $x$ and the <strong>smallest</strong> $y$: $x-y&lt;6-2=\mathbf4$ (Technique 130).`,R`The smallest difference is $3-5=-2$, so $-2&lt;x-y&lt;4$.`]) },
+ { id:'t5q3', type:'mc', q:R`(E) If $2&lt;x&lt;4$, which statement about $\dfrac1x$ is true?`, opts:[R`$\dfrac12&lt;\dfrac1x&lt;\dfrac14$`,R`$\dfrac14&lt;\dfrac1x&lt;\dfrac12$`,R`$2&lt;\dfrac1x&lt;4$`,R`$\dfrac14&lt;\dfrac1x&lt;2$`], ans:1,
+   sol:S([R`The reciprocal of positive numbers <strong>reverses</strong> the order (Theorem 54): $\dfrac1x$ is largest when $x$ is smallest.`,R`So $\dfrac14&lt;\dfrac1x&lt;\dfrac12$. Test $x=3$: $\dfrac13$ is between. &#10003;`]) },
+ { level:'B. Cases and extremes (E)', id:'t5q4', type:'num', q:R`(E) How many positive whole numbers $x$ satisfy $\dfrac6x&gt;2$? ${NUMF}`, ans:2,
+   sol:S([R`For $x&gt;0$ multiply by $x$ and keep the sign (Technique 131): $6&gt;2x$, so $x&lt;3$.`,R`The positive whole numbers are $1$ and $2$: $\mathbf2$ of them. Test: $\dfrac62=3&gt;2$ &#10003;, $\dfrac63=2&gt;2$ is false.`]) },
+ { id:'t5q5', type:'mc', q:R`(E) How many <strong>negative</strong> numbers $x$ satisfy $\dfrac6x&gt;2$?`, opts:[R`None`,R`Exactly one`,R`All negative numbers`,R`Infinitely many but not all`], ans:0,
+   sol:S([R`If $x&lt;0$, then $\dfrac6x$ is negative (a positive divided by a negative).`,R`A negative number can never be greater than $2$. Using the method: multiply by $x&lt;0$ and reverse: $6&lt;2x$, so $x&gt;3$, which contradicts $x&lt;0$. <strong>None.</strong>`]) },
+ { id:'t5q6', type:'num', q:R`(E) What is the smallest possible total of $7$ different positive whole numbers? ${NUMF}`, ans:28,
+   sol:S([R`By Theorem 55 the smallest total uses $1,2,\dots,7$: $\dfrac{7\times8}2=\mathbf{28}$.`]) },
+ { id:'t5q7', type:'num', q:R`(E) Four different positive whole numbers have total $20$. What is the greatest possible value of the largest one? ${NUMF}`, ans:14,
+   sol:S([R`To make the largest as big as possible, make the other three as small as possible: $1,2,3$, with total $6$.`,R`The largest is $20-6=\mathbf{14}$. (The numbers $1,2,3,14$ are different and positive.)`]) },
+ { id:'t5q8', type:'num', q:R`(E) Six different positive whole numbers have total $40$. What is the least possible value of the largest one? ${NUMF}`, ans:10,
+   sol:S([R`If the largest is $m$, the total is at most $6m-15$ (Theorem 55). We need $6m-15\ge40$, so $m\ge\dfrac{55}6=9.17\dots$, hence $m\ge10$.`,R`<strong>It can be done</strong> (Technique 132): $10+9+8+7+5+1=40$. So the least largest is $\mathbf{10}$. (With $m=9$ the biggest total is $9+8+7+6+5+4=39&lt;40$.)`]) },
+ { level:'C. Competition questions (E)', id:'t5q9', type:'set', q:R`${CQ} <strong>Ukrainian MO 2023.</strong> Find all natural numbers $n$ with $-46\le\dfrac{2023}{46-n}\le46-n$. Give the values of $n$ separated by commas.`, ans:'1,90',
+   sol:S([R`Let $k=46-n$. Then $k\ne0$ and we need $-46\le\dfrac{2023}k\le k$. Split by the sign of $k$ (Technique 131).`,R`<strong>Case $k&gt;0$.</strong> The left inequality is automatic. The right one: multiply by $k&gt;0$: $2023\le k^2$. Since $44^2=1936&lt;2023$ and $45^2=2025\ge2023$, we need $k\ge45$. But $n\ge1$ means $k\le45$. So $k=45$, $n=1$.`,R`<strong>Case $k&lt;0$.</strong> Left: multiply $-46\le\dfrac{2023}k$ by $k&lt;0$ and reverse: $-46k\ge2023$, so $k\le-43.98\dots$, that is $k\le-44$. Right: $\dfrac{2023}k\le k$ gives (reversing) $2023\ge k^2$, so $k\ge-44.97\dots$, that is $k\ge-44$. So $k=-44$ and $n=46-(-44)=90$.`,R`Check $n=90$: $\dfrac{2023}{-44}\approx-45.98$, which is $\ge-46$ and $\le-44$. &#10003; The values are $\mathbf{1,90}$.`]) },
+ { id:'t5q10', type:'num', q:R`${CQ} <strong>Romanian MO 2025.</strong> Andrei writes $2025$ as a sum of $40$ different positive integers. What is the least possible value of the largest of them? ${NUMF}`, ans:71,
+   sol:S([R`Let the largest be $m$. By Theorem 55 the total is at most $40m-\dfrac{40\times39}2=40m-780$. We need $40m-780\ge2025$, so $40m\ge2805$ and $m\ge70.125$. Hence $m\ge71$.`,R`<strong>It can be done:</strong> take $31,32,\dots,65$ (that is $35$ numbers, total $35\times48=1680$) and $67,68,69,70,71$ (total $5\times69=345$). These are $40$ different positive integers with largest $71$, and the total is $1680+345=2025$. &#10003;`,R`So the least possible largest number is $\mathbf{71}$.`]) }
+];
+EX.t6=[
+ { level:'A. Signs and the number line', id:'h1', type:'mc', q:R`Which inequality says &ldquo;$x$ is less than or equal to $-2$&rdquo;?`, opts:[R`$x&lt;-2$`,R`$x\le-2$`,R`$x&gt;-2$`,R`$x\ge-2$`], ans:1,
+   sol:S([R`&ldquo;Less than or equal to&rdquo; is $\le$, and the number is $-2$: $x\le-2$.`]) },
+ { id:'h2', type:'set', q:R`List the whole numbers $n$ with $-4\le n&lt;1$. Give them separated by commas.`, ans:'-4,-3,-2,-1,0',
+   sol:S([R`$-4$ is allowed and $1$ is not, so the list is $\mathbf{-4,-3,-2,-1,0}$.`]) },
+ { id:'h3', type:'num', q:R`How many whole numbers $n$ satisfy $5&lt;n\le12$? ${NUMF}`, ans:7,
+   sol:S([R`The smallest is $6$ (not $5$) and the largest is $12$: $12-6+1=\mathbf7$.`]) },
+ { level:'B. Solving', id:'h4', type:'num', q:R`Solve $7x-3&gt;25$. What is the smallest whole number solution? ${NUMF}`, ans:5,
+   sol:S([R`Add $3$: $7x&gt;28$, so $x&gt;4$. The number $4$ is not allowed, so the smallest whole number is $\mathbf5$.`]) },
+ { id:'h5', type:'num', q:R`Solve $10-3x\ge1$. What is the largest whole number solution? ${NUMF}`, ans:3,
+   sol:S([R`Subtract $10$: $-3x\ge-9$. Divide by $-3$ and reverse: $x\le3$.`,R`The largest whole number is $\mathbf3$. Test: $10-9=1\ge1$. &#10003;`]) },
+ { id:'h6', type:'mc', q:R`Solve $-5x\le20$.`, opts:[R`$x\le-4$`,R`$x\ge-4$`,R`$x\le4$`,R`$x\ge4$`], ans:1,
+   sol:S([R`Divide by $-5$ and reverse the sign: $x\ge-4$.`,R`Test $x=0$: $0\le20$ &#10003;. Test $x=-5$: $25\le20$ is false.`]) },
+ { id:'h7', type:'num', q:R`Solve $3(2x+1)&lt;4x+11$. What is the largest whole number solution? ${NUMF}`, ans:3,
+   sol:S([R`Expand: $6x+3&lt;4x+11$. Subtract $4x$: $2x+3&lt;11$. So $2x&lt;8$ and $x&lt;4$.`,R`The largest whole number is $\mathbf3$.`]) },
+ { id:'h8', type:'num', q:R`Solve $\dfrac{x+1}2\ge\dfrac{x-2}3$. What is the smallest whole number solution? ${NUMF}`, ans:-7,
+   sol:S([R`Multiply by $6$ (positive): $3(x+1)\ge2(x-2)$, so $3x+3\ge2x-4$.`,R`Subtract $2x$: $x+3\ge-4$, so $x\ge-7$. The smallest whole number is $\mathbf{-7}$ (it is allowed). Test: $\dfrac{-6}2=-3\ge\dfrac{-9}3=-3$. &#10003;`]) },
+ { level:'C. Combining', id:'h9', type:'set', q:R`List the whole numbers $x$ with $-7&lt;3x+2\le11$. Give them separated by commas.`, ans:'-2,-1,0,1,2,3',
+   sol:S([R`Subtract $2$ from all parts: $-9&lt;3x\le9$. Divide by $3$: $-3&lt;x\le3$.`,R`The whole numbers are $\mathbf{-2,-1,0,1,2,3}$.`]) },
+ { id:'h10', type:'num', q:R`How many whole numbers satisfy both $x+3&gt;1$ and $2x-1\le9$? ${NUMF}`, ans:7,
+   sol:S([R`$x&gt;-2$ and $x\le5$: the overlap is $-2&lt;x\le5$.`,R`The whole numbers are $-1,0,1,2,3,4,5$: $\mathbf7$ of them.`]) },
+ { id:'h11', type:'mc', q:R`Which of these whole numbers satisfies &ldquo;$x&lt;-2$ <strong>or</strong> $x\ge3$&rdquo;?`, opts:[R`$0$`,R`$-2$`,R`$3$`,R`$2$`], ans:2,
+   sol:S([R`$x=3$: $3\ge3$ is true, so it satisfies the second part.`,R`$-2&lt;-2$ is false (strict), $0$ and $2$ satisfy neither part.`]) },
+ { level:'D. Absolute value and words', id:'h12', type:'num', q:R`How many whole numbers $x$ satisfy $|x-1|&lt;4$? ${NUMF}`, ans:7,
+   sol:S([R`$-4&lt;x-1&lt;4$, so $-3&lt;x&lt;5$.`,R`The whole numbers are $-2,-1,0,1,2,3,4$: $\mathbf7$ of them.`]) },
+ { id:'h13', type:'mc', q:R`Solve $|x+3|&gt;2$.`, opts:[R`$-5&lt;x&lt;-1$`,R`$x&lt;-5$ or $x&gt;-1$`,R`$x&lt;-1$ or $x&gt;5$`,R`$x&gt;-5$ and $x&lt;1$`], ans:1,
+   sol:S([R`&ldquo;Greater than&rdquo; gives two pieces: $x+3&lt;-2$ or $x+3&gt;2$.`,R`That is $x&lt;-5$ or $x&gt;-1$ (Technique 128).`]) },
+ { id:'h14', type:'num', q:R`How many whole numbers $x$ satisfy $|2x+1|\le7$? ${NUMF}`, ans:8,
+   sol:S([R`$-7\le2x+1\le7$. Subtract $1$: $-8\le2x\le6$. Divide by $2$: $-4\le x\le3$.`,R`The whole numbers are $-4,\dots,3$: $3-(-4)+1=\mathbf8$.`]) },
+ { id:'h15', type:'num', q:R`A hall holds at most $120$ people and $45$ are already seated. Each bus brings $35$ people. What is the greatest whole number of buses which can unload without going over the limit? ${NUMF}`, ans:2,
+   sol:S([R`With $b$ buses: $45+35b\le120$, so $35b\le75$ and $b\le2.14\dots$`,R`The greatest whole number is $\mathbf2$. Check: $45+70=115\le120$, but $3$ buses give $150$.`]) },
+ { level:'E. Bounds (E)', id:'h16', type:'num', q:R`(E) Given $1&lt;x&lt;4$ and $2&lt;y&lt;7$, what is the smallest number $N$ such that $y-x&lt;N$ is certain? ${NUMF}`, ans:6,
+   sol:S([R`The biggest $y-x$ uses the largest $y$ and the smallest $x$: $y-x&lt;7-1=\mathbf6$.`]) },
+ { id:'h17', type:'num', q:R`(E) Five different positive whole numbers have total $50$. What is the least possible value of the largest one? ${NUMF}`, ans:12,
+   sol:S([R`The total is at most $5m-10$ (Theorem 55), so $5m-10\ge50$ and $m\ge12$.`,R`And $12$ works: $12+11+10+9+8=50$. The answer is $\mathbf{12}$.`]) },
+ { level:'F. Challenge', id:'h18', type:'num', q:R`How many positive whole numbers $n$ satisfy $\dfrac17&lt;\dfrac3n&lt;\dfrac12$? ${NUMF}`, ans:14,
+   sol:S([R`All the quantities are positive, so taking reciprocals <strong>reverses</strong> the order (Theorem 54): $2&lt;\dfrac n3&lt;7$.`,R`Multiply by $3$: $6&lt;n&lt;21$. The whole numbers are $7,8,\dots,20$: $20-7+1=\mathbf{14}$.`]) }
+];
+const CONCEPTS={
+ lg:{label:'The language of inequalities and the number line',tab:'t1',where:'Tab 1, Theorem 50 and Techniques 119 and 120',
+   tips:['An <strong>open</strong> circle means the end number is not allowed ($&lt;$, $&gt;$); a <strong>filled</strong> circle means it is allowed ($\\le$, $\\ge$).','To list whole-number solutions, find the smallest and the largest allowed, skipping an excluded end, and count with $\\text{largest}-\\text{smallest}+1$.','The sign points at the smaller number: $a&lt;b$ is the same as $b&gt;a$.']},
+ sv:{label:'Solving linear inequalities',tab:'t2',where:'Tab 2, Theorem 51 and Techniques 121 to 123',
+   tips:['Do the same thing to both sides. The <strong>only</strong> time the sign reverses is when you multiply or divide by a <strong>negative</strong> number.','Test a number from your answer in the original inequality. It catches a forgotten reversal at once.','To avoid dividing by a negative, move the $x$ terms to the side where their coefficient is positive.']},
+ cp:{label:'Combining inequalities: and, or, double',tab:'t3',where:'Tab 3, Theorem 52 and Techniques 124 to 126',
+   tips:['&ldquo;And&rdquo; is the <strong>overlap</strong> (intersection); &ldquo;or&rdquo; is everything covered (union). Draw each on its own number line first.','In a double inequality do the same step to all three parts.','Count whole numbers carefully at the ends, and make a table when the interval depends on an unknown.']},
+ ab:{label:'Distance inequalities and words',tab:'t4',where:'Tab 4, Theorem 53 and Techniques 127 to 129',
+   tips:['$|x-a|&lt;r$ means &ldquo;within $r$ of $a$&rdquo;: one piece. $|x-a|&gt;r$ means &ldquo;more than $r$ away&rdquo;: two pieces joined by <strong>or</strong>.','Strict signs exclude the ends: &ldquo;less than $1$ from $10$&rdquo; leaves only $10$ among integers.','Define the letter with units before translating a sentence, and answer in the units of the story.']},
+ rs:{label:'Bounds, cases and extremes (E)',tab:'t5',where:'Tab 5, Theorems 54 and 55 and Techniques 130 to 132',
+   tips:['For $x-y$ use the largest $x$ with the smallest $y$, and the reverse. For positive numbers a reciprocal <strong>reverses</strong> the order.','When you multiply by an unknown expression, split into a case where it is positive and a case where it is negative, and keep only answers that fit each case.','For a least-possible-largest problem, bound the total using $km-\\dfrac{k(k-1)}2$, then <strong>build an example</strong> to show it can be reached.']}
+};
+const SKILLS={
+ U:{label:'Understand (definitions and properties)',tips:['Before choosing an answer, <strong>explain the idea in one full sentence</strong> in your own words, then match it to an option.']},
+ C:{label:'Compute (carry out a method)',tips:['Cover the worked example, redo it yourself, then compare line by line. <strong>Write every step</strong> rather than doing it in your head.']},
+ A:{label:'Apply (use it in a problem or context)',tips:['Underline what is <strong>given</strong> and what is <strong>asked</strong>, turn the story into a maths sentence, and only then calculate. Check that the answer makes sense in the story.']},
+ Rz:{label:'Reason (multi-step and challenge problems)',tips:['Break the problem into small steps. After each step ask &ldquo;what does this tell me?&rdquo; and test a small case before the big one.']}
+};
+const TAGS={
+ t1q1:['lg','U'],t1q2:['lg','U'],t1q3:['lg','C'],t1q4:['lg','C'],t1q5:['lg','C'],t1q6:['lg','C'],t1q7:['lg','U'],t1q8:['lg','C'],t1q9:['lg','A'],t1q10:['lg','Rz'],
+ t2q1:['sv','C'],t2q2:['sv','C'],t2q3:['sv','U'],t2q4:['sv','C'],t2q5:['sv','C'],t2q6:['sv','C'],t2q7:['sv','U'],t2q8:['sv','C'],t2q9:['sv','A'],t2q10:['sv','Rz'],
+ t3q1:['cp','C'],t3q2:['cp','C'],t3q3:['cp','C'],t3q4:['cp','U'],t3q5:['cp','U'],t3q6:['cp','C'],t3q7:['cp','C'],t3q8:['cp','C'],t3q9:['cp','A'],t3q10:['cp','Rz'],
+ t4q1:['ab','U'],t4q2:['ab','C'],t4q3:['ab','C'],t4q4:['ab','C'],t4q5:['ab','C'],t4q6:['ab','Rz'],t4q7:['ab','Rz'],t4q8:['ab','C'],t4q9:['ab','A'],t4q10:['ab','Rz'],
+ t5q1:['rs','C'],t5q2:['rs','C'],t5q3:['rs','U'],t5q4:['rs','C'],t5q5:['rs','U'],t5q6:['rs','C'],t5q7:['rs','A'],t5q8:['rs','Rz'],t5q9:['rs','Rz'],t5q10:['rs','Rz'],
+ h1:['lg','U'],h2:['lg','C'],h3:['lg','C'],h4:['sv','C'],h5:['sv','C'],h6:['sv','U'],h7:['sv','C'],h8:['sv','C'],h9:['cp','C'],h10:['cp','C'],h11:['cp','U'],h12:['ab','C'],h13:['ab','U'],h14:['ab','C'],h15:['ab','A'],h16:['rs','C'],h17:['rs','Rz'],h18:['rs','Rz']
+};
+const TAB_NAMES={t1:'Tab 1 The Language of Inequalities',t2:'Tab 2 Solving Linear Inequalities',t3:'Tab 3 And, Or and Double Inequalities',t4:'Tab 4 Distance Inequalities and Words',t5:'Tab 5 Bounds, Cases and Extremes',t6:'Tab 6 Homework'};
+
+/* ============ EXERCISE ENGINE ============ */
+const EXMAP={}, ST={};
+const now=()=>Date.now()+(window.__skew||0);
+function normSet(s){
+  s=cleanNum(s).toLowerCase().trim();
+  if(/∅|empty|^\{\s*\}$/.test(s)) return '';
+  s=s.replace(/[{}\s]/g,''); const arr=s.split(',').filter(x=>x!==''); arr.sort(sorter); return arr.join(',');
+}
+function parseFact(s){
+  s=String(s).toLowerCase().replace(/[×x·\*]/g,'*').replace(/²/g,'^2').replace(/³/g,'^3').replace(/\s/g,'');
+  if(!s) return null; const m={};
+  for(const t of s.split('*')){ const mm=t.match(/^(\d+)(?:\^(\d+))?$/); if(!mm) return null; const p=+mm[1], k=mm[2]?+mm[2]:1; m[p]=(m[p]||0)+k; }
+  return m;
+}
+function sameFact(a,b){ const ka=Object.keys(a), kb=Object.keys(b); return ka.length===kb.length && ka.every(k=>a[k]===b[k]); }
+
+/* live LaTeX preview of a typed factorisation */
+function factToLatex(raw){
+  const s0=String(raw).trim(); if(!s0) return {state:'empty'};
+  let t=s0.toLowerCase().replace(/[×x·]/g,'*').replace(/²/g,'^2').replace(/³/g,'^3').replace(/\s/g,'');
+  const tm=t.match(/[*^]+$/); let dang='';
+  if(tm){ if(tm[0].length>1) return {state:'bad'}; dang=tm[0]; t=t.slice(0,-1); }
+  if(!t) return {state:'bad'};
+  const out=[], bases=[];
+  for(const p of t.split('*')){ const m=p.match(/^(\d+)(?:\^(\d+))?$/); if(!m) return {state:'bad'}; bases.push(+m[1]); out.push(m[2]!==undefined? m[1]+'^{'+m[2]+'}' : m[1]); }
+  if(dang==='^') out[out.length-1]+='^{\\square}';
+  let tex=out.join('\\times ');
+  if(dang==='*') tex+='\\times\\,\\square';
+  const notPrime=[...new Set(bases.filter(b=>!isPrime(b)))];
+  return {state:'ok',tex,notPrime};
+}
+const _pt={};
+function factPreview(id){
+  const el=document.getElementById('prev-'+id), inp=document.getElementById('inp-'+id); if(!el||!inp) return;
+  const r=factToLatex(inp.value); let h='<span class="lab">Preview</span>';
+  if(r.state==='empty') h+='<span class="msg">Your answer will appear here as you type, for example $2^3\\times3\\times5$.</span>';
+  else if(r.state==='bad') h+='<span class="msg">This cannot be read yet. Use numbers, <kbd class="k">^</kbd> and <kbd class="k">*</kbd> only.</span>';
+  else { h+='<span class="text-lg">$'+r.tex+'$</span>'; if(r.notPrime.length) h+='<span class="block text-xs text-amber-700 font-semibold mt-1">Not all factors are prime yet: '+r.notPrime.map(b=>'$'+b+'$').join(', ')+' can be split further.</span>'; }
+  el.innerHTML=h; clearTimeout(_pt[id]); _pt[id]=setTimeout(()=>typeset(el),120);
+}
+
+function exHTML(e,n){
+  let inp='';
+  const enter=`onkeydown="if(event.key==='Enter')checkEx('${e.id}')"`;
+  if(e.type==='num') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="Your answer" ${enter}>`;
+  else if(e.type==='set') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="e.g. 2, 3, 5" ${enter}><p class="text-xs text-slate-500 mt-1">Type the elements separated by commas.</p>`;
+  else if(e.type==='fact') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="Type your factorisation" oninput="factPreview('${e.id}')" ${enter}><p class="text-xs text-slate-500 mt-1">Use <kbd class="k">^</kbd> for a power and <kbd class="k">*</kbd> for $\\times$. Primes only.</p><div class="fprev" id="prev-${e.id}"></div>`;
+  else if(e.type==='alg') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="Type your answer" autocomplete="off" oninput="algPreview('${e.id}')" ${enter}><p class="text-xs text-slate-500 mt-1">Use <kbd class="k">^</kbd> for powers, <kbd class="k">/</kbd> for fractions and brackets where needed (3x, x^2, (y+5)/3, sqrt(A/pi)).</p><div class="fprev" id="prev-${e.id}"></div>`;
+  else if(e.type==='text') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="Your answer" ${enter}>`;
+  else if(e.type==='mc') inp=e.opts.map((o,i)=>`<button class="opt" id="opt-${e.id}-${i}" onclick="pickOpt('${e.id}',${i})">${o}</button>`).join('');
+  return `<div class="ex-card" id="card-${e.id}" onfocusin="markSeen('${e.id}')" onclick="markSeen('${e.id}')"><div class="flex items-start gap-3"><div class="qnum">${n}</div><div class="flex-1 min-w-0">
+    <div class="qtext text-slate-800 leading-relaxed">${e.q}</div>
+    <div class="mt-3">${inp}</div>
+    <div class="mt-3 flex items-center gap-3 flex-wrap"><button class="btn" id="btn-${e.id}" onclick="checkEx('${e.id}')">Check answer</button><span id="att-${e.id}" class="text-xs font-semibold text-slate-500">Attempts left: 3</span></div>
+    <div id="fb-${e.id}" class="mt-2 text-sm font-semibold"></div>
+    <div id="sol-${e.id}" class="hidden mt-3 sol-box"><h4 class="font-bold text-slate-800 mb-1" id="solh-${e.id}">Step-by-step solution</h4>${e.sol}</div>
+  </div></div></div>`;
+}
+function markSeen(id){ const st=ST[id]; if(st && !st.t0 && !st.done){ st.t0=st.last=now(); } }
+function mountEx(key){
+  const box=document.getElementById('ex-'+key); let h='', lv='', n=0;
+  EX[key].forEach(e=>{ if(e.level&&e.level!==lv){ lv=e.level; h+=`<div class="lvl">${lv}</div>`; } e.lv=lv; n++; e.no=n; h+=exHTML(e,n); });
+  box.innerHTML=h;
+  EX[key].forEach(e=>{ EXMAP[e.id]=e; ST[e.id]={tries:0,done:false,pick:null,tab:key,correct:false,t0:null,last:null,log:[]}; });
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting && (en.intersectionRatio>=0.15 || en.intersectionRect.height>=180)) markSeen(en.target.id.slice(5)); }),{threshold:[0.05,0.15,0.3,0.5]});
+    box.querySelectorAll('.ex-card').forEach(c=>io.observe(c));
+  }
+}
+function pickOpt(id,i){ const st=ST[id]; if(st.done) return; markSeen(id); st.pick=i; EXMAP[id].opts.forEach((_,k)=>document.getElementById(`opt-${id}-${k}`).classList.toggle('sel',k===i)); }
+function checkEx(id){
+  const e=EXMAP[id], st=ST[id]; if(st.done) return;
+  const fb=document.getElementById('fb-'+id); let correct=false, ansText=''; const warn=m=>{ fb.className='mt-2 text-sm font-semibold text-amber-700'; fb.textContent=m; };
+  if(e.type==='num'){
+    const raw=document.getElementById('inp-'+id).value; const v=cleanNum(raw).replace(/[, ]/g,''); let val=NaN; const fq=v.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/); if(fq) val=Number(fq[1])/Number(fq[2]); else if(v!=='') val=Number(v); if(v===''||isNaN(val)||!isFinite(val)) return warn('Type a number first (a decimal or a fraction such as 9/4).');
+    ansText=raw.trim(); correct=Math.abs(val-e.ans)<1e-9*Math.max(1,Math.abs(e.ans));
+  } else if(e.type==='alg'){
+    const raw=document.getElementById('inp-'+id).value; if(raw.trim()==='') return warn('Type your answer first.');
+    const r=algTry(raw); if(!r.ok) return warn(r.err==='implicit-number'?'A number goes in front of a letter: write 3x, not x3. This does not use up an attempt.':'This cannot be read yet (see the preview). This does not use up an attempt.');
+    const t=algParse(e.ans); const vs=algVarList(t).join(''), vr=algVarList(r.ast).join('');
+    if(vs!==vr && algVarList(r.ast).length>0 && !(algVarList(t).length===0)) { /* different letters: just wrong, but warn when letter missing entirely */ }
+    ansText=raw.trim(); correct=algEquiv(r.ast,t);
+    if(correct && e.form==='simp'){ const why=algSimple(r.ast); if(!why.ok) return warn('Your expression has the right value, but it is not in the required form yet: '+why.msg+' This does not use up an attempt.'); }
+    if(correct && e.form==='fac'){ const fc=algFacCheck(r.ast,t); if(!fc.ok) return warn(fc.msg+' This does not use up an attempt.'); }
+    if(correct && e.form==='frac'){ const fc=algFracCheck(r.ast,t); if(!fc.ok) return warn(fc.msg+' This does not use up an attempt.'); }
+    if(correct && (e.form==='ind'||e.form==='pos')){ const ic=algIndCheck(r.ast,{pos:e.form==='pos'},t); if(!ic.ok) return warn('Your answer has the right value, but it is not in the required form yet: '+ic.msg+' This does not use up an attempt.'); }
+  } else if(e.type==='set'){
+    const v=document.getElementById('inp-'+id).value; if(v.trim()==='') return warn('Type your answer first.'); ansText=v.trim(); correct=normSet(v)===normSet(e.ans);
+  } else if(e.type==='fact'){
+    const v=document.getElementById('inp-'+id).value; if(v.trim()==='') return warn('Type your answer first.');
+    const pf=parseFact(v); if(!pf) return warn('This cannot be read yet. Use numbers, ^ and * only (see the preview).');
+    ansText=v.trim(); correct = sameFact(pf, parseFact(e.ans)) && Object.keys(pf).every(k=>isPrime(+k));
+  } else if(e.type==='text'){
+    const v=document.getElementById('inp-'+id).value.toLowerCase().replace(/\s/g,''); if(v==='') return warn('Type your answer first.'); ansText=v; correct=e.ans.includes(v);
+  } else if(e.type==='mc'){
+    if(st.pick===null) return warn('Choose an option first.'); ansText=String(e.opts[st.pick]); correct=st.pick===e.ans;
+  }
+  const t=now(); if(!st.t0){ st.t0=st.last=t; }
+  st.log.push({dt:t-st.last, ans:ansText, ok:correct}); st.last=t;
+  st.tries++; const left=3-st.tries; document.getElementById('att-'+id).textContent='Attempts left: '+Math.max(left,0);
+  if(correct) finishEx(id,true); else if(left<=0) finishEx(id,false);
+  else { fb.className='mt-2 text-sm font-semibold text-red-700'; fb.textContent='Not quite. Try again: '+left+' attempt'+(left===1?'':'s')+' left.'; const c=document.getElementById('card-'+id); c.classList.add('bad'); setTimeout(()=>{ if(!st.done) c.classList.remove('bad'); },900); }
+}
+function finishEx(id,ok){
+  const e=EXMAP[id], st=ST[id]; st.done=true; st.correct=ok;
+  const card=document.getElementById('card-'+id), fb=document.getElementById('fb-'+id), sol=document.getElementById('sol-'+id);
+  card.classList.remove('bad'); if(ok) card.classList.add('ok');
+  fb.className='mt-2 text-sm font-bold '+(ok?'text-emerald-700':'text-red-700');
+  { const pts=ok?4-st.tries:0; fb.textContent= ok?`Correct! You earned ${pts} point${pts>1?'s':''} (correct on attempt ${st.tries} of 3).`:'All 3 attempts used: 0 points. Study the full solution below.'; }
+  sol.classList.remove('hidden'); if(!ok) sol.classList.add('fail');
+  document.getElementById('solh-'+id).textContent= ok?'Full solution (compare with your method)':'Full step-by-step solution';
+  document.getElementById('btn-'+id).disabled=true;
+  if(e.type==='mc') e.opts.forEach((_,k)=>{ const b=document.getElementById(`opt-${id}-${k}`); b.disabled=true; b.classList.remove('sel'); if(k===e.ans) b.classList.add('right'); else if(k===st.pick) b.classList.add('wrong'); });
+  else document.getElementById('inp-'+id).disabled=true;
+  typeset(sol); refreshProgress();
+}
+let reportUnlocked=false;
+function allDone(){ return Object.keys(EX).every(k=>EX[k].every(e=>ST[e.id]&&ST[e.id].done)); }
+function refreshProgress(){
+  let done=0,total=0;
+  Object.keys(EX).forEach(k=>{ let d=0; EX[k].forEach(e=>{ total++; if(ST[e.id]&&ST[e.id].done){done++;d++;} }); const b=document.querySelector('.tab-link[data-tab="'+k+'"]'); if(b) b.classList.toggle('tab-done',d===EX[k].length); });
+  document.getElementById('prog-count').textContent=done; document.getElementById('prog-total').textContent=total;
+  let c=0,r=0; EX.t6.forEach(e=>{ if(ST[e.id].done){ ST[e.id].correct?c++:r++; } });
+  document.getElementById('hw-score').textContent=`Homework status: ${c} correct, ${r} revealed after 3 attempts, ${EX.t6.length-c-r} remaining`;
+  const ready=allDone(); const lab=document.getElementById('t7-label');
+  if(lab) lab.textContent='7. Learning Report';
+  if(ready && !reportUnlocked){ reportUnlocked=true; showToast(); }
+  if(document.getElementById('t7').classList.contains('active')) buildReport();
+}
+function showToast(){
+  const t=document.createElement('div'); t.className='toast no-print'; t.id='report-toast';
+  t.innerHTML='<strong>All questions finished.</strong> Your Learning Report is ready.<div class="mt-2"><button class="btn" style="background:#fff;color:#1c2230" onclick="document.getElementById(\'report-toast\').remove();openTab(null,\'t7\')">View my report</button></div>';
+  document.body.appendChild(t);
+}
+
+/* ============ LEARNING REPORT ============ */
+const EFFORT={
+ flu:{label:'Secure',long:'Correct first time',cls:'b-flu',score:1},
+ per:{label:'Persistent',long:'Corrected with real thought between attempts',cls:'b-per',score:0.8},
+ gue:{label:'Guess-and-check',long:'Quick retries, close to guessing',cls:'b-gue',score:0.45},
+ rus:{label:'Rushed',long:'Used the attempts quickly to reach the solution',cls:'b-rus',score:0},
+ str:{label:'Needs support',long:'Real effort, but the idea is not secure yet',cls:'b-str',score:0.2}
+};
+function thrFor(e){
+  const base={mc:4,num:7,set:9,fact:10,text:5,alg:12}[e.type]||7; const tg=TAGS[e.id]||[]; let f=1;
+  if(tg[1]==='Rz') f=1.5; else if(tg[1]==='A') f=1.25;
+  if(/Level 2/.test(e.lv||'')) f*=1.2; if(/Level 3/.test(e.lv||'')) f*=1.5;
+  return base*f*1000;
+}
+function analyzeQ(e){
+  const st=ST[e.id], thr=thrFor(e), L=st.log, n=L.length, quick=L.map(a=>a.dt<thr);
+  const norm=a=>String(a).toLowerCase().replace(/\s/g,'');
+  const wrong=L.filter(a=>!a.ok); const repeated=wrong.length>1 && new Set(wrong.map(a=>norm(a.ans))).size<wrong.length;
+  let key;
+  if(st.correct){ if(n===1) key='flu'; else { const qr=quick.slice(1).filter(Boolean).length; key= qr===0?'per':'gue'; } }
+  else { const q=quick.filter(Boolean).length; key= q===n?'rus' : q>=2?'gue':'str'; }
+  const tg=TAGS[e.id]||['smart','C'];
+  return {id:e.id, tab:st.tab, no:e.no, concept:tg[0], skill:tg[1], n, ok:st.correct, key, repeated, score:EFFORT[key].score, pts:(st.correct?4-n:0), log:L, thr};
+}
+function aggregate(rows){
+  const n=rows.length; if(!n) return null;
+  const sum=f=>rows.reduce((a,r)=>a+f(r),0);
+  const first=rows.filter(r=>r.ok&&r.n===1).length, rev=rows.filter(r=>!r.ok).length;
+  const rush=rows.filter(r=>r.key==='rus'||r.key==='gue').length;
+  const pts=sum(r=>r.pts), score=pts/(3*n);
+  const status= score>=0.8?'sec': score>=0.5?'dev':'need';
+  const by=[0,1,2,3].map(p=>rows.filter(r=>r.pts===p).length);
+  return {n, first, rev, rush, att:sum(r=>r.n)/n, score, pts, max:3*n, by, status, habit: rush/n>=0.34, str: rows.filter(r=>r.key==='str').length};
+}
+const STAT={sec:['Secure','b-sec'],dev:['Developing','b-dev'],need:['Needs support','b-need']};
+function pct(x){ return Math.round(x*100)+'%'; }
+function secs(ms){ return (ms/1000).toFixed(ms<10000?1:0)+'s'; }
+/* ============ KNOWLEDGE MAP  ============ */
+const KM_NODES={
+ lg:[95,195,'Language of inequalities and the number line'], sv:[300,75,'Solving linear inequalities'], cp:[300,315,'And, or and double inequalities'],
+ ab:[560,195,'Distance inequalities and words'], rs:[810,195,'Bounds, cases and extremes (E)']
+};
+const KM_EDGES=[
+ ['lg','sv','Solutions are drawn and listed with the number-line language'],
+ ['sv','cp','Each part of a combined inequality is solved separately'],
+ ['lg','cp','And is the overlap of two sets, or is their union'],
+ ['cp','ab','An absolute value inequality becomes a double inequality or an or'],
+ ['sv','ab','Distance inequalities are solved with the same steps'],
+ ['sv','rs','The reversal rule drives the case analysis'],
+ ['ab','rs','Bounds and distance both describe ranges of values']
+];
+function kmWrap(s,n){ const w=s.split(' '), L=[]; let cur=''; w.forEach(x=>{ if((cur+' '+x).trim().length>n && cur){ L.push(cur); cur=x; } else cur=(cur+' '+x).trim(); }); if(cur) L.push(cur); return L; }
+function kmDownstream(c){ const out=new Set(), q=[c]; while(q.length){ const x=q.pop(); KM_EDGES.forEach(([a,b])=>{ if(a===x && !out.has(b)){ out.add(b); q.push(b); } }); } return [...out]; }
+function kmSupports(c){ const d=kmDownstream(c); if(!d.length) return ''; return `<p class="text-sm text-slate-700 mt-2"><strong>Why fix this first:</strong> this idea feeds ${d.map(x=>'<em>'+KM_NODES[x][2]+'</em>').join(', ')} on the knowledge map.</p>`; }
+function kmapHTML(agg){
+  const W=160, H=62;
+  const edge=(a,b)=>{
+    const [x1,y1]=KM_NODES[a], [x2,y2]=KM_NODES[b]; const dx=x2-x1, dy=y2-y1;
+    const t=Math.min((W/2)/Math.abs(dx||1e-9),(H/2)/Math.abs(dy||1e-9));
+    const sx=x1+dx*t, sy=y1+dy*t, ex=x2-dx*t-Math.sign(dx)*2, ey=y2-dy*t-Math.sign(dy)*2;
+    const risk=agg[a]&&agg[a].status==='need';
+    return `<line x1="${sx.toFixed(1)}" y1="${sy.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="${risk?'#dc2626':'#64748b'}" stroke-width="${risk?2.6:2}" ${risk?'stroke-dasharray="7 5"':''} marker-end="url(#${risk?'kmr':'kmg'})"><title>${KM_NODES[a][2]} leads to ${KM_NODES[b][2]}</title></line>`;
+  };
+  let svg=`<svg viewBox="0 0 1010 390" style="min-width:780px;width:100%" role="img" aria-label="Knowledge map: how the ideas of this section connect, coloured by your score"><defs><marker id="kmg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker><marker id="kmr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>`;
+  svg+=KM_EDGES.map(([a,b])=>edge(a,b)).join('');
+  Object.keys(KM_NODES).forEach(c=>{
+    const [x,y,label]=KM_NODES[c], g=agg[c]; const f=g?g.score:0, hue=Math.round(f*120);
+    const lines=kmWrap(label,19), total=lines.length+1, y0=y-(total*14)/2+11;
+    const stroke=g&&g.status==='need'?'#dc2626':`hsl(${hue},55%,32%)`;
+    svg+=`<g style="cursor:pointer" onclick="openTab(null,'${CONCEPTS[c].tab}')"><title>${CONCEPTS[c].label}: ${g?g.pts+' of '+g.max+' points':'no questions'}. Click to revisit ${CONCEPTS[c].where}.</title>
+      <rect x="${x-W/2}" y="${y-H/2}" width="${W}" height="${H}" rx="12" fill="hsl(${hue},70%,86%)" stroke="${stroke}" stroke-width="${g&&g.status==='need'?3.5:2}"/>`+
+      lines.map((l,i)=>`<text x="${x}" y="${y0+i*14}" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(${hue},60%,16%)" font-family="Inter,Arial,sans-serif">${l}</text>`).join('')+
+      `<text x="${x}" y="${y0+lines.length*14}" text-anchor="middle" font-size="12" font-weight="800" fill="hsl(${hue},65%,22%)" font-family="Inter,Arial,sans-serif">${g?pct(f)+' ('+g.pts+'/'+g.max+')':'-'}</text></g>`;
+  });
+  svg+='</svg>';
+  const weak=Object.keys(KM_NODES).filter(c=>agg[c]&&agg[c].status==='need');
+  const mid=Object.keys(KM_NODES).filter(c=>agg[c]&&agg[c].status==='dev');
+  let note='';
+  if(weak.length){
+    note=`<div class="warn text-sm text-slate-800 mb-3"><p class="font-bold">Where to start</p><p class="mt-1">The red dashed arrows leave a concept with a low score. Ideas further along those arrows are built on it, so improve the <strong>earliest</strong> red concept first: ${weak.map(c=>'<em>'+KM_NODES[c][2]+'</em>').join(', ')}.</p></div>`;
+  } else if(mid.length){
+    note=`<div class="key text-sm text-slate-800 mb-3"><strong>No concept is in the red.</strong> The amber-looking ones (${mid.map(c=>'<em>'+KM_NODES[c][2]+'</em>').join(', ')}) are the best place to gain more points.</div>`;
+  } else {
+    note=`<div class="key text-sm text-slate-800 mb-3"><strong>The whole network is green.</strong> Every idea is secure, and the ideas that depend on each other support each other.</div>`;
+  }
+  const legend=`<div class="flex items-center gap-2 flex-wrap text-xs text-slate-600 mb-2"><span>Node colour = your score:</span><span class="kmswatch" style="background:hsl(0,70%,86%)">low</span><span class="kmswatch" style="background:hsl(60,70%,86%)">middle</span><span class="kmswatch" style="background:hsl(120,70%,86%)">high</span><span>Arrow A &rarr; B means &ldquo;B builds on A&rdquo;. Click a concept to revisit it.</span></div>`;
+  const how=`<details class="mt-2"><summary class="cursor-pointer font-bold text-slate-800 text-sm">How the ideas connect</summary><ul class="list-disc pl-6 text-sm text-slate-700 mt-2 grid md:grid-cols-2 gap-x-6 gap-y-1">${KM_EDGES.map(([a,b,r])=>`<li><strong>${KM_NODES[a][2]} &rarr; ${KM_NODES[b][2]}:</strong> ${r}.</li>`).join('')}</ul></details>`;
+  return `<h3 class="text-lg font-bold text-slate-800 mt-2 mb-2">Your knowledge map</h3><p class="text-sm text-slate-600 mb-2">The ideas of this section form a network. Each box is a concept, coloured by how many points you earned on its questions. Arrows show which idea builds on which.</p>${legend}<div class="card mb-3 overflow-x-auto">${svg}</div>${note}${how}`;
+}
+/* ============ SCORE  ============ */
+function scoreHTML(rows,A){
+  const tot=rows.length, max=3*tot, st=STAT[A.status];
+  const cols=['#dc2626','#d97706','#0891b2','#059669'], labs=['0 points: not solved in 3 attempts','1 point: correct on attempt 3','2 points: correct on attempt 2','3 points: correct on attempt 1'];
+  let h=`<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">Your score</h3><div class="card mb-3">
+   <p class="text-sm text-slate-700 mb-3"><strong>How points work.</strong> Each question is worth up to <strong>3 points</strong>: <strong>3</strong> if you are correct on the first attempt, <strong>2</strong> on the second, <strong>1</strong> on the third, and <strong>0</strong> if all three attempts fail. Points show how securely you knew the idea. The effort check below shows <em>how</em> you worked.</p>
+   <div class="flex items-center gap-4 flex-wrap mb-3"><div class="rp-tile" style="min-width:13rem"><div class="v">${A.pts} / ${max}</div><div class="l">total points (${pct(A.score)})</div></div><div><span class="badge ${st[1]}">${st[0]}</span><div class="text-xs text-slate-600 mt-1">Secure from 80%, Developing from 50%</div></div></div>
+   <div class="rp-bar mb-2">${[3,2,1,0].filter(p=>A.by[p]).map(p=>`<div style="width:${A.by[p]/tot*100}%;background:${cols[p]}" title="${labs[p]}">${A.by[p]}</div>`).join('')}</div>
+   <div class="grid md:grid-cols-2 gap-x-6 gap-y-1 text-sm mb-3">${[3,2,1,0].map(p=>`<div><span class="pts p${p}">${p}</span> <strong>${A.by[p]}</strong> &nbsp;${labs[p].split(': ')[1]}</div>`).join('')}</div>
+   <table class="rp"><tr><th>Tab</th><th>Questions</th><th>Points</th><th>Score</th></tr>`;
+  Object.keys(EX).forEach(k=>{ const rs=rows.filter(r=>r.tab===k), p=rs.reduce((a,r)=>a+r.pts,0), m=3*rs.length, f=p/m, s=STAT[f>=0.8?'sec':f>=0.5?'dev':'need'];
+    h+=`<tr><td class="font-semibold">${TAB_NAMES[k]}</td><td>${rs.length}</td><td>${p} / ${m}</td><td>${pct(f)}<div class="meter mt-1"><div style="width:${f*100}%"></div></div></td></tr>`; });
+  return h+'</table></div>';
+}
+
+function reportPart(rows,title,note){
+  if(!rows.length) return `<h2 class="text-xl font-bold text-slate-800 mt-8 mb-2">${title}</h2><div class="card mb-3 text-slate-600">No questions finished in this part yet. ${note}</div>`;
+  const A=aggregate(rows), tot=rows.length;
+  const cnt={flu:0,per:0,gue:0,rus:0,str:0}; rows.forEach(r=>cnt[r.key]++);
+  const firstDt=rows.map(r=>r.log[0]?r.log[0].dt:0), avgThink=firstDt.reduce((a,b)=>a+b,0)/tot;
+  const habitShare=(cnt.rus+cnt.gue)/tot;
+  let h='';
+  h+=`<p class="text-slate-600 mb-4">This report is built automatically from what you did on the ${tot} questions you have finished in this part. It looks at <strong>what you got right</strong> and also at <strong>how you got there</strong>: how many attempts you used and whether each attempt showed real thinking. Timing is only a guide, so read the advice as suggestions, not a verdict.</p>`;
+  const concAggAll={}; Object.keys(CONCEPTS).forEach(c=>{ const rs=rows.filter(r=>r.concept===c); if(rs.length) concAggAll[c]=aggregate(rs); });
+  h+=kmapHTML(concAggAll);
+  h+=scoreHTML(rows,A);
+  h+='<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">At a glance</h3>';
+  h+=`<div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-5">
+    <div class="rp-tile"><div class="v">${tot}</div><div class="l">questions finished</div></div>
+    <div class="rp-tile"><div class="v">${pct(A.first/tot)}</div><div class="l">correct on the first attempt</div></div>
+    <div class="rp-tile"><div class="v">${A.att.toFixed(1)}</div><div class="l">average attempts per question</div></div>
+    <div class="rp-tile"><div class="v">${A.rev}</div><div class="l">solutions revealed after 3 attempts</div></div>
+    <div class="rp-tile"><div class="v">${secs(avgThink)}</div><div class="l">average thinking time before the first answer</div></div></div>`;
+  // effort
+  const order=['flu','per','gue','rus','str'], colors={flu:'#059669',per:'#0891b2',gue:'#d97706',rus:'#dc2626',str:'#7c3aed'};
+  h+=`<h3 class="text-lg font-bold text-slate-800 mb-2">1. Effort check: how you got your answers</h3><div class="card mb-3"><div class="rp-bar mb-3">${order.filter(k=>cnt[k]).map(k=>`<div style="width:${cnt[k]/tot*100}%;background:${colors[k]}" title="${EFFORT[k].label}">${cnt[k]}</div>`).join('')}</div>
+   <div class="grid md:grid-cols-2 gap-x-6 gap-y-1 text-sm">${order.map(k=>`<div><span class="badge ${EFFORT[k].cls}">${EFFORT[k].label}</span> <strong>${cnt[k]}</strong> &nbsp;${EFFORT[k].long}</div>`).join('')}</div></div>`;
+  if(habitShare>=0.2){
+    h+=`<div class="warn mb-4 text-sm text-slate-800"><p class="font-bold">Work habit to fix: slow down on retries</p><p class="mt-1">On ${cnt.rus+cnt.gue} of ${tot} questions (${pct(habitShare)}) your attempts came very quickly, one after another. The three attempts are there for <em>thinking</em>, not for trying the next answer. After a wrong answer, do this before you click again:</p>
+    <ol class="list-decimal pl-6 mt-1"><li>Re-read the question and underline what is asked.</li><li>Look back at the worked example in the tab and find the step you skipped.</li><li>Change something in your method, then answer.</li></ol></div>`;
+  } else if(cnt.rus+cnt.gue===0){
+    h+=`<div class="key mb-4 text-sm text-slate-800"><strong>Good work habits.</strong> You did not rush to a solution on any question. Where an answer was wrong, you took time between attempts.</div>`;
+  } else {
+    h+=`<div class="key mb-4 text-sm text-slate-800"><strong>Mostly steady.</strong> A few questions (${cnt.rus+cnt.gue}) had very quick retries. They are marked in the table below. Slow down on those and compare with the worked solution.</div>`;
+  }
+  // concept table
+  const concRows=Object.keys(CONCEPTS).map(c=>({c, rows:rows.filter(r=>r.concept===c)})).filter(x=>x.rows.length);
+  h+=`<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">2. Results by concept</h3><div class="card mb-3 overflow-x-auto"><table class="rp"><tr><th>Concept</th><th>Questions</th><th>Score</th><th>First attempt</th><th>Avg attempts</th><th>Effort flags</th><th>Understanding</th></tr>`;
+  const concAgg={};
+  concRows.forEach(({c,rows:rs})=>{ const g=aggregate(rs); concAgg[c]=g; const st=STAT[g.status];
+    h+=`<tr><td class="font-semibold">${CONCEPTS[c].label}</td><td>${g.n}</td><td>${g.pts} / ${g.max}<div class="meter mt-1"><div style="width:${g.score*100}%"></div></div></td><td>${g.first} of ${g.n}<div class="meter mt-1"><div style="width:${g.first/g.n*100}%"></div></div></td><td>${g.att.toFixed(1)}</td><td>${g.rush?`<span class="badge b-rus">${g.rush} quick</span>`:'<span class="text-slate-400">none</span>'}${g.str?` <span class="badge b-str">${g.str} struggled</span>`:''}</td><td><span class="badge ${st[1]}">${st[0]}</span></td></tr>`; });
+  h+='</table></div>';
+  // skills
+  h+=`<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">3. Results by skill</h3><div class="card mb-3 overflow-x-auto"><table class="rp"><tr><th>Skill</th><th>Questions</th><th>Score</th><th>First attempt</th><th>Avg attempts</th><th>Effort flags</th><th>Level</th></tr>`;
+  const skAgg={};
+  Object.keys(SKILLS).forEach(k=>{ const rs=rows.filter(r=>r.skill===k); if(!rs.length) return; const g=aggregate(rs); skAgg[k]=g; const st=STAT[g.status];
+    h+=`<tr><td class="font-semibold">${SKILLS[k].label}</td><td>${g.n}</td><td>${g.pts} / ${g.max}<div class="meter mt-1"><div style="width:${g.score*100}%"></div></div></td><td>${g.first} of ${g.n}<div class="meter mt-1"><div style="width:${g.first/g.n*100}%"></div></div></td><td>${g.att.toFixed(1)}</td><td>${g.rush?`<span class="badge b-rus">${g.rush} quick</span>`:'<span class="text-slate-400">none</span>'}</td><td><span class="badge ${st[1]}">${st[0]}</span></td></tr>`; });
+  h+='</table></div>';
+  // heat map
+  h+=`<p class="text-sm font-bold text-slate-700 mt-4 mb-1">Concept by skill (each cell: average score, number of questions)</p><div class="card mb-3 overflow-x-auto"><table class="rp heat"><tr><th>Concept</th>${Object.keys(SKILLS).map(k=>`<th>${SKILLS[k].label.split(' (')[0]}</th>`).join('')}</tr>`;
+  concRows.forEach(({c,rows:rs})=>{ h+=`<tr><td class="font-semibold">${CONCEPTS[c].label}</td>`+Object.keys(SKILLS).map(k=>{ const cell=rs.filter(r=>r.skill===k); if(!cell.length) return '<td class="h text-slate-300">&ndash;</td>'; const sc=cell.reduce((a,r)=>a+r.pts/3,0)/cell.length; const hue=Math.round(sc*120); return `<td class="h" style="background:hsl(${hue},70%,88%);color:hsl(${hue},60%,22%)">${Math.round(sc*100)}%<div class="text-xs font-semibold">${cell.length} q</div></td>`; }).join('')+'</tr>'; });
+  h+='</table></div>';
+  // study plan
+  const weak=concRows.map(x=>({c:x.c,g:concAgg[x.c]})).filter(x=>x.g.status!=='sec').sort((a,b)=>a.g.score-b.g.score);
+  h+=`<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">4. How to understand better: your study plan</h3>`;
+  if(!weak.length){
+    h+=`<div class="key text-sm text-slate-800 mb-3"><strong>Every concept looks secure.</strong> Next step: choose the skill with the lowest result in the table above and explain one solved <em>Reason</em> question aloud to a friend, step by step. Then try writing out the printable homework by hand.</div>`;
+  } else {
+    weak.forEach(({c,g})=>{ const cc=CONCEPTS[c], st=STAT[g.status];
+      h+=`<div class="card mb-3"><div class="flex items-center gap-2 flex-wrap mb-1"><span class="font-bold text-slate-800">${cc.label}</span><span class="badge ${st[1]}">${st[0]}</span><span class="text-xs text-slate-500">${g.first} of ${g.n} correct first time</span></div>`;
+      if(g.habit) h+=`<p class="text-sm text-amber-800 bg-amber-50 border-l-4 border-amber-400 rounded px-3 py-1 mb-2"><strong>First, slow down.</strong> Many attempts here were very quick, so the result may show haste more than a gap in understanding. Redo these questions carefully, writing each step.</p>`;
+      h+=`<ul class="list-disc pl-6 text-sm text-slate-700 space-y-1">${cc.tips.map(t=>`<li>${t}</li>`).join('')}</ul>
+        ${kmSupports(c)}<div class="mt-2 flex items-center gap-2 flex-wrap"><button class="btn-ghost" onclick="openTab(null,'${cc.tab}')">Revisit: ${cc.where}</button></div></div>`; });
+  }
+  const weakSk=Object.keys(skAgg).filter(k=>skAgg[k].status!=='sec');
+  if(weakSk.length){
+    h+=`<div class="card mb-3"><p class="font-bold text-slate-800 mb-1">Skill advice</p><ul class="list-disc pl-6 text-sm text-slate-700 space-y-1">${weakSk.map(k=>`<li><strong>${SKILLS[k].label}.</strong> ${SKILLS[k].tips[0]}</li>`).join('')}</ul></div>`;
+  }
+  // question table
+  h+=`<details class="mt-4"><summary class="cursor-pointer font-bold text-slate-800 text-lg">5. Question by question</summary><div class="card mt-2 overflow-x-auto"><table class="rp"><tr><th>Question</th><th>Concept</th><th>Skill</th><th>Attempts</th><th>Result</th><th>Points</th><th>Effort</th><th>Time before each attempt</th></tr>`;
+  rows.forEach(r=>{ const dots=r.log.map(a=>a.ok?'<span class="ok-t">&#10003;</span>':'<span class="bad-t">&#10007;</span>').join(' ');
+    h+=`<tr><td>${TAB_NAMES[r.tab].split(' ').slice(0,2).join(' ')} Q${r.no}</td><td>${CONCEPTS[r.concept].label}</td><td>${SKILLS[r.skill].label.split(' (')[0]}</td><td>${dots}</td><td>${r.ok?'Correct on attempt '+r.n:'Not solved (solution revealed)'}</td><td><span class="pts p${r.pts}">${r.pts} / 3</span></td><td><span class="badge ${EFFORT[r.key].cls}">${EFFORT[r.key].label}</span>${r.repeated?' <span class="text-xs text-slate-500">repeated the same wrong answer</span>':''}</td><td class="text-xs text-slate-600">${r.log.map(a=>secs(a.dt)).join(', ')}</td></tr>`; });
+  h+='</table></div></details>';
+  h+=``;
+  return `<h2 class="text-xl font-bold text-slate-800 mt-8 mb-2">${title}</h2><p class="text-sm text-slate-500 mb-3">${note}</p>`+h;
+}
+
+
+function isComp(e){ return /Competition question/.test(e.q||'') || /^F\. Challenge/.test(e.lv||''); }
+function buildReport(){
+  const root=document.getElementById('report-root');
+  const all=[]; Object.keys(EX).forEach(k=>EX[k].forEach(e=>{ if(ST[e.id]&&ST[e.id].done){ const r=analyzeQ(e); r.comp=isComp(Object.assign({tab:k},e)); all.push(r); } }));
+  const nCore=Object.keys(EX).reduce((n,k)=>n+EX[k].filter(e=>!isComp(Object.assign({tab:k},e))).length,0), nAll=Object.keys(EX).reduce((n,k)=>n+EX[k].length,0);
+  const core=all.filter(r=>!r.comp), comp=all.filter(r=>r.comp);
+  let h=`<div class="card mb-3"><p class="text-slate-700">Your report grows as you work. It is built from the questions you have <strong>finished</strong> (correct, or all 3 attempts used): how many attempts you used, whether you made a real effort on each try, and which ideas are secure. Finished so far: <strong>${all.length} of ${nAll}</strong>.</p>
+  <p class="text-slate-700 mt-2">It has two parts. <strong>Part A</strong> is the core knowledge of this section (Tabs 1 to 5 without the competition questions, and homework Groups A to E). <strong>Part B</strong> is the competition side (every question marked &ldquo;Competition question&rdquo;, and the homework Challenge (F)). Your core result is not lowered by the competition questions.</p></div>`;
+  if(!all.length){ root.innerHTML=h+'<div class="card text-slate-600">Finish a few questions and come back: your report will start here.</div>'; return; }
+  h+=reportPart(core,'Part A · Core knowledge',`Tabs 1 to 5 without the competition questions, and homework Groups A to E (${core.length} of ${nCore} finished).`);
+  h+=reportPart(comp,'Part B · Competition thinking',`The competition questions of Tabs 1 to 5, and the homework Challenge (F) (${comp.length} of ${nAll-nCore} finished). These questions go beyond the core: treat this part as a challenge.`);
+  h+=`<div class="mt-5 flex gap-2 flex-wrap no-print"><button class="btn" onclick="window.print()">Print or save this report</button><button class="btn-ghost" onclick="openTab(null,'t6')">Back to homework</button></div>`;
+  root.innerHTML=h; typeset(root);
+}
+
+window.addEventListener('DOMContentLoaded',()=>{
+  Object.keys(EX).forEach(mountEx);
+  Object.keys(EXMAP).forEach(id=>{ if(!TAGS[id]) console.error('missing tag for '+id); else if(!CONCEPTS[TAGS[id][0]]) console.error('bad concept '+id); });
+  Object.keys(TAGS).forEach(id=>{ if(!EXMAP[id]) console.error('tag without question '+id); });
+  initWidgets();
+  Object.keys(EX).forEach(k=>document.querySelectorAll('#ex-'+k+' .fprev').forEach(el=>{ const id=el.id.slice(5); algPreview(id); }));
+  refreshProgress(); buildReport(); typeset();
+});
+</script>
+<!-- table-scroll-fix --><style id="tblfix">.katex{position:relative}.tblwrap{position:relative;display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.tblwrap>table{display:table!important;overflow:visible!important;max-width:none!important}</style><script id="tblfix-js">(function(){function wrap(){document.querySelectorAll("table").forEach(function(t){var p=t.parentElement;if(!p||p.classList.contains("tblwrap"))return;var w=document.createElement("div");w.className="tblwrap";p.insertBefore(w,t);w.appendChild(t);});}function go(){wrap();new MutationObserver(wrap).observe(document.body,{childList:true,subtree:true});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();</script><!-- end table-scroll-fix -->
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4572b9e5c4984cd3a0d53765770f398c"}'></script><!-- End Cloudflare Web Analytics -->
+<script id="hz-stepper-data">window.HZ_STEPPERS = {
+  t1: {
+    title: 'How many whole numbers $n$ satisfy $-5\\lt n\\le3$?',
+    steps: [
+      {
+        q: 'Look at the left end, $-5\\lt n$. What circle goes at $-5$ on the number line, and is $-5$ included?',
+        opts: [
+          ['Open circle; $-5$ is not included', true],
+          ['Filled circle; $-5$ is included', false, 'The sign is $\\lt$ (strictly greater than $-5$), not $\\le$, so $-5$ itself is excluded.'],
+          ['Open circle; $-5$ is included', false, 'An open circle marks a boundary number that is not part of the solution.']
+        ],
+        ok: 'Right: $-5\\lt n$ uses an open circle, so $-5$ is not allowed.'
+      },
+      {
+        q: 'What is the smallest whole number $n$ greater than $-5$?',
+        opts: [
+          ['$-4$', true],
+          ['$-5$', false, '$-5$ is excluded because the sign is $\\lt$, not $\\le$.'],
+          ['$-6$', false, '$-6$ lies to the left of $-5$ on the number line, so $-6\\lt-5$.']
+        ],
+        ok: '$-4$ is the first whole number to the right of $-5$.'
+      },
+      {
+        q: 'Now look at the right end, $n\\le3$. What is the largest whole number allowed?',
+        opts: [
+          ['$3$', true],
+          ['$2$', false, 'The sign is $\\le$ (filled circle), so $3$ itself is allowed.'],
+          ['$4$', false, '$4\\gt3$, which breaks $n\\le3$.']
+        ],
+        ok: 'Because $n\\le3$ has $\\le$, the largest whole number is $3$.'
+      },
+      {
+        q: 'Count the whole numbers from $-4$ to $3$ inclusive using $\\text{largest}-\\text{smallest}+1$.',
+        opts: [
+          ['$8$', true],
+          ['$7$', false, '$3-(-4)=7$ forgets the $+1$ needed to count both endpoints (including $0$).'],
+          ['$9$', false, 'That would include $-5$ as well, which was excluded by the open circle.']
+        ],
+        ok: '$3-(-4)+1=8$ whole numbers: $-4,-3,-2,-1,0,1,2,3$.'
+      },
+      {
+        q: 'Quick check: test $n=-5$ and $n=-4$ in $-5\\lt n\\le3$.',
+        opts: [
+          ['$n=-5$ fails; $n=-4$ works', true],
+          ['Both $n=-5$ and $n=-4$ work', false, '$-5\\lt-5$ is false: a number is never strictly less than itself.'],
+          ['Neither works', false, '$-5\\lt-4$ and $-4\\le3$ are both true, so $n=-4$ works.']
+        ],
+        ok: 'Checked: $-5$ is just outside and $-4$ is the first whole number inside.'
+      }
+    ],
+    end: 'Done! <b>Method (Technique 120):</b> find the smallest and largest whole numbers allowed (skipping open-circle ends), then count $\\text{largest}-\\text{smallest}+1$.'
+  },
+  t2: {
+    title: 'Solve $14-3x\\ge2$, and find the largest whole-number solution.',
+    steps: [
+      {
+        q: 'Subtract $14$ from both sides of $14-3x\\ge2$. What do you get?',
+        opts: [
+          ['$-3x\\ge-12$', true],
+          ['$3x\\ge-12$', false, 'The minus sign in front of $3x$ stays with $3x$: $14-3x-14=-3x$.'],
+          ['$-3x\\le-12$', false, 'Subtracting a number from both sides never reverses the inequality sign.']
+        ],
+        ok: 'Subtracting $14$ leaves the direction unchanged: $-3x\\ge-12$.'
+      },
+      {
+        q: 'Now divide both sides by $-3$. What happens to the $\\ge$ sign?',
+        opts: [
+          ['It reverses to $\\le$, giving $x\\le4$', true],
+          ['It stays $\\ge$, giving $x\\ge4$', false, 'Dividing by a negative number reverses the inequality sign.'],
+          ['It reverses to $\\le$, giving $x\\le-4$', false, '$-12\\div(-3)=+4$, not $-4$ (a negative divided by a negative is positive).']
+        ],
+        ok: 'Dividing by $-3\\lt0$ reverses $\\ge$ to $\\le$: $x\\le4$.'
+      },
+      {
+        q: 'Check by the safe way: add $3x$ and subtract $2$ in $14-3x\\ge2$. Which inequality appears?',
+        opts: [
+          ['$12\\ge3x$', true],
+          ['$16\\ge3x$', false, 'Subtract $2$ from $14$ (do not add): $14-2=12$.'],
+          ['$12\\le3x$', false, 'Adding $3x$ and subtracting $2$ keeps the $\\ge$ sign pointing the same way.']
+        ],
+        ok: '$12\\ge3x$, so dividing by $+3$ gives $4\\ge x$, which is the same $x\\le4$.'
+      },
+      {
+        q: 'Test $x=3$ and $x=5$ in the original inequality $14-3x\\ge2$.',
+        opts: [
+          ['$x=3$ gives $5\\ge2$ (true); $x=5$ gives $-1\\ge2$ (false)', true],
+          ['$x=5$ gives $5\\ge2$ (true); $x=3$ gives $-1\\ge2$ (false)', false, 'At $x=5$, $14-3(5)=14-15=-1$, which is less than $2$.'],
+          ['Both $x=3$ and $x=5$ make $14-3x\\ge2$ true', false, 'At $x=5$, $14-15=-1\\lt2$, so $x=5$ fails.']
+        ],
+        ok: 'Good: $x=3$ (below $4$) works and $x=5$ (above $4$) fails.'
+      },
+      {
+        q: 'What is the largest whole number $x$ that satisfies $14-3x\\ge2$?',
+        opts: [
+          ['$4$', true],
+          ['$3$', false, 'The sign is $\\le$, so the boundary $x=4$ gives $14-12=2\\ge2$ and is included.'],
+          ['$5$', false, 'We just saw $x=5$ gives $-1\\lt2$, so $5$ is outside $x\\le4$.']
+        ],
+        ok: 'At $x=4$, $14-3(4)=2\\ge2$, so $4$ is the largest whole-number solution.'
+      }
+    ],
+    end: 'Done! <b>Method (Technique 122):</b> reverse the inequality sign the moment you divide or multiply by a negative number (or move the $x$ term so its coefficient is positive), then test a value to confirm.'
+  },
+  t3: {
+    title: 'Solve $-8\\le3x+4\\lt13$ and count its whole-number solutions.',
+    steps: [
+      {
+        q: 'To isolate $3x$ in the middle of $-8\\le3x+4\\lt13$, what is the first step?',
+        opts: [
+          ['Subtract $4$ from all three parts', true],
+          ['Subtract $4$ from the middle and right parts only', false, 'A double inequality links two inequalities: do the same operation to all three parts.'],
+          ['Add $4$ to all three parts', false, 'To undo $+4$ in $3x+4$, subtract $4$ rather than adding $4$.']
+        ],
+        ok: 'Subtract $4$ from left, middle and right at once.'
+      },
+      {
+        q: 'After subtracting $4$ from all three parts of $-8\\le3x+4\\lt13$, what do you get?',
+        opts: [
+          ['$-12\\le3x\\lt9$', true],
+          ['$-4\\le3x\\lt9$', false, 'On the left, $-8-4=-12$, not $-4$ (that would be $-8+4$).'],
+          ['$-12\\le3x\\lt17$', false, 'On the right, subtract $4$ from $13$: $13-4=9$, not $13+4$.']
+        ],
+        ok: '$-8-4=-12$ and $13-4=9$, giving $-12\\le3x\\lt9$.'
+      },
+      {
+        q: 'Divide all three parts by $3$ (a positive number). What is the solved inequality?',
+        opts: [
+          ['$-4\\le x\\lt3$', true],
+          ['$-4\\ge x\\gt3$', false, 'Dividing by $+3$ (positive) keeps both inequality signs pointing the same way.'],
+          ['$-4\\lt x\\le3$', false, 'Keep each boundary sign in its place: $\\le$ stays on the left and $\\lt$ stays on the right.']
+        ],
+        ok: '$-4\\le x\\lt3$.'
+      },
+      {
+        q: 'Test $x=0$ (inside $-4\\le x\\lt3$) in the original inequality $-8\\le3x+4\\lt13$.',
+        opts: [
+          ['$3(0)+4=4$, and $-8\\le4\\lt13$ is true', true],
+          ['$3(0)+4=0$, and $-8\\le0\\lt13$ is true', false, '$3(0)+4=4$, not $0$.'],
+          ['$x=0$ fails the left inequality', false, '$-8\\le4$ is true, so $x=0$ satisfies both parts.']
+        ],
+        ok: 'Checked: $x=0$ gives $4$, safely between $-8$ and $13$.'
+      },
+      {
+        q: 'Which whole numbers satisfy $-4\\le x\\lt3$, and how many are there?',
+        opts: [
+          ['$-4,-3,-2,-1,0,1,2$ ($7$ numbers)', true],
+          ['$-4,-3,-2,-1,0,1,2,3$ ($8$ numbers)', false, 'The right sign is $\\lt3$ (strict), so $3$ itself is excluded.'],
+          ['$-3,-2,-1,0,1,2$ ($6$ numbers)', false, 'The left sign is $-4\\le x$, so $-4$ is included.']
+        ],
+        ok: 'From $-4$ up to $2$: $2-(-4)+1=7$ whole numbers.'
+      }
+    ],
+    end: 'Done! <b>Method (Technique 124):</b> apply each inverse operation to all three parts (left, middle, right) at once, keeping each boundary sign accurate, and test a value in the middle.'
+  },
+  t4: {
+    title: 'Solve $|2x-3|\\lt7$, and find how many whole numbers $x$ satisfy it.',
+    steps: [
+      {
+        q: 'Rewrite $|2x-3|\\lt7$ without the absolute value bars.',
+        opts: [
+          ['$-7\\lt2x-3\\lt7$', true],
+          ['$2x-3\\lt-7$ or $2x-3\\gt7$', false, 'An “or” split is for $\\gt7$ (distance greater than $7$); $\\lt7$ traps $2x-3$ between $-7$ and $7$.'],
+          ['$0\\le2x-3\\lt7$', false, '$2x-3$ inside the bars can be negative (down to $-7$) and still have absolute value below $7$.']
+        ],
+        ok: 'Distance from $0$ less than $7$ means $-7\\lt2x-3\\lt7$.'
+      },
+      {
+        q: 'Add $3$ to all three parts of $-7\\lt2x-3\\lt7$.',
+        opts: [
+          ['$-4\\lt2x\\lt10$', true],
+          ['$-10\\lt2x\\lt4$', false, 'Add $3$ to undo $-3$ (do not subtract $3$): $-7+3=-4$ and $7+3=10$.'],
+          ['$-4\\lt2x\\lt7$', false, 'Remember to add $3$ to the right part as well: $7+3=10$.']
+        ],
+        ok: '$-7+3=-4$ and $7+3=10$, so $-4\\lt2x\\lt10$.'
+      },
+      {
+        q: 'Divide all three parts by $2$.',
+        opts: [
+          ['$-2\\lt x\\lt5$', true],
+          ['$-2\\le x\\le5$', false, 'Both signs were strict ($\\lt$), so the endpoints $-2$ and $5$ stay excluded.'],
+          ['$-4\\lt x\\lt5$', false, 'Divide the left end by $2$ as well: $-4\\div2=-2$.']
+        ],
+        ok: 'The solution interval is $-2\\lt x\\lt5$.'
+      },
+      {
+        q: 'Which whole numbers lie strictly between $-2$ and $5$?',
+        opts: [
+          ['$-1,0,1,2,3,4$', true],
+          ['$-2,-1,0,1,2,3,4,5$', false, 'Both ends have $\\lt$: at $x=-2$ and $x=5$, $|2x-3|=7$, which is not $\\lt7$.'],
+          ['$0,1,2,3,4$', false, '$-1$ is also greater than $-2$: $|2(-1)-3|=|-5|=5\\lt7$.']
+        ],
+        ok: 'The whole-number solutions are $-1,0,1,2,3,4$.'
+      },
+      {
+        q: 'How many whole-number solutions is that?',
+        opts: [
+          ['$6$', true],
+          ['$7$', false, '$5-(-2)=7$ just subtracts the open ends. With both ends excluded, count from $-1$ to $4$: $4-(-1)+1=6$.'],
+          ['$5$', false, '$4-(-1)=5$ forgets the $+1$: counting from $-1$ to $4$ inclusive gives $4-(-1)+1=6$ numbers.']
+        ],
+        ok: '$4-(-1)+1=6$ whole numbers.'
+      }
+    ],
+    end: 'Done! <b>Method (Technique 127):</b> rewrite $|ax+b|\\lt c$ (with $c\\gt0$) as the double inequality $-c\\lt ax+b\\lt c$, then solve all three parts together.'
+  },
+  t5: {
+    title: 'Given $5\\lt x\\lt11$ and $2\\lt y\\lt6$, find the tightest bounds on $x-y$.',
+    steps: [
+      {
+        q: 'To make $x-y$ as large as possible, which ends of $5\\lt x\\lt11$ and $2\\lt y\\lt6$ do we pair?',
+        opts: [
+          ['Largest $x$ (near $11$) minus smallest $y$ (near $2$)', true],
+          ['Largest $x$ (near $11$) minus largest $y$ (near $6$)', false, 'Subtracting a larger $y$ makes $x-y$ smaller, not larger.'],
+          ['Smallest $x$ (near $5$) minus largest $y$ (near $6$)', false, 'That pairing makes $x-y$ as small as possible, not as large as possible.']
+        ],
+        ok: 'Biggest difference = upper limit of $x$ minus lower limit of $y$.'
+      },
+      {
+        q: 'What upper bound on $x-y$ does that give?',
+        opts: [
+          ['$x-y\\lt9$', true],
+          ['$x-y\\lt5$', false, '$11-6=5$ subtracts the two upper limits; when $x$ is near $11$ and $y$ is near $2$, $x-y$ approaches $9$.'],
+          ['$x-y\\le9$', false, 'Both $x\\lt11$ and $y\\gt2$ are strict inequalities, so $x-y$ never reaches $9$.']
+        ],
+        ok: '$11-2=9$, so $x-y\\lt9$.'
+      },
+      {
+        q: 'To make $x-y$ as small as possible, which ends do we pair, and what lower bound appears?',
+        opts: [
+          ['Smallest $x$ minus largest $y$: $5-6=-1$, so $-1\\lt x-y$', true],
+          ['Smallest $x$ minus smallest $y$: $5-2=3$, so $3\\lt x-y$', false, 'Try $x=5.5$ and $y=5.5$ (both allowed): $x-y=0$, which is well below $3$.'],
+          ['Largest $x$ minus largest $y$: $11-6=5$, so $5\\lt x-y$', false, 'Never subtract two inequalities directly; use smallest $x$ minus largest $y$.']
+        ],
+        ok: '$5-6=-1$, so $-1\\lt x-y$.'
+      },
+      {
+        q: 'Combine the two bounds into one double inequality for $x-y$.',
+        opts: [
+          ['$-1\\lt x-y\\lt9$', true],
+          ['$3\\lt x-y\\lt5$', false, 'Subtracting lower-minus-lower and upper-minus-upper misses most possible values of $x-y$.'],
+          ['$-1\\le x-y\\le9$', false, 'Because the given inequalities for $x$ and $y$ are strict ($\\lt$), neither $-1$ nor $9$ can be reached.']
+        ],
+        ok: '$-1\\lt x-y\\lt9$.'
+      },
+      {
+        q: 'Test $x=5.2$ and $y=5.8$ (both inside their ranges). What is $x-y$?',
+        opts: [
+          ['$-0.6$, which sits inside $-1\\lt x-y\\lt9$', true],
+          ['$+0.6$, so $x-y$ is always positive', false, '$5.2-5.8=-0.6$ (negative), showing why the lower bound had to be $-1$.'],
+          ['$y=5.8$ is not allowed by $2\\lt y\\lt6$', false, '$2\\lt5.8\\lt6$ is true, so $y=5.8$ is a valid value.']
+        ],
+        ok: 'Checked: $x-y=-0.6$ is negative and lies safely inside $(-1,9)$.'
+      }
+    ],
+    end: 'Done! <b>Method (Technique 130):</b> never subtract inequalities directly — for $x-y$, the lower bound is (lower $x$ minus upper $y$) and the upper bound is (upper $x$ minus lower $y$).'
+  }
+};
+</script>
+<!-- hz-stepper engine --><style id="hz-stepper-css">
+.tutor{border:2px solid #3b4fa8;border-radius:18px;background:#fff;padding:1rem;margin:1.25rem 0}
+.tutor .who{font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#3b4fa8;margin-bottom:.15rem}
+.tutor .ttl{font-weight:700;color:#1c2230;margin-bottom:.4rem}
+.tutor .tq{font-size:1.05rem;margin:.5rem 0 .7rem;line-height:1.6}
+.tutor .tbtns{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.4rem}
+.tutor .tbtns button{background:#fff;color:#1c2230;border:2px solid #c9d0ef;border-radius:.5rem;padding:.4rem .9rem;font-weight:600;cursor:pointer}
+.tutor .tbtns button:hover{border-color:#3b4fa8;background:#eef0fa}
+.tutor .tbtns button:disabled{opacity:.45;color:#64748b;text-decoration:line-through;cursor:default}
+.tutor .tbtns button.primary{background:#3b4fa8;color:#fff;border-color:#3b4fa8}
+.tutor .tfb{border-radius:10px;padding:.5rem .8rem;margin:.4rem 0;font-size:.95rem}
+.tutor .tfb.ok{background:#e5f4ea;color:#24683b}.tutor .tfb.no{background:#fdecea;color:#9b2c2c}
+.tutor .dots{display:flex;gap:5px;margin:.3rem 0}.tutor .dots i{width:22px;height:6px;border-radius:3px;background:#dcd8e6}.tutor .dots i.on{background:#3b4fa8}
+</style><script id="hz-stepper-js">
+(function(){
+function tex(el){try{if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]);}catch(e){}}
+function run(box,S){var i=0,fb='',ok=true,solved=false;
+ function render(){var h='<div class="who">Let\'s do it together</div><div class="ttl">'+S.title+'</div>';
+  if(i>=S.steps.length){box.innerHTML=h+'<div class="tfb ok">'+S.end+'</div><div class="tbtns"><button type="button" data-again>Do it again</button></div>';
+   box.querySelector('[data-again]').onclick=function(){i=0;fb='';solved=false;render();};tex(box);return;}
+  var st=S.steps[i];h+='<div class="dots">'+S.steps.map(function(_,j){return '<i class="'+(j<=i?'on':'')+'"></i>';}).join('')+'</div>';
+  if(st.vis)h+='<div style="margin:.4rem 0">'+st.vis+'</div>';
+  h+='<div class="tq">'+st.q+'</div>';if(fb)h+='<div class="tfb '+(ok?'ok':'no')+'">'+fb+'</div>';
+  if(!solved){var n=st.opts.length,k=(i*2+1)%n;h+='<div class="tbtns">'+st.opts.map(function(_,j){return (j+k)%n;}).map(function(j){return '<button type="button" data-j="'+j+'"'+(st._off&&st._off[j]?' disabled':'')+'>'+st.opts[j][0]+'</button>';}).join('')+'</div>';}
+  else h+='<div class="tbtns"><button type="button" class="primary" data-next>'+(i<S.steps.length-1?'Next →':'Finish ✓')+'</button></div>';
+  box.innerHTML=h;
+  box.querySelectorAll('[data-j]').forEach(function(b){b.onclick=function(){var j=+b.dataset.j,o=st.opts[j];
+   if(o[1]){fb=st.ok;ok=true;solved=true;st._off=null;}else{fb=o[2]||'Not quite. Have another look.';ok=false;st._off=st._off||{};st._off[j]=1;}render();};});
+  var nx=box.querySelector('[data-next]');if(nx)nx.onclick=function(){i++;fb='';solved=false;render();};
+  tex(box);}
+ render();}
+function go(){var D=window.HZ_STEPPERS||{};document.querySelectorAll('.tutor[data-stepper]').forEach(function(box){var S=D[box.dataset.stepper];if(S)run(box,S);});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+</script><!-- end hz-stepper engine -->
+</body>
+</html>
