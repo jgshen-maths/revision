@@ -61,6 +61,7 @@ Chapter 7 · Sequences, in `horizon/`:
 - `7-2-geometric.html`: 7.2 Geometric sequences and series
 - `7-3-quadratic-sequences.html`: 7.3 Quadratic sequences and recurrence
 - `7-4-series.html`: 7.4 Summation and infinite series
+- `gate-7.html`: Horizon Gate VII: The Infinite Staircase
 
 Horizon sections are listed in `HORIZON` in `index.html`, not in `RESOURCES`.
 
