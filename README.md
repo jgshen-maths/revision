@@ -52,6 +52,21 @@ Chapter 5 · Basic algebra, in `horizon/`:
 Chapter 6 · Equations, in `horizon/`:
 - `6-1-simultaneous.html`: 6.1 Simultaneous equations
 - `6-2-quadratics.html`: 6.2 Quadratic equations
+- `6-3-linear-inequalities.html`: 6.3 Linear inequalities
+- `6-4-quadratic-inequalities.html`: 6.4 Quadratic inequalities
+- `gate-6.html`: Horizon Gate VI: The Border Country
+
+Chapter 7 · Sequences, in `horizon/`:
+- `7-1-arithmetic.html`: 7.1 Patterns and arithmetic sequences
+- `7-2-geometric.html`: 7.2 Geometric sequences and series
+- `7-3-quadratic-sequences.html`: 7.3 Quadratic sequences and recurrence
+- `7-4-series.html`: 7.4 Summation and infinite series
+- `gate-7.html`: Horizon Gate VII: The Infinite Staircase
+
+Chapter 8 · Functions, in `horizon/`:
+- `8-1-functions.html`: 8.1 Mappings and function notation
+- `8-2-composite-inverse.html`: 8.2 Composite and inverse functions
+- `8-3-variation.html`: 8.3 Variation
 
 Horizon sections are listed in `HORIZON` in `index.html`, not in `RESOURCES`.
 
