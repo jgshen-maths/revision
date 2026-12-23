@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Horizon Gate VI: The Border Country</title>
+<style>
+:root{--paper:#fbf6e9;--ink:#15132b;--pink:#ff4d8d;--blue:#2c4bff;--yellow:#ffd426;--mint:#3ddc97;--soft:#efe7d1;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.6;
+ background-image:radial-gradient(circle,rgba(21,19,43,.09) 1px,transparent 1.6px);background-size:9px 9px}
+.hd{font-family:"Arial Black",Impact,"Helvetica Neue",Arial,sans-serif;letter-spacing:.01em;line-height:1.02}
+.sans{font-family:"Helvetica Neue",Arial,sans-serif}
+/* title */
+.cover{max-width:1000px;margin:0 auto;padding:36px 16px 10px;text-align:center;position:relative}
+.edition{display:inline-block;background:var(--ink);color:var(--yellow);font-family:"Helvetica Neue",Arial,sans-serif;font-weight:800;letter-spacing:.2em;font-size:12px;padding:6px 14px;transform:rotate(-2deg)}
+.sym{position:relative;height:150px;margin:6px 0 0}
+.sym span{position:absolute;top:0;font-family:"Arial Black",Impact,sans-serif;font-size:190px;line-height:150px;mix-blend-mode:multiply}
+.sym .a{left:calc(50% - 150px);color:var(--blue)}
+.sym .b{left:calc(50% - 40px);color:var(--pink)}
+.sym .c{left:calc(50% + 40px);color:var(--yellow);-webkit-text-stroke:3px var(--ink)}
+h1.title{font-size:clamp(40px,9vw,88px);margin:6px 0 2px;text-shadow:5px 5px 0 var(--pink)}
+.tag{font-size:20px;max-width:640px;margin:8px auto 0;font-style:italic}
+.nav{position:sticky;top:0;z-index:20;background:var(--ink);padding:8px 10px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;font-family:"Helvetica Neue",Arial,sans-serif}
+.nav a{color:var(--paper);text-decoration:none;font-weight:800;font-size:13px;min-width:34px;text-align:center;padding:4px 8px;border:2px solid var(--paper);border-radius:4px}
+.nav a.on,.nav a:hover{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+/* film */
+.film{max-width:1000px;margin:26px auto;padding:0 16px}
+.card{background:#fff;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:18px;border-radius:6px}
+.film canvas,.toy canvas{width:100%;height:auto;display:block;background:#fffdf6;border:2px solid var(--ink);border-radius:4px;touch-action:none}
+.cap{min-height:3.2em;font-size:16px;margin:10px 0 4px}
+.ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-family:"Helvetica Neue",Arial,sans-serif;font-size:14px}
+button,.btn{font-family:"Helvetica Neue",Arial,sans-serif;font-weight:800;font-size:14px;background:var(--yellow);color:var(--ink);border:3px solid var(--ink);padding:6px 14px;border-radius:5px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+button.alt{background:var(--pink)}
+select,input[type=number]{font:inherit;font-family:"Helvetica Neue",Arial,sans-serif;font-size:14px;padding:4px 6px;border:2px solid var(--ink);border-radius:4px;background:#fff}
+input[type=range]{accent-color:var(--blue)}
+/* panels */
+.panel{max-width:1000px;margin:70px auto;padding:0 16px;scroll-margin-top:60px}
+.pn{display:flex;align-items:flex-end;gap:14px;margin-bottom:10px}
+.pn .n{font-family:"Arial Black",Impact,sans-serif;font-size:90px;line-height:.8;color:var(--yellow);-webkit-text-stroke:3px var(--ink);text-shadow:5px 5px 0 var(--ink)}
+.pn h2{margin:0;font-size:clamp(26px,5vw,44px)}
+.pn .kick{font-family:"Helvetica Neue",Arial,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--pink)}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:22px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.sym span{font-size:120px;line-height:100px}.sym{height:100px}.sym .a{left:calc(50% - 100px)}.sym .b{left:calc(50% - 25px)}.sym .c{left:calc(50% + 40px)}.pn .n{font-size:64px}}
+.story p{margin:0 0 12px}
+.story .big{font-size:21px;font-weight:bold}
+.fig{background:#fff;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--blue);border-radius:6px;padding:8px}
+.fig svg{width:100%;height:auto;display:block}
+.fig .fc{font-family:"Helvetica Neue",Arial,sans-serif;font-size:12px;color:#444;padding:4px 6px 0}
+.toy{margin-top:22px;border:3px dashed var(--ink);background:#fff;padding:16px;border-radius:8px;position:relative}
+.toy .lab{position:absolute;top:-14px;left:14px;background:var(--pink);color:#fff;font-family:"Helvetica Neue",Arial,sans-serif;font-weight:800;font-size:12px;letter-spacing:.14em;padding:3px 10px;transform:rotate(-1.5deg);border:2px solid var(--ink)}
+.out{font-family:"Helvetica Neue",Arial,sans-serif;font-size:15px;margin-top:10px;min-height:2.6em}
+.out b{color:var(--blue)}
+.good{color:#0a7d4b;font-weight:800}.warn{color:#b3123f;font-weight:800}
+.mat{border-collapse:collapse;font-family:"Courier New",monospace;font-size:18px;margin:8px 0}
+.mat td{border:2px solid var(--ink);padding:6px 12px;text-align:center;min-width:64px;background:#fffdf0}
+.mat td.rhs{background:var(--yellow);font-weight:bold}
+.mat th{font-family:"Helvetica Neue",Arial,sans-serif;font-size:12px;padding:2px 6px}
+.cells{display:flex;flex-wrap:wrap;gap:3px;margin-top:8px}
+.cells span{width:30px;height:26px;font:700 11px "Helvetica Neue",Arial,sans-serif;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--ink);border-radius:3px;background:var(--soft)}
+.cells span.y{background:var(--mint)}.cells span.nn{background:var(--pink);color:#fff}
+.quote{border-left:8px solid var(--pink);padding:4px 14px;margin:14px 0;font-style:italic;background:#fff8}
+.note{font-family:"Helvetica Neue",Arial,sans-serif;font-size:13px;background:var(--soft);border:2px solid var(--ink);padding:8px 12px;border-radius:4px;margin-top:10px}
+.strip{max-width:1000px;margin:40px auto;padding:0 16px}
+.fin{background:var(--ink);color:var(--paper);padding:50px 16px 70px;margin-top:80px;border-top:8px solid var(--pink)}
+.fin .in{max-width:900px;margin:0 auto}
+.fin h2{color:var(--yellow);font-size:clamp(30px,6vw,56px);margin:0 0 10px}
+.fin a{color:var(--yellow)}
+.fin .door{display:inline-block;margin:10px 12px 0 0;background:var(--yellow);color:var(--ink);padding:10px 16px;border:3px solid var(--paper);font-family:"Helvetica Neue",Arial,sans-serif;font-weight:800;border-radius:5px;text-decoration:none}
+footer{max-width:900px;margin:0 auto;padding:20px 16px 40px;font-family:"Helvetica Neue",Arial,sans-serif;font-size:13px;color:#555}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%20role%3D%22img%22%20aria-label%3D%22%E7%94%B3%20Shen%20Studio%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2212%22%20fill%3D%22%23B3261E%22/%3E%3Cpath%20d%3D%22M41.57%2027.7V42.46H27.58V27.7ZM15.1%2025.34V70.78H16.95C22.18%2070.78%2027.58%2067.91%2027.58%2066.65V62.18H41.57V90H44.01C48.82%2090%2054.3%2086.88%2054.3%2085.62V62.18H68.97V68.93H71.07C75.37%2068.93%2081.53%2066.65%2081.61%2065.89V29.64C83.38%2029.3%2084.39%2028.55%2084.9%2027.87L73.69%2019.19L68.12%2025.34H54.3V13.96C56.74%2013.62%2057.33%2012.7%2057.5%2011.52L41.57%2010V25.34H28.42L15.1%2020.2ZM54.3%2027.7H68.97V42.46H54.3ZM41.57%2059.82H27.58V44.82H41.57ZM54.3%2059.82V44.82H68.97V59.82Z%22%20fill%3D%22%23FFFFFF%22/%3E%3C/svg%3E">
+<style id="home-link">
+.homebtn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--line,#ddd);border-radius:999px;background:#fff;color:var(--ink,#1c2230);text-decoration:none;font:600 .88rem/1 Inter,system-ui,sans-serif;white-space:nowrap;flex-shrink:0}
+.homebtn:hover{background:#f1eff6}
+.homebtn svg{width:16px;height:16px}
+@media print{.homebtn{display:none!important}}
+</style>
+<style id="shen-brand">
+.shen-footer{display:flex;align-items:center;justify-content:center;gap:8px;padding:18px 12px 26px;font:500 13px/1.3 Inter,"Helvetica Neue",Arial,sans-serif;color:#6B6458;letter-spacing:.03em;text-align:center}
+.shen-footer svg{width:20px;height:20px;flex-shrink:0}
+.shen-footer b{font-weight:600;color:#1A1A1A}
+.shen-print-mark{display:none}
+@media print{.shen-footer{display:none!important}
+.shen-print-mark{display:flex!important;position:fixed;right:0;bottom:0;align-items:center;gap:1.5mm;font:500 7.5pt/1 Inter,Arial,sans-serif;color:#555;opacity:.75;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.shen-print-mark svg{width:4mm;height:4mm}}
+</style>
+<style id="hz-gate">
+.homebtn.gatehome{position:fixed;left:14px;bottom:14px;z-index:70;background:rgba(255,253,247,.92)!important;color:#1c1a16!important;border:1px solid rgba(28,26,22,.25)!important;backdrop-filter:blur(6px);font-family:Inter,system-ui,sans-serif}
+.shen-footer{position:relative;z-index:5;padding-bottom:70px!important;background:transparent!important}
+@media print{.homebtn.gatehome{display:none}}
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <span class="edition">HORIZON GATE &middot; EDITION 6 &middot; END OF CHAPTER 6</span>
+  <div class="sym" aria-hidden="true"><span class="a">=</span><span class="b">&lt;</span><span class="c">&ge;</span></div>
+  <h1 class="title hd">THE BORDER COUNTRY</h1>
+  <p class="tag">An equation is a single point, a place where two things are exactly equal. An inequality is a whole territory with a border. This is a journey to both, and to the people who mapped them.</p>
+</header>
+
+<nav class="nav" id="nav" aria-label="Panels">
+  <a href="#film">&#9654;</a><a href="#p1">1</a><a href="#p2">2</a><a href="#p3">3</a><a href="#p4">4</a><a href="#p5">5</a><a href="#p6">6</a><a href="#p7">7</a><a href="#p8">8</a><a href="#p9">9</a><a href="#p10">10</a>
+</nav>
+
+<!-- FILM -->
+<section class="film" id="film">
+  <div class="card">
+    <div class="hd" style="font-size:22px;margin-bottom:8px">THE FILM: cutting the plane</div>
+    <canvas id="fl-c" width="800" height="440" aria-label="Animation: constraints cut the plane into a territory and the best corner is found"></canvas>
+    <div class="cap sans" id="fl-cap"></div>
+    <div class="ctl">
+      <button id="fl-play">Pause</button>
+      <label>Speed <select id="fl-sp"><option value="0.5">0.5&times;</option><option value="1" selected>1&times;</option><option value="2">2&times;</option></select></label>
+      <label style="flex:1;min-width:160px">Scrub <input type="range" id="fl-t" min="0" max="20" step="0.01" value="0" style="width:75%"></label>
+    </div>
+  </div>
+</section>
+
+<!-- PANEL 1 -->
+<section class="panel" id="p1">
+  <div class="pn"><span class="n">1</span><div><div class="kick">The mark that means &ldquo;exactly&rdquo;</div><h2 class="hd">Two Lines That Could Not Be More Equal</h2></div></div>
+  <div class="grid">
+    <div class="story">
+      <p class="big">For thousands of years people solved equations in words.</p>
+      <p>A scribe in Egypt wrote &ldquo;a heap and a seventh of the heap makes nineteen&rdquo; and found the heap by a method called false position (you met it in Horizon Gate V). There was no sign for &ldquo;equals&rdquo;: the word was written out each time.</p>
+      <p>In 1557 the Welsh doctor and mathematician Robert Recorde, in a book with the delightful title <em>The Whetstone of Witte</em>, was tired of writing &ldquo;is equal to&rdquo; again and again. He drew two parallel lines and gave his reason:</p>
+      <div class="quote">&ldquo;bicause noe 2 thynges, can be moare equalle.&rdquo;</div>
+      <p>His lines were much longer than ours. The sign for &ldquo;less than&rdquo; and &ldquo;greater than&rdquo; came later: Thomas Harriot used the pointed signs we use today in a book published after his death in 1631. So the whole language of this chapter, <b>=</b> and <b>&lt;</b> and <b>&gt;</b>, was built within about a century.</p>
+      <p>An equation says: these two sides balance. An inequality says: this side wins. Chapter 6 was about knowing which of the two you are looking at.</p>
+    </div>
+    <div class="fig">
+      <svg viewBox="0 0 400 230" role="img" aria-label="Recorde's long equals sign">
+        <rect x="8" y="8" width="384" height="214" fill="#fff3c9" stroke="#15132b" stroke-width="3"/>
+        <text x="200" y="48" text-anchor="middle" font-family="Georgia,serif" font-size="17" font-style="italic">14x + 15 = 71</text>
+        <line x1="60" y1="92" x2="340" y2="92" stroke="#2c4bff" stroke-width="9" stroke-linecap="round"/>
+        <line x1="60" y1="118" x2="340" y2="118" stroke="#2c4bff" stroke-width="9" stroke-linecap="round"/>
+        <text x="200" y="165" text-anchor="middle" font-family="Georgia,serif" font-size="15">bicause noe 2 thynges,</text>
+        <text x="200" y="187" text-anchor="middle" font-family="Georgia,serif" font-size="15">can be moare equalle</text>
+        <text x="200" y="212" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#555">Robert Recorde, 1557</text>
+      </svg>
+      <div class="fc">Recorde&rsquo;s sign was a long pair of parallel lines. (The example equation is in the style of the ones in his book.)</div>
+    </div>
+  </div>
+  <div class="toy"><span class="lab">TOY: THE TILTING SCALE</span>
+    <p class="sans" style="margin:0 0 6px">Left pan holds <b>2x + 3</b> grams, right pan holds <b>17</b> grams. Move x and watch which side wins. The scale reads an equation only at one value.</p>
+    <svg id="ba-svg" viewBox="0 0 520 250" style="width:100%;height:auto;background:#fffdf6;border:2px solid #15132b;border-radius:4px"></svg>
+    <div class="ctl" style="margin-top:8px"><label>x = <span id="ba-xv">3</span> <input type="range" id="ba-x" min="0" max="14" step="0.5" value="3" style="width:240px"></label></div>
+    <div class="out" id="ba-out"></div>
+  </div>
+</section>
+
+<!-- PANEL 2 -->
+<section class="panel" id="p2">
+  <div class="pn"><span class="n">2</span><div><div class="kick">China, about 2000 years ago</div><h2 class="hd">The Array of Rods</h2></div></div>
+  <div class="grid">
+    <div class="story">
+      <p class="big">Three bundles, two bundles, one bundle: what does each cost?</p>
+      <p>The Chinese classic <em>The Nine Chapters on the Mathematical Art</em> has a whole chapter called <em>Fangcheng</em>, the &ldquo;rectangular array&rdquo;. Its first problem is a harvest:</p>
+      <div class="quote">3 bundles of top-grade grain, 2 of middle and 1 of low make 39 <em>dou</em>. 2 top, 3 middle, 1 low make 34. 1 top, 2 middle, 3 low make 26. How much is in a bundle of each grade?</div>
+      <p>The scribes laid counting rods on a board in columns and then removed the same multiple of one column from another until each column held fewer unknowns. This is exactly the elimination you used in Section 6.1, applied to three unknowns at once. The answer is <b>9&frac14;, 4&frac14; and 2&frac34;</b> dou.</p>
+      <p>Europe met the method much later. We call it <b>Gaussian elimination</b> after Carl Friedrich Gauss, who used it around 1809 to fit the orbit of the asteroid Pallas, and who, as the name shows, got the credit. The Nine Chapters did the idea 1700 years earlier, and the same idea, on bigger boards, now solves the systems with millions of unknowns behind weather forecasts and bridge design.</p>
+      <p>The Nine Chapters also handled <b>negative numbers</b> inside fangcheng: a gain was laid out in red rods and a debt in black ones.</p>
+    </div>
+    <div class="fig">
+      <svg viewBox="0 0 400 240" role="img" aria-label="Fangcheng array drawn as columns of tallies">
+        <rect x="8" y="8" width="384" height="224" fill="#e8f0ff" stroke="#15132b" stroke-width="3"/>
+        <g font-family="Helvetica,Arial,sans-serif" font-size="12" fill="#15132b" text-anchor="middle">
+          <text x="110" y="30">column 3</text><text x="200" y="30">column 2</text><text x="290" y="30">column 1 (first clue)</text>
+        </g>
+        <g id="rods"></g>
+        <text x="60" y="80" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#555">top</text>
+        <text x="60" y="130" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#555">middle</text>
+        <text x="60" y="180" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#555">low</text>
+        <text x="60" y="220" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#555">total</text>
+      </svg>
+      <div class="fc">The array in the style of rod columns. Tally marks stand for the number of bundles; the bottom row is the total in dou.</div>
+    </div>
+  </div>
+  <div class="toy"><span class="lab">TOY: THE ELIMINATOR</span>
+    <div class="ctl"><label>System <select id="el-pre"><option value="0">Nine Chapters grain (3 unknowns)</option><option value="1">Two clues, two unknowns</option><option value="2">Too few clues (infinitely many solutions)</option><option value="3">Contradiction (no solution)</option></select></label><button id="el-next">Next step</button><button id="el-auto" class="alt">Run all</button><button id="el-reset">Reset</button></div>
+    <div id="el-tab"></div>
+    <div class="out" id="el-out"></div>
+  </div>
+</section>
+
+<!-- PANEL 3 -->
+<section class="panel" id="p3">
+  <div class="pn"><span class="n">3</span><div><div class="kick">Twenty thousand kilometres up</div><h2 class="hd">Where Circles Meet</h2></div></div>
+  <div class="grid">
+    <div class="story">
+      <p class="big">Your phone solves simultaneous equations about once every second.</p>
+      <p>A GPS satellite sends only a time stamp. Radio travels at about 300,000 km per second, so the delay tells your phone how far the satellite is. One satellite says &ldquo;you are on this circle (a sphere in 3D)&rdquo;. A second says &ldquo;and on this circle&rdquo;: two crossing points. A third picks one of them. Each distance is an equation, and finding the place where all of them hold at once is a simultaneous system.</p>
+      <p>But your phone&rsquo;s clock is a cheap one and the satellite&rsquo;s clock is an atomic one. A clock error of just one millionth of a second shifts every distance by 300 metres. So the phone treats the time error as a fourth unknown and uses a <b>fourth satellite</b>: four unknowns (three for position, one for time) need four equations.</p>
+      <p>Even the satellite clocks need a correction from Einstein&rsquo;s relativity: they run about 38 millionths of a second per day fast compared with the ground. Left uncorrected, the position would drift by about 11 kilometres every day.</p>
+    </div>
+    <div class="fig">
+      <svg viewBox="0 0 400 260" role="img" aria-label="Earth and four satellites">
+        <rect x="8" y="8" width="384" height="244" fill="#0e1330" stroke="#15132b" stroke-width="3"/>
+        <circle cx="200" cy="330" r="150" fill="#2c4bff"/><circle cx="200" cy="330" r="150" fill="none" stroke="#3ddc97" stroke-width="3"/>
+        <circle cx="200" cy="330" r="212" fill="none" stroke="#ffd426" stroke-width="1.5" stroke-dasharray="5 5"/>
+        <g fill="#ffd426"><rect x="64" y="86" width="14" height="9" transform="rotate(-30 71 90)"/><rect x="154" y="48" width="14" height="9"/><rect x="250" y="48" width="14" height="9"/><rect x="332" y="88" width="14" height="9" transform="rotate(30 339 92)"/></g>
+        <g stroke="#ff4d8d" stroke-width="2" stroke-dasharray="4 4"><line x1="71" y1="90" x2="200" y2="180"/><line x1="161" y1="52" x2="200" y2="180"/><line x1="257" y1="52" x2="200" y2="180"/><line x1="339" y1="92" x2="200" y2="180"/></g>
+        <circle cx="200" cy="180" r="7" fill="#fff" stroke="#15132b" stroke-width="2"/>
+        <text x="214" y="176" font-family="Helvetica,Arial,sans-serif" font-size="12" fill="#fff">you</text>
+        <text x="200" y="238" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#ffd426">orbit about 20,200 km above the ground</text>
+      </svg>
+      <div class="fc">Four satellites, four equations: three coordinates and one clock error.</div>
+    </div>
+  </div>
+  <div class="toy"><span class="lab">TOY: THE THREE TOWERS</span>
+    <p class="sans" style="margin:0 0 6px">Drag the white receiver. Each tower draws a circle of the distance it measures. If the receiver&rsquo;s clock is right, all three circles pass through the receiver. Now add a clock error and watch the common point vanish.</p>
+    <canvas id="gp-c" width="800" height="440"></canvas>
+    <div class="ctl" style="margin-top:8px"><label>Clock error (in distance units) <input type="range" id="gp-b" min="-60" max="60" step="1" value="0" style="width:240px"></label> <b id="gp-bv">0</b></div>
+    <div class="out" id="gp-out"></div>
+  </div>
+</section>
+
+<!-- PANEL 4 -->
+<section class="panel" id="p4">
+  <div class="pn"><span class="n">4</span><div><div class="kick">From Brahmagupta to the cannon</div><h2 class="hd">The Discriminant Draws a Border</h2></div></div>
+  <div class="grid">
+    <div class="story">
+      <p class="big">Can the cannonball reach the target? Ask the discriminant.</p>
+      <p>In 628 CE the Indian mathematician Brahmagupta wrote a rule for solving quadratics that is the formula you learned in Section 6.2, and he allowed negative and zero solutions at a time when many scholars rejected them. About a thousand years later, in 1638, Galileo showed that a thrown stone follows a parabola, and the cannon became a quadratic equation.</p>
+      <p>Fire from the origin at speed v and angle &theta;. To hit a target at horizontal distance x and height y, put t = tan &theta;. The path equation becomes a <b>quadratic in t</b>:</p>
+      <div class="quote" style="font-style:normal;font-family:'Courier New',monospace">(g x&sup2; / 2v&sup2;) t&sup2; &minus; x t + (y + g x&sup2; / 2v&sup2;) = 0</div>
+      <p>Two real roots mean two firing angles (a high lob and a flat shot). One root is the limit. No real roots (discriminant below zero) means the target is out of reach for every angle. Solving &ldquo;discriminant &ge; 0&rdquo; turns the equation into an <b>inequality in x and y</b>:</p>
+      <div class="quote" style="font-style:normal;font-family:'Courier New',monospace">y &le; v&sup2;/(2g) &minus; g x&sup2; / (2v&sup2;)</div>
+      <p>The border of the reachable territory is itself a parabola, called the <b>safety parabola</b>; Evangelista Torricelli studied it in the 1640s. Everything under it can be hit. Everything above it is safe. Armies and archers both needed that border.</p>
+    </div>
+    <div class="fig">
+      <svg viewBox="0 0 400 240" role="img" aria-label="Fan of trajectories with envelope">
+        <rect x="8" y="8" width="384" height="224" fill="#fffdf6" stroke="#15132b" stroke-width="3"/>
+        <g id="cn-fig"></g>
+        <text x="300" y="50" font-family="Helvetica,Arial,sans-serif" font-size="12" fill="#ff4d8d" font-weight="bold">safety parabola</text>
+      </svg>
+      <div class="fc">Many parabolas from one cannon, all lying under a single bounding parabola.</div>
+    </div>
+  </div>
+  <div class="toy"><span class="lab">TOY: THE SAFETY PARABOLA</span>
+    <p class="sans" style="margin:0 0 6px">Click anywhere to place a target. The toy solves the quadratic in tan &theta; and draws the two shots if they exist.</p>
+    <canvas id="cn-c" width="800" height="440"></canvas>
+    <div class="ctl" style="margin-top:8px"><label>Muzzle speed v = <b id="cn-vv">25</b> m/s <input type="range" id="cn-v" min="10" max="40" step="1" value="25" style="width:240px"></label></div>
+    <div class="out" id="cn-out"></div>
+  </div>
+</section>
+
+<!-- PANEL 5 -->
+<section class="panel" id="p5">
+  <div class="pn"><span class="n">5</span><div><div class="kick">Only whole numbers allowed</div><h2 class="hd">Equations With a Locked Door</h2></div></div>
+  <div class="grid">
+    <div class="story">
+      <p class="big">What if the answer must be a whole number?</p>
+      <p>Diophantus of Alexandria (around 250 CE) wrote the <em>Arithmetica</em>, a book of problems asking for whole-number or rational answers. Today such equations are called <b>Diophantine</b>. They look gentle and hide cliffs.</p>
+      <p>In the margin of his copy of Diophantus, Pierre de Fermat wrote around 1637 that the equation x&sup3; + y&sup3; = z&sup3; (and its higher cousins) has no solutions in positive whole numbers, and that he had a marvellous proof which the margin was too small to contain. It took until 1994 for Andrew Wiles, with help from Richard Taylor, to complete a proof, published in 1995, using mathematics that did not exist in Fermat&rsquo;s time.</p>
+      <p>A famous quadratic cliff is <b>Pell&rsquo;s equation</b>, x&sup2; &minus; n y&sup2; = 1. For n = 2 it is easy: (3, 2), (17, 12), (99, 70). But for n = 61 the smallest solution is x = 1,766,319,049 and y = 226,153,980, and Fermat set it as a challenge in 1657. (Pell was named by mistake: Euler credited the wrong man.) Indian mathematicians had got there first: in 1150 Bhaskara II used the <em>chakravala</em> method to solve exactly this case, n = 61, about five centuries before Fermat. The &ldquo;Cattle Problem&rdquo; of Archimedes boils down to a Pell equation whose smallest solution has 206,545 digits.</p>
+      <p>Notice something about the Pell solutions for n = 2: each fraction x/y is a better and better approximation of &radic;2. A pattern of numbers that keeps going. That is where the next chapter begins.</p>
+    </div>
+    <div class="fig"><svg viewBox="0 0 400 240" role="img" aria-label="Hyperbola x squared minus 2 y squared equals 1 with lattice points">
+      <rect x="8" y="8" width="384" height="224" fill="#fff3f7" stroke="#15132b" stroke-width="3"/>
+      <g id="pl-fig"></g>
+    </svg><div class="fc">The curve x&sup2; &minus; 2y&sup2; = 1 passes through the whole-number points (1,0), (3,2), (17,12), (99,70)&hellip; and hugs the line y = x/&radic;2.</div></div>
+  </div>
+  <div class="toy"><span class="lab">TOY: PELL&rsquo;S STAIRCASE</span>
+    <div class="ctl"><label>n = <input type="number" id="pl-n" value="2" min="2" max="9999" style="width:90px"></label><button id="pl-go">Find smallest solution</button><button class="alt" id="pl-61">Fermat&rsquo;s challenge n=61</button><button class="alt" id="pl-109">n=109</button></div>
+    <div class="out" id="pl-out"></div>
+  </div>
+  <div class="toy" style="margin-top:28px"><span class="lab">TOY: THE NUGGET LOCK</span>
+    <p class="sans" style="margin:0 0 6px">A shop sells nuggets in packs of three sizes. Which totals can you buy exactly? (The classic packs are 6, 9 and 20.)</p>
+    <div class="ctl"><label>Packs <input type="number" id="ng-a" value="6" min="1" max="60" style="width:64px"> <input type="number" id="ng-b" value="9" min="1" max="60" style="width:64px"> <input type="number" id="ng-c" value="20" min="1" max="60" style="width:64px"></label><button id="ng-go">Unlock</button></div>
+    <div class="cells" id="ng-cells"></div>
+    <div class="out" id="ng-out"></div>
+  </div>
+</section>
+
+<!-- PANEL 6 -->
+<section class="panel" id="p6">
+  <div class="pn"><span class="n">6</span><div><div class="kick">An inequality older than algebra</div><h2 class="hd">The Donkey Knows</h2></div></div>
+  <div class="grid">
+    <div class="story">
+      <p class="big">Two sides of a triangle always beat the third.</p>
+      <p>Euclid proved around 300 BCE that in any triangle two sides together are longer than the third. The philosopher Proclus tells us that the Epicureans mocked him for it: even a donkey, they said, knows that to reach the hay at one corner it should walk straight along one side, not along the other two. (Proclus did not agree: knowing a fact and proving it are different.)</p>
+      <p>The <b>triangle inequality</b> is the first inequality of geometry, and it is the one behind the idea of distance. Every GPS route, every &ldquo;shortest path&rdquo; and every machine learning system that measures how far apart two things are, from faces to words, relies on it.</p>
+      <p>It is also a gate: with three sticks, the inequalities a + b &gt; c, a + c &gt; b and b + c &gt; a <em>all</em> have to hold for a triangle to exist. A shape appears or fails on an inequality.</p>
+    </div>
+    <div class="fig"><svg viewBox="0 0 400 240" role="img" aria-label="Donkey and hay triangle">
+      <rect x="8" y="8" width="384" height="224" fill="#effaf3" stroke="#15132b" stroke-width="3"/>
+      <polygon points="60,190 330,190 330,70" fill="#ffd426" fill-opacity=".35" stroke="#15132b" stroke-width="3"/>
+      <line x1="60" y1="190" x2="330" y2="70" stroke="#2c4bff" stroke-width="6"/>
+      <polyline points="60,190 330,190 330,70" fill="none" stroke="#ff4d8d" stroke-width="3" stroke-dasharray="7 6"/>
+      <text x="40" y="215" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="bold">donkey</text>
+      <text x="300" y="58" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="bold">hay</text>
+      <text x="165" y="118" font-family="Helvetica,Arial,sans-serif" font-size="12" fill="#2c4bff" font-weight="bold" transform="rotate(-24 165 118)">c : the straight walk</text>
+      <text x="170" y="210" font-family="Helvetica,Arial,sans-serif" font-size="12" fill="#ff4d8d" font-weight="bold">a + b : the long way round</text>
+    </svg><div class="fc">The long way round (pink) is always longer than the straight side (blue).</div></div>
+  </div>
+  <div class="toy"><span class="lab">TOY: THREE STICKS</span>
+    <div class="ctl"><label>a <input type="range" id="tr-a" min="1" max="12" step="0.5" value="4" style="width:130px"> <b id="tr-av">4</b></label><label>b <input type="range" id="tr-b" min="1" max="12" step="0.5" value="5" style="width:130px"> <b id="tr-bv">5</b></label><label>c <input type="range" id="tr-c" min="1" max="12" step="0.5" value="6" style="width:130px"> <b id="tr-cv">6</b></label></div>
+    <svg id="tr-svg" viewBox="0 0 520 220" style="width:100%;height:auto;background:#fffdf6;border:2px solid #15132b;border-radius:4px;margin-top:8px"></svg>
+    <div class="out" id="tr-out"></div>
+  </div>
+</section>
+
+<!-- PANEL 7 -->
+<section class="panel" id="p7">
+  <div class="pn"><span class="n">7</span><div><div class="kick">A legend about a queen</div><h2 class="hd">Dido and the Ox-Hide</h2></div></div>
+  <div class="grid">
+    <div class="story">
+      <p class="big">With a fixed fence, which shape holds the most land?</p>
+      <p>The Roman poet Virgil tells a legend: Queen Dido, fleeing to the coast of North Africa, was offered as much land as one ox-hide could cover. She cut the hide into a very thin strip and used it to mark out a huge area against the sea. Her city, in the story, was Carthage. This is a legend, not a record, but it carries a real question: <b>given a fixed length of fence, which shape encloses the most area?</b></p>
+      <p>You already know a piece of the answer. With 20 metres of fence for a rectangle, the area is w(10 &minus; w), a quadratic whose peak is at w = 5: the square wins, as you proved with (a &minus; b)&sup2; &ge; 0 in Tab 5 of Section 6.4.</p>
+      <p>Against a straight wall the rectangle with 20 m of fence is best at 5 m &times; 10 m, area 50 square metres. But Dido&rsquo;s coast would let you do better: a <b>half-circle</b> with the same fence encloses about 63.7. Quadratics cannot reach that. A full proof that the circle always wins (the <em>isoperimetric inequality</em>) took mathematicians until the 1800s, and the same family of ideas now designs soap films, antennas and the shape of cells.</p>
+    </div>
+    <div class="fig"><svg viewBox="0 0 400 240" role="img" aria-label="Semicircle against a coast">
+      <rect x="8" y="8" width="384" height="224" fill="#e7f6ff" stroke="#15132b" stroke-width="3"/>
+      <path d="M8 70 Q80 55 150 72 T300 68 T392 74 L392 8 L8 8Z" fill="#2c4bff" fill-opacity=".25"/>
+      <path d="M8 70 Q80 55 150 72 T300 68 T392 74" fill="none" stroke="#15132b" stroke-width="3"/>
+      <path d="M100 72 A100 100 0 0 0 300 72Z" fill="#ffd426" fill-opacity=".7" stroke="#ff4d8d" stroke-width="5"/>
+      <text x="200" y="140" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="bold">Carthage?</text>
+      <text x="200" y="220" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12">one thin strip of hide as the border</text>
+    </svg><div class="fc">The legend: the border is a strip of hide, the territory is a half-disc against the coast.</div></div>
+  </div>
+  <div class="toy"><span class="lab">TOY: FENCE OF 20 METRES</span>
+    <p class="sans" style="margin:0 0 6px">Fence along a straight wall: two sides of width w and one side of length 20 &minus; 2w. Slide w.</p>
+    <svg id="di-svg" viewBox="0 0 560 240" style="width:100%;height:auto;background:#fffdf6;border:2px solid #15132b;border-radius:4px"></svg>
+    <div class="ctl" style="margin-top:8px"><label>w = <b id="di-wv">3</b> m <input type="range" id="di-w" min="0.5" max="9.5" step="0.1" value="3" style="width:260px"></label></div>
+    <div class="out" id="di-out"></div>
+  </div>
+</section>
+
+<!-- PANEL 8 -->
+<section class="panel" id="p8">
+  <div class="pn"><span class="n">8</span><div><div class="kick">The most useful inequalities ever written</div><h2 class="hd">Dantzig&rsquo;s Late Arrival</h2></div></div>
+  <div class="grid">
+    <div class="story">
+      <p class="big">Maximise profit under a list of limits. That is a system of inequalities.</p>
+      <p>A story from 1939 is told by George Dantzig himself. He was a graduate student at Berkeley and arrived late to a statistics class, copied two problems from the board, and thought they were homework. They seemed harder than usual, but he handed in the solutions a few days later. The two problems were famous <em>unsolved</em> problems in statistics, which the professor, Jerzy Neyman, had written as examples. (Dantzig told this story in interviews; details are retold in several versions.)</p>
+      <p>After the war he worked for the US Air Force on planning problems with thousands of limits: &ldquo;at most this many hours&rdquo;, &ldquo;at least this much fuel&rdquo;. In 1947 he found the <b>simplex method</b> for <em>linear programming</em>: maximise a linear profit under linear inequalities. Independently, the Soviet mathematician Leonid Kantorovich had solved a plywood factory&rsquo;s production planning in the same way in 1939. Kantorovich shared the 1975 Nobel Prize in Economics with Tjalling Koopmans for it.</p>
+      <p>The territory defined by the inequalities is a many-sided shape. The key fact, which the film at the top of this page showed for two unknowns: <b>the best point is always at a corner</b> (or along an edge sloping the same way as the profit line). The simplex method walks from corner to corner uphill.</p>
+      <p>A famous early test was the <b>diet problem</b>: the economist George Stigler chose from 77 foods a cheap diet costing $39.93 a year at 1939 prices. In 1947 the exact optimum, $39.69, was computed with the new method by a team of clerks on desk calculators in weeks of work. Today the same size of problem takes a fraction of a second, and linear programming schedules airline crews, routes delivery vans and balances electricity grids.</p>
+    </div>
+    <div class="fig"><svg viewBox="0 0 400 260" role="img" aria-label="Polygon with profit line">
+      <rect x="8" y="8" width="384" height="244" fill="#fffbe0" stroke="#15132b" stroke-width="3"/>
+      <polygon points="50,210 270,210 330,120 230,50 50,90" fill="#ffd426" stroke="#15132b" stroke-width="4"/>
+      <line x1="60" y1="150" x2="330" y2="20" stroke="#2c4bff" stroke-width="2" stroke-dasharray="6 5" opacity=".6"/>
+      <line x1="130" y1="170" x2="372" y2="53" stroke="#2c4bff" stroke-width="4"/>
+      <circle cx="230" cy="50" r="9" fill="#ff4d8d" stroke="#15132b" stroke-width="3"/>
+      <text x="215" y="36" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#ff4d8d">best corner</text>
+      <text x="48" y="235" font-family="Helvetica,Arial,sans-serif" font-size="12">Every side is one inequality.</text>
+    </svg><div class="fc">A feasible territory (yellow). The profit line is slid outwards until it just touches.</div></div>
+  </div>
+  <div class="toy"><span class="lab">TOY: THE BAKERY PLANNER</span>
+    <p class="sans" style="margin:0 0 6px">x loaves and y cakes. Limits: <b>oven</b> x + y &le; A, <b>flour</b> x + 3y &le; B, <b>sugar</b> 3x + y &le; C. Profit: p per loaf and q per cake.</p>
+    <canvas id="lp-c" width="800" height="440"></canvas>
+    <div class="ctl" style="margin-top:8px">
+      <label>A <input type="range" id="lp-A" min="2" max="14" step="1" value="8" style="width:90px"> <b id="lp-Av">8</b></label>
+      <label>B <input type="range" id="lp-B" min="4" max="30" step="1" value="18" style="width:90px"> <b id="lp-Bv">18</b></label>
+      <label>C <input type="range" id="lp-C" min="4" max="30" step="1" value="18" style="width:90px"> <b id="lp-Cv">18</b></label>
+      <label>p <input type="range" id="lp-p" min="0" max="5" step="0.5" value="2" style="width:80px"> <b id="lp-pv">2</b></label>
+      <label>q <input type="range" id="lp-q" min="0" max="5" step="0.5" value="3" style="width:80px"> <b id="lp-qv">3</b></label>
+    </div>
+    <div class="out" id="lp-out"></div>
+  </div>
+</section>
+
+<!-- PANEL 9 -->
+<section class="panel" id="p9">
+  <div class="pn"><span class="n">9</span><div><div class="kick">Where the map ends</div><h2 class="hd">Frontier Posts</h2></div></div>
+  <div class="grid">
+    <div class="story">
+      <p class="big">The border country has no fence at its far edge.</p>
+      <p><b>The wall at degree five.</b> The formula for quadratics is old; cubics and quartics fell to Italian mathematicians in the 1500s. Then everyone expected a quintic formula. In 1824 the young Norwegian Niels Henrik Abel proved there is none using only roots and the four operations, and Evariste Galois, who died in a duel in 1832 at the age of twenty, found the deep reason. A single question, &ldquo;when can an equation be solved by a formula?&rdquo;, created modern algebra.</p>
+      <p><b>An impossible question.</b> In 1900 David Hilbert asked for a procedure that, given any Diophantine equation, decides whether it has whole-number solutions. In 1970, after work by Martin Davis, Hilary Putnam and Julia Robinson, Yuri Matiyasevich proved that <em>no such procedure can exist</em>. Whole-number equations are provably beyond any algorithm.</p>
+      <p><b>Inequalities teach machines.</b> A support vector machine (a classifier developed in the 1990s) separates two kinds of data points with a line and demands, as a list of inequalities, that every point lies on the right side of a margin. Choosing the widest margin is an optimisation problem with exactly the shape of this chapter. Optimisation under inequalities is the engine inside much of today&rsquo;s machine learning and operations research.</p>
+      <p><b>Cutting through a problem from the inside.</b> The simplex method walks around the edge of the territory. In 1984 Narendra Karmarkar published an &ldquo;interior point&rdquo; method that cuts through the middle and is provably fast, and a whole new era of optimisation followed.</p>
+    </div>
+    <div class="fig"><svg viewBox="0 0 400 275" role="img" aria-label="Margin separating two classes">
+      <rect x="8" y="8" width="384" height="258" fill="#f4f0ff" stroke="#15132b" stroke-width="3"/>
+      <defs><clipPath id="svmclip"><rect x="11" y="11" width="378" height="252"/></clipPath></defs>
+      <polygon points="34.4,192.9 324.4,-7.1 375.6,67.1 85.6,267.1" fill="#ffd426" opacity=".55" clip-path="url(#svmclip)"/>
+      <line x1="60" y1="230" x2="350" y2="30" stroke="#15132b" stroke-width="5" clip-path="url(#svmclip)"/>
+      <g fill="#2c4bff" stroke="#15132b" stroke-width="2"><circle cx="80" cy="90" r="9"/><circle cx="130" cy="60" r="9"/><circle cx="110" cy="130" r="9"/><circle cx="190" cy="80" r="9"/><circle cx="160" cy="45" r="9"/></g>
+      <g fill="#ff4d8d" stroke="#15132b" stroke-width="2"><circle cx="270" cy="170" r="9"/><circle cx="330" cy="150" r="9"/><circle cx="300" cy="215" r="9"/><circle cx="230" cy="215" r="9"/><circle cx="350" cy="205" r="9"/></g>
+      <text x="200" y="258" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12">the widest corridor between two groups</text>
+    </svg><div class="fc">The yellow corridor is the margin: a pair of linear inequalities with the widest possible gap.</div></div>
+  </div>
+</section>
+
+<!-- PANEL 10 -->
+<section class="panel" id="p10">
+  <div class="pn"><span class="n">10</span><div><div class="kick">Both words on one map</div><h2 class="hd">Equality and Order</h2></div></div>
+  <div class="grid">
+    <div class="story">
+      <p class="big">An equation tells you where. An inequality tells you how far.</p>
+      <p>Look back at the nine places you visited: a balance (equality), a harvest (many equalities at once), a satellite (equalities meeting at one point), a cannon (an equation whose discriminant draws an inequality), whole-number locks (equalities with a restriction), a triangle (inequality as the shape of distance), a queen&rsquo;s fence (inequality as optimality), a bakery (many inequalities, one best corner) and a frontier (when the map runs out).</p>
+      <p>Most of the real world is a territory rather than a point. A bridge may carry <em>at most</em> a load; a medicine must lie <em>between</em> two doses; a satellite must stay <em>above</em> an altitude. Equations find the single answers; inequalities describe what is allowed. Mathematics is the art of working with both.</p>
+      <div class="note"><b>Honest notes.</b> The Dido story and the retold version of Dantzig&rsquo;s late arrival are stories told in the tradition of the field, not documents. The Nine Chapters&rsquo; dating is approximate (the text took its known form in the Han period). The symbol history is simplified. Figures such as the 38 microseconds per day and the 206,545 digits are standard textbook values.</div>
+    </div>
+    <div class="fig"><svg viewBox="0 0 400 240" role="img" aria-label="Pell numbers growing like a staircase">
+      <rect x="8" y="8" width="384" height="224" fill="#fff" stroke="#15132b" stroke-width="3"/>
+      <g id="seq-fig"></g>
+    </svg><div class="fc">The Pell solutions 1, 3, 17, 99, 577 climb in a pattern: each is 6 times the last minus the one before. Next chapter.</div></div>
+  </div>
+</section>
+
+<div class="fin">
+  <div class="in">
+    <h2 class="hd">THE NEXT GATE</h2>
+    <p style="font-size:20px">Look at the solutions of Pell&rsquo;s equation again: 1, 3, 17, 99, 577, 3363&hellip; Each one is built from the two before it, and their ratios close in on &radic;2. A list of numbers with a rule that keeps going has a name: a <b>sequence</b>.</p>
+    <p>Chapter 7 is about <b>patterns that go on forever</b>: arithmetic and geometric sequences, nth-term rules, sums, and the question every mathematician eventually asks, <em>what happens at infinity?</em></p>
+    <a class="door" href="#film">&#9650; Back to the film</a><a class="door" href="#p8">Revisit the Bakery</a><a class="door" href="#p5">Try Pell again</a>
+  </div>
+</div>
+<footer>Horizon Gate, Edition 6: The Border Country. A closing unit for Chapter 6 (equations and inequalities). Works offline; all toys run in your browser.</footer>
+
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a;}
+
+/* ---------- nav highlight ---------- */
+(function(){
+  const links=[...document.querySelectorAll('#nav a')];
+  const ids=['film','p1','p2','p3','p4','p5','p6','p7','p8','p9','p10'];
+  if(!('IntersectionObserver' in window))return;
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id));}});},{rootMargin:'-40% 0px -55% 0px'});
+  ids.forEach(i=>{const t=$(i);if(t)io.observe(t);});
+})();
+
+/* ---------- polygon clipping (shared) ---------- */
+function clipPoly(poly,a,b,c){ // keep a x + b y <= c
+  const out=[];
+  for(let i=0;i<poly.length;i++){
+    const P=poly[i],Q=poly[(i+1)%poly.length];
+    const fp=a*P[0]+b*P[1]-c,fq=a*Q[0]+b*Q[1]-c;
+    if(fp<=1e-9)out.push(P);
+    if((fp<-1e-9&&fq>1e-9)||(fp>1e-9&&fq<-1e-9)){const t=fp/(fp-fq);out.push([P[0]+t*(Q[0]-P[0]),P[1]+t*(Q[1]-P[1])]);}
+  }
+  return out;
+}
+
+/* ---------- THE FILM ---------- */
+(function(){
+  const cv=$('fl-c'),cx=cv.getContext('2d');
+  const W=800,H=440;
+  const X0=60,Y0=400,SX=68,SY=38;
+  const P=(x,y)=>[X0+x*SX,Y0-y*SY];
+  const cons=[{a:1,b:1,c:8,t:2,name:'oven: x + y ≤ 8',col:'#ff4d8d'},{a:1,b:3,c:18,t:5,name:'flour: x + 3y ≤ 18',col:'#2c4bff'},{a:3,b:1,c:18,t:8,name:'sugar: 3x + y ≤ 18',col:'#0a9b62'}];
+  const TOTAL=20;
+  let t=0,playing=true,speed=1,last=null;
+  const caps=[
+    [0,'Two unknowns: x loaves and y cakes. Negative amounts make no sense, so x ≥ 0 and y ≥ 0. The first territory is the whole top-right quarter of the plane.'],
+    [2,'The oven allows at most 8 hours: x + y ≤ 8. One inequality draws one border and throws away everything on the far side.'],
+    [5,'Flour: x + 3y ≤ 18. A second border, a smaller territory.'],
+    [8,'Sugar: 3x + y ≤ 18. Three limits and the allowed region is now a five-cornered shape. Every point inside obeys all of them at once.'],
+    [11,'Profit is 2x + 3y. The black line is all the plans with the same profit. Slide it outwards: more profit, until it is about to leave the territory.'],
+    [17,'It touches last at the corner (3, 5): profit 2×3 + 3×5 = 21. The best plan is at a corner. Loop will restart.']
+  ];
+  function feasible(k){
+    let poly=[[0,0],[10,0],[10,10],[0,10]];
+    for(let i=0;i<k;i++)poly=clipPoly(poly,cons[i].a,cons[i].b,cons[i].c);
+    return poly;
+  }
+  function polyPath(poly){cx.beginPath();poly.forEach((p,i)=>{const q=P(p[0],p[1]);if(i)cx.lineTo(q[0],q[1]);else cx.moveTo(q[0],q[1]);});cx.closePath();}
+  function draw(){
+    cx.clearRect(0,0,W,H);
+    cx.fillStyle='#fffdf6';cx.fillRect(0,0,W,H);
+    // grid
+    cx.strokeStyle='rgba(21,19,43,.12)';cx.lineWidth=1;
+    for(let i=0;i<=10;i++){let a=P(i,0),b=P(i,10);cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.stroke();a=P(0,i);b=P(10,i);cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.stroke();}
+    // active constraints count
+    let k=0;for(let i=0;i<cons.length;i++)if(t>cons[i].t+0.7)k=i+1;
+    // excluded area pale
+    polyPath([[0,0],[10,0],[10,10],[0,10]]);cx.fillStyle='rgba(44,75,255,.07)';cx.fill();
+    const poly=feasible(k);
+    polyPath(poly);cx.fillStyle='rgba(255,212,38,.85)';cx.fill();cx.strokeStyle='#15132b';cx.lineWidth=4;cx.stroke();
+    // axes
+    cx.strokeStyle='#15132b';cx.lineWidth=3;let a=P(0,0),b=P(10.3,0);cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.stroke();b=P(0,10.3);cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.stroke();
+    cx.fillStyle='#15132b';cx.font='bold 14px Helvetica,Arial,sans-serif';
+    cx.fillText('x (loaves)',700,Y0+30);cx.fillText('y (cakes)',X0+8,16);
+    for(let i=0;i<=10;i+=2){let q=P(i,0);cx.fillText(i,q[0]-4,Y0+18);q=P(0,i);if(i)cx.fillText(i,X0-22,q[1]+5);}
+    // constraint lines as they appear
+    cons.forEach((c,i)=>{
+      if(t<c.t)return;
+      const prog=clamp((t-c.t)/0.7,0,1);
+      // line a x + b y = c across x in [0,10]
+      const pts=[];for(let x=0;x<=10;x+=0.05){const y=(c.c-c.a*x)/c.b;if(y>=0&&y<=10)pts.push([x,y]);}
+      if(pts.length<2)return;
+      const n=Math.max(2,Math.floor(pts.length*prog));
+      cx.strokeStyle=c.col;cx.lineWidth=4;cx.setLineDash([10,6]);cx.beginPath();
+      for(let j=0;j<n;j++){const q=P(pts[j][0],pts[j][1]);if(j)cx.lineTo(q[0],q[1]);else cx.moveTo(q[0],q[1]);}
+      cx.stroke();cx.setLineDash([]);
+      if(prog>=1){const LP=[[6.9,0.35],[7.4,3.6],[2.9,9.5]][i];const q=P(LP[0],LP[1]);cx.fillStyle=c.col;cx.font='bold 14px Helvetica,Arial,sans-serif';cx.fillText(c.name,q[0]+8,q[1]-6);}
+    });
+    // objective sweep
+    if(t>=11){
+      const u=clamp((t-11)/5,0,1);const e=1-Math.pow(1-u,2);const cval=21*e;
+      const x1=Math.max(0,(cval-30)/2),x2=Math.min(10,cval/2);
+      if(x2>x1){const A=P(x1,(cval-2*x1)/3),B=P(x2,(cval-2*x2)/3);
+        cx.strokeStyle='#15132b';cx.lineWidth=5;cx.beginPath();cx.moveTo(A[0],A[1]);cx.lineTo(B[0],B[1]);cx.stroke();
+        cx.fillStyle='#15132b';cx.font='bold 15px Helvetica,Arial,sans-serif';cx.fillText('profit 2x + 3y = '+cval.toFixed(1),P(5.2,9.4)[0],P(5.2,9.4)[1]);}
+      if(u>=1){const q=P(3,5);cx.fillStyle='#ff4d8d';cx.strokeStyle='#15132b';cx.lineWidth=3;cx.beginPath();cx.arc(q[0],q[1],11,0,7);cx.fill();cx.stroke();
+        cx.fillStyle='#15132b';cx.font='bold 16px Helvetica,Arial,sans-serif';cx.fillText('best corner (3, 5): profit 21',q[0]+18,q[1]-16);}
+    }
+    // caption
+    let cp=caps[0][1];for(const c of caps)if(t>=c[0])cp=c[1];
+    $('fl-cap').textContent=cp;
+    $('fl-t').value=t;
+  }
+  function tick(ts){
+    if(last===null)last=ts;const dt=(ts-last)/1000;last=ts;
+    if(playing){t+=dt*speed;if(t>TOTAL)t=0;}
+    draw();requestAnimationFrame(tick);
+  }
+  $('fl-play').onclick=function(){playing=!playing;this.textContent=playing?'Pause':'Play';};
+  $('fl-sp').onchange=function(){speed=parseFloat(this.value);};
+  $('fl-t').oninput=function(){t=parseFloat(this.value);playing=false;$('fl-play').textContent='Play';};
+  window.__film={setT:v=>{t=v;playing=false;draw();}};
+  requestAnimationFrame(tick);
+})();
+
+/* ---------- PANEL 1: balance ---------- */
+(function(){
+  const svg=$('ba-svg');
+  function draw(){
+    const x=parseFloat($('ba-x').value);$('ba-xv').textContent=x;
+    const L=2*x+3,R=17;
+    const ang=clamp((R-L)*1.3,-16,16); // positive = right side down
+    svg.innerHTML='';
+    el('rect',{x:0,y:0,width:520,height:250,fill:'#fffdf6'},svg);
+    el('polygon',{points:'260,210 230,238 290,238',fill:'#15132b'},svg);
+    el('line',{x1:260,y1:210,x2:260,y2:90,stroke:'#15132b','stroke-width':8},svg);
+    const g=el('g',{transform:'rotate('+ang+' 260 90)'},svg);
+    el('line',{x1:60,y1:90,x2:460,y2:90,stroke:'#15132b','stroke-width':10,'stroke-linecap':'round'},g);
+    const rad=ang*Math.PI/180;
+    function end(sx){const dx=sx-260;return [260+dx*Math.cos(rad),90+dx*Math.sin(rad)];}
+    [[60,'L'],[460,'R']].forEach(([sx,w])=>{
+      const e=end(sx);
+      el('line',{x1:e[0],y1:e[1],x2:e[0]-50,y2:e[1]+70,stroke:'#15132b','stroke-width':2},svg);
+      el('line',{x1:e[0],y1:e[1],x2:e[0]+50,y2:e[1]+70,stroke:'#15132b','stroke-width':2},svg);
+      el('path',{d:'M'+(e[0]-62)+' '+(e[1]+70)+' h124 a62 22 0 0 1 -124 0z',fill:w==='L'?'#ffd426':'#ff4d8d',stroke:'#15132b','stroke-width':3},svg);
+      const t=el('text',{x:e[0],y:e[1]+66,'text-anchor':'middle','font-family':'Arial Black,sans-serif','font-size':20,fill:'#15132b'},svg);
+      t.textContent=w==='L'?'2x+3':'17';
+    });
+    el('circle',{cx:260,cy:90,r:11,fill:'#2c4bff',stroke:'#15132b','stroke-width':3},svg);
+    const o=$('ba-out');
+    const sign=Math.abs(L-R)<1e-9?'=':(L<R?'<':'>');
+    o.innerHTML='With x = <b>'+x+'</b>: left = <b>'+L+'</b>, right = <b>17</b>, so <b>2x+3 '+sign+' 17</b>. '+(sign==='='?'<span class="good">Balanced: x = 7 is the solution of the equation.</span>':(sign==='<'?'Right pan wins: every x below 7 gives an inequality, not an equation.':'Left pan wins: every x above 7 makes 2x+3 bigger than 17.'));
+  }
+  $('ba-x').oninput=draw;draw();
+})();
+
+/* ---------- PANEL 2: rods figure + eliminator ---------- */
+(function(){
+  const g=$('rods');
+  const cols=[[1,2,3,26],[2,3,1,34],[3,2,1,39]]; // column 1,2,3 left to right as displayed 3,2,1 -> we draw column3, column2, column1 left->right
+  const order=[cols[2],cols[1],cols[0]];
+  const xs=[110,200,290];
+  order.forEach((col,ci)=>{
+    // note: displayed left to right: column 3, column 2, column 1
+    const c=ci===0?[1,2,3,26]:(ci===1?[2,3,1,34]:[3,2,1,39]);
+    c.forEach((v,ri)=>{
+      const y=60+ri*50;
+      if(ri<3){
+        for(let k=0;k<v;k++){el('line',{x1:xs[ci]-18+k*18,y1:y-14,x2:xs[ci]-18+k*18,y2:y+14,stroke:'#15132b','stroke-width':5,'stroke-linecap':'round'},g);}
+      }else{
+        const t=el('text',{x:xs[ci],y:y+6,'text-anchor':'middle','font-family':'Arial Black,sans-serif','font-size':22,fill:'#ff4d8d'},g);t.textContent=v;
+      }
+    });
+  });
+})();
+(function(){
+  // fractions with Numbers (small)
+  const F=(n,d=1)=>{if(d<0){n=-n;d=-d;}const g=gcd(n,d)||1;return {n:n/g,d:d/g};};
+  const add=(a,b)=>F(a.n*b.d+b.n*a.d,a.d*b.d),sub=(a,b)=>F(a.n*b.d-b.n*a.d,a.d*b.d),mul=(a,b)=>F(a.n*b.n,a.d*b.d),dv=(a,b)=>F(a.n*b.d,a.d*b.n);
+  const isZ=a=>a.n===0;
+  function fstr(a){if(a.d===1)return String(a.n);const w=Math.trunc(a.n/a.d);return a.n+'/'+a.d;}
+  const PRE=[
+    {vars:['top','mid','low'],M:[[3,2,1,39],[2,3,1,34],[1,2,3,26]],name:'grain'},
+    {vars:['x','y'],M:[[1,2,7],[3,-1,7]]},
+    {vars:['x','y','z'],M:[[1,1,1,6],[2,2,2,12],[1,-1,0,0]]},
+    {vars:['x','y','z'],M:[[1,1,1,6],[1,1,1,7],[1,-1,0,0]]}
+  ];
+  let M,steps,idx,vars;
+  function build(p){
+    vars=PRE[p].vars;M=PRE[p].M.map(r=>r.map(v=>F(v)));
+    steps=[];const n=M.length,m=vars.length;
+    let A=M.map(r=>r.slice());let row=0;
+    steps.push({txt:'Start: each row is one clue. Goal: reach a staircase, then read the answers.',mat:A.map(r=>r.slice())});
+    for(let c=0;c<m&&row<n;c++){
+      let pr=-1;for(let r=row;r<n;r++)if(!isZ(A[r][c])){pr=r;break;}
+      if(pr<0){steps.push({txt:'Column '+(c+1)+' has no pivot: the variable '+vars[c]+' is free.',mat:A.map(r=>r.slice())});continue;}
+      if(pr!==row){const t=A[pr];A[pr]=A[row];A[row]=t;steps.push({txt:'Swap row '+(row+1)+' and row '+(pr+1)+' so the pivot is non-zero.',mat:A.map(r=>r.slice())});}
+      const pv=A[row][c];
+      if(!(pv.n===1&&pv.d===1)){A[row]=A[row].map(v=>dv(v,pv));steps.push({txt:'Divide row '+(row+1)+' by '+fstr(pv)+' so the pivot becomes 1.',mat:A.map(r=>r.slice())});}
+      for(let r=0;r<n;r++){
+        if(r===row||isZ(A[r][c]))continue;
+        const f=A[r][c];A[r]=A[r].map((v,j)=>sub(v,mul(f,A[row][j])));
+        steps.push({txt:'Row '+(r+1)+' → Row '+(r+1)+' − ('+fstr(f)+') × Row '+(row+1)+' to remove '+vars[c]+' from it.',mat:A.map(r2=>r2.slice())});
+      }
+      row++;
+    }
+    // conclusion
+    let bad=false,freeV=false;
+    for(let r=0;r<n;r++){if(A[r].slice(0,m).every(isZ)&&!isZ(A[r][m]))bad=true;}
+    const rank=A.filter(r=>!r.slice(0,m).every(isZ)).length;
+    let fin;
+    if(bad)fin='<span class="warn">A row says 0 = a non-zero number. The clues contradict each other: no solution.</span>';
+    else if(rank<m)fin='<span class="warn">Fewer independent clues than unknowns: infinitely many solutions (a whole line or plane of them).</span>';
+    else fin='<span class="good">Solution: '+vars.map((v,i)=>v+' = '+fstr(A[i][m])).join(', ')+'</span>'+(p==0?' dou. The scribes got 9¼, 4¼, 2¾.':'');
+    steps.push({txt:'Finished.',mat:A.map(r=>r.slice()),fin});
+    idx=0;show();
+  }
+  function show(){
+    const s=steps[idx],m=vars.length;
+    let h='<table class="mat"><tr>'+vars.map(v=>'<th>'+v+'</th>').join('')+'<th>total</th></tr>';
+    s.mat.forEach(r=>{h+='<tr>'+r.map((v,j)=>'<td'+(j===m?' class="rhs"':'')+'>'+fstr(v)+'</td>').join('')+'</tr>';});
+    h+='</table>';
+    $('el-tab').innerHTML=h;
+    $('el-out').innerHTML='Step '+idx+' of '+(steps.length-1)+': '+s.txt+(s.fin?'<br>'+s.fin:'');
+  }
+  $('el-pre').onchange=function(){build(parseInt(this.value));};
+  $('el-next').onclick=function(){if(idx<steps.length-1){idx++;show();}};
+  $('el-reset').onclick=function(){idx=0;show();};
+  $('el-auto').onclick=function(){idx=steps.length-1;show();};
+  window.__elim={build};
+  build(0);
+})();
+
+/* ---------- PANEL 3: GPS ---------- */
+(function(){
+  const cv=$('gp-c'),cx=cv.getContext('2d');
+  const B=[[170,90],[620,110],[400,370]];
+  let R=[400,230],drag=false;
+  function draw(){
+    const b=parseInt($('gp-b').value);$('gp-bv').textContent=b;
+    cx.clearRect(0,0,800,440);cx.fillStyle='#fffdf6';cx.fillRect(0,0,800,440);
+    const cols=['#ff4d8d','#2c4bff','#0a9b62'];
+    B.forEach((p,i)=>{
+      const r=Math.hypot(R[0]-p[0],R[1]-p[1])+b;
+      cx.strokeStyle=cols[i];cx.lineWidth=3;cx.beginPath();cx.arc(p[0],p[1],Math.max(r,1),0,7);cx.stroke();
+      cx.fillStyle='#15132b';cx.fillRect(p[0]-9,p[1]-9,18,18);cx.fillStyle=cols[i];cx.fillRect(p[0]-5,p[1]-5,10,10);
+      cx.fillStyle='#15132b';cx.font='bold 14px Helvetica,Arial,sans-serif';cx.fillText('tower '+(i+1)+': '+r.toFixed(0),p[0]+(p[0]>500?-110:14),p[1]-12);
+    });
+    cx.fillStyle='#fff';cx.strokeStyle='#15132b';cx.lineWidth=4;cx.beginPath();cx.arc(R[0],R[1],11,0,7);cx.fill();cx.stroke();
+    $('gp-out').innerHTML=(b===0)?'<span class="good">Clock error 0: three circles, one common point. Three equations, two unknowns, one answer.</span>':'<span class="warn">Clock error '+b+': the three circles no longer share a point. The receiver’s clock is a third unknown, so a real GPS receiver uses a fourth satellite and solves for it.</span>';
+  }
+  function pos(e){const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*800/r.width,(e.clientY-r.top)*440/r.height];}
+  cv.addEventListener('pointerdown',e=>{const p=pos(e);if(Math.hypot(p[0]-R[0],p[1]-R[1])<30){drag=true;cv.setPointerCapture(e.pointerId);}});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;const p=pos(e);R=[clamp(p[0],10,790),clamp(p[1],10,430)];draw();});
+  cv.addEventListener('pointerup',()=>{drag=false;});
+  $('gp-b').oninput=draw;draw();
+})();
+
+/* ---------- PANEL 4: cannon ---------- */
+(function(){
+  const g=9.8;
+  // figure
+  (function(){
+    const gg=$('cn-fig');const v=22;const R=v*v/g;const s=330/R;const ox=30,oy=210;
+    for(let d=10;d<=80;d+=10){const th=d*Math.PI/180;const rng=v*v*Math.sin(2*th)/g;let pts=[];for(let x=0;x<=rng;x+=rng/40){const y=x*Math.tan(th)-g*x*x/(2*v*v*Math.cos(th)*Math.cos(th));pts.push((ox+x*s).toFixed(1)+','+(oy-y*s).toFixed(1));}
+      el('polyline',{points:pts.join(' '),fill:'none',stroke:'#2c4bff','stroke-width':1.5,opacity:.7},gg);}
+    let pts=[];for(let x=0;x<=R;x+=R/60){const y=v*v/(2*g)-g*x*x/(2*v*v);pts.push((ox+x*s).toFixed(1)+','+(oy-y*s).toFixed(1));}
+    el('polyline',{points:pts.join(' '),fill:'none',stroke:'#ff4d8d','stroke-width':4},gg);
+    el('line',{x1:20,y1:oy,x2:380,y2:oy,stroke:'#15132b','stroke-width':3},gg);
+    el('circle',{cx:ox,cy:oy,r:7,fill:'#15132b'},gg);
+  })();
+  const cv=$('cn-c'),cx=cv.getContext('2d');
+  let v=25,tgt=null;
+  const O={x:40,y:410};
+  function sc(){return 700/(v*v/g);}
+  function path(th,s){const rng=v*v*Math.sin(2*th)/g;cx.beginPath();let first=true;for(let x=0;x<=rng*1.0001;x+=rng/80){const y=x*Math.tan(th)-g*x*x/(2*v*v*Math.cos(th)*Math.cos(th));const px=O.x+x*s,py=O.y-y*s;if(first){cx.moveTo(px,py);first=false;}else cx.lineTo(px,py);}cx.stroke();}
+  function draw(){
+    v=parseInt($('cn-v').value);$('cn-vv').textContent=v;const s=sc();
+    cx.clearRect(0,0,800,440);cx.fillStyle='#fffdf6';cx.fillRect(0,0,800,440);
+    // reachable region
+    const R=v*v/g;cx.fillStyle='rgba(255,212,38,.55)';cx.beginPath();cx.moveTo(O.x,O.y);
+    for(let x=0;x<=R;x+=R/120){const y=v*v/(2*g)-g*x*x/(2*v*v);cx.lineTo(O.x+x*s,O.y-y*s);}cx.lineTo(O.x+R*s,O.y);cx.closePath();cx.fill();
+    cx.strokeStyle='rgba(44,75,255,.55)';cx.lineWidth=1.5;for(let d=5;d<=85;d+=5)path(d*Math.PI/180,s);
+    cx.strokeStyle='#ff4d8d';cx.lineWidth=4;cx.beginPath();for(let x=0;x<=R;x+=R/120){const y=v*v/(2*g)-g*x*x/(2*v*v);const px=O.x+x*s,py=O.y-y*s;if(x===0)cx.moveTo(px,py);else cx.lineTo(px,py);}cx.stroke();
+    cx.strokeStyle='#15132b';cx.lineWidth=3;cx.beginPath();cx.moveTo(10,O.y);cx.lineTo(790,O.y);cx.stroke();
+    cx.fillStyle='#15132b';cx.beginPath();cx.arc(O.x,O.y,8,0,7);cx.fill();
+    cx.font='bold 13px Helvetica,Arial,sans-serif';cx.fillText('range '+R.toFixed(0)+' m',O.x+R*s-70,O.y+22);cx.fillText('max height '+(v*v/(2*g)).toFixed(0)+' m',O.x+6,O.y-v*v/(2*g)*s-8);
+    const out=$('cn-out');
+    if(!tgt){out.textContent='Click in the picture to place a target.';return;}
+    const X=(tgt[0]-O.x)/s,Y=(O.y-tgt[1])/s;
+    cx.fillStyle='#15132b';cx.beginPath();cx.arc(tgt[0],tgt[1],8,0,7);cx.fill();cx.fillStyle='#fff';cx.beginPath();cx.arc(tgt[0],tgt[1],3,0,7);cx.fill();
+    if(X<=0||Y<0){out.textContent='Choose a target to the right of the cannon and above the ground.';return;}
+    const A=g*X*X/(2*v*v);const D=X*X-4*A*(Y+A);
+    const envY=v*v/(2*g)-g*X*X/(2*v*v);
+    if(D<0){out.innerHTML='Target at x = '+X.toFixed(1)+' m, y = '+Y.toFixed(1)+' m. Discriminant = '+D.toFixed(1)+' &lt; 0: <span class="warn">no real angle. The target is above the safety parabola ('+Y.toFixed(1)+' &gt; '+envY.toFixed(1)+').</span>';return;}
+    const t1=(X-Math.sqrt(D))/(2*A),t2=(X+Math.sqrt(D))/(2*A);
+    const th1=Math.atan(t1),th2=Math.atan(t2);
+    [[th1,'#0a9b62'],[th2,'#2c4bff']].forEach(([th,c])=>{cx.strokeStyle=c;cx.lineWidth=4;path(th,s);});
+    out.innerHTML='Target at x = '+X.toFixed(1)+' m, y = '+Y.toFixed(1)+' m. Discriminant = '+D.toFixed(1)+' '+(D<1e-6?'= 0':'&gt; 0')+': <span class="good">two firing angles, '+(th1*180/Math.PI).toFixed(1)+'° (flat) and '+(th2*180/Math.PI).toFixed(1)+'° (lob).</span> The target is under the safety parabola ('+Y.toFixed(1)+' ≤ '+envY.toFixed(1)+').';
+  }
+  cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();tgt=[(e.clientX-r.left)*800/r.width,(e.clientY-r.top)*440/r.height];draw();});
+  $('cn-v').oninput=function(){if(tgt){const s0=sc();const X=(tgt[0]-O.x)/s0,Y=(O.y-tgt[1])/s0;v=parseInt(this.value);const s1=sc();tgt=[O.x+X*s1,O.y-Y*s1];}draw();};
+  window.__cannon={setTarget:(x,y)=>{tgt=[x,y];draw();}};
+  draw();
+})();
+
+/* ---------- PANEL 5: Pell ---------- */
+(function(){
+  // figure: hyperbola
+  (function(){
+    const g=$('pl-fig');const ox=40,oy=212,s=12.5;
+    el('line',{x1:20,y1:oy,x2:385,y2:oy,stroke:'#15132b','stroke-width':2},g);el('line',{x1:ox,y1:20,x2:ox,y2:220,stroke:'#15132b','stroke-width':2},g);
+    el('line',{x1:ox,y1:oy,x2:ox+27*s,y2:oy-27*s/Math.SQRT2,stroke:'#2c4bff','stroke-width':2,'stroke-dasharray':'6 5'},g);
+    let pts=[];for(let x=1;x<=27;x+=0.25){const y=Math.sqrt((x*x-1)/2);pts.push((ox+x*s).toFixed(1)+','+(oy-y*s).toFixed(1));}
+    el('polyline',{points:pts.join(' '),fill:'none',stroke:'#ff4d8d','stroke-width':3},g);
+    [[1,0],[3,2],[17,12]].forEach(p=>{el('circle',{cx:ox+p[0]*s,cy:oy-p[1]*s,r:6,fill:'#ffd426',stroke:'#15132b','stroke-width':2.5},g);const t=el('text',{x:ox+p[0]*s+8,y:oy-p[1]*s-8,'font-family':'Helvetica,Arial,sans-serif','font-size':12,'font-weight':'bold'},g);t.textContent='('+p[0]+', '+p[1]+')';if(p[0]===1){t.setAttribute('y',oy+20);t.setAttribute('x',ox+2);}});
+    const t=el('text',{x:300,y:60,'font-family':'Helvetica,Arial,sans-serif','font-size':12,fill:'#2c4bff'},g);t.textContent='y = x / √2';
+  })();
+  function isqrt(n){if(n<2n)return n;let x=n,y=(x+1n)/2n;while(y<x){x=y;y=(x+n/x)/2n;}return x;}
+  function pell(n){const a0=isqrt(n);if(a0*a0===n)return null;let m=0n,d=1n,a=a0,h1=1n,h0=a0,k1=0n,k0=1n;let guard=0;
+    while(h0*h0-n*k0*k0!==1n){m=d*a-m;d=(n-m*m)/d;a=(a0+m)/d;const h2=a*h0+h1,k2=a*k0+k1;h1=h0;h0=h2;k1=k0;k0=k2;if(++guard>200000)return undefined;}
+    return [h0,k0];}
+  function dec(x,y,dp){const sc=10n**BigInt(dp);const q=x*sc/y;let s=q.toString().padStart(dp+1,'0');return s.slice(0,s.length-dp)+'.'+s.slice(s.length-dp);}
+  function run(){
+    const nn=parseInt($('pl-n').value);const o=$('pl-out');
+    if(!(nn>=2)){o.textContent='Enter a whole number n of at least 2.';return;}
+    const n=BigInt(nn);const r=pell(n);
+    if(r===null){o.innerHTML='n = '+nn+' is a perfect square, so x² − n y² = 1 has only the trivial solution (1, 0). Try a non-square.';return;}
+    if(!r){o.textContent='Search took too long.';return;}
+    const [x1,y1]=r;let xs=[[x1,y1]];
+    let [xk,yk]=[x1,y1];for(let i=0;i<2;i++){const nx=xk*x1+n*yk*y1,ny=xk*y1+yk*x1;xk=nx;yk=ny;xs.push([xk,yk]);}
+    const ok=x1*x1-n*y1*y1===1n;
+    let h='<b>Smallest solution of x² − '+nn+' y² = 1:</b><br>x = '+x1.toString()+'<br>y = '+y1.toString()+'<br>(x has '+x1.toString().length+(x1.toString().length===1?' digit':' digits')+'.) Check: x² − '+nn+'y² = '+(x1*x1-n*y1*y1).toString()+(ok?' ✓':' ✗')+'<br>';
+    h+='x / y = '+dec(x1,y1,12)+' and √'+nn+' ≈ '+Math.sqrt(nn).toFixed(12)+'<br>';
+    h+='Next solutions: '+xs.slice(1).map(p=>'('+(p[0].toString().length>24?p[0].toString().slice(0,10)+'… ['+p[0].toString().length+' digits]':p[0].toString())+', '+(p[1].toString().length>24?p[1].toString().slice(0,10)+'…':p[1].toString())+')').join(', ');
+    o.innerHTML=h;
+  }
+  $('pl-go').onclick=run;
+  $('pl-61').onclick=()=>{$('pl-n').value=61;run();};
+  $('pl-109').onclick=()=>{$('pl-n').value=109;run();};
+  window.__pell={run};
+  run();
+  // sequence figure for panel 10
+  (function(){
+    const g=$('seq-fig');const vals=[1,3,17,99,577];const ox=30,oy=205;
+    const sc=v=>Math.log(v+1)*24;
+    vals.forEach((v,i)=>{const h=sc(v);const x=ox+i*70;el('rect',{x:x,y:oy-h,width:50,height:h,fill:['#ffd426','#ff4d8d','#2c4bff','#0a9b62','#ffd426'][i],stroke:'#15132b','stroke-width':3},g);
+      const t=el('text',{x:x+25,y:oy-h-8,'text-anchor':'middle','font-family':'Arial Black,sans-serif','font-size':16},g);t.textContent=v;});
+    el('line',{x1:20,y1:oy,x2:385,y2:oy,stroke:'#15132b','stroke-width':3},g);
+    const t=el('text',{x:200,y:228,'text-anchor':'middle','font-family':'Helvetica,Arial,sans-serif','font-size':11,fill:'#555'},g);t.textContent='bar heights drawn on a squeezed scale';
+  })();
+})();
+
+/* ---------- PANEL 5: nuggets ---------- */
+(function(){
+  function run(){
+    const a=parseInt($('ng-a').value),b=parseInt($('ng-b').value),c=parseInt($('ng-c').value);const o=$('ng-out'),cells=$('ng-cells');
+    if(!(a>0&&b>0&&c>0)){o.textContent='Use positive whole numbers.';return;}
+    const N=200;const ok=new Array(N+1).fill(false);ok[0]=true;
+    for(let i=1;i<=N;i++){if((i>=a&&ok[i-a])||(i>=b&&ok[i-b])||(i>=c&&ok[i-c]))ok[i]=true;}
+    cells.innerHTML='';for(let i=1;i<=120;i++){const s=document.createElement('span');s.textContent=i;s.className=ok[i]?'y':'nn';cells.appendChild(s);}
+    const g=gcd(gcd(a,b),c);
+    if(g>1){o.innerHTML='<span class="warn">The packs share the factor '+g+', so any total that is not a multiple of '+g+' can never be bought: infinitely many impossible totals.</span>';return;}
+    let last=0;for(let i=1;i<=N;i++)if(!ok[i])last=i;
+    o.innerHTML='Green = can be bought, pink = impossible. The largest impossible total (up to '+N+') is <b>'+(last||'none')+'</b>'+((a===6&&b===9&&c===20)?': with packs 6, 9 and 20 you cannot buy exactly 43 nuggets, but every number above 43 works.':'.');
+  }
+  $('ng-go').onclick=run;run();
+})();
+
+/* ---------- PANEL 6: triangle ---------- */
+(function(){
+  const svg=$('tr-svg');
+  function draw(){
+    const a=parseFloat($('tr-a').value),b=parseFloat($('tr-b').value),c=parseFloat($('tr-c').value);
+    $('tr-av').textContent=a;$('tr-bv').textContent=b;$('tr-cv').textContent=c;
+    svg.innerHTML='';
+    const ok=a+b>c&&a+c>b&&b+c>a;let s=20;
+    const o=$('tr-out');
+    if(ok){
+      const x=(b*b+c*c-a*a)/(2*c),y=Math.sqrt(Math.max(0,b*b-x*x));
+      s=Math.min(420/Math.max(c,Math.abs(x),c-x),150/Math.max(y,0.5));
+      const ox=(520-c*s)/2,oy=190;
+      const P0=[ox,oy],P1=[ox+c*s,oy],P2=[ox+x*s,oy-y*s];
+      el('polygon',{points:P0+' '+P1+' '+P2,fill:'#ffd426','fill-opacity':.7,stroke:'#15132b','stroke-width':4,'stroke-linejoin':'round'},svg);
+      const cen=[(P0[0]+P1[0]+P2[0])/3,(P0[1]+P1[1]+P2[1])/3];
+      const lab=(p,q,t,col)=>{const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2;let dx=mx-cen[0],dy=my-cen[1];const L=Math.hypot(dx,dy)||1;dx=dx/L*22;dy=dy/L*22;const T=el('text',{x:mx+dx,y:my+dy+5,'text-anchor':'middle','font-family':'Arial Black,sans-serif','font-size':16,fill:col},svg);T.textContent=t;};
+      lab(P0,P1,'c = '+c,'#2c4bff');lab(P0,P2,'b = '+b,'#ff4d8d');lab(P1,P2,'a = '+a,'#0a9b62');
+      o.innerHTML='<span class="good">A triangle exists.</span> a + b = '+(a+b)+' &gt; c = '+c+'; a + c = '+(a+c)+' &gt; b = '+b+'; b + c = '+(b+c)+' &gt; a = '+a+'.';
+    }else{
+      const bars=[[a,'#0a9b62','a'],[b,'#ff4d8d','b'],[c,'#2c4bff','c']];
+      bars.forEach((r,i)=>{el('rect',{x:40,y:40+i*50,width:r[0]*s,height:22,fill:r[1],stroke:'#15132b','stroke-width':3},svg);const t=el('text',{x:48+r[0]*s,y:57+i*50,'font-family':'Arial Black,sans-serif','font-size':15},svg);t.textContent=r[2]+' = '+r[0];});
+      const m=Math.max(a,b,c);const others=a+b+c-m;
+      o.innerHTML='<span class="warn">No triangle.</span> The longest stick is '+m+' but the other two together reach only '+others+' (&le; '+m+'). The ends can never meet.';
+    }
+  }
+  ['tr-a','tr-b','tr-c'].forEach(i=>$(i).oninput=draw);draw();
+})();
+
+/* ---------- PANEL 7: Dido ---------- */
+(function(){
+  const svg=$('di-svg');
+  function draw(){
+    const w=parseFloat($('di-w').value);$('di-wv').textContent=w;
+    const L=20-2*w,A=w*L;
+    svg.innerHTML='';
+    el('rect',{x:0,y:0,width:560,height:240,fill:'#fffdf6'},svg);
+    el('line',{x1:10,y1:30,x2:550,y2:30,stroke:'#15132b','stroke-width':8},svg);
+    const t0=el('text',{x:20,y:20,'font-family':'Helvetica,Arial,sans-serif','font-size':12,'font-weight':'bold'},svg);t0.textContent='wall';
+    const s=14;
+    el('rect',{x:20,y:30,width:L*s,height:w*s,fill:'#ffd426',stroke:'#ff4d8d','stroke-width':5},svg);
+    const t1=el('text',{x:20+L*s/2,y:30+w*s/2+5,'text-anchor':'middle','font-family':'Arial Black,sans-serif','font-size':16},svg);t1.textContent='area '+A.toFixed(1);
+    // semicircle comparison
+    const r=20/Math.PI,ar=Math.PI*r*r/2;
+    el('path',{d:'M370 30 a'+r*s*0.9+' '+r*s*0.9+' 0 0 0 '+(2*r*s*0.9)+' 0z',fill:'#2c4bff','fill-opacity':.5,stroke:'#15132b','stroke-width':4},svg);
+    const t2=el('text',{x:370+r*s*0.9,y:30+r*s*0.9*0.5,'text-anchor':'middle','font-family':'Arial Black,sans-serif','font-size':15,fill:'#fff'},svg);t2.textContent='half-disc';
+    const t3=el('text',{x:370+r*s*0.9,y:30+r*s*0.9+22,'text-anchor':'middle','font-family':'Helvetica,Arial,sans-serif','font-size':13},svg);t3.textContent='area '+ar.toFixed(1)+' (same 20 m)';
+    // parabola graph
+    const gx=20,gy=225,gs=22;
+    el('line',{x1:gx,y1:gy,x2:gx+11*gs*2.2,y2:gy,stroke:'#15132b','stroke-width':2},svg);
+    let pts=[];for(let ww=0;ww<=10;ww+=0.25){pts.push((gx+ww*gs*2.2).toFixed(1)+','+(gy-ww*(20-2*ww)*1.1).toFixed(1));}
+    el('polyline',{points:pts.join(' '),fill:'none',stroke:'#ff4d8d','stroke-width':2},svg);
+    el('circle',{cx:gx+w*gs*2.2,cy:gy-A*1.1,r:5,fill:'#15132b'},svg);const t4=el('text',{x:300,y:215,'font-family':'Helvetica,Arial,sans-serif','font-size':12,fill:'#ff4d8d','font-weight':'bold'},svg);t4.textContent='area against w (a quadratic)';
+    $('di-out').innerHTML='Area = w(20 − 2w) = '+w+' × '+L.toFixed(1)+' = <b>'+A.toFixed(1)+'</b>. '+(Math.abs(w-5)<0.06?'<span class="good">This is the peak of the quadratic: 5 m × 10 m = 50.</span>':'The maximum of this quadratic is 50 at w = 5.')+' The half-disc against the wall encloses about <b>63.7</b>, so a curve beats every rectangle.';
+  }
+  $('di-w').oninput=draw;draw();
+})();
+
+/* ---------- PANEL 8: LP ---------- */
+(function(){
+  const cv=$('lp-c'),cx=cv.getContext('2d');
+  const X0=60,Y0=400,SX=38,SY=38; // 0..18 range both
+  const P=(x,y)=>[X0+x*SX,Y0-y*SY];
+  function draw(){
+    const A=+$('lp-A').value,B=+$('lp-B').value,C=+$('lp-C').value,p=+$('lp-p').value,q=+$('lp-q').value;
+    $('lp-Av').textContent=A;$('lp-Bv').textContent=B;$('lp-Cv').textContent=C;$('lp-pv').textContent=p;$('lp-qv').textContent=q;
+    cx.clearRect(0,0,800,440);cx.fillStyle='#fffdf6';cx.fillRect(0,0,800,440);
+    cx.strokeStyle='rgba(21,19,43,.12)';cx.lineWidth=1;
+    for(let i=0;i<=18;i++){let a=P(i,0),b=P(i,10.5);cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.stroke();if(i<=10){a=P(0,i);b=P(18,i);cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.stroke();}}
+    let poly=[[0,0],[18,0],[18,10.5],[0,10.5]];
+    poly=clipPoly(poly,1,1,A);poly=clipPoly(poly,1,3,B);poly=clipPoly(poly,3,1,C);
+    if(poly.length>=3){cx.beginPath();poly.forEach((v,i)=>{const s=P(v[0],v[1]);if(i)cx.lineTo(s[0],s[1]);else cx.moveTo(s[0],s[1]);});cx.closePath();cx.fillStyle='rgba(255,212,38,.85)';cx.fill();cx.strokeStyle='#15132b';cx.lineWidth=4;cx.stroke();}
+    const L=[[1,1,A,'#ff4d8d','oven'],[1,3,B,'#2c4bff','flour'],[3,1,C,'#0a9b62','sugar']];
+    cx.setLineDash([9,6]);cx.lineWidth=3;
+    L.forEach(l=>{cx.strokeStyle=l[3];cx.beginPath();let first=true;for(let x=0;x<=18;x+=0.1){const y=(l[2]-l[0]*x)/l[1];if(y<0||y>10.5)continue;const s=P(x,y);if(first){cx.moveTo(s[0],s[1]);first=false;}else cx.lineTo(s[0],s[1]);}cx.stroke();});
+    cx.setLineDash([]);
+    cx.font='bold 13px Helvetica,Arial,sans-serif';
+    [[A-0.6,0.6,'oven',L[0][3]],[Math.max(0,B-6),2,'flour',L[1][3]],[(C-9)/3,9,'sugar',L[2][3]]].forEach(t=>{if(t[0]>=0&&t[0]<=17){const q=P(t[0],t[1]);cx.fillStyle=t[3];cx.fillText(t[2],q[0]+6,q[1]-4);}});
+    cx.strokeStyle='#15132b';cx.lineWidth=3;let a=P(0,0),b=P(18.3,0);cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.stroke();b=P(0,10.6);cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.stroke();
+    cx.fillStyle='#15132b';cx.font='bold 13px Helvetica,Arial,sans-serif';cx.fillText('x (loaves)',700,Y0+30);cx.fillText('y (cakes)',X0+8,16);
+    for(let i=0;i<=18;i+=2){const s=P(i,0);cx.fillText(i,s[0]-4,Y0+16);}for(let i=2;i<=10;i+=2){const s=P(0,i);cx.fillText(i,X0-22,s[1]+5);}
+    const o=$('lp-out');
+    if(poly.length<3){o.innerHTML='<span class="warn">No allowed plan.</span>';return;}
+    let best=-1,bv=null;poly.forEach(v=>{const val=p*v[0]+q*v[1];if(val>best+1e-9){best=val;bv=v;}});
+    // profit line through best
+    if(p>0||q>0){cx.strokeStyle='#2c4bff';cx.lineWidth=4;cx.beginPath();let pts=[];
+      if(q>0){const y1=(best-p*0)/q,y2=(best-p*18)/q;const s1=P(0,y1),s2=P(18,y2);cx.moveTo(s1[0],s1[1]);cx.lineTo(s2[0],s2[1]);}else{const s1=P(best/p,0),s2=P(best/p,10.5);cx.moveTo(s1[0],s1[1]);cx.lineTo(s2[0],s2[1]);}
+      cx.stroke();}
+    const bs=P(bv[0],bv[1]);cx.fillStyle='#ff4d8d';cx.strokeStyle='#15132b';cx.lineWidth=3;cx.beginPath();cx.arc(bs[0],bs[1],11,0,7);cx.fill();cx.stroke();
+    const f=v=>Math.abs(v-Math.round(v))<1e-6?String(Math.round(v)):v.toFixed(2);
+    const nVert=poly.length;
+    const tie=poly.filter(v=>Math.abs(p*v[0]+q*v[1]-best)<1e-6).length>1;
+    o.innerHTML='Corners of the territory: '+poly.map(v=>'('+f(v[0])+', '+f(v[1])+')').join(', ')+'.<br>Best plan: <b>x = '+f(bv[0])+', y = '+f(bv[1])+'</b>, profit <b>'+f(best)+'</b>. '+(tie?'<span class="good">Two corners tie: the profit line lies along an edge, so every point on that edge is equally good.</span>':'The best plan is at a corner.');
+  }
+  ['lp-A','lp-B','lp-C','lp-p','lp-q'].forEach(i=>$(i).oninput=draw);draw();
+})();
+
+})();
+</script>
+<footer class="shen-footer"><svg viewBox="0 0 100 100" role="img" aria-label="申 Shen Studio"><rect width="100" height="100" rx="12" fill="#B3261E"/><path d="M41.57 27.7V42.46H27.58V27.7ZM15.1 25.34V70.78H16.95C22.18 70.78 27.58 67.91 27.58 66.65V62.18H41.57V90H44.01C48.82 90 54.3 86.88 54.3 85.62V62.18H68.97V68.93H71.07C75.37 68.93 81.53 66.65 81.61 65.89V29.64C83.38 29.3 84.39 28.55 84.9 27.87L73.69 19.19L68.12 25.34H54.3V13.96C56.74 13.62 57.33 12.7 57.5 11.52L41.57 10V25.34H28.42L15.1 20.2ZM54.3 27.7H68.97V42.46H54.3ZM41.57 59.82H27.58V44.82H41.57ZM54.3 59.82V44.82H68.97V59.82Z" fill="#FFFFFF"/></svg><span><b>Shen Studio</b> · Designed by Mr. Shen</span></footer>
+<div class="shen-print-mark" aria-hidden="true"><svg viewBox="0 0 100 100" role="img" aria-label="申 Shen Studio"><rect width="100" height="100" rx="12" fill="#B3261E"/><path d="M41.57 27.7V42.46H27.58V27.7ZM15.1 25.34V70.78H16.95C22.18 70.78 27.58 67.91 27.58 66.65V62.18H41.57V90H44.01C48.82 90 54.3 86.88 54.3 85.62V62.18H68.97V68.93H71.07C75.37 68.93 81.53 66.65 81.61 65.89V29.64C83.38 29.3 84.39 28.55 84.9 27.87L73.69 19.19L68.12 25.34H54.3V13.96C56.74 13.62 57.33 12.7 57.5 11.52L41.57 10V25.34H28.42L15.1 20.2ZM54.3 27.7H68.97V42.46H54.3ZM41.57 59.82H27.58V44.82H41.57ZM54.3 59.82V44.82H68.97V59.82Z" fill="#FFFFFF"/></svg><span>Shen Studio</span></div>
+
+<a class="homebtn gatehome" href="../index.html#horizon" aria-label="Back to the Maths Atlas home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Home</a>
+<!-- table-scroll-fix --><style id="tblfix">.katex{position:relative}.tblwrap{position:relative;display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.tblwrap>table{display:table!important;overflow:visible!important;max-width:none!important}</style><script id="tblfix-js">(function(){function wrap(){document.querySelectorAll("table").forEach(function(t){var p=t.parentElement;if(!p||p.classList.contains("tblwrap"))return;var w=document.createElement("div");w.className="tblwrap";p.insertBefore(w,t);w.appendChild(t);});}function go(){wrap();new MutationObserver(wrap).observe(document.body,{childList:true,subtree:true});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();</script><!-- end table-scroll-fix -->
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4572b9e5c4984cd3a0d53765770f398c"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
