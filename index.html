@@ -273,9 +273,13 @@ const HORIZON = {
       {n:'7.3', title:'Quadratic sequences and recurrence', d:'Second differences and the nth term an&sup2;+bn+c, testing whether a number is a term, triangular, square and pentagonal numbers, sigma notation and partial sums, from S&#8345; to u&#8345;, recurrence relations and their fixed points, closed forms for u&#8345;&#8330;&#8321;=pu&#8345;+q, and Fibonacci-type and repeating sequences.', href:'horizon/7-3-quadratic-sequences.html', tags:['5 steps','Competition questions','Learning report']},
       {n:'7.4', title:'Summation and infinite series', d:'Sums of squares and cubes with the &Sigma;k&sup2; and &Sigma;k&sup3; formulas, telescoping sums with partial fractions and surds, sums to infinity and recurring decimals, squeezing between squares to bound sums, and AM-GM with the harmonic series.', href:'horizon/7-4-series.html', tags:['5 steps','Competition questions','Learning report']},
      ],
-     gate:{title:'HORIZON GATE', sub:'The Infinite Staircase', d:'Some staircases have infinitely many steps and still end. Zeno&rsquo;s tortoise, Archimedes&rsquo; triangles, Fibonacci&rsquo;s rabbits and the sunflower, the creeping harmonic series, Euler&rsquo;s &pi;&sup2;/6, the Kerala race to &pi;, Ramanujan&rsquo;s 1729, the hailstone rule and the library of every sequence. A reading journey with toys, no exercises.', href:'horizon/gate-7.html'}}
+     gate:{title:'HORIZON GATE', sub:'The Infinite Staircase', d:'Some staircases have infinitely many steps and still end. Zeno&rsquo;s tortoise, Archimedes&rsquo; triangles, Fibonacci&rsquo;s rabbits and the sunflower, the creeping harmonic series, Euler&rsquo;s &pi;&sup2;/6, the Kerala race to &pi;, Ramanujan&rsquo;s 1729, the hailstone rule and the library of every sequence. A reading journey with toys, no exercises.', href:'horizon/gate-7.html'}},
+    {n:8, name:'Functions', tag:'Machines that turn each input into exactly one output: notation, domain and range, composite and inverse functions, and variation.',
+     sections:[
+      {n:'8.1', title:'Mappings and function notation', d:'Mappings and counting functions, function notation and finding a linear rule from two values, natural domain and range by completing the square, the floor function, piecewise rules and absolute value, and first functional equations.', href:'horizon/8-1-functions.html', tags:['5 steps','Competition questions','Learning report']},
+     ]}
   ],
-  next:'Chapter 8 is on the horizon.'
+  next:'More of Chapter 8 is on the horizon.'
 };
 function horizonScene(){
   let st='';const R=(a,b)=>a+Math.random()*(b-a);
@@ -292,7 +296,7 @@ function horizonScene(){
   <path d="M 330,340 C 450,314 520,292 575,272 S 610,254 620,250" fill="none" stroke="#f4c95d" stroke-opacity=".35" stroke-width="26" stroke-linecap="round"/>
   <path d="M 330,340 C 450,314 520,292 575,272 S 610,254 620,250" fill="none" stroke="#ffe3a1" stroke-width="2" stroke-dasharray="10 9"/>
   <line x1="0" y1="250" x2="1000" y2="250" stroke="#ffd58a" stroke-opacity=".6"/>
-  ${mk(470,312,8,true,'Chapter 1')}${mk(548,284,6,true,'Chapter 2')}${mk(598,262,4.5,true,'Chapter 3')}${mk(611,256,3.5,true,'Chapter 4',-16)}${mk(618,251.5,2,true,'Chapter 5',-36,-16)}${mk(621,250,1.2,true,'Chapter 6',38,-5)}${mk(623,249.5,0.9,true,'Chapter 7',60,-5)}${mk(624.5,249.2,0.7,false,'')}
+  ${mk(470,312,8,true,'Chapter 1')}${mk(548,284,6,true,'Chapter 2')}${mk(598,262,4.5,true,'Chapter 3')}${mk(611,256,3.5,true,'Chapter 4',-16)}${mk(618,251.5,2,true,'Chapter 5',-36,-16)}${mk(621,250,1.2,true,'Chapter 6',38,-5)}${mk(623,249.5,0.9,true,'Chapter 7',60,-5)}${mk(624.5,249.2,0.7,true,'Chapter 8',82,-5)}${mk(625.5,249,0.5,false,'')}
   </svg>`;
 }
 function renderHorizon(){
