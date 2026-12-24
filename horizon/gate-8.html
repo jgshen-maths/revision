@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Horizon Gate VIII: Machines of Thought</title>
+<style>
+:root{--bg:#150e08;--panel:#21170d;--panel2:#2b1e11;--brass:#c9a24b;--brass2:#ecd08a;--copper:#c0703d;--ox:#8a2f25;--verd:#55d0ae;--ink:#f3e6c9;--mute:#bba98a;--steel:#3a3228}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Palatino Linotype',Palatino,serif;line-height:1.6;
+ background-image:radial-gradient(ellipse at 50% 0%,rgba(201,162,75,.10),transparent 60%),repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 2px,transparent 2px 6px);overflow-x:hidden}
+a{color:var(--brass2)}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+/* belt header */
+#belt{position:sticky;top:0;z-index:50;background:linear-gradient(#3c2c18,#241a0e);border-bottom:3px solid var(--brass);box-shadow:0 6px 18px rgba(0,0,0,.6)}
+#belt .row{max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:6px 12px}
+#belt .brand{font-variant:small-caps;letter-spacing:.12em;color:var(--brass2);font-size:.85rem;white-space:nowrap}
+#chips{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none;padding:2px}
+#chips::-webkit-scrollbar{display:none}
+#chips a{flex:0 0 auto;text-decoration:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 .78rem ui-monospace,monospace;color:var(--ink);border:2px solid #6a5426;background:radial-gradient(circle at 35% 30%,#4a3920,#2a1f10)}
+#chips a.on{background:radial-gradient(circle at 35% 30%,#f4dc99,#b8892f);color:#2a1a05;border-color:var(--brass2);box-shadow:0 0 10px rgba(236,208,138,.6)}
+#gauge{width:46px;height:46px;flex:0 0 auto}
+#beltstrip{height:10px;background:repeating-linear-gradient(90deg,#5b4720 0 14px,#2a1f10 14px 28px);background-size:28px 10px;animation:beltmove 1.2s linear infinite;border-top:1px solid #000}
+@keyframes beltmove{to{background-position:28px 0}}
+/* hero */
+header.hero{max-width:1040px;margin:0 auto;padding:34px 16px 10px;text-align:center}
+.eyebrow{letter-spacing:.35em;text-transform:uppercase;color:var(--copper);font-size:.78rem}
+.plaque{display:inline-block;margin:14px auto 6px;padding:20px 34px 16px;border:4px double var(--brass);border-radius:6px;background:linear-gradient(160deg,#3c2b15,#1d140a);position:relative;box-shadow:0 0 0 6px #120c06,0 0 0 8px #6a5426,0 18px 40px rgba(0,0,0,.7)}
+.plaque:before,.plaque:after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#8a6a22);top:8px}
+.plaque:before{left:8px}.plaque:after{right:8px}
+.plaque h1{margin:0;font-size:clamp(1.9rem,6vw,3.6rem);letter-spacing:.07em;font-variant:small-caps;color:var(--brass2);text-shadow:0 2px 0 #000,0 0 22px rgba(236,208,138,.35)}
+.plaque .sub{letter-spacing:.3em;font-size:.78rem;color:var(--mute);margin-top:6px;text-transform:uppercase}
+.lede{max-width:720px;margin:14px auto 0;color:var(--ink);font-size:1.05rem}
+.lede em{color:var(--brass2)}
+/* film */
+.film{max-width:1040px;margin:16px auto 0;padding:0 12px}
+.filmbox{border:4px solid var(--brass);border-radius:10px;background:#0e0904;box-shadow:0 0 0 5px #120c06,0 14px 40px rgba(0,0,0,.7);overflow:hidden}
+.filmbox canvas{display:block;width:100%;height:auto;background:#0b0703}
+.filmbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 10px;background:linear-gradient(#2b1e11,#1b1209)}
+.filmcap{padding:8px 14px 12px;background:#150e08;border-top:1px solid #3a2c18}
+.filmcap b{color:var(--brass2);font-variant:small-caps;letter-spacing:.08em}
+.btn{font:700 .82rem Georgia,serif;letter-spacing:.06em;color:#2b1a04;background:linear-gradient(#f2d78f,#b8892f);border:2px solid #6a5426;border-radius:6px;padding:6px 12px;cursor:pointer;box-shadow:0 2px 0 #4c3a12}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(1px);box-shadow:none}
+.btn.alt{background:linear-gradient(#3b2c18,#241a0e);color:var(--brass2)}
+.dots{display:flex;gap:6px;margin-left:auto}
+.dots i{width:12px;height:12px;border-radius:50%;background:#4a3920;border:1px solid #8a6a22;cursor:pointer}
+.dots i.on{background:var(--brass2);box-shadow:0 0 8px var(--brass2)}
+/* bays */
+main{max-width:1040px;margin:0 auto;padding:0 12px 30px}
+.bay{margin:46px 0;border:3px solid #6a5426;border-radius:12px;background:linear-gradient(180deg,#261b0f,#1a120a);position:relative;box-shadow:0 14px 40px rgba(0,0,0,.55),inset 0 0 0 2px #120c06;scroll-margin-top:70px}
+.bay:before,.bay:after{content:"";position:absolute;top:10px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#7a5c1c);box-shadow:0 1px 2px #000}
+.bay:before{left:10px}.bay:after{right:10px}
+.plate{display:flex;gap:14px;align-items:center;padding:20px 30px 10px}
+.gearnum{flex:0 0 auto;width:62px;height:62px;position:relative;display:grid;place-items:center;color:#2b1a04;font:800 1.35rem ui-monospace,monospace}
+.gearnum svg{position:absolute;inset:0;animation:spin 14s linear infinite}
+.gearnum span{position:relative}
+@keyframes spin{to{transform:rotate(360deg)}}
+.plate h2{margin:0;font-size:clamp(1.3rem,3.4vw,1.9rem);letter-spacing:.04em;color:var(--brass2);font-variant:small-caps}
+.plate .tag{color:var(--copper);font-size:.9rem;font-style:italic}
+.cols{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;padding:6px 26px 8px}
+.cols .txt p{margin:.5em 0}
+.fig{background:#0e0904;border:2px solid #4a3920;border-radius:8px;padding:6px;align-self:start}
+.fig svg{width:100%;height:auto;display:block}
+.fig figcaption{font-size:.78rem;color:var(--mute);text-align:center;padding:4px 6px 2px}
+.hl{color:var(--brass2)}.cu{color:var(--copper)}.vd{color:var(--verd)}
+.tie{margin:10px 0;padding:8px 12px;border-left:4px solid var(--verd);background:rgba(85,208,174,.07);font-size:.93rem}
+.tie b{color:var(--verd)}
+.toy{margin:12px 26px 22px;padding:14px;border:2px solid var(--copper);border-radius:10px;background:linear-gradient(180deg,#120c06,#0c0804);position:relative}
+.toy>h3{margin:-26px 0 8px;display:inline-block;background:var(--copper);color:#1a0d04;font:800 .78rem Georgia,serif;letter-spacing:.14em;text-transform:uppercase;padding:3px 10px;border-radius:4px}
+.toy label{font-size:.85rem;color:var(--mute)}
+.toy input[type=text],.toy input[type=number],.toy select{background:#1c140b;color:var(--ink);border:2px solid #6a5426;border-radius:6px;padding:5px 8px;font:inherit;font-family:ui-monospace,Menlo,monospace;max-width:100%}
+.toy input[type=range]{width:100%;accent-color:var(--brass)}
+.line{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.out{margin-top:8px;padding:8px 10px;background:#17100a;border:1px dashed #5b4720;border-radius:6px;font-family:ui-monospace,Menlo,monospace;font-size:.9rem;overflow-wrap:anywhere}
+.out .ok{color:var(--verd)}.out .bad{color:#ff9a7a}
+.chipv{display:inline-block;padding:2px 8px;margin:2px;border-radius:12px;border:1px solid #6a5426;background:#22180d}
+.chipv.m{background:#3a2a10;color:var(--brass2)}
+canvas.tcv{width:100%;height:auto;background:#0b0703;border:1px solid #3a2c18;border-radius:6px;display:block}
+.tape{display:flex;gap:3px;overflow-x:auto;padding:6px 2px}
+.cell{flex:0 0 auto;width:34px;height:40px;display:grid;place-items:center;border:2px solid #6a5426;background:#1c140b;font:700 1.1rem ui-monospace,monospace;border-radius:4px}
+.cell.h{background:var(--brass);color:#2b1a04;box-shadow:0 0 12px rgba(236,208,138,.6)}
+.grid{display:grid;gap:3px}
+.grid button{aspect-ratio:1;border:1px solid #6a5426;background:#1c140b;border-radius:3px;cursor:pointer;padding:0;min-width:0}
+.grid button.on{background:var(--brass2)}
+.notes{margin:12px 26px 0;font-size:.84rem;color:var(--mute);border-top:1px solid #3a2c18;padding:8px 0 18px}
+.note{margin:0 26px 18px;padding:12px 14px;background:#150e08;border:1px dashed #6a5426;border-radius:8px;font-size:.85rem;color:var(--mute)}
+.note h4{margin:0 0 6px;color:var(--brass2);font-variant:small-caps;letter-spacing:.1em}
+.note li{margin:.25em 0}
+footer.fin{max-width:1040px;margin:30px auto 60px;padding:0 12px}
+.exit{border:4px double var(--brass);border-radius:12px;padding:20px 24px;background:linear-gradient(160deg,#3c2b15,#1b1209);text-align:center}
+.exit h2{margin:0 0 6px;color:var(--brass2);font-variant:small-caps;letter-spacing:.08em}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;text-align:left}
+.three div{border:1px solid #6a5426;border-radius:8px;padding:10px;background:#150e08;font-size:.9rem}
+.three b{color:var(--brass2)}
+@media (max-width:760px){.cols{grid-template-columns:1fr;padding:6px 16px}.plate{padding:18px 16px 6px}.toy{margin:12px 12px 20px}.notes,.note{margin-left:12px;margin-right:12px}.three{grid-template-columns:1fr}#belt .brand{display:none}.plaque{padding:16px 18px 12px}}
+@media (prefers-reduced-motion:reduce){#beltstrip,.gearnum svg{animation:none}html{scroll-behavior:auto}}
+
+</style><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%20role%3D%22img%22%20aria-label%3D%22%E7%94%B3%20Shen%20Studio%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2212%22%20fill%3D%22%23B3261E%22/%3E%3Cpath%20d%3D%22M41.57%2027.7V42.46H27.58V27.7ZM15.1%2025.34V70.78H16.95C22.18%2070.78%2027.58%2067.91%2027.58%2066.65V62.18H41.57V90H44.01C48.82%2090%2054.3%2086.88%2054.3%2085.62V62.18H68.97V68.93H71.07C75.37%2068.93%2081.53%2066.65%2081.61%2065.89V29.64C83.38%2029.3%2084.39%2028.55%2084.9%2027.87L73.69%2019.19L68.12%2025.34H54.3V13.96C56.74%2013.62%2057.33%2012.7%2057.5%2011.52L41.57%2010V25.34H28.42L15.1%2020.2ZM54.3%2027.7H68.97V42.46H54.3ZM41.57%2059.82H27.58V44.82H41.57ZM54.3%2059.82V44.82H68.97V59.82Z%22%20fill%3D%22%23FFFFFF%22/%3E%3C/svg%3E">
+<style id="home-link">
+.homebtn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--line,#ddd);border-radius:999px;background:#fff;color:var(--ink,#1c2230);text-decoration:none;font:600 .88rem/1 Inter,system-ui,sans-serif;white-space:nowrap;flex-shrink:0}
+.homebtn:hover{background:#f1eff6}
+.homebtn svg{width:16px;height:16px}
+@media print{.homebtn{display:none!important}}
+</style>
+<style id="shen-brand">
+.shen-footer{display:flex;align-items:center;justify-content:center;gap:8px;padding:18px 12px 26px;font:500 13px/1.3 Inter,"Helvetica Neue",Arial,sans-serif;color:#6B6458;letter-spacing:.03em;text-align:center}
+.shen-footer svg{width:20px;height:20px;flex-shrink:0}
+.shen-footer b{font-weight:600;color:#1A1A1A}
+.shen-print-mark{display:none}
+@media print{.shen-footer{display:none!important}
+.shen-print-mark{display:flex!important;position:fixed;right:0;bottom:0;align-items:center;gap:1.5mm;font:500 7.5pt/1 Inter,Arial,sans-serif;color:#555;opacity:.75;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.shen-print-mark svg{width:4mm;height:4mm}}
+</style>
+<style id="hz-gate">
+.homebtn.gatehome{position:fixed;left:14px;bottom:14px;z-index:70;background:rgba(255,253,247,.92)!important;color:#1c1a16!important;border:1px solid rgba(28,26,22,.25)!important;backdrop-filter:blur(6px);font-family:Inter,system-ui,sans-serif}
+.shen-footer{position:relative;z-index:5;padding-bottom:70px!important;background:transparent!important}
+@media print{.homebtn.gatehome{display:none}}
+</style>
+</head>
+<body>
+<div id="belt"><div class="row">
+  <span class="brand">Horizon Gate &middot; Ch 9</span>
+  <nav id="chips" aria-label="Stations"></nav>
+  <svg id="gauge" viewBox="0 0 60 60" aria-label="Scroll gauge"><circle cx="30" cy="30" r="27" fill="#1c140b" stroke="#c9a24b" stroke-width="3"/><g stroke="#6a5426" stroke-width="2"><path d="M30 6v6M6 30h6M54 30h-6M13 13l4 4M47 13l-4 4"/></g><line id="needle" x1="30" y1="30" x2="30" y2="11" stroke="#ecd08a" stroke-width="3" stroke-linecap="round" transform="rotate(-120 30 30)"/><circle cx="30" cy="30" r="4" fill="#c0703d"/></svg>
+</div><div id="beltstrip"></div></div>
+
+<header class="hero">
+  <div class="eyebrow">Horizon Gate &middot; Edition 8 &middot; End of Chapter 8 &middot; Functions</div>
+  <div class="plaque"><h1>Machines of Thought</h1><div class="sub">The Engine Hall</div></div>
+  <p class="lede">You have spent a chapter learning that a function is a <em>machine</em>: something goes in, one thing comes out. You chained machines, ran them backwards, and gave them laws. Now step into the hall where those machines actually run: in spy ciphers, in your bank, in a hospital scanner, in the phone in your pocket. <em>Nothing here to calculate. Only things to try.</em></p>
+</header>
+
+<section class="film" aria-label="Film">
+  <div class="filmbox">
+    <canvas id="film" width="960" height="330"></canvas>
+    <div class="filmbar">
+      <button class="btn" id="fplay">Pause</button><button class="btn alt" id="fprev">&laquo; Prev</button><button class="btn alt" id="fnext">Next &raquo;</button>
+      <label class="mono" style="font-size:.8rem;color:var(--mute)">speed <select id="fspeed" style="background:#1c140b;color:#f3e6c9;border:2px solid #6a5426;border-radius:6px"><option value="0.6">slow</option><option value="1" selected>normal</option><option value="1.7">fast</option></select></label>
+      <span class="dots" id="fdots"></span>
+    </div>
+    <div class="filmcap" id="fcap"></div>
+  </div>
+</section>
+
+<main>
+
+<!-- 1 -->
+<section class="bay" id="s1">
+  <div class="plate"><div class="gearnum" data-gear="1"><span>1</span></div><div><h2>The Foundry of Functions</h2><div class="tag">Everything on this belt is a function. Build your own line.</div></div></div>
+  <div class="cols"><div class="txt">
+    <p>In 1748 <span class="hl">Leonhard Euler</span> opened his great textbook <em>Introductio in analysin infinitorum</em> by calling a function an expression built from a variable and constants. In 1837 <span class="hl">Peter Dirichlet</span> set the idea free: any rule that gives exactly one output for each input is a function, formula or no formula. His famous example: output 1 if the input is a fraction, 0 if it is not.</p>
+    <p>That freedom is why your world runs on functions. A spreadsheet cell, a game's gravity, a currency converter, the filter on a photo: each is a machine, and each real product is a <span class="hl">long chain</span> of them. Chapter 8 gave you the three moves on the control panel: <span class="vd">chain</span> (composition), <span class="vd">reverse</span> (inverse) and <span class="vd">scale</span> (variation).</p>
+    <div class="tie"><b>From the chapter.</b> Theorem 88: order matters. Theorem 90: the inverse of a chain undoes the steps in reverse order, like socks and shoes. Try both below.</div>
+  </div><figure class="fig" data-fig="foundry"><figcaption>A foundry line: each box is a function; the belt carries a number from one to the next.</figcaption></figure></div>
+  <div class="toy"><h3>Machine Builder</h3>
+    <div class="line"><label>Input</label><input type="number" id="mb-in" value="3" style="width:90px"><label>Line:</label><select id="mb-a"></select><select id="mb-b"></select><select id="mb-c"></select></div>
+    <div class="line"><button class="btn" id="mb-swap">Swap first two</button><button class="btn alt" id="mb-rev">Run the line backwards</button></div>
+    <div class="out" id="mb-out"></div>
+  </div>
+  <div class="notes">Machines that cannot be undone (like x&sup2; on all numbers) are exactly the ones where two different inputs give the same output.</div>
+</section>
+
+<!-- 2 -->
+<section class="bay" id="s2">
+  <div class="plate"><div class="gearnum" data-gear="2"><span>2</span></div><div><h2>The Loom That Remembered</h2><div class="tag">Patterns stored as holes: the first programmable machine</div></div></div>
+  <div class="cols"><div class="txt">
+    <p>By 1804 <span class="hl">Joseph Marie Jacquard</span> had patented a loom whose weaving was controlled by a chain of punched cards. Each card row decides which threads rise, so a row of holes is an <span class="vd">input</span> and the raised threads are the <span class="vd">output</span>. Change the cards and the same loom weaves a flower, a portrait, a map.</p>
+    <p>Charles Babbage borrowed the idea for his Analytical Engine in the 1830s. In 1843 <span class="hl">Ada Lovelace</span> published notes on it, including a step-by-step table for computing Bernoulli numbers, often called the first published computer program. She also saw the bigger point: a machine that follows rules on symbols is not limited to numbers.</p>
+  </div><figure class="fig" data-fig="loom"><figcaption>Cards with holes lift the warp threads: a function from card rows to cloth.</figcaption></figure></div>
+  <div class="toy"><h3>Card Weaver</h3>
+    <div class="line"><button class="btn alt" data-pre="diamond">Diamond</button><button class="btn alt" data-pre="stripes">Stripes</button><button class="btn alt" data-pre="checker">Checker</button><button class="btn alt" data-pre="clear">Clear</button></div>
+    <div class="line" style="align-items:flex-start;gap:16px"><div style="flex:1 1 220px"><label>Punch cards (click holes)</label><div id="wv-grid" class="grid" style="grid-template-columns:repeat(12,1fr)"></div></div><div style="flex:1 1 220px"><label>The cloth</label><canvas id="wv-cloth" class="tcv" width="360" height="300"></canvas></div></div>
+  </div>
+  <div class="notes">Lovelace&rsquo;s role is often retold as a legend; the notes themselves are real and are the safest place to read what she wrote.</div>
+</section>
+
+<!-- 3 -->
+<section class="bay" id="s3">
+  <div class="plate"><div class="gearnum" data-gear="3"><span>3</span></div><div><h2>The Machine That Undoes Itself</h2><div class="tag">Enigma: a self-inverse function in a wooden box</div></div></div>
+  <div class="cols"><div class="txt">
+    <p>German forces in the Second World War used the <span class="hl">Enigma</span> machine. A key press sends current through a plugboard, three rotors, a <span class="hl">reflector</span>, and back out through the rotors the other way. The reflector makes every setting of the machine its own inverse (a self-inverse function, as in Technique 227: <i>f(f(x)) = x</i>). Type the secret message with the daily settings and the lamps spell the code; type the code with the same settings and the original message comes back. One machine, both directions.</p>
+    <p>It also left a flaw. A self-inverse arrangement built this way can never send a letter to <em>itself</em>. A letter was never encrypted as the same letter. At Bletchley Park, codebreakers used guessed phrases (&ldquo;cribs&rdquo;) and this fact to rule out whole alignments.</p>
+    <div class="tie"><b>From the chapter.</b> Self-inverse means <i>f(f(x)) = x</i>. The rotors turn after every key, so the machine is a <em>different</em> self-inverse function for each letter.</div>
+  </div><figure class="fig" data-fig="enigma"><figcaption>Plugboard, three rotors and a reflector: the signal goes in, bounces, and comes back.</figcaption></figure></div>
+  <div class="toy"><h3>Enigma I (3 rotors, reflector B)</h3>
+    <div class="line"><label>Rotor start letters (left, middle, right)</label><input type="text" id="en-pos" value="AAA" maxlength="3" style="width:70px;text-transform:uppercase"><label>Plug pairs</label><input type="text" id="en-plug" value="AB CD" style="width:130px;text-transform:uppercase"></div>
+    <div class="line"><label>Message</label><input type="text" id="en-in" value="MEET AT DAWN" style="flex:1 1 220px;text-transform:uppercase"></div>
+    <div class="line"><button class="btn" id="en-go">Encrypt</button><button class="btn alt" id="en-back">Feed the code back in (same settings)</button></div>
+    <div class="out" id="en-out"></div>
+  </div>
+  <div class="notes">This simulator uses the Enigma I rotors I, II, III and reflector B with ring settings fixed at A; the known test AAAAA gives BDZGO. Real machines also had ring settings and a rotor choice that changed daily.</div>
+</section>
+
+<!-- 4 -->
+<section class="bay" id="s4">
+  <div class="plate"><div class="gearnum" data-gear="4"><span>4</span></div><div><h2>The One-Way Door</h2><div class="tag">Hashes and locks: machines built to be hard to reverse</div></div></div>
+  <div class="cols"><div class="txt">
+    <p>When you log in, a good website does not keep your password. It keeps a <span class="hl">hash</span>: the output of a function that is easy to compute and, in practice, impossible to reverse. Many inputs share the same output (the function squeezes an infinite set into a small one), but finding two that do is built to be astronomically hard.</p>
+    <p>A tiny hash with only 65&thinsp;536 outputs gives a collision after a few hundred tries, far fewer than you would guess. That is the birthday effect. A real hash such as SHA-256 has 2<sup>256</sup> outputs, and no collision has been found.</p>
+    <p><span class="hl">RSA</span> uses the opposite trick: an encryption machine <i>E</i> that <em>does</em> have an inverse, but only for someone who holds the secret number. Chapter 8 says the inverse is just &ldquo;undo each step in reverse&rdquo;. Here the reversing step is what costs a lifetime to find.</p>
+    <div class="tie"><b>From the chapter.</b> Theorem 89: an inverse exists only for one-to-one machines. A hash is deliberately not one-to-one; RSA is.</div>
+  </div><figure class="fig" data-fig="hash"><figcaption>Funnel: endless inputs, a small shelf of outputs, and no way back.</figcaption></figure></div>
+  <div class="toy"><h3>Collision Finder (16-bit hash)</h3>
+    <div class="line"><label>Text</label><input type="text" id="hs-in" value="hello" style="flex:1 1 200px"><span class="chipv m mono" id="hs-val"></span></div>
+    <div class="line"><button class="btn" id="hs-find">Find a collision</button><span class="mono" style="font-size:.8rem;color:var(--mute)">65,536 possible outputs. Expected tries: about 320.</span></div>
+    <div class="out" id="hs-out"></div>
+  </div>
+  <div class="toy" style="margin-top:22px"><h3>RSA Toy Lock (n = 3233 = 61 &times; 53)</h3>
+    <div class="line"><label>Message number (0 to 3232)</label><input type="number" id="rs-m" value="65" min="0" max="3232" style="width:100px"><button class="btn" id="rs-go">Lock, then unlock</button></div>
+    <div class="out" id="rs-out"></div>
+  </div>
+  <div class="notes">Lock: <i>c</i> = <i>m</i><sup>17</sup> mod 3233. Unlock: <i>m</i> = <i>c</i><sup>2753</sup> mod 3233. Anyone can factor 3233 in a second; real RSA uses numbers with hundreds of digits.</div>
+</section>
+
+<!-- 5 -->
+<section class="bay" id="s5">
+  <div class="plate"><div class="gearnum" data-gear="5"><span>5</span></div><div><h2>Running the Machine Backwards</h2><div class="tag">Scanners, GPS and sharper photos are all inverse problems</div></div></div>
+  <div class="cols"><div class="txt">
+    <p>A hospital CT scanner sends X-rays through you from many angles and measures only the <em>shadows</em>. The doctor needs the inside. That is an <span class="hl">inverse problem</span>: you know the output of the machine, and you must recover the input. Godfrey Hounsfield and Allan Cormack shared the 1979 Nobel Prize in Physiology or Medicine for making this work.</p>
+    <p>GPS runs the same game: distances from several satellites in, a position out. Photo sharpening runs it too: a blurred image in, the sharp one out.</p>
+    <p>There is a catch. A blur <em>almost</em> loses detail. Reversing it is possible on paper, but any tiny measurement error gets multiplied. Mathematicians call such a problem <span class="hl">ill-posed</span>. The inverse exists, yet using it is delicate.</p>
+    <div class="tie"><b>From the chapter.</b> Undo each step in reverse order. If a step squashes values close together, its inverse stretches them, and that stretches errors too.</div>
+  </div><figure class="fig" data-fig="ct"><figcaption>A ring of beams measures shadows from many angles; the picture inside must be reconstructed.</figcaption></figure></div>
+  <div class="toy"><h3>The Deblur Machine (9 pixels)</h3>
+    <div class="line"><label>Picture</label><select id="db-pic"><option value="spikes">Spikes</option><option value="step">Step</option><option value="ramp">Ramp</option></select><label>Measurement noise: <span class="mono" id="db-nv">0.0%</span></label><input type="range" id="db-noise" min="0" max="30" value="0" style="flex:1 1 160px"><button class="btn alt" id="db-roll">New noise</button></div>
+    <canvas id="db-cv" class="tcv" width="640" height="300"></canvas>
+    <div class="out" id="db-out"></div>
+  </div>
+  <div class="notes">Each blurred pixel is 0.25&times;left + 0.5&times;itself + 0.25&times;right (wrapping around). The &ldquo;recovered&rdquo; row solves that system exactly, which is the inverse function. Noise is up to &plusmn;(slider) of full brightness.</div>
+</section>
+
+<!-- 6 -->
+<section class="bay" id="s6">
+  <div class="plate"><div class="gearnum" data-gear="6"><span>6</span></div><div><h2>Why Giants Cannot Be Scaled Up</h2><div class="tag">Scaling laws: power functions that shape bridges, bones and bodies</div></div></div>
+  <div class="cols"><div class="txt">
+    <p>In 1638 <span class="hl">Galileo</span> argued that you cannot simply build a bigger animal. Double every length and the cross-section of a bone becomes <i>four</i> times larger, but the weight it must carry becomes <i>eight</i> times larger. Strength is a variation law with power 2; weight has power 3. Bigger creatures need proportionally thicker bones, which is why an elephant&rsquo;s legs look nothing like a scaled-up mouse&rsquo;s.</p>
+    <p>Biology has its own power law. In 1932 Max Kleiber found that an animal&rsquo;s resting energy use grows roughly as <span class="hl">mass<sup>3/4</sup></span>. A 1000-times heavier animal needs only about 178 times the energy, so each kilogram of mouse burns far more than each kilogram of elephant. The exact exponent is still argued over by scientists, some preferring 2/3.</p>
+    <div class="tie"><b>From the chapter.</b> If <i>y</i> varies as <i>x<sup>n</sup></i> and <i>x</i> is multiplied by <i>m</i>, then <i>y</i> is multiplied by <i>m<sup>n</sup></i> (Theorem 94).</div>
+  </div><figure class="fig" data-fig="scale"><figcaption>Double the sides: area &times;4, volume &times;8.</figcaption></figure></div>
+  <div class="toy"><h3>The Scaling Lab</h3>
+    <div class="line"><label>Scale factor <span class="mono" id="sc-mv">2</span></label><input type="range" id="sc-m" min="1" max="100" value="20" style="flex:1 1 220px"></div>
+    <div class="out" id="sc-out"></div>
+    <div class="line" style="margin-top:10px"><label>Animal mass <span class="mono" id="sc-kv"></span></label><input type="range" id="sc-k" min="0" max="100" value="55" style="flex:1 1 220px"></div>
+    <div class="line"><button class="btn alt" data-ml="0.02">Mouse</button><button class="btn alt" data-ml="4">Cat</button><button class="btn alt" data-ml="70">Human</button><button class="btn alt" data-ml="4000">Elephant</button></div>
+    <div class="out" id="sc-kout"></div>
+  </div>
+  <div class="notes">Energy estimate used here: 70 &times; mass<sup>0.75</sup> kilocalories per day (Kleiber&rsquo;s law, mass in kilograms). It is an average over many species, not a prediction for one animal.</div>
+</section>
+
+<!-- 7 -->
+<section class="bay" id="s7">
+  <div class="plate"><div class="gearnum" data-gear="7"><span>7</span></div><div><h2>Layers Are Compositions</h2><div class="tag">A neural network is a chain of simple functions</div></div></div>
+  <div class="cols"><div class="txt">
+    <p>The engine behind voice assistants, translation and image recognition is a <span class="hl">neural network</span>. Strip away the mystery and it is a long chain: each layer multiplies, adds a number, then applies a simple bend. The output of one layer is the input of the next. That is composition, exactly as in Tab 1 of Section 8.2.</p>
+    <p>Here is a fact from Chapter 8 that matters: chaining <em>linear</em> machines gives another linear machine (the gradients multiply). A hundred straight layers collapse into one straight line. So networks need a <span class="hl">bend</span>, such as <i>max(0, x)</i>. The bend lets them draw curves.</p>
+    <p>&ldquo;Training&rdquo; means adjusting the numbers in each machine until the chain matches the examples. It is, in a sense, a search for the right function.</p>
+  </div><figure class="fig" data-fig="net"><figcaption>Layers of simple machines; each line carries a number multiplied by a weight.</figcaption></figure></div>
+  <div class="toy"><h3>Train a Tiny Network</h3>
+    <div class="line"><label>Target curve</label><select id="nn-t"><option value="parab">Parabola</option><option value="tent">Tent</option><option value="sine">Wave</option></select><label><input type="checkbox" id="nn-bend" checked> Bend (max(0,x)) switched on</label></div>
+    <div class="line"><button class="btn" id="nn-train">Train</button><button class="btn alt" id="nn-reset">Reset</button><span class="mono" id="nn-loss" style="font-size:.85rem"></span></div>
+    <canvas id="nn-cv" class="tcv" width="640" height="260"></canvas>
+    <div class="out" id="nn-out"></div>
+  </div>
+  <div class="notes">8 hidden units, trained by gradient descent (Adam) on 41 points. Switch the bend off and train again: the chain collapses to a single straight line.</div>
+</section>
+
+<!-- 8 -->
+<section class="bay" id="s8">
+  <div class="plate"><div class="gearnum" data-gear="8"><span>8</span></div><div><h2>The Machine With a Tape</h2><div class="tag">Turing, Church and the idea that all computing is composition</div></div></div>
+  <div class="cols"><div class="txt">
+    <p>In 1936 <span class="hl">Alan Turing</span> imagined the simplest machine that can still compute anything computable: a tape of cells, a head that reads and writes one cell, and a small table of rules. In the same year <span class="hl">Alonzo Church</span> reached the same boundary from the other direction, with a language built only from functions (the lambda calculus). Two very different pictures, one set of computable functions.</p>
+    <p>So every program on every computer, from your calculator to a game engine, can be seen as a <em>function</em>, built by composing very small functions. There is also a limit: Turing proved that no machine can decide, for every program, whether it will ever stop. Some functions are not computable at all.</p>
+    <div class="tie"><b>From the chapter.</b> A function from input tape to output tape. Below, the rule table is the whole machine.</div>
+  </div><figure class="fig" data-fig="tape"><figcaption>An infinite tape, a reading head, and a state.</figcaption></figure></div>
+  <div class="toy"><h3>Binary Incrementer</h3>
+    <div class="line"><label>Binary number</label><input type="text" id="tm-in" value="1011" maxlength="10" style="width:120px"><button class="btn alt" id="tm-reset">Load</button><button class="btn" id="tm-step">Step</button><button class="btn" id="tm-run">Run</button></div>
+    <div id="tm-tape" class="tape"></div>
+    <div class="out" id="tm-out"></div>
+  </div>
+  <div class="notes">Rules. State R: move right over digits until a blank. State C: on 1 write 0 and move left (carry); on 0 write 1 and stop; on a blank write 1 and stop. Adding one is a function; this table computes it.</div>
+</section>
+
+<!-- 9 -->
+<section class="bay" id="s9">
+  <div class="plate"><div class="gearnum" data-gear="9"><span>9</span></div><div><h2>The Machine Fed Its Own Output</h2><div class="tag">Iterating a function: populations, weather and chaos</div></div></div>
+  <div class="cols"><div class="txt">
+    <p>Take a machine and feed its output straight back into itself: <i>f(f(f(&hellip;)))</i>. This repeated composition models a population year after year. In the logistic rule <i>x &rarr; r&middot;x&middot;(1 &minus; x)</i> the number <i>x</i> is the fraction of a habitat that is filled, and <i>r</i> is the breeding rate.</p>
+    <p>For small <i>r</i> the population settles. A bit larger and it flips between two values, then four, then eight. Past <i>r</i> &approx; 3.57 it turns <span class="hl">chaotic</span>: two nearly identical starting populations end up completely different. Meteorologist Edward Lorenz found the same sensitivity in weather models in 1961, the &ldquo;butterfly effect&rdquo;. This is why forecasts lose their grip after about two weeks.</p>
+    <p>At the frontier, the equations you solved in Tab 5 of Section 8.1 grow up. Cauchy&rsquo;s equation <i>f(x + y) = f(x) + f(y)</i> forces <i>f(x) = kx</i> if <i>f</i> is continuous, and <i>f(xy) = f(x)f(y)</i> forces a power <i>x<sup>n</sup></i>. Without continuity, strange solutions exist.</p>
+  </div><figure class="fig" data-fig="iter"><figcaption>A staircase between the curve and the line y = x: the machine fed its own output.</figcaption></figure></div>
+  <div class="toy"><h3>The Logistic Machine</h3>
+    <div class="line"><label>Breeding rate r <span class="mono" id="lg-rv">3.20</span></label><input type="range" id="lg-r" min="250" max="400" value="320" style="flex:1 1 220px"></div>
+    <canvas id="lg-cv" class="tcv" width="640" height="260"></canvas>
+    <div class="out" id="lg-out"></div>
+  </div>
+  <div class="notes">Gold: start at 0.2000. Green: start at 0.2001. Compare how long they stay together.</div>
+</section>
+
+<!-- 10 -->
+<section class="bay" id="s10">
+  <div class="plate"><div class="gearnum" data-gear="10"><span>10</span></div><div><h2>The Exit Door: Pictures of Functions</h2><div class="tag">Where the next chapter begins</div></div></div>
+  <div class="cols"><div class="txt">
+    <p>A famous story says René Descartes, lying in bed, watched a fly on the ceiling and realised he could fix its position with two numbers. Whether or not it happened, the idea is real: <span class="hl">a pair of numbers is a place</span>, so a function can be drawn as a picture. Direct variation becomes a straight line through the origin. A square law becomes a parabola. An inverse law becomes a curve that hugs the axes and never touches them.</p>
+    <p>Chapter 9 puts coordinates in your hands. The machines you met here do not change; you will finally be able to <em>see</em> them.</p>
+  </div><figure class="fig" data-fig="fly"><figcaption>A point is two numbers; a function is a path of points.</figcaption></figure></div>
+  <div class="toy"><h3>Draw a Variation Law</h3>
+    <div class="line"><label>Power n</label><select id="pl-n"><option value="-2">&minus;2 (inverse square)</option><option value="-1">&minus;1 (inverse)</option><option value="0.5">1/2 (square root)</option><option value="1" selected>1 (direct)</option><option value="2">2 (square)</option><option value="3">3 (cube)</option></select><label>Constant k <span class="mono" id="pl-kv">1.0</span></label><input type="range" id="pl-k" min="1" max="40" value="10" style="flex:1 1 180px"></div>
+    <canvas id="pl-cv" class="tcv" width="640" height="300"></canvas>
+    <div class="out" id="pl-out"></div>
+  </div>
+</section>
+
+<div class="note"><h4>Honest notes (facts, legends and simplifications)</h4><ul>
+<li>Euler (1748) and Dirichlet (1837) are the usual markers for the changing idea of a function; the history is more gradual, and Dirichlet&rsquo;s example function appears in work from 1829.</li>
+<li>Lovelace&rsquo;s &ldquo;first program&rdquo; label is debated by historians; Babbage and Menabrea also wrote about the Engine. The notes and the Bernoulli table are documented.</li>
+<li>Enigma: real machines also used ring settings, daily rotor orders and more plugs; the toy fixes ring settings at A. The no-self-encryption property and cribs are well documented.</li>
+<li>Hash collisions: the toy hash is a simple 16-bit hash for demonstration. It is not secure.</li>
+<li>RSA numbers are the textbook toy example. Real keys are enormous.</li>
+<li>Kleiber&rsquo;s exponent (3/4) is an average over species and is debated; 2/3 is the competing &ldquo;surface area&rdquo; value.</li>
+<li>The Descartes and fly story is a popular legend, not a documented event.</li>
+</ul></div>
+
+</main>
+
+<footer class="fin"><div class="exit"><h2>You have reached the end of the Engine Hall</h2>
+<p>Every machine in this hall was built from the three moves you practised: <span class="hl">chain</span>, <span class="hl">reverse</span>, <span class="hl">scale</span>.</p>
+<div class="three"><div><b>Read</b><br>Ada Lovelace&rsquo;s Notes; Turing, &ldquo;On Computable Numbers&rdquo;; Simon Singh, <i>The Code Book</i>.</div><div><b>Explore</b><br>Try a long Enigma message and look for a letter that maps to itself; train the network on every curve.</div><div><b>Climb</b><br>Next: Chapter 9, where functions become pictures on the coordinate plane.</div></div></div></footer>
+
+<script>
+// pure functions shared with the page (copied into gate.js by build)
+const ROT={I:['EKMFLGDQVZNTOWYHXUSPAIBRCJ',16],II:['AJDKSIRUXBLHWTMCQGZNPYFVOE',4],III:['BDFHJLCPRTXVZNYEIWGAKMUSQO',21]};
+const REFB='YRUHQSLDPXNGOKMIEBFZCWVJAT';
+const A='A'.charCodeAt(0);
+function inv(w){const r=[];for(let i=0;i<26;i++)r[w.charCodeAt(i)-A]=String.fromCharCode(A+i);return r.join('');}
+function enigmaRun(text,start,pairs){
+  const pos=start.slice(); const plug={};
+  (pairs||[]).forEach(([a,b])=>{plug[a]=b;plug[b]=a;});
+  const W=[ROT.I[0],ROT.II[0],ROT.III[0]], V=W.map(inv); const notch=[ROT.I[1],ROT.II[1],ROT.III[1]];
+  let out='', self=0;
+  for(const ch of text.toUpperCase()){
+    if(ch<'A'||ch>'Z'){continue;}
+    if(pos[1]===notch[1]){pos[0]=(pos[0]+1)%26;pos[1]=(pos[1]+1)%26;}
+    else if(pos[2]===notch[2]){pos[1]=(pos[1]+1)%26;}
+    pos[2]=(pos[2]+1)%26;
+    let c=(plug[ch]||ch).charCodeAt(0)-A;
+    for(let i=2;i>=0;i--){c=(W[i].charCodeAt((c+pos[i])%26)-A-pos[i]+26)%26;}
+    c=REFB.charCodeAt(c)-A;
+    for(let i=0;i<3;i++){c=(V[i].charCodeAt((c+pos[i])%26)-A-pos[i]+26)%26;}
+    let o=String.fromCharCode(A+c); o=plug[o]||o;
+    if(o===ch)self++;
+    out+=o;
+  }
+  return {out,self};
+}
+function hash16(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return (h^(h>>>16))&0xffff;}
+function modpow(b,e,m){b=BigInt(b);e=BigInt(e);m=BigInt(m);let r=1n;b%=m;while(e>0n){if(e&1n)r=r*b%m;b=b*b%m;e>>=1n;}return r;}
+function blurMat(n){const M=[];for(let i=0;i<n;i++){const row=new Array(n).fill(0);row[(i+n-1)%n]+=0.25;row[i]+=0.5;row[(i+1)%n]+=0.25;M.push(row);}return M;}
+function solve(M,b){const n=b.length;const a=M.map((r,i)=>r.concat([b[i]]));for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(Math.abs(a[r][c])>Math.abs(a[p][c]))p=r;[a[c],a[p]]=[a[p],a[c]];for(let r=0;r<n;r++){if(r===c)continue;const f=a[r][c]/a[c][c];for(let k=c;k<=n;k++)a[r][k]-=f*a[c][k];}}return a.map((r,i)=>r[n]/r[i]);}
+
+
+function makeNet(H,seed){let s=seed||1;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647;};const g=()=>{let u=rnd()||1e-9,v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);};
+ const p={H,w1:[],b1:[],w2:[],b2:0};for(let i=0;i<H;i++){p.w1.push(g()*0.8);p.b1.push((rnd()*2-1)*1.5);p.w2.push(g()*0.5);}return p;}
+function fwd(p,x,bend){let y=p.b2;for(let i=0;i<p.H;i++){let z=p.w1[i]*x+p.b1[i];if(bend)z=Math.max(0,z);y+=p.w2[i]*z;}return y;}
+function trainSteps(p,st,xs,ts,bend,n,lr){
+ const H=p.H; if(!st.m){st.m={w1:Array(H).fill(0),b1:Array(H).fill(0),w2:Array(H).fill(0),b2:0};st.v={w1:Array(H).fill(0),b1:Array(H).fill(0),w2:Array(H).fill(0),b2:0};st.t=0;}
+ for(let k=0;k<n;k++){
+  const g={w1:Array(H).fill(0),b1:Array(H).fill(0),w2:Array(H).fill(0),b2:0};
+  for(let j=0;j<xs.length;j++){const x=xs[j];const zs=[],as=[];let y=p.b2;for(let i=0;i<H;i++){const z=p.w1[i]*x+p.b1[i];const a=bend?Math.max(0,z):z;zs.push(z);as.push(a);y+=p.w2[i]*a;}
+   const e=2*(y-ts[j])/xs.length;g.b2+=e;for(let i=0;i<H;i++){g.w2[i]+=e*as[i];const da=e*p.w2[i]*((bend?(zs[i]>0?1:0):1));g.w1[i]+=da*x;g.b1[i]+=da;}}
+  st.t++;const b1=0.9,b2=0.999;
+  const upd=(arr,garr,marr,varr,i)=>{marr[i]=b1*marr[i]+(1-b1)*garr[i];varr[i]=b2*varr[i]+(1-b2)*garr[i]*garr[i];const mh=marr[i]/(1-Math.pow(b1,st.t)),vh=varr[i]/(1-Math.pow(b2,st.t));arr[i]-=lr*mh/(Math.sqrt(vh)+1e-8);};
+  for(let i=0;i<H;i++){upd(p.w1,g.w1,st.m.w1,st.v.w1,i);upd(p.b1,g.b1,st.m.b1,st.v.b1,i);upd(p.w2,g.w2,st.m.w2,st.v.w2,i);}
+  st.m.b2=b1*st.m.b2+(1-b1)*g.b2;st.v.b2=b2*st.v.b2+(1-b2)*g.b2*g.b2;p.b2-=lr*(st.m.b2/(1-Math.pow(b1,st.t)))/(Math.sqrt(st.v.b2/(1-Math.pow(b2,st.t)))+1e-8);
+ }}
+function loss(p,xs,ts,bend){let s=0;for(let j=0;j<xs.length;j++){const e=fwd(p,xs[j],bend)-ts[j];s+=e*e;}return s/xs.length;}
+
+
+/* ===== helpers ===== */
+const $=id=>document.getElementById(id);
+(function(){ if(window.innerWidth<640){ const set=(id,w,h)=>{ const c=document.getElementById(id); if(c){ c.width=w; c.height=h; } }; set('film',620,440); set('db-cv',360,330); set('nn-cv',360,280); set('lg-cv',360,280); set('pl-cv',360,300); } })();
+const fmtN=v=>{ if(!isFinite(v)) return 'undefined'; const r=Number(v.toFixed(6)); return String(r); };
+const reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function gearPath(ro,ri,n,off){ const st=2*Math.PI/n; let d=''; for(let i=0;i<n;i++){ const b=i*st+(off||0); const pts=[[ri,b],[ro,b+st*0.16],[ro,b+st*0.42],[ri,b+st*0.58]]; pts.forEach((p,j)=>{ d+=(i===0&&j===0?'M':'L')+(p[0]*Math.cos(p[1])).toFixed(1)+' '+(p[0]*Math.sin(p[1])).toFixed(1)+' '; }); } return d+'Z'; }
+/* gear numerals */
+document.querySelectorAll('.gearnum').forEach(g=>{ g.insertAdjacentHTML('afterbegin','<svg viewBox="-50 -50 100 100"><path d="'+gearPath(47,38,12)+'" fill="#c9a24b" stroke="#6a5426" stroke-width="3"/><circle r="30" fill="#ecd08a" stroke="#6a5426" stroke-width="2"/></svg>'); });
+/* chips + gauge */
+(function(){ const ch=$('chips'); for(let i=1;i<=10;i++){ const a=document.createElement('a'); a.href='#s'+i; a.textContent=i; a.title='Station '+i; ch.appendChild(a); }
+ const secs=[...document.querySelectorAll('.bay')]; const links=[...ch.children];
+ function upd(){ const y=window.scrollY+120; let cur=-1; secs.forEach((s,i)=>{ if(s.offsetTop<=y) cur=i; }); links.forEach((a,i)=>a.classList.toggle('on',i===cur)); if(cur>=0&&links[cur].scrollIntoView){ const c=links[cur]; ch.scrollLeft=c.offsetLeft-ch.clientWidth/2+14; }
+  const max=document.documentElement.scrollHeight-innerHeight; const f=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0; $('needle').setAttribute('transform','rotate('+(-120+240*f)+' 30 30)'); }
+ addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd); upd(); })();
+
+/* ===== figures ===== */
+const BR='#c9a24b',BR2='#ecd08a',CU='#c0703d',VD='#55d0ae',LN='#6a5426',DK='#0e0904';
+function gearSvg(cx,cy,ro,n,fill,dir,dur){ return '<g transform="translate('+cx+' '+cy+')"><g><animateTransform attributeName="transform" type="rotate" from="0" to="'+(dir*360)+'" dur="'+dur+'s" repeatCount="indefinite"/><path d="'+gearPath(ro,ro*0.8,n)+'" fill="'+fill+'" stroke="'+LN+'" stroke-width="2"/><circle r="'+(ro*0.35)+'" fill="'+DK+'" stroke="'+LN+'" stroke-width="2"/></g></g>'; }
+const FIGS={
+ foundry:()=>{ let s='<svg viewBox="0 0 400 260">'; s+=gearSvg(70,50,32,12,'#8a6a22',1,12)+gearSvg(128,70,22,9,CU,-1,9)+gearSvg(330,48,28,10,'#8a6a22',-1,11);
+  s+='<rect x="10" y="190" width="380" height="16" rx="8" fill="#3a2c18" stroke="'+LN+'" stroke-width="2"/>';
+  [['+3',50],['×2',150],['x²',250]].forEach(m=>{ s+='<rect x="'+m[1]+'" y="108" width="90" height="82" rx="6" fill="#2b1e11" stroke="'+BR+'" stroke-width="3"/><rect x="'+(m[1]+8)+'" y="116" width="74" height="40" rx="3" fill="'+DK+'" stroke="'+LN+'"/><text x="'+(m[1]+45)+'" y="146" text-anchor="middle" font-family="Georgia" font-size="26" fill="'+BR2+'">'+m[0]+'</text><rect x="'+(m[1]+60)+'" y="82" width="14" height="26" fill="#3a2c18" stroke="'+LN+'"/>'; });
+  s+='<rect x="14" y="166" width="26" height="24" fill="'+VD+'" stroke="#1d6f5a"/><text x="27" y="183" text-anchor="middle" font-family="monospace" font-size="14" fill="#06241c">2</text>';
+  s+='<rect x="340" y="154" width="38" height="36" fill="'+BR2+'" stroke="'+LN+'"/><text x="359" y="178" text-anchor="middle" font-family="monospace" font-size="15" fill="#2b1a04">100</text>';
+  s+='<text x="200" y="240" text-anchor="middle" font-family="Georgia" font-size="13" fill="#bba98a">2 → +3 → ×2 → x² → 100</text></svg>'; return s; },
+ loom:()=>{ let s='<svg viewBox="0 0 400 260"><rect x="20" y="16" width="360" height="92" rx="4" fill="#d9c38e" stroke="'+LN+'" stroke-width="3"/>';
+  for(let r=0;r<3;r++)for(let c=0;c<14;c++){ if((r*5+c*3)%4===0||(c+r)%5===0) s+='<circle cx="'+(40+c*24.5)+'" cy="'+(36+r*28)+'" r="7" fill="'+DK+'"/>'; else s+='<circle cx="'+(40+c*24.5)+'" cy="'+(36+r*28)+'" r="2" fill="#a38f5c"/>'; }
+  for(let c=0;c<14;c++){ const up=((c*3)%4===0)||(c%5===0); s+='<line x1="'+(40+c*24.5)+'" y1="'+(up?112:140)+'" x2="'+(40+c*24.5)+'" y2="250" stroke="'+(up?BR2:CU)+'" stroke-width="3"/>'; }
+  s+='<rect x="20" y="170" width="360" height="16" fill="'+VD+'" opacity=".8"/></svg>'; return s; },
+ enigma:()=>{ let s='<svg viewBox="0 0 400 260">'; const xs=[70,140,210], names=['III','II','I'];
+  s+='<rect x="10" y="210" width="380" height="40" rx="5" fill="#2b1e11" stroke="'+LN+'"/>'; for(let i=0;i<13;i++)s+='<circle cx="'+(26+i*28)+'" cy="230" r="8" fill="#1c140b" stroke="'+BR+'"/>';
+  xs.forEach((x,i)=>{ s+='<ellipse cx="'+x+'" cy="110" rx="26" ry="70" fill="#3a2c18" stroke="'+BR+'" stroke-width="3"/><text x="'+x+'" y="114" text-anchor="middle" font-family="Georgia" font-size="22" fill="'+BR2+'">'+names[i]+'</text>'; });
+  s+='<rect x="268" y="46" width="30" height="128" rx="4" fill="#5a2018" stroke="'+CU+'" stroke-width="3"/><text x="283" y="118" text-anchor="middle" font-family="Georgia" font-size="14" fill="#f3e6c9" transform="rotate(90 283 118)">REFLECTOR</text>';
+  s+='<path d="M24 210 V162 H70" fill="none" stroke="'+VD+'" stroke-width="3"/><path d="M70 150 H283 V132 H210 M210 124 H70" fill="none" stroke="'+VD+'" stroke-width="3" stroke-dasharray="6 3"/><path d="M70 96 H24 V30 H340" fill="none" stroke="'+BR2+'" stroke-width="2" stroke-dasharray="3 4"/>';
+  s+='<rect x="320" y="14" width="66" height="34" rx="4" fill="#1c140b" stroke="'+LN+'"/><text x="353" y="36" text-anchor="middle" font-family="monospace" font-size="16" fill="'+VD+'">plug</text><text x="200" y="198" text-anchor="middle" font-family="Georgia" font-size="13" fill="#bba98a">f(f(x)) = x</text></svg>'; return s; },
+ hash:()=>{ let s='<svg viewBox="0 0 400 260">'; ['password1','hello','my cat','qwerty','2024!'].forEach((w,i)=>{ s+='<rect x="10" y="'+(14+i*34)+'" width="94" height="24" rx="4" fill="#22180d" stroke="'+LN+'"/><text x="57" y="'+(31+i*34)+'" text-anchor="middle" font-family="monospace" font-size="12" fill="#f3e6c9">'+w+'</text><path d="M104 '+(26+i*34)+' L170 '+(78+i*8)+'" stroke="'+LN+'" stroke-width="2" fill="none"/>'; });
+  s+='<path d="M170 60 H280 L240 150 H210 Z" fill="#3a2c18" stroke="'+BR+'" stroke-width="3"/><text x="225" y="108" text-anchor="middle" font-family="Georgia" font-size="16" fill="'+BR2+'">hash</text><rect x="214" y="150" width="22" height="30" fill="#3a2c18" stroke="'+BR+'" stroke-width="3"/>';
+  s+='<path d="M225 180 V196" stroke="'+VD+'" stroke-width="3"/><rect x="170" y="196" width="110" height="30" rx="4" fill="'+DK+'" stroke="'+VD+'" stroke-width="2"/><text x="225" y="217" text-anchor="middle" font-family="monospace" font-size="15" fill="'+VD+'">3F9A…</text>';
+  s+='<g transform="translate(335 120)"><rect x="-26" y="0" width="52" height="42" rx="6" fill="'+BR+'" stroke="'+LN+'" stroke-width="3"/><path d="M-15 0 V-18 A15 15 0 0 1 15 -18 V0" fill="none" stroke="'+BR2+'" stroke-width="6"/><circle cy="19" r="5" fill="'+DK+'"/></g><text x="335" y="190" text-anchor="middle" font-family="Georgia" font-size="12" fill="#bba98a">one-way</text></svg>'; return s; },
+ ct:()=>{ let s='<svg viewBox="0 0 400 260"><circle cx="200" cy="130" r="108" fill="#1c140b" stroke="'+BR+'" stroke-width="6"/><circle cx="200" cy="130" r="86" fill="#0e0904" stroke="'+LN+'" stroke-width="2"/>';
+  s+='<ellipse cx="200" cy="130" rx="46" ry="58" fill="#3a2c18" stroke="'+LN+'"/><ellipse cx="188" cy="124" rx="12" ry="18" fill="#5b4720"/><ellipse cx="214" cy="128" rx="10" ry="14" fill="#6a5426"/><circle cx="204" cy="150" r="7" fill="'+VD+'" opacity=".8"/>';
+  s+='<g><animateTransform attributeName="transform" type="rotate" from="0 200 130" to="360 200 130" dur="10s" repeatCount="indefinite"/>';
+  for(let i=-3;i<=3;i++) s+='<line x1="'+(200+i*13)+'" y1="28" x2="'+(200+i*13)+'" y2="232" stroke="'+BR2+'" stroke-width="2" opacity=".55"/>';
+  s+='<rect x="168" y="14" width="64" height="18" rx="3" fill="'+CU+'"/><rect x="168" y="228" width="64" height="18" rx="3" fill="#5a2018" stroke="'+CU+'"/></g></svg>'; return s; },
+ scale:()=>{ let s='<svg viewBox="0 0 400 260">'; const cube=(x,y,a,f)=>{ const d=a*0.5; return '<polygon points="'+x+','+y+' '+(x+a)+','+y+' '+(x+a)+','+(y-a)+' '+x+','+(y-a)+'" fill="'+f+'" stroke="'+LN+'" stroke-width="2"/><polygon points="'+x+','+(y-a)+' '+(x+a)+','+(y-a)+' '+(x+a+d)+','+(y-a-d)+' '+(x+d)+','+(y-a-d)+'" fill="'+BR2+'" stroke="'+LN+'" stroke-width="2"/><polygon points="'+(x+a)+','+y+' '+(x+a+d)+','+(y-d)+' '+(x+a+d)+','+(y-a-d)+' '+(x+a)+','+(y-a)+'" fill="#8a6a22" stroke="'+LN+'" stroke-width="2"/>'; };
+  s+=cube(26,220,36,BR)+cube(110,220,72,BR)+cube(236,220,108,BR);
+  s+='<g font-family="Georgia" font-size="12" fill="#bba98a" text-anchor="middle"><text x="50" y="244">×1: area 1, vol 1</text><text x="150" y="244">×2: area 4, vol 8</text><text x="300" y="244">×3: area 9, vol 27</text></g><text x="200" y="22" text-anchor="middle" font-family="Georgia" font-size="14" fill="'+BR2+'">strength ∝ m², weight ∝ m³</text></svg>'; return s; },
+ net:()=>{ let s='<svg viewBox="0 0 400 260">'; const L=[[3,60],[5,170],[4,280],[1,370]]; const pos=(li,i)=>{ const n=L[li][0]; return [L[li][1], 130+(i-(n-1)/2)*42]; };
+  for(let l=0;l<3;l++)for(let i=0;i<L[l][0];i++)for(let j=0;j<L[l+1][0];j++){ const a=pos(l,i),b=pos(l+1,j); s+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+LN+'" stroke-width="'+(1+((i*7+j*3+l)%3))+'" opacity=".8"/>'; }
+  for(let l=0;l<4;l++)for(let i=0;i<L[l][0];i++){ const p=pos(l,i); s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="14" fill="'+(l===3?VD:(l===0?BR:CU))+'" stroke="'+DK+'" stroke-width="2"/>'; }
+  s+='<g font-family="Georgia" font-size="12" fill="#bba98a" text-anchor="middle"><text x="60" y="246">input</text><text x="170" y="246">layer</text><text x="280" y="246">layer</text><text x="370" y="246">output</text></g></svg>'; return s; },
+ tape:()=>{ let s='<svg viewBox="0 0 400 260">'; const bits='1011'; for(let i=0;i<8;i++){ const x=14+i*46; const ch=i>=2&&i<6?bits[i-2]:''; s+='<rect x="'+x+'" y="120" width="42" height="50" fill="#22180d" stroke="'+BR+'" stroke-width="3"/><text x="'+(x+21)+'" y="154" text-anchor="middle" font-family="monospace" font-size="24" fill="'+BR2+'">'+ch+'</text>'; }
+  s+='<polygon points="152,116 176,116 164,92" fill="'+VD+'" stroke="#1d6f5a" stroke-width="2"/><rect x="128" y="40" width="72" height="52" rx="6" fill="#2b1e11" stroke="'+BR+'" stroke-width="3"/><text x="164" y="72" text-anchor="middle" font-family="Georgia" font-size="15" fill="'+VD+'">state C</text>';
+  s+=gearSvg(300,66,30,12,'#8a6a22',1,10)+'<text x="200" y="214" text-anchor="middle" font-family="Georgia" font-size="13" fill="#bba98a">rule table: (state, symbol) → (write, move, next)</text></svg>'; return s; },
+ iter:()=>{ let s='<svg viewBox="0 0 400 260"><rect x="30" y="20" width="220" height="220" fill="#0e0904" stroke="'+LN+'"/>'; const X=x=>30+x*220, Y=y=>240-y*220; let d=''; for(let i=0;i<=100;i++){ const x=i/100; d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(3.3*x*(1-x)).toFixed(1); }
+  s+='<path d="'+d+'" fill="none" stroke="'+CU+'" stroke-width="3"/><line x1="30" y1="240" x2="250" y2="20" stroke="'+LN+'" stroke-width="2" stroke-dasharray="5 4"/>';
+  let x=0.2,p='M'+X(x)+' '+Y(0); for(let i=0;i<22;i++){ const y=3.3*x*(1-x); p+=' L'+X(x).toFixed(1)+' '+Y(y).toFixed(1)+' L'+X(y).toFixed(1)+' '+Y(y).toFixed(1); x=y; }
+  s+='<path d="'+p+'" fill="none" stroke="'+BR2+'" stroke-width="1.8"/><text x="270" y="60" font-family="Georgia" font-size="13" fill="#bba98a">f(x) = 3.3x(1−x)</text><text x="270" y="82" font-family="Georgia" font-size="13" fill="#bba98a">feed the output</text><text x="270" y="102" font-family="Georgia" font-size="13" fill="#bba98a">back in again</text>'+gearSvg(330,190,34,12,'#8a6a22',1,8)+'</svg>'; return s; },
+ fly:()=>{ let s='<svg viewBox="0 0 400 260"><rect x="30" y="20" width="340" height="220" fill="#0e0904" stroke="'+LN+'"/>'; for(let i=1;i<7;i++) s+='<line x1="'+(30+i*340/7)+'" y1="20" x2="'+(30+i*340/7)+'" y2="240" stroke="#2b1e11"/>'; for(let j=1;j<5;j++) s+='<line x1="30" y1="'+(20+j*220/5)+'" x2="370" y2="'+(20+j*220/5)+'" stroke="#2b1e11"/>';
+  s+='<line x1="30" y1="240" x2="370" y2="240" stroke="'+BR+'" stroke-width="2"/><line x1="30" y1="20" x2="30" y2="240" stroke="'+BR+'" stroke-width="2"/>';
+  s+='<path d="M30 240 C110 210 150 120 200 100 S320 50 370 30" fill="none" stroke="'+VD+'" stroke-width="3"/><circle cx="200" cy="100" r="7" fill="'+BR2+'" stroke="'+DK+'" stroke-width="2"/><line x1="200" y1="100" x2="200" y2="240" stroke="'+CU+'" stroke-dasharray="5 4"/><line x1="30" y1="100" x2="200" y2="100" stroke="'+CU+'" stroke-dasharray="5 4"/>';
+  s+='<text x="204" y="256" font-family="monospace" font-size="12" fill="'+CU+'">x</text><text x="10" y="104" font-family="monospace" font-size="12" fill="'+CU+'">y</text><g transform="translate(300 80)"><ellipse rx="7" ry="4" fill="'+BR2+'"/><ellipse cx="-6" cy="-5" rx="6" ry="3" fill="#bba98a" opacity=".7"/><ellipse cx="-6" cy="5" rx="6" ry="3" fill="#bba98a" opacity=".7"/></g></svg>'; return s; }
+};
+document.querySelectorAll('.fig[data-fig]').forEach(f=>{ f.insertAdjacentHTML('afterbegin',FIGS[f.dataset.fig]()); });
+
+/* ===== film ===== */
+(function(){
+ const cv=$('film'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height, BY=Math.round(H*0.74);
+ const SC=[
+  {t:'One machine',cap:'A function takes an input, follows a rule and gives exactly one output. Here the rule is: double it.',ms:[['×2',v=>v*2]],start:3,dir:1},
+  {t:'Two machines in a row',cap:'Chain them: the output of the first is the input of the second. This is composition: first ×2, then +1.',ms:[['×2',v=>v*2],['+1',v=>v+1]],start:3,dir:1},
+  {t:'The order matters',cap:'Swap the machines and the parcel leaves as 8, not 7. Composition is not commutative (Theorem 88).',ms:[['+1',v=>v+1],['×2',v=>v*2]],start:3,dir:1},
+  {t:'Run it backwards',cap:'To undo a chain, undo each machine in reverse order: first −1, then ÷2. The parcel is back at 3 (Theorem 90).',ms:[['−1',v=>v-1],['÷2',v=>v/2]],start:7,dir:-1},
+  {t:'A scaling machine',cap:'x²: double the input and the output becomes four times as big. This is a variation law with power 2 (Theorem 94).',ms:[['x²',v=>v*v]],start:3,dir:1},
+  {t:'A machine that cannot be undone',cap:'x² sends both 3 and −3 to 9. From the 9 you cannot tell which went in, so there is no inverse until we restrict the domain (Theorem 92).',ms:[['x²',v=>v*v]],start:-3,dir:1}
+ ];
+ let si=0,t=0,playing=!reduced,speed=1,last=0,vis=true; const D=6.5,HOLD=1.6;
+ const dots=$('fdots'); SC.forEach((s,i)=>{ const d=document.createElement('i'); d.title=s.t; d.onclick=()=>go(i); dots.appendChild(d); });
+ function go(i){ si=(i+SC.length)%SC.length; t=0; cap(); draw(); }
+ function cap(){ $('fcap').innerHTML='<b>'+(si+1)+'. '+SC[si].t+'.</b> '+SC[si].cap; [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===si)); }
+ $('fplay').onclick=()=>{ playing=!playing; $('fplay').textContent=playing?'Pause':'Play'; };
+ $('fprev').onclick=()=>go(si-1); $('fnext').onclick=()=>go(si+1); $('fspeed').onchange=e=>{ speed=Number(e.target.value); };
+ $('fplay').textContent=playing?'Pause':'Play';
+ function gear(x,y,r,n,a,fill){ ctx.save(); ctx.translate(x,y); ctx.rotate(a); ctx.beginPath(); const st=2*Math.PI/n; for(let i=0;i<n;i++){ const b=i*st; [[r*0.8,b],[r,b+st*0.16],[r,b+st*0.42],[r*0.8,b+st*0.58]].forEach((p,j)=>{ const px=p[0]*Math.cos(p[1]),py=p[0]*Math.sin(p[1]); (i===0&&j===0)?ctx.moveTo(px,py):ctx.lineTo(px,py); }); } ctx.closePath(); ctx.fillStyle=fill; ctx.fill(); ctx.strokeStyle='#6a5426'; ctx.lineWidth=2; ctx.stroke(); ctx.beginPath(); ctx.arc(0,0,r*0.3,0,7); ctx.fillStyle='#0b0703'; ctx.fill(); ctx.restore(); }
+ function rr(x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+ function draw(){
+  const S=SC[si], n=S.ms.length, prog=Math.min(1,t/D), dir=S.dir, a=t*0.6;
+  ctx.fillStyle='#0b0703'; ctx.fillRect(0,0,W,H);
+  const g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,'#1d140a'); g.addColorStop(1,'#0b0703'); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  gear(70,70,48,14,a,'#4a3920'); gear(150,110,32,10,-a*1.4,'#5b4720'); gear(W-90,64,52,16,-a,'#4a3920'); gear(W-180,110,30,9,a*1.5,'#5b4720');
+  // belt
+  rr(30,BY,W-60,16,8); ctx.fillStyle='#3a2c18'; ctx.fill(); ctx.strokeStyle='#6a5426'; ctx.lineWidth=2; ctx.stroke();
+  ctx.strokeStyle='#8a6a22'; ctx.lineWidth=2; const off=((t*40*dir)%28+28)%28; for(let x=34-28+off;x<W-34;x+=28){ ctx.beginPath(); ctx.moveTo(Math.max(34,x),BY+3); ctx.lineTo(Math.max(34,x),BY+13); ctx.stroke(); }
+  // arrows: in/out labels
+  ctx.font='14px Georgia'; ctx.fillStyle='#bba98a'; ctx.textAlign='center';
+  const inX=dir>0?60:W-60, outX=dir>0?W-60:60; ctx.fillText('in',inX,BY+40); ctx.fillText('out',outX,BY+40);
+  // machines
+  let val=S.start; const qs=[];
+  for(let i=0;i<n;i++){ const q=(i+1)/(n+1); qs.push(q); const mx=dir>0?60+(W-120)*q:(W-60)-(W-120)*q; const act=Math.abs(prog-q)<0.07; 
+   rr(mx-62,BY-124,124,124,10); ctx.fillStyle=act?'#4a3516':'#2b1e11'; ctx.fill(); ctx.strokeStyle=act?'#ecd08a':'#c9a24b'; ctx.lineWidth=4; ctx.stroke();
+   ctx.fillStyle='#0b0703'; rr(mx-48,BY-112,96,56,6); ctx.fill(); ctx.strokeStyle='#6a5426'; ctx.lineWidth=2; ctx.stroke();
+   ctx.fillStyle=act?'#ffffff':'#ecd08a'; ctx.font='bold 34px Georgia'; ctx.fillText(S.ms[i][0],mx,BY-72);
+   ctx.fillStyle='#3a2c18'; ctx.fillRect(mx+30,BY-148,16,24); ctx.strokeStyle='#6a5426'; ctx.strokeRect(mx+30,BY-148,16,24);
+   if(act){ ctx.fillStyle='rgba(236,208,138,.5)'; for(let k=0;k<3;k++){ ctx.beginPath(); ctx.arc(mx+38+Math.sin(t*5+k)*5,BY-158-k*12-((t*30)%12),5-k,0,7); ctx.fill(); } }
+   if(prog>=q) val=S.ms[i][1](val); }
+  // parcel
+  const px=dir>0?60+(W-120)*prog:(W-60)-(W-120)*prog;
+  rr(px-26,BY-44,52,40,6); ctx.fillStyle='#ecd08a'; ctx.fill(); ctx.strokeStyle='#6a5426'; ctx.lineWidth=3; ctx.stroke();
+  ctx.fillStyle='#2b1a04'; ctx.font='bold 22px ui-monospace,monospace'; ctx.fillText(fmtN(val),px,BY-16);
+  // title
+  ctx.fillStyle='rgba(11,7,3,.82)'; ctx.fillRect(14,8,330,56); ctx.textAlign='left'; ctx.fillStyle='#c0703d'; ctx.font='13px Georgia'; ctx.fillText('SCENE '+(si+1)+' OF '+SC.length,26,26);
+  ctx.fillStyle='#ecd08a'; ctx.font='bold 20px Georgia'; ctx.fillText(S.t,26,52);
+ }
+ function tick(ts){ const dt=Math.min(0.1,(ts-last)/1000||0); last=ts; if(playing&&vis){ t+=dt*speed; if(t>D+HOLD){ si=(si+1)%SC.length; t=0; cap(); } } if(vis) draw(); requestAnimationFrame(tick); }
+ if('IntersectionObserver' in window){ new IntersectionObserver(es=>{ vis=es[0].isIntersecting; },{threshold:0.05}).observe(cv); }
+ cap(); draw(); requestAnimationFrame(tick);
+})();
+
+/* ===== 1 machine builder ===== */
+(function(){
+ const OPS=[{n:'(nothing)',f:v=>v,g:v=>v,iv:'(nothing)'},{n:'+ 5',f:v=>v+5,g:v=>v-5,iv:'− 5'},{n:'− 3',f:v=>v-3,g:v=>v+3,iv:'+ 3'},{n:'× 2',f:v=>v*2,g:v=>v/2,iv:'÷ 2'},{n:'× 3',f:v=>v*3,g:v=>v/3,iv:'÷ 3'},{n:'÷ 2',f:v=>v/2,g:v=>v*2,iv:'× 2'},{n:'x²',f:v=>v*v,g:v=>Math.sqrt(v),iv:'√ (positive root)'},{n:'10 − x',f:v=>10-v,g:v=>10-v,iv:'10 − x'},{n:'1 ÷ x',f:v=>1/v,g:v=>1/v,iv:'1 ÷ x'}];
+ const sel=['mb-a','mb-b','mb-c'].map($); sel.forEach((s,i)=>{ OPS.forEach((o,k)=>s.add(new Option(o.n,k))); s.value=[3,1,0][i]; s.onchange=run; });
+ $('mb-in').oninput=run;
+ function chain(){ return sel.map(s=>OPS[Number(s.value)]).filter(o=>o.n!=='(nothing)'); }
+ function run(rev){ const x=Number($('mb-in').value); const ch=chain(); let v=x,h='<span class="chipv m">'+fmtN(x)+'</span>';
+  ch.forEach(o=>{ v=o.f(v); h+=' → <span class="chipv">'+o.n+'</span> → <span class="chipv m">'+fmtN(v)+'</span>'; });
+  let html='<div>Forward: '+h+'</div>'; const out=v;
+  if(rev===true){ let w=out,b='<span class="chipv m">'+fmtN(out)+'</span>'; for(let i=ch.length-1;i>=0;i--){ w=ch[i].g(w); b+=' → <span class="chipv">'+ch[i].iv+'</span> → <span class="chipv m">'+fmtN(w)+'</span>'; }
+   html+='<div style="margin-top:6px">Backwards (reverse order, inverse of each step): '+b+'</div>';
+   html+=Math.abs(w-x)<1e-9?'<div class="ok" style="margin-top:6px">Back at the input. The inverse of the chain is the chain of inverses in reverse order.</div>':'<div class="bad" style="margin-top:6px">Came back as '+fmtN(w)+', not '+fmtN(x)+'. This chain contains a step that cannot be undone on all numbers (for example x²).</div>'; }
+  $('mb-out').innerHTML=html; }
+ $('mb-swap').onclick=()=>{ const a=sel[0].value; sel[0].value=sel[1].value; sel[1].value=a; run(); };
+ $('mb-rev').onclick=()=>run(true); run();
+})();
+
+/* ===== 2 card weaver ===== */
+(function(){
+ const R=10,C=12; let g=Array.from({length:R},()=>Array(C).fill(0)); const grid=$('wv-grid'),cv=$('wv-cloth'),ctx=cv.getContext('2d'); const btns=[];
+ for(let r=0;r<R;r++)for(let c=0;c<C;c++){ const b=document.createElement('button'); b.setAttribute('aria-label','hole '+r+','+c); b.onclick=()=>{ g[r][c]^=1; paint(); }; grid.appendChild(b); btns.push(b); }
+ function paint(){ btns.forEach((b,i)=>b.classList.toggle('on',!!g[Math.floor(i/C)][i%C])); const cw=cv.width/C,ch=cv.height/R; ctx.clearRect(0,0,cv.width,cv.height);
+  for(let r=0;r<R;r++)for(let c=0;c<C;c++){ const x=c*cw,y=r*ch; const up=g[r][c]; const gr=ctx.createLinearGradient(x,y,x+cw,y); gr.addColorStop(0,up?'#8a6a22':'#3a1c10'); gr.addColorStop(.5,up?'#f3dc99':'#c0703d'); gr.addColorStop(1,up?'#8a6a22':'#3a1c10'); ctx.fillStyle=gr; ctx.fillRect(x+1,y+1,cw-2,ch-2); ctx.fillStyle='rgba(0,0,0,.25)'; ctx.fillRect(x+1,y+ch/2,cw-2,1); } }
+ const P={diamond:(r,c)=>(Math.floor(Math.abs(c-5.5)+Math.abs(r-4.5)*1.2)%3===0)?1:0,stripes:(r,c)=>c%3===0?1:0,checker:(r,c)=>(r+c)%2,clear:()=>0};
+ document.querySelectorAll('[data-pre]').forEach(b=>b.onclick=()=>{ const f=P[b.dataset.pre]; for(let r=0;r<R;r++)for(let c=0;c<C;c++)g[r][c]=f(r,c); paint(); });
+ for(let r=0;r<R;r++)for(let c=0;c<C;c++)g[r][c]=P.diamond(r,c); paint();
+})();
+
+/* ===== 3 enigma ===== */
+(function(){
+ function parse(){ const pos=($('en-pos').value.toUpperCase().replace(/[^A-Z]/g,'')+'AAA').slice(0,3).split('').map(c=>c.charCodeAt(0)-65);
+  const raw=$('en-plug').value.toUpperCase().split(/\s+/).filter(Boolean); const pairs=[],used={}; let err='';
+  raw.forEach(p=>{ if(!/^[A-Z]{2}$/.test(p)||p[0]===p[1]||used[p[0]]||used[p[1]]){ err='Plug pairs must be two different letters, each letter used once (for example AB CD).'; return; } used[p[0]]=used[p[1]]=1; pairs.push([p[0],p[1]]); }); return {pos,pairs,err}; }
+ function show(label,res,input){ const g=s=>s.replace(/(.{5})/g,'$1 ').trim(); $('en-out').innerHTML='<div>'+label+' <span class="chipv m">'+g(res.out)+'</span></div><div style="margin-top:6px;color:#bba98a">Letters mapped to themselves: <b class="'+(res.self===0?'ok':'bad')+'">'+res.self+'</b> out of '+res.out.length+'</div>'; }
+ $('en-go').onclick=()=>{ const p=parse(); if(p.err){ $('en-out').innerHTML='<span class="bad">'+p.err+'</span>'; return; } const r=enigmaRun($('en-in').value,p.pos,p.pairs); window.__enLast=r.out; show('Encrypted:',r); };
+ $('en-back').onclick=()=>{ const p=parse(); if(p.err){ $('en-out').innerHTML='<span class="bad">'+p.err+'</span>'; return; } const src=window.__enLast||enigmaRun($('en-in').value,p.pos,p.pairs).out; const r=enigmaRun(src,p.pos,p.pairs); const orig=$('en-in').value.toUpperCase().replace(/[^A-Z]/g,'');
+  const same=(r.out===orig); $('en-out').innerHTML='<div>Code fed back in: <span class="chipv">'+src.replace(/(.{5})/g,'$1 ').trim()+'</span></div><div style="margin-top:6px">Result: <span class="chipv m">'+r.out+'</span></div><div style="margin-top:6px" class="'+(same?'ok':'bad')+'">'+(same?'The original message returns. The machine is its own inverse: f(f(x)) = x.':'Different from your message box. If you changed the message or the settings after encrypting, press Encrypt first.')+'</div>'; };
+})();
+
+/* ===== 4 hash + rsa ===== */
+(function(){
+ const hx=n=>n.toString(16).toUpperCase().padStart(4,'0');
+ const upd=()=>{ $('hs-val').textContent=hx(hash16($('hs-in').value)); }; $('hs-in').oninput=upd; upd();
+ $('hs-find').onclick=()=>{ const al='abcdefghijklmnopqrstuvwxyz',pre=al[Math.random()*26|0]+al[Math.random()*26|0]+al[Math.random()*26|0]; const seen=new Map(); let n=0,hit=null;
+  for(let i=0;i<500000;i++){ const s=pre+i; const h=hash16(s); n++; if(seen.has(h)){ hit=[seen.get(h),s,h]; break; } seen.set(h,s); }
+  $('hs-out').innerHTML=hit?'Collision after <b class="ok">'+n+'</b> inputs:<br><span class="chipv">'+hit[0]+'</span> and <span class="chipv">'+hit[1]+'</span> both hash to <span class="chipv m">'+hx(hit[2])+'</span>.<br><span style="color:#bba98a">About '+Math.round(Math.sqrt(Math.PI/2*65536))+' tries are typical: the birthday effect. With 2<sup>256</sup> outputs the same hunt would take longer than the age of the universe.</span>':'No collision found.'; };
+ $('rs-go').onclick=()=>{ const m=Math.max(0,Math.min(3232,Math.floor(Number($('rs-m').value)||0))); $('rs-m').value=m; const c=modpow(m,17,3233), b=modpow(c,2753,3233);
+  $('rs-out').innerHTML='Message <span class="chipv m">'+m+'</span> → lock with 17 → <span class="chipv">'+c+'</span> → unlock with 2753 → <span class="chipv m">'+b+'</span> <b class="'+(Number(b)===m?'ok':'bad')+'">'+(Number(b)===m?'(restored)':'(mismatch)')+'</b><br><span style="color:#bba98a">The inverse machine exists, but you need the secret 2753, which comes from knowing 3233 = 61 × 53.</span>'; };
+ $('rs-go').click();
+})();
+
+/* ===== 5 deblur ===== */
+(function(){
+ const PICS={spikes:[0,1,0,0,.6,0,0,1,0],step:[0,0,0,1,1,1,0,0,0],ramp:[0,.1,.2,.3,.4,.5,.6,.7,.8]}; const M=blurMat(9); let seed=7;
+ const rnd=()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; }; let noiseVec=Array.from({length:9},()=>rnd()*2-1);
+ const cv=$('db-cv'),ctx=cv.getContext('2d');
+ function draw(){ const s=PICS[$('db-pic').value]; const amp=Number($('db-noise').value)/1000; $('db-nv').textContent=(amp*100).toFixed(1)+'%';
+  const b=M.map(r=>r.reduce((a,v,i)=>a+v*s[i],0)); const bn=b.map((v,i)=>v+noiseVec[i]*amp); const rec=solve(M,bn);
+  const W=cv.width,H=cv.height,rows=[['Original',s,'#ecd08a'],['Blurred (what the camera records)',bn,'#c0703d'],['Recovered by the inverse machine',rec,'#55d0ae']]; ctx.fillStyle='#0b0703'; ctx.fillRect(0,0,W,H);
+  const rh=H/3, sc=26; rows.forEach((r,k)=>{ const y0=k*rh, base=y0+rh-30; ctx.fillStyle='#bba98a'; ctx.font='13px Georgia'; ctx.textAlign='left'; ctx.fillText(r[0],8,y0+16); ctx.strokeStyle='#3a2c18'; ctx.beginPath(); ctx.moveTo(0,base); ctx.lineTo(W,base); ctx.stroke();
+   r[1].forEach((v,i)=>{ const vv=Math.max(-1.2,Math.min(2.2,v)); const x=30+i*((W-60)/9), w=(W-60)/9-8; const h=vv*sc*1.5; ctx.fillStyle=r[2]; if(h>=0) ctx.fillRect(x,base-h,w,h); else ctx.fillRect(x,base,w,-h); ctx.fillStyle='#f3e6c9'; ctx.font='11px monospace'; ctx.textAlign='center'; ctx.fillText((Math.abs(v)<0.005?0:v).toFixed(2),x+w/2,y0+rh-8); }); });
+  const err=Math.max(...rec.map((v,i)=>Math.abs(v-s[i]))); const nin=amp; $('db-out').innerHTML=amp===0?'No noise: the inverse machine recovers the original <b class="ok">exactly</b>.':'Noise up to <b>'+(amp*100).toFixed(1)+'%</b> of full brightness gave an error of <b class="'+(err>0.2?'bad':'ok')+'">'+err.toFixed(2)+'</b> in the recovered picture, about <b>'+(err/amp).toFixed(0)+' times</b> larger than the noise itself.'; }
+ $('db-pic').onchange=draw; $('db-noise').oninput=draw; $('db-roll').onclick=()=>{ seed=Math.floor(Math.random()*1e6)+1; noiseVec=Array.from({length:9},()=>rnd()*2-1); draw(); }; draw();
+})();
+
+/* ===== 6 scaling ===== */
+(function(){
+ const upm=()=>{ const m=Number($('sc-m').value)/10; $('sc-mv').textContent=fmtN(m); $('sc-out').innerHTML='<div>Every length &times; <b>'+fmtN(m)+'</b></div><div>Bone cross-section (strength) &times; m&sup2; = <b>'+fmtN(m*m)+'</b></div><div>Weight &times; m&sup3; = <b>'+fmtN(m*m*m)+'</b></div><div>Strength per unit weight &times; 1/m = <b class="'+(m>1?'bad':'ok')+'">'+fmtN(1/m)+'</b></div><div>Stress on the bones &times; m = <b>'+fmtN(m)+'</b></div>'; };
+ $('sc-m').oninput=upm; upm();
+ const lo=-2,hi=3.7; let exact=null; const mass=()=>exact!==null?exact:Math.pow(10,lo+(hi-lo)*Number($('sc-k').value)/100);
+ const upk=()=>{ const M=mass(),E=70*Math.pow(M,0.75); $('sc-kv').textContent=(M<1?M.toPrecision(2):M<100?M.toFixed(1):Math.round(M))+' kg'; $('sc-kout').innerHTML='Resting energy: about <b>'+(E<10?E.toFixed(1):Math.round(E))+'</b> kcal per day<br>Per kilogram: <b>'+(E/M<10?(E/M).toFixed(1):Math.round(E/M))+'</b> kcal per kg per day<br><span style="color:#bba98a">Compared with a 1 kg animal, this one has '+fmtN(Number(Math.pow(M,0.75).toPrecision(3)))+' times the energy use but '+fmtN(Number(M.toPrecision(3)))+' times the mass.</span>'; };
+ $('sc-k').oninput=()=>{ exact=null; upk(); }; document.querySelectorAll('[data-ml]').forEach(b=>b.onclick=()=>{ const m=Number(b.dataset.ml); $('sc-k').value=Math.round((Math.log10(m)-lo)/(hi-lo)*100); exact=m; upk(); }); upk();
+})();
+
+/* ===== 7 network ===== */
+(function(){
+ const T={parab:x=>x*x/2,tent:x=>1-Math.abs(x)/1.5,sine:x=>0.8*Math.sin(2*x)}; const xs=[];for(let i=0;i<=40;i++)xs.push(-2+i*0.1);
+ let net,st,steps=0,running=false; const cv=$('nn-cv'),ctx=cv.getContext('2d');
+ const reset=()=>{ net=makeNet(8,Math.floor(Math.random()*1e6)+1); st={}; steps=0; running=false; $('nn-train').textContent='Train'; draw(); };
+ function draw(){ const f=T[$('nn-t').value],bend=$('nn-bend').checked,W=cv.width,H=cv.height; const X=x=>(x+2.2)/4.4*W, Y=y=>H*0.62-y*H*0.28; ctx.fillStyle='#0b0703'; ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='#3a2c18'; ctx.beginPath(); ctx.moveTo(0,Y(0)); ctx.lineTo(W,Y(0)); ctx.moveTo(X(0),0); ctx.lineTo(X(0),H); ctx.stroke();
+  ctx.fillStyle='#c0703d'; xs.forEach(x=>{ ctx.beginPath(); ctx.arc(X(x),Y(f(x)),3.5,0,7); ctx.fill(); });
+  ctx.strokeStyle='#55d0ae'; ctx.lineWidth=3; ctx.beginPath(); for(let i=0;i<=200;i++){ const x=-2.2+i*4.4/200,y=fwd(net,x,bend); const px=X(x),py=Math.max(-50,Math.min(H+50,Y(y))); i?ctx.lineTo(px,py):ctx.moveTo(px,py); } ctx.stroke(); ctx.lineWidth=1;
+  const ts=xs.map(f); const L=loss(net,xs,ts,bend); $('nn-loss').textContent='steps '+steps+'   loss '+L.toFixed(4); $('nn-out').innerHTML=bend?'Bend on: the chain can bend to follow the curve.':'<span class="bad">Bend off:</span> every layer is a straight machine, and a chain of straight machines is one straight line (the gradients multiply). It can only fit the best line.'; }
+ function loop(){ if(!running) return; const f=T[$('nn-t').value],bend=$('nn-bend').checked,ts=xs.map(f); trainSteps(net,st,xs,ts,bend,25,0.03); steps+=25; draw(); if(steps>=1500){ running=false; $('nn-train').textContent='Train more'; return; } requestAnimationFrame(loop); }
+ $('nn-train').onclick=()=>{ if(running){ running=false; $('nn-train').textContent='Train'; return; } running=true; if(steps>=1500) steps=0; $('nn-train').textContent='Pause'; loop(); };
+ $('nn-reset').onclick=reset; $('nn-t').onchange=()=>{ st={}; steps=0; draw(); }; $('nn-bend').onchange=()=>{ st={}; steps=0; draw(); }; reset();
+})();
+
+/* ===== 8 turing ===== */
+(function(){
+ let tape,head,state,steps,halted;
+ function load(){ let s=$('tm-in').value.replace(/[^01]/g,''); if(!s) s='1'; s=s.slice(0,10); $('tm-in').value=s; tape=['_','_','_'].concat(s.split(''),['_','_','_','_']); head=3; state='R'; steps=0; halted=false; draw('Ready. The head is on the first digit, state R.'); }
+ function draw(msg){ $('tm-tape').innerHTML=tape.map((c,i)=>'<div class="cell'+(i===head?' h':'')+'">'+(c==='_'?'':c)+'</div>').join(''); const val=tape.join('').replace(/_/g,'');
+  $('tm-out').innerHTML='State <b>'+state+'</b> &middot; steps <b>'+steps+'</b> &middot; tape reads <span class="chipv m">'+val+'</span> <span style="color:#bba98a">('+(val?parseInt(val,2):0)+' in decimal)</span><br>'+msg; }
+ function step(){ if(halted) return; const c=tape[head]; let msg='';
+  if(state==='R'){ if(c!=='_'){ head++; msg='Moving right over '+c+'.'; } else { head--; state='C'; msg='Reached the blank. Turn left and start adding 1.'; } }
+  else { if(c==='1'){ tape[head]='0'; head--; msg='1 + 1 = 10: write 0, carry, move left.'; } else if(c==='0'){ tape[head]='1'; halted=true; state='H'; msg='<b class="ok">Halt: 0 becomes 1. Done.</b>'; } else { tape[head]='1'; halted=true; state='H'; msg='<b class="ok">Halt: wrote a new leading 1.</b>'; } }
+  steps++; if(head<0){ tape.unshift('_'); head=0; } if(head>=tape.length) tape.push('_'); draw(msg); }
+ $('tm-reset').onclick=load; $('tm-step').onclick=step; let tmr; $('tm-run').onclick=()=>{ clearInterval(tmr); tmr=setInterval(()=>{ if(halted){ clearInterval(tmr); return; } step(); },380); }; $('tm-in').onchange=load; load();
+})();
+
+/* ===== 9 logistic ===== */
+(function(){
+ const cv=$('lg-cv'),ctx=cv.getContext('2d');
+ function draw(){ const r=Number($('lg-r').value)/100; $('lg-rv').textContent=r.toFixed(2); const N=60,W=cv.width,H=cv.height,X=i=>30+i*(W-50)/N,Y=y=>H-24-y*(H-44);
+  ctx.fillStyle='#0b0703'; ctx.fillRect(0,0,W,H); ctx.strokeStyle='#3a2c18'; for(let k=0;k<=4;k++){ ctx.beginPath(); ctx.moveTo(30,Y(k/4)); ctx.lineTo(W-20,Y(k/4)); ctx.stroke(); }
+  const run=x0=>{ const a=[x0]; for(let i=0;i<N;i++){ const x=a[a.length-1]; a.push(r*x*(1-x)); } return a; }; const A1=run(0.2),A2=run(0.2001);
+  [[A1,'#ecd08a'],[A2,'#55d0ae']].forEach(([a,c])=>{ ctx.strokeStyle=c; ctx.lineWidth=2; ctx.beginPath(); a.forEach((y,i)=>{ i?ctx.lineTo(X(i),Y(y)):ctx.moveTo(X(i),Y(y)); }); ctx.stroke(); ctx.fillStyle=c; a.forEach((y,i)=>{ ctx.beginPath(); ctx.arc(X(i),Y(y),2.5,0,7); ctx.fill(); }); });
+  let sep=-1; for(let i=0;i<=N;i++){ if(Math.abs(A1[i]-A2[i])>0.1){ sep=i; break; } }
+  const regime=r<3?'The population settles to one value.':r<3.449?'It flips between two values (period 2).':r<3.544?'It cycles through four values.':r<3.5700?'Period doubling continues: 8, 16, 32…':'Chaotic: no repeating pattern (with narrow windows of order).';
+  $('lg-out').innerHTML=regime+'<br>'+(sep<0?'The two starts (0.2000 and 0.2001) stay within 0.1 of each other for all 60 steps.':'The two starts differ by more than 0.1 after <b class="bad">'+sep+'</b> steps, from a difference of only 0.0001 at the start.'); }
+ $('lg-r').oninput=draw; draw();
+})();
+
+/* ===== 10 plot ===== */
+(function(){
+ const cv=$('pl-cv'),ctx=cv.getContext('2d');
+ function draw(){ const n=Number($('pl-n').value),k=Number($('pl-k').value)/10; $('pl-kv').textContent=k.toFixed(1); const W=cv.width,H=cv.height,X=x=>40+x/4*(W-60),Y=y=>H-30-y/6*(H-50);
+  ctx.fillStyle='#0b0703'; ctx.fillRect(0,0,W,H); ctx.strokeStyle='#2b1e11'; ctx.fillStyle='#bba98a'; ctx.font='11px monospace'; ctx.textAlign='center';
+  for(let i=0;i<=4;i++){ ctx.beginPath(); ctx.moveTo(X(i),Y(0)); ctx.lineTo(X(i),Y(6)); ctx.stroke(); ctx.fillText(i,X(i),H-14); } for(let j=0;j<=6;j++){ ctx.beginPath(); ctx.moveTo(X(0),Y(j)); ctx.lineTo(X(4),Y(j)); ctx.stroke(); ctx.textAlign='right'; ctx.fillText(j,34,Y(j)+4); ctx.textAlign='center'; }
+  ctx.strokeStyle='#c9a24b'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(X(0),Y(0)); ctx.lineTo(X(4),Y(0)); ctx.moveTo(X(0),Y(0)); ctx.lineTo(X(0),Y(6)); ctx.stroke();
+  ctx.strokeStyle='#55d0ae'; ctx.lineWidth=3; ctx.beginPath(); let started=false; for(let i=0;i<=400;i++){ const x=0.04+i*3.96/400; const y=k*Math.pow(x,n); if(y>6.5){ started=false; continue; } const px=X(x),py=Y(y); if(!started){ ctx.moveTo(px,py); started=true; } else ctx.lineTo(px,py); } ctx.stroke(); ctx.lineWidth=1;
+  const nm={'-2':'k / x²','-1':'k / x','0.5':'k √x','1':'k x','2':'k x²','3':'k x³'}[String(n)]; const f2=Math.pow(2,n);
+  $('pl-out').innerHTML='y = <b>'+nm.replace('k',k.toFixed(1))+'</b><br>Double x and y is multiplied by 2<sup>'+(n===0.5?'1/2':n)+'</sup> = <b>'+fmtN(Number(f2.toPrecision(4)))+'</b>.'+(n<0?' The curve never touches either axis.':''); }
+ $('pl-n').onchange=draw; $('pl-k').oninput=draw; draw();
+})();
+
+</script>
+<footer class="shen-footer"><svg viewBox="0 0 100 100" role="img" aria-label="申 Shen Studio"><rect width="100" height="100" rx="12" fill="#B3261E"/><path d="M41.57 27.7V42.46H27.58V27.7ZM15.1 25.34V70.78H16.95C22.18 70.78 27.58 67.91 27.58 66.65V62.18H41.57V90H44.01C48.82 90 54.3 86.88 54.3 85.62V62.18H68.97V68.93H71.07C75.37 68.93 81.53 66.65 81.61 65.89V29.64C83.38 29.3 84.39 28.55 84.9 27.87L73.69 19.19L68.12 25.34H54.3V13.96C56.74 13.62 57.33 12.7 57.5 11.52L41.57 10V25.34H28.42L15.1 20.2ZM54.3 27.7H68.97V42.46H54.3ZM41.57 59.82H27.58V44.82H41.57ZM54.3 59.82V44.82H68.97V59.82Z" fill="#FFFFFF"/></svg><span><b>Shen Studio</b> · Designed by Mr. Shen</span></footer>
+<div class="shen-print-mark" aria-hidden="true"><svg viewBox="0 0 100 100" role="img" aria-label="申 Shen Studio"><rect width="100" height="100" rx="12" fill="#B3261E"/><path d="M41.57 27.7V42.46H27.58V27.7ZM15.1 25.34V70.78H16.95C22.18 70.78 27.58 67.91 27.58 66.65V62.18H41.57V90H44.01C48.82 90 54.3 86.88 54.3 85.62V62.18H68.97V68.93H71.07C75.37 68.93 81.53 66.65 81.61 65.89V29.64C83.38 29.3 84.39 28.55 84.9 27.87L73.69 19.19L68.12 25.34H54.3V13.96C56.74 13.62 57.33 12.7 57.5 11.52L41.57 10V25.34H28.42L15.1 20.2ZM54.3 27.7H68.97V42.46H54.3ZM41.57 59.82H27.58V44.82H41.57ZM54.3 59.82V44.82H68.97V59.82Z" fill="#FFFFFF"/></svg><span>Shen Studio</span></div>
+
+<a class="homebtn gatehome" href="../index.html#horizon" aria-label="Back to the Maths Atlas home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Home</a>
+<!-- table-scroll-fix --><style id="tblfix">.katex{position:relative}.tblwrap{position:relative;display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.tblwrap>table{display:table!important;overflow:visible!important;max-width:none!important}</style><script id="tblfix-js">(function(){function wrap(){document.querySelectorAll("table").forEach(function(t){var p=t.parentElement;if(!p||p.classList.contains("tblwrap"))return;var w=document.createElement("div");w.className="tblwrap";p.insertBefore(w,t);w.appendChild(t);});}function go(){wrap();new MutationObserver(wrap).observe(document.body,{childList:true,subtree:true});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();</script><!-- end table-scroll-fix -->
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4572b9e5c4984cd3a0d53765770f398c"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

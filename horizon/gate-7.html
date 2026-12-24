@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Horizon Gate VII: The Infinite Staircase</title>
+<style>
+:root{--ink:#201a4a;--dusk:#2a2468;--lilac:#8f7bff;--rose:#ff7a9c;--peach:#ffb37a;--sun:#ffd166;--mint:#46c2a0;--card:#fffaf2;--soft:#f3ead9;--sky1:#2a2468;--sky2:#6e5bd6;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.62;background:linear-gradient(var(--sky1),var(--sky2)) fixed;min-height:100vh}
+.sans{font-family:"Trebuchet MS","Helvetica Neue",Arial,sans-serif}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:var(--stars,1)}
+main{position:relative;z-index:1}
+/* cover */
+.cover{max-width:1000px;margin:0 auto;padding:54px 18px 8px;text-align:center;color:#fff}
+.ed{display:inline-block;font-family:"Trebuchet MS",Arial,sans-serif;font-weight:700;letter-spacing:.22em;font-size:12px;border:2px solid var(--sun);color:var(--sun);padding:6px 14px;border-radius:30px}
+h1.title{font-weight:400;font-style:italic;font-size:clamp(44px,9vw,92px);line-height:1;margin:18px 0 6px;letter-spacing:-.01em;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+h1.title b{font-style:normal;font-weight:700;color:var(--sun)}
+.tag{font-size:20px;max-width:660px;margin:6px auto 0;opacity:.95}
+.coverart{max-width:760px;margin:20px auto 0}
+.coverart svg{width:100%;height:auto;display:block}
+.climb{display:inline-block;margin-top:14px;background:var(--sun);color:var(--ink);font-family:"Trebuchet MS",Arial,sans-serif;font-weight:800;text-decoration:none;padding:12px 26px;border-radius:40px;box-shadow:0 5px 0 #c89a2e}
+.climb:active{transform:translateY(3px);box-shadow:0 2px 0 #c89a2e}
+/* rail */
+.rail{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;gap:5px;align-items:flex-start}
+.rail a{display:block;height:16px;width:36px;border-radius:3px;background:rgba(255,255,255,.35);border:0;text-decoration:none;font:700 10px/16px "Trebuchet MS",Arial,sans-serif;color:var(--ink);text-align:center;transition:.25s}
+.rail a.on{background:var(--sun);width:50px;box-shadow:0 0 12px var(--sun)}
+.rail a.done{background:rgba(255,255,255,.8)}
+@media(max-width:1250px){.rail{display:none}}
+/* cards */
+.card{background:var(--card);border-radius:16px;padding:18px;box-shadow:0 10px 30px rgba(20,10,60,.25)}
+.film{max-width:1000px;margin:28px auto;padding:0 16px}
+canvas{width:100%;height:auto;display:block;background:#fffdf7;border-radius:10px;touch-action:none}
+.cap{min-height:3.4em;font-size:17px;margin:10px 2px 4px}
+.ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-family:"Trebuchet MS",Arial,sans-serif;font-size:14px}
+button,.btn{font-family:"Trebuchet MS",Arial,sans-serif;font-weight:800;font-size:14px;background:var(--lilac);color:#fff;border:0;padding:8px 16px;border-radius:30px;cursor:pointer;box-shadow:0 3px 0 #5b48c9}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 #5b48c9}
+button.alt{background:var(--rose);box-shadow:0 3px 0 #c24566}
+button.chip{background:#ece6ff;color:var(--ink);box-shadow:none;padding:5px 12px;font-size:13px}
+button.chip.on{background:var(--ink);color:#fff}
+select,input[type=number],input[type=text]{font:inherit;font-family:"Trebuchet MS",Arial,sans-serif;font-size:14px;padding:6px 9px;border:2px solid #cfc6f5;border-radius:10px;background:#fff;color:var(--ink)}
+input[type=text]{min-width:260px}
+input[type=range]{accent-color:var(--lilac)}
+/* stairs */
+.stairs{max-width:1180px;margin:0 auto;padding:0 16px 20px}
+.panel{width:min(100%,820px);margin:64px 0;margin-left:calc(var(--i)*30px);scroll-margin-top:30px;position:relative}
+@media(max-width:1250px){.panel{margin-left:auto;margin-right:auto}}
+.panel .tread{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px 16px 0 0;color:var(--ink);background:var(--c)}
+.panel .num{font:700 54px/1 Georgia,serif;opacity:.9}
+.panel .tread small{display:block;font:700 11px "Trebuchet MS",Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.panel .tread h2{margin:0;font-size:clamp(24px,4.4vw,36px);font-weight:700;line-height:1.1}
+.panel .body{background:var(--card);border-radius:0 0 16px 16px;padding:20px 22px 24px;box-shadow:0 14px 34px rgba(20,10,60,.28),-12px 12px 0 rgba(255,255,255,.18)}
+.story p{margin:0 0 12px}
+.story .big{font-size:21px;font-weight:700;line-height:1.35}
+.story .who{font:700 12px "Trebuchet MS",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7a63e8;margin-bottom:6px}
+.fig{margin:14px 0;background:#fff;border:2px solid #e8e0ff;border-radius:12px;padding:8px}
+.fig svg{width:100%;height:auto;display:block}
+.fig .fc{font:12px "Trebuchet MS",Arial,sans-serif;color:#555;padding:4px 6px 0}
+.toy{margin-top:18px;border:2px dashed #b9a9ff;background:#fbf9ff;padding:16px;border-radius:14px;position:relative}
+.toy .lab{position:absolute;top:-13px;left:14px;background:var(--rose);color:#fff;font:800 12px "Trebuchet MS",Arial,sans-serif;letter-spacing:.14em;padding:3px 12px;border-radius:20px}
+.out{font-family:"Trebuchet MS",Arial,sans-serif;font-size:15px;margin-top:10px;min-height:2.6em;line-height:1.5}
+.out b{color:#4a35c9}
+.mono{font-family:"Courier New",monospace;font-size:14px;word-break:break-all}
+.good{color:#0a7d4b;font-weight:800}.bad{color:#b3123f;font-weight:800}
+table.t{border-collapse:collapse;font:14px "Trebuchet MS",Arial,sans-serif;margin:8px 0}
+table.t td,table.t th{border:1px solid #d8cff7;padding:4px 10px;text-align:right}
+table.t th{background:#ece6ff}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:6px 0;font-family:"Trebuchet MS",Arial,sans-serif;font-size:14px}
+.note{font:14px/1.5 "Trebuchet MS",Arial,sans-serif;background:var(--soft);border-left:5px solid var(--peach);padding:10px 14px;border-radius:8px;margin-top:14px}
+.final{max-width:900px;margin:70px auto;padding:0 16px;color:#fff;text-align:center}
+.final h2{font-size:clamp(30px,6vw,52px);font-weight:400;font-style:italic;margin:0 0 8px}
+.cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:22px;text-align:left}
+.cards3 .card{color:var(--ink)}
+.cards3 h3{margin:0 0 6px;font-size:19px}
+.hon{max-width:900px;margin:30px auto 70px;padding:0 16px}
+.hon .note{background:rgba(255,250,242,.95)}
+@media(max-width:600px){body{font-size:16px}.panel .num{font-size:40px}.panel .body{padding:16px}input[type=text]{min-width:0;width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%20role%3D%22img%22%20aria-label%3D%22%E7%94%B3%20Shen%20Studio%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2212%22%20fill%3D%22%23B3261E%22/%3E%3Cpath%20d%3D%22M41.57%2027.7V42.46H27.58V27.7ZM15.1%2025.34V70.78H16.95C22.18%2070.78%2027.58%2067.91%2027.58%2066.65V62.18H41.57V90H44.01C48.82%2090%2054.3%2086.88%2054.3%2085.62V62.18H68.97V68.93H71.07C75.37%2068.93%2081.53%2066.65%2081.61%2065.89V29.64C83.38%2029.3%2084.39%2028.55%2084.9%2027.87L73.69%2019.19L68.12%2025.34H54.3V13.96C56.74%2013.62%2057.33%2012.7%2057.5%2011.52L41.57%2010V25.34H28.42L15.1%2020.2ZM54.3%2027.7H68.97V42.46H54.3ZM41.57%2059.82H27.58V44.82H41.57ZM54.3%2059.82V44.82H68.97V59.82Z%22%20fill%3D%22%23FFFFFF%22/%3E%3C/svg%3E">
+<style id="home-link">
+.homebtn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--line,#ddd);border-radius:999px;background:#fff;color:var(--ink,#1c2230);text-decoration:none;font:600 .88rem/1 Inter,system-ui,sans-serif;white-space:nowrap;flex-shrink:0}
+.homebtn:hover{background:#f1eff6}
+.homebtn svg{width:16px;height:16px}
+@media print{.homebtn{display:none!important}}
+</style>
+<style id="shen-brand">
+.shen-footer{display:flex;align-items:center;justify-content:center;gap:8px;padding:18px 12px 26px;font:500 13px/1.3 Inter,"Helvetica Neue",Arial,sans-serif;color:#6B6458;letter-spacing:.03em;text-align:center}
+.shen-footer svg{width:20px;height:20px;flex-shrink:0}
+.shen-footer b{font-weight:600;color:#1A1A1A}
+.shen-print-mark{display:none}
+@media print{.shen-footer{display:none!important}
+.shen-print-mark{display:flex!important;position:fixed;right:0;bottom:0;align-items:center;gap:1.5mm;font:500 7.5pt/1 Inter,Arial,sans-serif;color:#555;opacity:.75;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.shen-print-mark svg{width:4mm;height:4mm}}
+</style>
+<style id="hz-gate">
+.homebtn.gatehome{position:fixed;left:14px;bottom:14px;z-index:70;background:rgba(255,253,247,.92)!important;color:#1c1a16!important;border:1px solid rgba(28,26,22,.25)!important;backdrop-filter:blur(6px);font-family:Inter,system-ui,sans-serif}
+.shen-footer{position:relative;z-index:5;padding-bottom:70px!important;background:transparent!important}
+@media print{.homebtn.gatehome{display:none}}
+</style>
+</head>
+<body>
+<canvas class="stars" id="stars" style="background:none;border-radius:0"></canvas>
+<nav class="rail sans" id="rail" aria-label="Steps"></nav>
+<main>
+<header class="cover">
+  <div class="ed">HORIZON GATE &middot; EDITION 7 &middot; END OF CHAPTER 7</div>
+  <h1 class="title">The Infinite <b>Staircase</b></h1>
+  <p class="tag">Some staircases have infinitely many steps and still end. Some have a rule that anyone can follow and nobody can prove they reach the top. Climb with the people who built them.</p>
+  <div class="coverart" id="coverart"></div>
+  <a class="climb" href="#film">Start climbing &darr;</a>
+</header>
+<section class="film" id="film">
+  <div class="card">
+    <div class="sans" style="font-weight:800;letter-spacing:.14em;font-size:12px;color:#7a63e8">THE WHOLE STAIRCASE IN ONE MINUTE</div>
+    <canvas id="fc" width="960" height="420"></canvas>
+    <div class="cap" id="fcap"></div>
+    <div class="ctl">
+      <button id="fplay">Pause</button>
+      <label>Speed <select id="fspd"><option value="0.5">0.5&times;</option><option value="1" selected>1&times;</option><option value="2">2&times;</option></select></label>
+      <span id="fchips"></span>
+    </div>
+  </div>
+</section>
+<div class="stairs" id="stairs">
+<!-- 1 ZENO -->
+<section class="panel" id="s1" style="--i:0;--c:var(--rose)">
+ <div class="tread"><span class="num">1</span><div><small>Greece &middot; about 450 BC</small><h2>Achilles never catches the tortoise</h2></div></div>
+ <div class="body">
+  <div class="story">
+   <div class="who">Zeno of Elea</div>
+   <p class="big">To catch the tortoise, Achilles must first reach the place where it was. By then it has moved. So he must reach the new place. It has moved again.</p>
+   <p>Zeno of Elea built arguments like this to show that motion is impossible: every journey needs infinitely many steps, and surely infinitely many steps take forever. We know Zeno only through other writers, above all Aristotle, who tried to answer him. The puzzle sat there for about two thousand years.</p>
+   <p>The answer is the geometric series of Section 7.4. The steps get smaller by a fixed ratio, so the times get smaller by the same ratio, and $a + ar + ar^2 + \dots = \tfrac{a}{1-r}$ is a finite number. Infinitely many steps can fit inside a finite time. (Whether motion in the real world is a smooth chain of such steps is a question that physics is still happy to argue about.)</p>
+  </div>
+  <div class="fig"><svg viewBox="0 0 700 150" role="img" aria-label="Achilles chasing a tortoise in shrinking stages">
+   <line x1="30" y1="95" x2="670" y2="95" stroke="#201a4a" stroke-width="3"/>
+   <g font-family="Trebuchet MS,Arial" font-size="13" fill="#201a4a">
+    <circle cx="60" cy="80" r="9" fill="#ff7a9c" stroke="#201a4a" stroke-width="2"/><text x="40" y="125">Achilles</text>
+    <circle cx="300" cy="80" r="7" fill="#46c2a0" stroke="#201a4a" stroke-width="2"/><text x="285" y="125">tortoise</text>
+    <path d="M60 60 Q180 20 300 60" fill="none" stroke="#7a63e8" stroke-width="2.5" marker-end="url(#ar)"/>
+    <text x="150" y="30">stage 1: 100 m</text>
+    <path d="M300 55 Q330 30 360 55" fill="none" stroke="#7a63e8" stroke-width="2"/><text x="305" y="22">10 m</text>
+    <path d="M362 55 Q372 40 382 55" fill="none" stroke="#7a63e8" stroke-width="2"/><text x="352" y="35">1 m</text>
+    <circle cx="392" cy="80" r="4" fill="#46c2a0"/><text x="385" y="125">&hellip; caught at 111.1 m</text>
+   </g>
+   <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#7a63e8"/></marker></defs>
+  </svg><div class="fc">Each stage is a tenth of the one before. The stages shrink so fast that the total is finite.</div></div>
+  <div class="toy"><span class="lab">TOY &middot; CHASE</span>
+   <div class="row">Achilles is <input type="number" id="z_r" min="2" max="50" value="10" style="width:70px">&times; faster &nbsp; head start <input type="number" id="z_h" min="1" max="1000" value="100" style="width:80px"> m &nbsp; <button id="z_go">Chase</button></div>
+   <canvas id="z_c" width="900" height="120"></canvas>
+   <div class="out" id="z_o"></div>
+  </div>
+ </div>
+</section>
+
+<!-- 2 ARCHIMEDES -->
+<section class="panel" id="s2" style="--i:1;--c:var(--lilac)">
+ <div class="tread"><span class="num">2</span><div><small>Syracuse &middot; about 250 BC</small><h2>Archimedes fills a curve with triangles</h2></div></div>
+ <div class="body">
+  <div class="story">
+   <div class="who">Archimedes</div>
+   <p class="big">How much area lies between a parabola and a straight chord? Archimedes found the exact answer by adding up infinitely many triangles.</p>
+   <p>He drew the largest triangle that fits in the curved segment, then two smaller triangles on its sides, then four smaller still. Each round adds exactly $\tfrac14$ of the area added by the round before. So the total is $1 + \tfrac14 + \tfrac1{16} + \dots = \tfrac43$ times the first triangle. This is a sum to infinity with $r=\tfrac14$, found 2,000 years before limits had a name.</p>
+   <p>His own account of how he guessed such results, <i>The Method</i>, was thought lost. It survived only as erased text under a medieval prayer book. The scholar Johan Heiberg read part of it in Constantinople in 1906, and in 1998 the manuscript was sold at auction for 2.2 million US dollars and studied again with modern imaging.</p>
+  </div>
+  <div class="fig"><svg viewBox="0 0 700 250" role="img" aria-label="Parabolic segment filled with triangles">
+   <g id="f2"></g>
+  </svg><div class="fc">Round 0: one triangle (purple). Round 1: two triangles (rose). Round 2: four (yellow). The pieces fit the curve more and more tightly.</div></div>
+  <div class="toy"><span class="lab">TOY &middot; TRIANGLE FILL</span>
+   <div class="row">Rounds <input type="range" id="a_n" min="0" max="7" value="2"> <b id="a_nv">2</b></div>
+   <canvas id="a_c" width="900" height="300"></canvas>
+   <div class="out" id="a_o"></div>
+  </div>
+ </div>
+</section>
+
+<!-- 3 FIBONACCI -->
+<section class="panel" id="s3" style="--i:2;--c:var(--sun)">
+ <div class="tread"><span class="num">3</span><div><small>India and Pisa &middot; 200 BC to 1202</small><h2>Rabbits, rhythms and the golden ratio</h2></div></div>
+ <div class="body">
+  <div class="story">
+   <div class="who">Pingala, Hemachandra, Leonardo of Pisa</div>
+   <p class="big">In 1202 Leonardo of Pisa asked about rabbits: each pair has a new pair every month once it is two months old. How many pairs after a year? The numbers go $1, 1, 2, 3, 5, 8, 13, \dots$</p>
+   <p>Leonardo, now called Fibonacci, brought Hindu-Arabic numerals to Europe in his book <i>Liber Abaci</i>. But the sequence had been written down in India much earlier, by poets. A line of verse is made of short beats (1 unit) and long beats (2 units). How many different rhythms fill $n$ units? Sanskrit writers on metre, from Pingala (about 200 BC) through Virahanka and Hemachandra (about 1150), counted them, and the counts follow the rule $u_{n+2} = u_{n+1} + u_n$ of Section 7.3.</p>
+   <p>In 1611 Kepler noticed that the ratio of neighbouring terms settles down to $\varphi = \tfrac{1+\sqrt5}{2} \approx 1.618$, the golden ratio. It does so whatever two positive numbers you start from. That is the fixed-point idea of Tab 4 of Section 7.3 in action.</p>
+  </div>
+  <div class="fig"><svg viewBox="0 0 700 300" role="img" aria-label="Fibonacci squares with a spiral"><g id="f3"></g></svg><div class="fc">Squares of side 1, 1, 2, 3, 5, 8, 13, 21 fit together into a rectangle. Quarter circles through them make the golden spiral.</div></div>
+  <div class="toy"><span class="lab">TOY &middot; RHYTHMS</span>
+   <div class="row">Fill <input type="number" id="b_n" min="1" max="7" value="4" style="width:60px"> units with short (1) and long (2) beats <button id="b_go" class="alt">List all</button></div>
+   <div class="out mono" id="b_o"></div>
+  </div>
+  <div class="toy"><span class="lab">TOY &middot; RATIO MACHINE</span>
+   <div class="row">Start with <input type="number" id="r_a" value="1" min="1" max="999" style="width:70px"> and <input type="number" id="r_b" value="1" min="1" max="999" style="width:70px"> <button id="r_go">Run</button> <button class="chip" data-a="1" data-b="1">1, 1</button><button class="chip" data-a="2" data-b="1">2, 1</button><button class="chip" data-a="7" data-b="100">7, 100</button></div>
+   <div class="out" id="r_o"></div>
+  </div>
+ </div>
+</section>
+
+<!-- 4 SUNFLOWER -->
+<section class="panel" id="s4" style="--i:3;--c:var(--mint)">
+ <div class="tread"><span class="num">4</span><div><small>A garden &middot; today</small><h2>Why sunflowers count in Fibonacci</h2></div></div>
+ <div class="body">
+  <div class="story">
+   <div class="who">Helmut Vogel, 1979</div>
+   <p class="big">A sunflower grows its seeds one at a time, each turned by a fixed angle from the last. Which angle packs them best?</p>
+   <p>Vogel's model puts seed number $n$ at angle $n\theta$ and distance $c\sqrt n$ from the centre. If $\theta$ is a simple fraction of a turn, the seeds line up into spokes and leave gaps. The angle that avoids lining up as long as possible is the golden angle, $360^\circ\left(1-\tfrac1\varphi\right) \approx 137.5^\circ$. Real seed heads show two sets of spirals, and the two counts are very often neighbours in the Fibonacci sequence: 21 and 34, 34 and 55, sometimes 55 and 89. Pine cones and pineapples show 5, 8, 13.</p>
+  </div>
+  <div class="fig"><div id="f4"></div><div class="fc">A drawn seed head: 500 seeds at the golden angle.</div></div>
+  <div class="toy"><span class="lab">TOY &middot; SEED HEAD</span>
+   <div class="row">Angle <input type="range" id="s_a" min="90" max="180" step="0.01" value="137.508" style="width:260px"> <b id="s_av" class="mono">137.508</b>&deg;
+   <button class="chip" data-v="137.508">golden</button><button class="chip" data-v="137.0">137.0</button><button class="chip" data-v="137.6">137.6</button><button class="chip" data-v="120">120</button><button class="chip" data-v="144">144</button><button class="chip" data-v="180">180</button></div>
+   <div class="row">Seeds <input type="range" id="s_n" min="50" max="1500" value="700"> <b id="s_nv">700</b></div>
+   <canvas id="s_c" width="560" height="560" style="max-width:560px;margin:auto"></canvas>
+   <div class="out" id="s_o">Slide the angle by just 0.1&deg; and watch spokes appear.</div>
+  </div>
+ </div>
+</section>
+
+<!-- 5 HARMONIC -->
+<section class="panel" id="s5" style="--i:4;--c:var(--peach)">
+ <div class="tread"><span class="num">5</span><div><small>Paris &middot; about 1350</small><h2>The staircase that creeps to infinity</h2></div></div>
+ <div class="body">
+  <div class="story">
+   <div class="who">Nicole Oresme</div>
+   <p class="big">$1 + \tfrac12 + \tfrac13 + \tfrac14 + \dots$ The steps shrink to nothing. Surely the total stops somewhere?</p>
+   <p>It does not. Oresme grouped the terms: $\tfrac13+\tfrac14 > \tfrac12$, then $\tfrac15+\dots+\tfrac18 > \tfrac12$, then eight terms that add to more than $\tfrac12$, and so on forever. Infinitely many halves is infinity (Theorem 82 in Section 7.4). Yet the growth is so slow that you need 12,367 terms to pass 10, and about $1.5\times10^{43}$ terms to pass 100.</p>
+   <p>Stack books on a table edge, each one pushed out a little beyond the one below, and the harmonic series tells you the overhang: with $n$ books the best simple stacking hangs $\tfrac12\left(1+\tfrac12+\dots+\tfrac1n\right)$ of a book length past the edge. Four books beat one full length. Thirty-one books reach two lengths. There is no limit to the overhang, if you have enough books.</p>
+   <p>One more surprise. Delete every number containing the digit 9 from the denominators, and the series suddenly converges, to about 22.92 (Kempner, 1914).</p>
+  </div>
+  <div class="fig"><svg viewBox="0 0 700 170" role="img" aria-label="Bars of height one over k"><g id="f5"></g></svg><div class="fc">The bars $\tfrac1k$ shrink, but their total keeps climbing past every number.</div></div>
+  <div class="toy"><span class="lab">TOY &middot; BOOK STACK</span>
+   <div class="row">Books <input type="range" id="k_n" min="1" max="31" value="4"> <b id="k_nv">4</b></div>
+   <canvas id="k_c" width="900" height="240"></canvas>
+   <div class="out" id="k_o"></div>
+  </div>
+  <div class="toy"><span class="lab">TOY &middot; HOW LONG TO PASS?</span>
+   <div class="row">How many terms until the sum passes <input type="number" id="h_t" min="1" max="15" value="10" style="width:70px"> ? <button id="h_go">Count</button></div>
+   <div class="out" id="h_o"></div>
+  </div>
+ </div>
+</section>
+
+<!-- 6 BASEL -->
+<section class="panel" id="s6" style="--i:5;--c:var(--rose)">
+ <div class="tread"><span class="num">6</span><div><small>Basel &middot; 1735</small><h2>Euler finds the secret of the squares</h2></div></div>
+ <div class="body">
+  <div class="story">
+   <div class="who">Pietro Mengoli, Jakob Bernoulli, Leonhard Euler</div>
+   <p class="big">What is $1 + \tfrac14 + \tfrac19 + \tfrac1{16} + \dots$ exactly?</p>
+   <p>Mengoli posed the question in 1650. Jakob Bernoulli and many others could show only that the sum is finite, by a comparison like the one in Tab 4 of Section 7.4: each term $\tfrac1{k^2}$ is below $\tfrac1{k(k-1)}$, which telescopes, so the sum stays under 2. Pinning down the value was the &ldquo;Basel problem&rdquo;, named after Bernoulli's home town.</p>
+   <p>In 1735 Euler, aged 28, treated $\tfrac{\sin x}{x}$ as an infinite product of factors $\left(1-\tfrac{x^2}{n^2\pi^2}\right)$ and compared the $x^2$ coefficient with the series for $\sin x$. Out came $\displaystyle\sum_{k=1}^{\infty}\frac1{k^2} = \frac{\pi^2}{6}\approx1.6449$. A circle constant had appeared in a sum about whole numbers. It also means that two whole numbers chosen at random have no common factor with probability $6/\pi^2 \approx 61\%$.</p>
+  </div>
+  <div class="fig"><svg viewBox="0 0 700 170" role="img" aria-label="Bars of height one over k squared"><g id="f6"></g></svg><div class="fc">Areas $\tfrac1{k^2}$ stack up towards $\tfrac{\pi^2}6$, shown as the dashed line.</div></div>
+  <div class="toy"><span class="lab">TOY &middot; PARTIAL SUMS</span>
+   <div class="row">Number of terms <input type="range" id="e_n" min="0" max="6" step="0.05" value="2"> <b id="e_nv"></b></div>
+   <canvas id="e_c" width="900" height="260"></canvas>
+   <div class="out" id="e_o"></div>
+  </div>
+ </div>
+</section>
+<!-- 7 PI -->
+<section class="panel" id="s7" style="--i:6;--c:var(--lilac)">
+ <div class="tread"><span class="num">7</span><div><small>Kerala, India &middot; 1400 to 1914</small><h2>The race to pi</h2></div></div>
+ <div class="body">
+  <div class="story">
+   <div class="who">Madhava, Nilakantha, Ramanujan</div>
+   <p class="big">$\dfrac{\pi}{4} = 1 - \dfrac13 + \dfrac15 - \dfrac17 + \dots$ This series bears the names Gregory and Leibniz, but astronomers in Kerala had it more than 250 years earlier.</p>
+   <p>Madhava of Sangamagrama (about 1340 to 1425) and the Kerala school found infinite series for sine, cosine, arctangent and $\pi$. Their work reached us through followers such as Nilakantha (born 1444), who gave a faster series for $\pi$. The Leibniz series is beautiful and hopelessly slow: about ten thousand terms for four correct digits.</p>
+   <p>In 1914 Srinivasa Ramanujan published dozens of series for $\pi$. One adds roughly 8 correct digits with every term. Its descendant, the Chudnovsky series, adds about 14 per term and has been used to compute more than a hundred trillion digits. The staircase is the same; the steps got much bigger.</p>
+  </div>
+  <div class="fig"><svg viewBox="0 0 700 150" role="img" aria-label="Partial sums of the Leibniz series zigzagging around pi"><g id="f7"></g></svg><div class="fc">Partial sums of the Leibniz series alternate above and below $\pi$, squeezing it from both sides.</div></div>
+  <div class="toy"><span class="lab">TOY &middot; DIGITS PER TERM</span>
+   <div class="row">Terms used <input type="range" id="p_t" min="1" max="40" value="3"> <b id="p_tv">3</b></div>
+   <div class="out" id="p_o"></div>
+  </div>
+ </div>
+</section>
+
+<!-- 8 RAMANUJAN -->
+<section class="panel" id="s8" style="--i:7;--c:var(--sun)">
+ <div class="tread"><span class="num">8</span><div><small>Madras and Cambridge &middot; 1913 to 1920</small><h2>The man who knew 1729</h2></div></div>
+ <div class="body">
+  <div class="story">
+   <div class="who">Srinivasa Ramanujan and G. H. Hardy</div>
+   <p class="big">In 1913 a clerk in Madras sent Cambridge a letter full of formulas, many without proof. G. H. Hardy first suspected a hoax, then decided he was reading the work of a genius.</p>
+   <p>Ramanujan came to England and in five years produced results on series, continued fractions and numbers that mathematicians are still unpacking. He died in 1920, aged 32. Hardy told of visiting him in hospital in a taxi numbered 1729, &ldquo;rather a dull number&rdquo;. Ramanujan replied at once that it is the smallest number that is a sum of two cubes in two different ways: $1729 = 1^3+12^3 = 9^3+10^3$.</p>
+   <p>With Hardy he also studied <b>partitions</b>: in how many ways can $n$ be written as a sum of positive whole numbers? For 4 there are five ways ($4$, $3+1$, $2+2$, $2+1+1$, $1+1+1+1$). The count $p(n)$ explodes: $p(100)$ is already 190,569,292. In 1918 they found a formula that predicts it astonishingly well, and Ramanujan found patterns such as $p(5n+4)$ always being a multiple of 5.</p>
+  </div>
+  <div class="fig"><svg viewBox="0 0 700 170" role="img" aria-label="Two ways to make 1729 from cubes"><g id="f8"></g></svg><div class="fc">Volumes: a cube of side 1 plus a cube of side 12, or a cube of side 9 plus a cube of side 10. Both total 1729.</div></div>
+  <div class="toy"><span class="lab">TOY &middot; TAXICAB FINDER</span>
+   <div class="row">Search sums of two positive cubes up to <select id="t_n"><option value="2000">2,000</option><option value="20000">20,000</option><option value="100000" selected>100,000</option><option value="1000000">1,000,000</option><option value="10000000">10,000,000</option></select> <button id="t_go">Find</button></div>
+   <div class="out" id="t_o"></div>
+  </div>
+  <div class="toy"><span class="lab">TOY &middot; PARTITION COUNTER</span>
+   <div class="row">$n$ = <input type="number" id="q_n" min="1" max="300" value="100" style="width:80px"> <button id="q_go">Count</button></div>
+   <div class="out" id="q_o"></div>
+  </div>
+ </div>
+</section>
+
+<!-- 9 COLLATZ -->
+<section class="panel" id="s9" style="--i:8;--c:var(--mint)">
+ <div class="tread"><span class="num">9</span><div><small>Hamburg &middot; 1937</small><h2>The hailstone rule nobody can tame</h2></div></div>
+ <div class="body">
+  <div class="story">
+   <div class="who">Lothar Collatz</div>
+   <p class="big">Pick any whole number. If it is even, halve it. If it is odd, triple it and add 1. Repeat. Does every start end at 1?</p>
+   <p>Start at 27 and the number climbs to 9,232 before crashing to 1 after 111 steps, like a hailstone tossed up and down in a cloud. Computers have checked every starting number up to more than $10^{20}$ and every one comes home. Nobody has a proof. The rule is a sequence defined by a recurrence, exactly the kind of object in Section 7.3, and yet it resists everything we know.</p>
+   <p>Paul Erd&#337;s said of it: &ldquo;Mathematics may not be ready for such problems.&rdquo; In 2019 Terence Tao proved that almost all starting numbers eventually fall to values that are tiny compared with where they started, the strongest result of its kind so far.</p>
+  </div>
+  <div class="fig"><div id="f9"></div><div class="fc">The journey of 27: 111 steps, a peak of 9,232.</div></div>
+  <div class="toy"><span class="lab">TOY &middot; HAILSTONES</span>
+   <div class="row">Start <input type="number" id="c_n" min="1" max="999999999" value="27" style="width:130px"> <button id="c_go">Go</button>
+   <button class="chip" data-n="27">27</button><button class="chip" data-n="97">97</button><button class="chip" data-n="871">871</button><button class="chip" data-n="6171">6171</button><button class="chip" data-n="77031">77031</button><button class="chip" data-n="837799">837799</button> <button id="c_best" class="alt">Longest under 100,000</button></div>
+   <canvas id="c_c" width="900" height="260"></canvas>
+   <div class="out" id="c_o"></div>
+  </div>
+ </div>
+</section>
+
+<!-- 10 OEIS -->
+<section class="panel" id="s10" style="--i:9;--c:var(--peach)">
+ <div class="tread"><span class="num">10</span><div><small>Cornell and New Jersey &middot; 1964 to today</small><h2>The library of every sequence</h2></div></div>
+ <div class="body">
+  <div class="story">
+   <div class="who">Neil Sloane</div>
+   <p class="big">You find the numbers $1, 2, 5, 14, 42, \dots$ in your research and wonder what they are. Where do you look?</p>
+   <p>As a graduate student at Cornell in the 1960s, Neil Sloane began copying sequences onto punched cards so he could recognise them when they turned up again. The collection became a book in 1973 (2,372 sequences), then a website in 1996, the On-Line Encyclopedia of Integer Sequences. It now holds over 370,000, each with a number such as A000045 for the Fibonacci numbers. The answer to the question above is the Catalan numbers, A000108, which count ways to bracket an expression, to triangulate polygons and to draw non-crossing arcs.</p>
+   <p>Mathematicians use it as a detective's database. A new problem gives you five or six terms; the library tells you whether anyone has met them before, and often hands you a formula for free.</p>
+  </div>
+  <div class="fig"><svg viewBox="0 0 700 170" role="img" aria-label="A card index drawer of sequences"><g id="f10"></g></svg><div class="fc">A drawer of sequence cards. The real thing is a website, searchable by its first few terms.</div></div>
+  <div class="toy"><span class="lab">TOY &middot; SEQUENCE DETECTIVE</span>
+   <div class="row"><input type="text" id="d_i" value="1, 2, 5, 14, 42" aria-label="terms"> <button id="d_go">Investigate</button></div>
+   <div class="row">Try: <button class="chip" data-s="2, 5, 8, 11, 14">2, 5, 8, 11, 14</button><button class="chip" data-s="3, 6, 12, 24, 48">3, 6, 12, 24, 48</button><button class="chip" data-s="2, 6, 12, 20, 30">2, 6, 12, 20, 30</button><button class="chip" data-s="1, 3, 4, 7, 11, 18">1, 3, 4, 7, 11, 18</button><button class="chip" data-s="1, 8, 27, 64, 125">1, 8, 27, 64</button><button class="chip" data-s="1, 5, 12, 22, 35">1, 5, 12, 22, 35</button><button class="chip" data-s="1, 2, 5, 12, 29">1, 2, 5, 12, 29</button></div>
+   <div class="out" id="d_o"></div>
+  </div>
+ </div>
+</section>
+
+<!-- 11 FRONTIER -->
+<section class="panel" id="s11" style="--i:10;--c:var(--rose)">
+ <div class="tread"><span class="num">11</span><div><small>The open stairs &middot; now</small><h2>Stairs nobody has finished climbing</h2></div></div>
+ <div class="body">
+  <div class="story">
+   <p class="big">Three landings on the unfinished part of the staircase.</p>
+   <p><b>Patterns inside the primes.</b> Primes look random, yet in 2004 Ben Green and Terence Tao proved that they contain arithmetic sequences of every length: $3, 5, 7$ has common difference 2; $199, 409, 619, \dots, 2089$ has 10 terms and difference 210. Their theorem says that for any length you ask, there is one, though it does not tell you where. The longest known example has 27 terms. The arithmetic sequences of Section 7.1 are hiding inside the primes.</p>
+   <p><b>The zeta function.</b> The sum of Panel 6 is $\zeta(2)$, where $\zeta(s)=\sum k^{-s}$. Euler also found $\zeta(4)=\tfrac{\pi^4}{90}$. In 1978 Roger Ap&eacute;ry proved that $\zeta(3)$ is irrational. Nobody knows whether $\zeta(5)$ is. Extend $\zeta$ to complex numbers and its zeros control how the primes are spread. Riemann's guess about those zeros (1859) is still unproved, with a million-dollar prize attached.</p>
+   <p><b>The hailstones.</b> Collatz, from Panel 9, remains open after almost ninety years.</p>
+  </div>
+  <div class="fig"><svg viewBox="0 0 700 120" role="img" aria-label="Ten primes in arithmetic progression"><g id="f11"></g></svg><div class="fc">Ten primes with common difference 210, starting at 199.</div></div>
+  <div class="toy"><span class="lab">TOY &middot; PRIME PROGRESSIONS</span>
+   <div class="row">Find the earliest run of <select id="g_l"></select> primes in arithmetic sequence <button id="g_go">Search</button></div>
+   <div class="out" id="g_o"></div>
+  </div>
+ </div>
+</section>
+</div>
+
+<section class="final">
+  <h2>Every sequence is a function in waiting</h2>
+  <p style="font-size:19px;max-width:680px;margin:0 auto">Look at how every staircase in this gate was described: step number in, value out. $n \mapsto n^2$, $n\mapsto F_n$, $n\mapsto \tfrac1{n^2}$. A sequence is a function whose inputs are $1, 2, 3, \dots$ Chapter 8 sets the inputs free, and the machines begin.</p>
+  <div class="cards3">
+   <div class="card"><h3>Read</h3><p class="sans" style="font-size:15px;margin:0">Search &ldquo;Archimedes Palimpsest&rdquo;, &ldquo;Ramanujan and Hardy letters&rdquo; and &ldquo;Neil Sloane OEIS&rdquo; for the stories behind Panels 2, 8 and 10.</p></div>
+   <div class="card"><h3>Explore</h3><p class="sans" style="font-size:15px;margin:0">Look up the sequences from the detective toy on the OEIS website. Find one whose formula surprises you, and ask what it counts.</p></div>
+   <div class="card"><h3>Climb</h3><p class="sans" style="font-size:15px;margin:0">Chapter 8 turns each of these staircases into a machine: input, rule, output. The next gate is called Machines of Thought.</p></div>
+  </div>
+</section>
+<section class="hon">
+  <div class="note"><b>Honest notes.</b> We know Zeno only through Aristotle and later writers, so the exact wording of his arguments is reconstructed. Dates for Pingala, Virahanka, Hemachandra and Madhava are approximate. Hardy's taxi story is his own account, retold. The claim that Kerala mathematicians had the arctangent series before Europe rests on surviving texts of their followers, and historians still study how far the work travelled. The count of OEIS entries and the longest known prime progression change over time. Facts in the toys (the 12,367 terms, the taxi numbers, the hailstone peaks, the partition counts) are computed live by the page.</div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const TAU=Math.PI*2, PHI=(1+Math.sqrt(5))/2;
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const fmtN=x=>Number(x).toLocaleString('en-US');
+function svgEl(inner,vb){return '<svg viewBox="'+vb+'">'+inner+'</svg>'}
+/* ---------- sky, stars, rail ---------- */
+const SK1=[[42,36,104],[150,80,150]], SK2=[[110,91,214],[226,120,130]];
+const mixc=(a,b,p)=>a.map((v,i)=>Math.round(v+(b[i]-v)*p));
+(function stars(){
+  const c=$('stars');const ctx=c.getContext('2d');
+  function size(){c.width=innerWidth;c.height=innerHeight}
+  size();addEventListener('resize',()=>{size();draw()});
+  const S=[];for(let i=0;i<140;i++)S.push([Math.random(),Math.random(),Math.random()*1.4+.3,Math.random()*TAU]);
+  function draw(t){ctx.clearRect(0,0,c.width,c.height);t=t||0;
+    S.forEach(s=>{const a=.5+.5*Math.sin(t/1200+s[3]);ctx.fillStyle='rgba(255,255,255,'+(.35+.5*a)+')';ctx.beginPath();ctx.arc(s[0]*c.width,s[1]*c.height,s[2],0,TAU);ctx.fill()})}
+  draw();
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){(function loop(t){draw(t);requestAnimationFrame(loop)})(0)}
+})();
+const PANELS=[];
+function buildRail(){
+  const r=$('rail');
+  for(let i=1;i<=11;i++){const a=document.createElement('a');a.href='#s'+i;a.textContent=i;a.id='r'+i;a.style.marginLeft=(i*3)+'px';a.setAttribute('aria-label','Step '+i);r.appendChild(a);PANELS.push($('s'+i))}
+}
+function onScroll(){
+  const m=document.documentElement.scrollHeight-innerHeight;
+  const p=m>0?Math.min(1,Math.max(0,scrollY/m)):0;
+  document.body.style.setProperty('--sky1','rgb('+mixc(SK1[0],SK1[1],p)+')');
+  document.body.style.setProperty('--sky2','rgb('+mixc(SK2[0],SK2[1],p)+')');
+  document.documentElement.style.setProperty('--stars',String(Math.max(.15,1-p*1.1)));
+  let cur=0;PANELS.forEach((el,i)=>{if(el.getBoundingClientRect().top<innerHeight*.5)cur=i+1});
+  PANELS.forEach((el,i)=>{const a=$('r'+(i+1));a.className=(i+1===cur?'on':(i+1<cur?'done':''))});
+}
+/* ---------- cover art ---------- */
+function coverArt(){
+  const q=.74;let s='';
+  const X=k=>650-420*Math.pow(q,k), Y=k=>230-170*(1-Math.pow(q,k));
+  s+='<circle cx="95" cy="70" r="34" fill="#fff4c9" opacity=".95"/><circle cx="108" cy="62" r="30" fill="#2a2468" opacity=".85"/>';
+  s+='<line x1="20" y1="60" x2="740" y2="60" stroke="#ffd166" stroke-width="2" stroke-dasharray="6 6" opacity=".8"/><text x="745" y="56" fill="#ffd166" font-size="13" text-anchor="end" font-family="Trebuchet MS,Arial">the limit</text>';
+  for(let k=0;k<16;k++){
+    const x0=X(k),x1=X(k+1),y0=Y(k),y1=Y(k+1);
+    s+='<path d="M'+x0+' '+y0+' L'+x1+' '+y0+' L'+x1+' '+y1+' L'+x1+' 260 L'+x0+' 260 Z" fill="'+(k%2?'#ffb37a':'#ff7a9c')+'" stroke="#fff4ec" stroke-width="1.4"/>';
+  }
+  const kx=3, fx=(X(kx)+X(kx+1))/2, fy=Y(kx);
+  s+='<g transform="translate('+fx+','+fy+')"><circle cx="0" cy="-26" r="7" fill="#fff"/><path d="M0 -19 L0 -4 M0 -14 L-8 -6 M0 -14 L8 -9 M0 -4 L-6 6 M0 -4 L6 6" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/></g>';
+  $('coverart').innerHTML='<svg viewBox="0 0 760 270" role="img" aria-label="A staircase whose steps shrink towards a limit">'+s+'</svg>';
+}
+/* ---------- shared geometry ---------- */
+function triangles(maxL){
+  const out=[];
+  (function rec(x1,x2,L){
+    const xm=(x1+x2)/2;
+    out.push({L:L,p:[[x1,x1*x1],[x2,x2*x2],[xm,xm*xm]]});
+    if(L<maxL){rec(x1,xm,L+1);rec(xm,x2,L+1)}
+  })(-1,1,0);
+  return out;
+}
+const TRI_COL=['#8f7bff','#ff7a9c','#ffd166','#46c2a0','#ffb37a','#6cb8ff','#c98cff','#ff9aa2'];
+function fibSq(n){
+  const sq=[{x:0,y:0,s:1,E:[0,0],C:[1,0],X:[1,1]}];
+  const box={x0:0,y0:0,x1:1,y1:1};let ex=1,ey=1;const dirs='RULD';
+  for(let i=2;i<=n;i++){
+    const d=dirs[(i-2)%4],w=box.x1-box.x0,h=box.y1-box.y0;let x,y,s,sh;
+    if(d==='R'){s=h;x=box.x1;y=box.y0;box.x1+=s;sh=[[x,y],[x,y+s]]}
+    else if(d==='U'){s=w;x=box.x0;y=box.y0-s;box.y0-=s;sh=[[x,y+s],[x+s,y+s]]}
+    else if(d==='L'){s=h;x=box.x0-s;y=box.y0;box.x0-=s;sh=[[x+s,y],[x+s,y+s]]}
+    else{s=w;x=box.x0;y=box.y1;box.y1+=s;sh=[[x,y],[x+s,y]]}
+    const C=(sh[0][0]===ex&&sh[0][1]===ey)?sh[1]:sh[0];
+    const X=[2*x+s-ex,2*y+s-ey];
+    sq.push({x:x,y:y,s:s,E:[ex,ey],C:C,X:X});ex=X[0];ey=X[1];
+  }
+  sq.box=box;return sq;
+}
+function arcPath(q,u,ox,oy){
+  const cx=ox+q.C[0]*u,cy=oy+q.C[1]*u,ex=ox+q.E[0]*u,ey=oy+q.E[1]*u,xx=ox+q.X[0]*u,xy=oy+q.X[1]*u;
+  const cr=(ex-cx)*(xy-cy)-(ey-cy)*(xx-cx);
+  return 'M'+ex+' '+ey+' A'+q.s*u+' '+q.s*u+' 0 0 '+(cr>0?1:0)+' '+xx+' '+xy;
+}
+function collatz(n){const a=[n];while(n!==1){n=n%2?3*n+1:n/2;a.push(n)}return a}
+/* ---------- static figures ---------- */
+function figures(){
+  // f2 parabola
+  let s='';const X2=x=>350+300*x,Y2=y=>232-200*y;
+  let d='M'+X2(-1)+' '+Y2(1);for(let i=-100;i<=100;i++){const x=i/100;d+=' L'+X2(x)+' '+Y2(x*x)}
+  s+='<path d="'+d+' Z" fill="#f3efff"/>';
+  triangles(2).forEach(t=>{s+='<polygon points="'+t.p.map(p=>X2(p[0])+','+Y2(p[1])).join(' ')+'" fill="'+TRI_COL[t.L]+'" stroke="#201a4a" stroke-width="1.3" opacity=".92"/>'});
+  s+='<path d="'+d.replace(/ Z$/,'')+'" fill="none" stroke="#201a4a" stroke-width="2.5"/>';
+  $('f2').innerHTML=s;
+  // f3 fibonacci
+  const sq=fibSq(8),u=13,ox=350-(sq.box.x0+(sq.box.x1-sq.box.x0)/2)*u,oy=150-(sq.box.y0+(sq.box.y1-sq.box.y0)/2)*u;
+  s='';const F=[1,1,2,3,5,8,13,21];
+  sq.forEach((q,i)=>{s+='<rect x="'+(ox+q.x*u)+'" y="'+(oy+q.y*u)+'" width="'+q.s*u+'" height="'+q.s*u+'" fill="'+TRI_COL[i%8]+'" opacity=".55" stroke="#201a4a" stroke-width="1.4"/>';
+    if(q.s>=2)s+='<text x="'+(ox+(q.x+q.s/2)*u)+'" y="'+(oy+(q.y+q.s/2)*u+5)+'" text-anchor="middle" font-family="Trebuchet MS,Arial" font-size="'+Math.min(22,q.s*u*.35)+'" fill="#201a4a">'+F[i]+'</text>'});
+  sq.forEach(q=>{s+='<path d="'+arcPath(q,u,ox,oy)+'" fill="none" stroke="#201a4a" stroke-width="2.6"/>'});
+  $('f3').innerHTML=s;
+  // f4 sunflower (svg)
+  const N=500,gt=137.50776405*Math.PI/180;s='';
+  for(let n=1;n<=N;n++){const r=Math.sqrt(n)/Math.sqrt(N)*135,a=n*gt;s+='<circle cx="'+(150+r*Math.cos(a)).toFixed(1)+'" cy="'+(150+r*Math.sin(a)).toFixed(1)+'" r="3.1" fill="hsl('+(45-n/N*30)+',90%,'+(62-n/N*22)+'%)"/>'}
+  $('f4').innerHTML='<svg viewBox="0 0 300 300" style="max-width:300px;margin:auto" role="img" aria-label="Sunflower seed head">'+s+'</svg>';
+  // f5 harmonic bars
+  s='';for(let k=1;k<=30;k++){const h=140/k;s+='<rect x="'+(20+(k-1)*21)+'" y="'+(155-h)+'" width="18" height="'+h+'" fill="'+(k%2?'#ffb37a':'#ff7a9c')+'" stroke="#201a4a" stroke-width="1"/>'}
+  s+='<text x="660" y="40" text-anchor="end" font-family="Trebuchet MS,Arial" font-size="14" fill="#201a4a">height 1/k</text>';$('f5').innerHTML=s;
+  // f6 squares of side 1/k
+  s='';let x=20;for(let k=1;k<=12;k++){const sd=140/k;s+='<rect x="'+x+'" y="'+(155-sd)+'" width="'+sd+'" height="'+sd+'" fill="'+TRI_COL[k%8]+'" opacity=".7" stroke="#201a4a" stroke-width="1"/>';x+=sd+3}
+  s+='<text x="680" y="40" text-anchor="end" font-family="Trebuchet MS,Arial" font-size="14" fill="#201a4a">areas 1/k&#178;</text>';$('f6').innerHTML=s;
+  // f7 leibniz zigzag
+  s='';const A=2.9,B=3.4,X7=v=>30+(v-A)/(B-A)*640;
+  s+='<line x1="30" y1="95" x2="670" y2="95" stroke="#201a4a" stroke-width="2"/>';
+  s+='<line x1="'+X7(Math.PI)+'" y1="40" x2="'+X7(Math.PI)+'" y2="110" stroke="#ff7a9c" stroke-width="3"/><text x="'+X7(Math.PI)+'" y="30" text-anchor="middle" font-family="Georgia" font-size="18" fill="#ff7a9c">&#960;</text>';
+  let sum=0;for(let k=0;k<10;k++){sum+=4*(k%2?-1:1)/(2*k+1);if(sum>=A&&sum<=B){s+='<circle cx="'+X7(sum)+'" cy="'+(k%2?112:78)+'" r="5" fill="'+(k%2?'#46c2a0':'#8f7bff')+'"/><text x="'+X7(sum)+'" y="'+(k%2?136:68)+'" text-anchor="middle" font-family="Trebuchet MS,Arial" font-size="11" fill="#201a4a">'+(k+1)+'</text>'}}
+  $('f7').innerHTML=s;
+  // f8 cubes
+  s='';const T=640,sc=T/1729;
+  [[1,1728,'1³','12³',40],[729,1000,'9³','10³',100]].forEach(r=>{
+    s+='<rect x="30" y="'+r[4]+'" width="'+r[0]*sc+'" height="40" fill="#ffd166" stroke="#201a4a" stroke-width="2"/>';
+    s+='<rect x="'+(30+r[0]*sc)+'" y="'+r[4]+'" width="'+r[1]*sc+'" height="40" fill="#8f7bff" opacity=".8" stroke="#201a4a" stroke-width="2"/>';
+    s+='<text x="'+(30+r[0]*sc+r[1]*sc/2)+'" y="'+(r[4]+26)+'" text-anchor="middle" font-family="Trebuchet MS,Arial" font-size="15" fill="#fff">'+r[3]+' = '+r[1]+'</text>';
+    s+=(r[0]<100?'<text x="34" y="'+(r[4]-6)+'" font-family="Trebuchet MS,Arial" font-size="13" fill="#201a4a">'+r[2]+' = '+r[0]+'</text>':'<text x="'+(30+r[0]*sc/2)+'" y="'+(r[4]+26)+'" text-anchor="middle" font-family="Trebuchet MS,Arial" font-size="13" fill="#201a4a">'+r[2]+' = '+r[0]+'</text>')});
+  s+='<text x="350" y="30" text-anchor="middle" font-family="Georgia" font-size="20" fill="#201a4a">1729</text>';
+  $('f8').innerHTML=s;
+  // f9 collatz 27
+  const P=collatz(27),mx=Math.max(...P);s='';let pts='';
+  P.forEach((v,i)=>{pts+=(20+i*(660/(P.length-1))).toFixed(1)+','+(190-v/mx*170).toFixed(1)+' '});
+  $('f9').innerHTML='<svg viewBox="0 0 700 200" style="width:100%" role="img" aria-label="Path of 27"><polyline points="'+pts+'" fill="none" stroke="#46c2a0" stroke-width="2.4"/><circle cx="'+(20+P.indexOf(mx)*(660/(P.length-1)))+'" cy="20" r="5" fill="#ff7a9c"/><text x="'+(20+P.indexOf(mx)*(660/(P.length-1))+10)+'" y="24" font-family="Trebuchet MS,Arial" font-size="13" fill="#201a4a">9232</text></svg>';
+  // f10 cards
+  s='';const cards=[['A000045','0, 1, 1, 2, 3, 5, 8, 13'],['A000108','1, 1, 2, 5, 14, 42, 132'],['A000040','2, 3, 5, 7, 11, 13, 17'],['A000290','0, 1, 4, 9, 16, 25, 36'],['A000217','0, 1, 3, 6, 10, 15, 21']];
+  cards.forEach((c,i)=>{s+='<g transform="translate('+(30+i*128)+','+(30+(i%2)*8)+') rotate('+(i%2?2:-2)+')"><rect width="120" height="118" rx="6" fill="#fff" stroke="#201a4a" stroke-width="2"/><rect width="120" height="22" rx="6" fill="'+TRI_COL[i]+'"/><text x="8" y="16" font-family="Courier New,monospace" font-size="12" font-weight="700" fill="#201a4a">'+c[0]+'</text><foreignObject x="6" y="28" width="108" height="86"><div xmlns="http://www.w3.org/1999/xhtml" style="font:12px Courier New,monospace;color:#201a4a;line-height:1.4">'+c[1]+', &hellip;</div></foreignObject></g>'});
+  $('f10').innerHTML=s;
+  // f11 prime AP
+  s='<line x1="30" y1="70" x2="670" y2="70" stroke="#201a4a" stroke-width="2"/>';const X11=v=>30+(v-150)/(2150-150)*640;
+  for(let k=0;k<10;k++){const v=199+210*k;s+='<circle cx="'+X11(v)+'" cy="70" r="7" fill="'+TRI_COL[k%8]+'" stroke="#201a4a" stroke-width="2"/><text x="'+X11(v)+'" y="'+(k%2?100:48)+'" text-anchor="middle" font-family="Trebuchet MS,Arial" font-size="12" fill="#201a4a">'+v+'</text>'}
+  $('f11').innerHTML=s;
+}
+/* ---------- film ---------- */
+const FILM={
+  dur:[9,10,10,12,11,10],
+  cap:[
+   'About 450 BC. Zeno says: to cross the road you must first cross half, then half of what is left, then half again. Infinitely many steps. Can you ever arrive?',
+   'Add the pieces: half, then a quarter, then an eighth. Each piece fills half of what is left of the square. After any number of pieces a sliver is still missing, and the sliver shrinks to nothing.',
+   'Turn the pieces into stairs. The steps get lower and narrower, yet they climb towards a fixed height. Infinitely many steps, a finite climb: $S_\\infty=\\frac{a}{1-r}$.',
+   'Another staircase: each step is the sum of the two before. 1, 1, 2, 3, 5, 8, 13, 21. Squares of these sizes fit together, and a spiral threads through them.',
+   'A staircase with a rule nobody can tame: halve if even, triple and add one if odd. Start at 27 and the hailstone climbs to 9,232 before falling to 1.',
+   'A staircase that never stops: $1,\\ \\tfrac12,\\ \\tfrac13,\\ \\tfrac14,\\ \\dots$ The steps shrink, but the total passes every number you name, just very slowly.'
+  ],
+  names:['Zeno','Pieces','Stairs','Fibonacci','Hailstone','Harmonic']
+};
+let ft=0,fplaying=true,flast=0,fscene=-1;
+const FSTART=[];(function(){let acc=0;FILM.dur.forEach(d=>{FSTART.push(acc);acc+=d});FILM.total=acc})();
+function fs(t){const k=innerWidth<700?1.5:1;return t.replace(/(\d+(?:\.\d+)?)px/,(m,n)=>(n*k).toFixed(1)+'px')}
+function drawFilm(){
+  const c=$('fc'),g=c.getContext('2d'),W=960,H=420;
+  g.setLineDash([]);g.textAlign='left';
+  g.clearRect(0,0,W,H);g.fillStyle='#fffdf7';g.fillRect(0,0,W,H);
+  let sc=0;for(let i=0;i<FSTART.length;i++){if(ft>=FSTART[i])sc=i}
+  const u=Math.min(1,(ft-FSTART[sc])/FILM.dur[sc]);
+  g.textBaseline='alphabetic';
+  if(sc===0){
+    const x0=70,x1=890,y=290;
+    g.strokeStyle='#201a4a';g.lineWidth=4;g.beginPath();g.moveTo(x0,y);g.lineTo(x1,y);g.stroke();
+    g.fillStyle='#201a4a';g.font=fs('700 15px Trebuchet MS,Arial');g.fillText('start',x0-20,y+30);g.fillText('finish',x1-22,y+30);
+    const p=1-Math.pow(2,-7*u);
+    for(let k=1;k<=7;k++){const pk=1-Math.pow(2,-k);if(pk<=p+1e-9){const x=x0+(x1-x0)*pk;
+      g.fillStyle='#8f7bff';g.fillRect(x-2,y-12,4,24);if(k<=4){g.fillStyle='#201a4a';g.font=fs('700 15px Trebuchet MS,Arial');g.fillText((Math.pow(2,k)-1)+'/'+Math.pow(2,k),x-16,y+52)}}}
+    const x=x0+(x1-x0)*p;
+    g.fillStyle='#ff7a9c';g.beginPath();g.arc(x,y-30,18,0,TAU);g.fill();g.strokeStyle='#201a4a';g.lineWidth=3;g.stroke();
+    g.fillStyle='#201a4a';g.font=fs('700 24px Georgia');g.fillText('Distance left: 1/'+Math.pow(2,Math.min(7,Math.floor(7*u)+1)),70,70);
+  } else if(sc===1){
+    const S=300,ox=90,oy=60;g.strokeStyle='#201a4a';g.lineWidth=3;g.strokeRect(ox,oy,S,S);
+    let x=ox,y=oy,w=S,h=S;const n=Math.min(9,Math.floor(u*10)+1);
+    for(let k=1;k<=n;k++){let rx,ry,rw,rh;
+      if(k%2){rw=w/2;rh=h;rx=x;ry=y;x+=rw;w-=rw}else{rw=w;rh=h/2;rx=x;ry=y;y+=rh;h-=rh}
+      g.fillStyle=TRI_COL[(k-1)%8];g.globalAlpha=.75;g.fillRect(rx,ry,rw,rh);g.globalAlpha=1;g.strokeStyle='#201a4a';g.lineWidth=1.5;g.strokeRect(rx,ry,rw,rh);
+      if(rw>(innerWidth<700?46:30)&&rh>(innerWidth<700?30:20)){g.fillStyle='#201a4a';g.font=fs('700 14px Trebuchet MS,Arial');g.fillText('1/'+Math.pow(2,k),rx+6,ry+18)}}
+    g.fillStyle='#201a4a';g.font=fs('700 26px Georgia');g.fillText('1/2 + 1/4 + … + 1/'+Math.pow(2,n),480,150);
+    g.fillText('= '+(1-Math.pow(.5,n)).toFixed(n>6?6:4),480,195);g.font=fs('700 17px Trebuchet MS,Arial');
+    g.fillText('missing: 1/'+Math.pow(2,n),480,240);g.fillText('as n grows the sum tends to 1',480,285);
+  } else if(sc===2){
+    const q=.78,n=Math.min(13,Math.floor(u*14)+1),Xs=k=>70+700*(1-Math.pow(q,k)),Ys=k=>360-290*(1-Math.pow(q,k));
+    g.strokeStyle='#ff7a9c';g.setLineDash([8,6]);g.lineWidth=2;g.beginPath();g.moveTo(40,70);g.lineTo(930,70);g.stroke();g.setLineDash([]);
+    g.fillStyle='#d9446f';g.font=fs('700 15px Trebuchet MS,Arial');g.fillText('limit',880,60);
+    for(let k=0;k<n;k++){const x0=Xs(k),x1=Xs(k+1),y1=Ys(k+1);g.fillStyle=k%2?'#ffb37a':'#8f7bff';g.fillRect(x0,y1,x1-x0,380-y1);g.strokeStyle='#201a4a';g.lineWidth=1.5;g.strokeRect(x0,y1,x1-x0,380-y1)}
+    const fx=(Xs(n-1)+Xs(n))/2,fy=Ys(n);g.fillStyle='#201a4a';g.beginPath();g.arc(fx,fy-24,8,0,TAU);g.fill();g.strokeStyle='#201a4a';g.lineWidth=3;g.beginPath();g.moveTo(fx,fy-16);g.lineTo(fx,fy-2);g.stroke();
+    g.fillStyle='#201a4a';g.font=fs('700 18px Trebuchet MS,Arial');g.fillText('steps climbed: '+n,60,40);
+  } else if(sc===3){
+    const sq=fibSq(8),k=Math.min(8,Math.floor(u*9)+1),un=16,bx=sq.box;
+    const ox=480-((bx.x0+bx.x1)/2)*un,oy=210-((bx.y0+bx.y1)/2)*un;
+    const F=[1,1,2,3,5,8,13,21];
+    for(let i=0;i<k;i++){const q=sq[i];g.fillStyle=TRI_COL[i%8];g.globalAlpha=.6;g.fillRect(ox+q.x*un,oy+q.y*un,q.s*un,q.s*un);g.globalAlpha=1;g.strokeStyle='#201a4a';g.lineWidth=1.5;g.strokeRect(ox+q.x*un,oy+q.y*un,q.s*un,q.s*un);
+      if(q.s>=2){g.fillStyle='#201a4a';g.font=fs('700 '+Math.min(26,q.s*un*.4)+'px Trebuchet MS,Arial');g.textAlign='center';g.fillText(F[i],ox+(q.x+q.s/2)*un,oy+(q.y+q.s/2)*un+6);g.textAlign='left'}}
+    g.strokeStyle='#201a4a';g.lineWidth=3;
+    for(let i=0;i<k;i++){const q=sq[i],cx=ox+q.C[0]*un,cy=oy+q.C[1]*un,ex=ox+q.E[0]*un,ey=oy+q.E[1]*un,xx=ox+q.X[0]*un,xy=oy+q.X[1]*un;
+      const a1=Math.atan2(ey-cy,ex-cx),a2=Math.atan2(xy-cy,xx-cx);let da=a2-a1;while(da>Math.PI)da-=TAU;while(da<=-Math.PI)da+=TAU;
+      g.beginPath();g.arc(cx,cy,q.s*un,a1,a2,da<0);g.stroke()}
+    g.fillStyle='#201a4a';g.font=fs('700 18px Trebuchet MS,Arial');g.fillText('1, 1, 2, 3, 5, 8, 13, 21, …',40,40);
+    if(k>2){g.fillText('ratio of last two: '+(F[k-1]/F[k-2]).toFixed(4),40,70)}
+  } else if(sc===4){
+    const P=collatz(27),mx=9232,m=Math.max(2,Math.min(P.length,Math.floor(u*1.1*P.length)));
+    g.strokeStyle='#e7e0ff';g.lineWidth=1;for(let i=0;i<5;i++){g.beginPath();g.moveTo(40,360-i*75);g.lineTo(920,360-i*75);g.stroke()}
+    g.strokeStyle='#46c2a0';g.lineWidth=3;g.beginPath();
+    for(let i=0;i<m;i++){const x=40+i*(880/(P.length-1)),y=360-P[i]/mx*320;if(i)g.lineTo(x,y);else g.moveTo(x,y)}g.stroke();
+    const i2=m-1;g.fillStyle='#ff7a9c';g.beginPath();g.arc(40+i2*(880/(P.length-1)),360-P[i2]/mx*320,7,0,TAU);g.fill();
+    g.fillStyle='#201a4a';g.font=fs('700 18px Trebuchet MS,Arial');g.fillText('start 27    step '+i2+'    value '+P[i2],40,36);
+    if(i2>=P.indexOf(mx)){g.fillText('peak 9,232',40+P.indexOf(mx)*(880/(P.length-1))+12,60)}
+  } else {
+    const n=Math.min(70,Math.floor(u*70)+1);let Hn=0;
+    for(let k=1;k<=n;k++)Hn+=1/k;
+    g.fillStyle='#201a4a';g.font=fs('700 18px Trebuchet MS,Arial');g.fillText('terms added: '+n,40,40);g.fillText('sum so far: '+Hn.toFixed(4),40,68);
+    for(let k=1;k<=n;k++){const h=250/k;g.fillStyle=k%2?'#ffb37a':'#ff7a9c';g.fillRect(40+(k-1)*12.4,380-h,10.5,h)}
+    g.fillStyle='#8f7bff';g.fillRect(700,380-Hn*40,220,Hn*40);g.strokeStyle='#201a4a';g.lineWidth=2;g.strokeRect(700,380-Hn*40,220,Hn*40);
+    g.fillStyle='#201a4a';g.font=fs('700 15px Trebuchet MS,Arial');g.fillText('running total',730,372-Hn*40);g.textAlign='right';g.fillText('12,367 terms to pass 10',930,100);g.textAlign='left';
+  }
+  const cs=$('fcap');if(fscene!==sc){fscene=sc;cs.innerHTML=FILM.cap[sc];mathRender(cs);
+    [...$('fchips').children].forEach((b,i)=>b.classList.toggle('on',i===sc))}
+}
+function filmLoop(ts){
+  if(!flast)flast=ts;const dt=Math.min(.1,(ts-flast)/1000);flast=ts;
+  if(fplaying){ft+=dt*parseFloat($('fspd').value);if(ft>=FILM.total)ft-=FILM.total}
+  drawFilm();requestAnimationFrame(filmLoop)
+}
+function initFilm(){
+  const ch=$('fchips');FILM.names.forEach((n,i)=>{const b=document.createElement('button');b.className='chip';b.textContent=n;b.onclick=()=>{ft=FSTART[i];drawFilm()};ch.appendChild(b)});
+  $('fplay').onclick=()=>{fplaying=!fplaying;$('fplay').textContent=fplaying?'Pause':'Play'};
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){fplaying=false;$('fplay').textContent='Play'}
+  drawFilm();requestAnimationFrame(filmLoop);
+}
+/* ---------- math rendering with offline fallback ---------- */
+function plainMath(s){
+  return s.replace(/\$([^$]+)\$/g,(m,t)=>t.replace(/\\[dt]?frac\{([^}]*)\}\{([^}]*)\}/g,'($1)/($2)').replace(/\\displaystyle|\\left|\\right|\\ /g,'').replace(/\\dots/g,'…').replace(/\\varphi/g,'φ').replace(/\\pi/g,'π').replace(/\\zeta/g,'ζ').replace(/\\times/g,'×').replace(/\\mapsto/g,'↦').replace(/\\infty/g,'∞').replace(/\\sum/g,'Σ').replace(/\\sqrt\{([^}]*)\}/g,'√($1)').replace(/\\sqrt/g,'√').replace(/\\circ/g,'°').replace(/\\([a-z]+)/g,'$1').replace(/[{}]/g,''));
+}
+function mathRender(el){
+  if(window.renderMathInElement){try{window.renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});return}catch(e){}}
+  if(el.id==='fcap')el.innerHTML=plainMath(el.innerHTML);
+}
+function mathAll(){
+  if(window.renderMathInElement){mathRender(document.body);return}
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>/^(SCRIPT|STYLE|CANVAS)$/.test(n.parentNode.nodeName)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  const L=[];while(w.nextNode())L.push(w.currentNode);
+  L.forEach(n=>{if(n.nodeValue.indexOf('$')>=0)n.nodeValue=plainMath(n.nodeValue)});
+}
+/* ---------- toys ---------- */
+function toyZeno(){
+  const r=Math.max(2,+$('z_r').value||10),h=Math.max(1,+$('z_h').value||100);
+  const D=h*r/(r-1),c=$('z_c'),g=c.getContext('2d'),W=900,x0=40,x1=860;
+  g.clearRect(0,0,W,120);g.fillStyle='#fffdf7';g.fillRect(0,0,W,120);
+  const X=d=>x0+(x1-x0)*d/(D*1.05);
+  g.strokeStyle='#201a4a';g.lineWidth=3;g.beginPath();g.moveTo(x0,80);g.lineTo(x1,80);g.stroke();
+  let A=0;const rows=[];
+  for(let k=1;k<=14;k++){const gap=h/Math.pow(r,k-1);A+=gap;
+    if(k<=7)rows.push([k,gap,A]);
+    g.fillStyle=k%2?'#8f7bff':'#ff7a9c';g.fillRect(X(A)-2,66,4,28);
+    if(k===1){g.fillStyle='#201a4a';g.font='700 12px Trebuchet MS,Arial';g.fillText('stage 1',X(A)-20,58)}}
+  g.fillStyle='#46c2a0';g.beginPath();g.arc(X(D),80,9,0,TAU);g.fill();g.strokeStyle='#201a4a';g.lineWidth=2;g.stroke();
+  g.fillStyle='#201a4a';g.font='700 13px Trebuchet MS,Arial';g.fillText('caught at '+D.toFixed(2)+' m',Math.min(X(D)-60,W-170),112);
+  g.fillText('start',x0-10,112);g.fillText('stages 2, 3, 4 \u2026 crowd into the last '+(D-h).toFixed(1)+' m',x0,30);
+  let t='<table class="t"><tr><th>stage</th><th>Achilles runs (m)</th><th>total (m)</th></tr>';
+  rows.forEach(q=>{t+='<tr><td>'+q[0]+'</td><td>'+q[1].toPrecision(5)+'</td><td>'+q[2].toPrecision(6)+'</td></tr>'});t+='</table>';
+  const gap20=h/Math.pow(r,19);
+  $('z_o').innerHTML=t+'Each stage is 1/'+r+' of the one before: a geometric series with a = '+h+' and common ratio 1/'+r+'.<br>Total: a/(1 − r) = <b>'+D.toFixed(3)+' m</b> (also h&middot;r/(r&minus;1)). Stage 20 is only '+gap20.toExponential(2)+' m long, yet the stages never run out.';
+}
+function toyArch(){
+  const n=+$('a_n').value;$('a_nv').textContent=n;
+  const g=$('a_c').getContext('2d');g.clearRect(0,0,900,300);g.fillStyle='#fffdf7';g.fillRect(0,0,900,300);
+  const X=x=>450+400*x,Y=y=>275-240*y;
+  g.beginPath();g.moveTo(X(-1),Y(1));for(let i=-100;i<=100;i++){const x=i/100;g.lineTo(X(x),Y(x*x))}g.closePath();g.fillStyle='#f3efff';g.fill();
+  triangles(n).forEach(t=>{g.beginPath();t.p.forEach((p,i)=>i?g.lineTo(X(p[0]),Y(p[1])):g.moveTo(X(p[0]),Y(p[1])));g.closePath();g.fillStyle=TRI_COL[t.L];g.globalAlpha=.9;g.fill();g.globalAlpha=1;g.strokeStyle='#201a4a';g.lineWidth=n>5?.6:1.4;g.stroke()});
+  g.beginPath();for(let i=-100;i<=100;i++){const x=i/100;i===-100?g.moveTo(X(x),Y(x*x)):g.lineTo(X(x),Y(x*x))}g.strokeStyle='#201a4a';g.lineWidth=3;g.stroke();
+  const num=Math.pow(4,n+1)-1,den=3*Math.pow(4,n),d=gcd(num,den),S=num/den;
+  $('a_o').innerHTML='Triangles used: <b>'+(Math.pow(2,n+1)-1)+'</b>. Total area in units of the first triangle: 1 + 1/4 + … + (1/4)<sup>'+n+'</sup> = <b>'+(num/d)+'/'+(den/d)+'</b> = '+S.toFixed(6)+'.<br>Archimedes’ exact value is <b>4/3</b> = 1.333333… so the fraction of the segment still uncovered is '+((1-S/(4/3))*100).toPrecision(3)+'%.';
+}
+function toyRhythm(){
+  const n=Math.min(7,Math.max(1,+$('b_n').value||4)),res=[];
+  (function rec(rem,cur){if(!rem){res.push(cur.join('+'));return}rec(rem-1,cur.concat(1));if(rem>=2)rec(rem-2,cur.concat(2))})(n,[]);
+  const F=[0,1,1];for(let i=3;i<=n+2;i++)F[i]=F[i-1]+F[i-2];
+  $('b_o').innerHTML=res.map(s=>'<span style="display:inline-block;background:#ece6ff;border-radius:8px;padding:2px 8px;margin:2px">'+s+'</span>').join(' ')+'<br><span class="sans">'+res.length+' rhythms. That is the Fibonacci number F<sub>'+(n+1)+'</sub> = '+F[n+1]+'.</span>';
+}
+function toyRatio(){
+  let a=Math.max(1,+$('r_a').value||1),b=Math.max(1,+$('r_b').value||1);
+  const u=[a,b];for(let i=2;i<12;i++)u.push(u[i-1]+u[i-2]);
+  let t='<table class="t"><tr><th>n</th><th>u<sub>n</sub></th><th>u<sub>n+1</sub> / u<sub>n</sub></th><th>error from φ</th></tr>';
+  for(let i=0;i<11;i++){const q=u[i+1]/u[i];t+='<tr><td>'+(i+1)+'</td><td>'+u[i]+'</td><td>'+q.toFixed(7)+'</td><td>'+(q-PHI).toExponential(2)+'</td></tr>'}
+  $('r_o').innerHTML=t+'</table>φ = 1.6180340… Whatever the two starting numbers, the ratios close in on it.';
+}
+function drawSeed(cv,N,deg,R){
+  const g=cv.getContext('2d'),W=cv.width,th=deg*Math.PI/180;g.clearRect(0,0,W,W);g.fillStyle='#fff8ea';g.fillRect(0,0,W,W);
+  const rad=Math.max(1.6,Math.min(5,W/2/Math.sqrt(N)*.8));
+  for(let n=1;n<=N;n++){const r=Math.sqrt(n)/Math.sqrt(N)*(W/2-12),a=n*th;g.fillStyle='hsl('+(48-n/N*34)+',92%,'+(62-n/N*24)+'%)';g.beginPath();g.arc(W/2+r*Math.cos(a),W/2+r*Math.sin(a),rad,0,TAU);g.fill()}
+}
+function toySeed(){
+  const d=+$('s_a').value,N=+$('s_n').value;$('s_av').textContent=d.toFixed(3);$('s_nv').textContent=N;
+  drawSeed($('s_c'),N,d);
+  const turn=d/360;let note;
+  if(Math.abs(d-137.50776)<0.02)note='Golden angle: no spokes, the seeds fill the disc evenly.';
+  else{let best=null;for(let q=1;q<=12;q++){const p=Math.round(turn*q);const e=Math.abs(turn-p/q);if(!best||e<best[0]-1e-9)best=[e,p,q];if(e<0.0015)break}
+    note=best[0]<0.004?'Close to '+(best[1])+'/'+best[2]+' of a turn, so the seeds fall into '+best[2]+' spokes with gaps between them.':'No simple fraction is close: the seeds spiral.'}
+  $('s_o').innerHTML=note;
+}
+function toyBooks(){
+  const n=+$('k_n').value;$('k_nv').textContent=n;
+  const g=$('k_c').getContext('2d');g.clearRect(0,0,900,240);g.fillStyle='#fffdf7';g.fillRect(0,0,900,240);
+  const L=240,xe=380,th=Math.min(18,190/n),yb=210;
+  g.fillStyle='#b98a5a';g.fillRect(0,yb,xe,30);g.strokeStyle='#201a4a';g.lineWidth=2;g.strokeRect(0,yb,xe,30);
+  for(let k=1;k<=n;k++){let o=0;for(let j=k;j<=n;j++)o+=1/(2*j);
+    const right=xe+o*L,left=right-L,y=yb-(n-k+1)*th;
+    g.fillStyle=TRI_COL[k%8];g.fillRect(left,y,L,th);g.strokeStyle='#201a4a';g.lineWidth=1.3;g.strokeRect(left,y,L,th)}
+  let H=0;for(let j=1;j<=n;j++)H+=1/j;
+  g.setLineDash([5,5]);g.strokeStyle='#d9446f';g.beginPath();g.moveTo(xe,20);g.lineTo(xe,yb);g.stroke();g.setLineDash([]);
+  g.fillStyle='#201a4a';g.font='700 14px Trebuchet MS,Arial';g.fillText('table edge',xe-70,16);
+  $('k_o').innerHTML='Top book hangs <b>'+(H/2).toFixed(4)+'</b> book lengths past the edge: ½(1 + ½ + … + 1/'+n+') = ½ × '+H.toFixed(4)+'.'+(H/2>=1?' <span class="good">More than a whole book length of air under the top book.</span>':'');
+}
+function toyHarm(){
+  const T=Math.min(15,Math.max(1,Math.round(+$('h_t').value||10)));let H=0,n=0;
+  while(H<=T){n++;H+=1/n}
+  const est=Math.exp(T-0.5772156649);
+  $('h_o').innerHTML='The sum first passes '+T+' at term number <b>'+fmtN(n)+'</b> (sum = '+H.toFixed(6)+').<br>Rule of thumb: H<sub>n</sub> ≈ ln n + 0.5772, so n ≈ e<sup>'+T+'−0.5772</sup> = '+fmtN(Math.round(est))+'. To pass 100 you would need about 1.5 × 10<sup>43</sup> terms.';
+}
+let BAS=null;
+function toyBasel(){
+  if(!BAS){BAS=new Float64Array(1000001);let s=0;for(let k=1;k<=1000000;k++){s+=1/(k*k);BAS[k]=s}}
+  const v=+$('e_n').value,N=Math.max(1,Math.round(Math.pow(10,v)));$('e_nv').textContent=fmtN(N);
+  const g=$('e_c').getContext('2d'),W=900,H=260;g.clearRect(0,0,W,H);g.fillStyle='#fffdf7';g.fillRect(0,0,W,H);
+  const X=lv=>50+lv/6*820,Y=s=>230-(s-1)/(2.05-1)*200,L=Math.PI*Math.PI/6;
+  g.strokeStyle='#e7e0ff';g.lineWidth=1;for(let i=0;i<=6;i++){g.beginPath();g.moveTo(X(i),20);g.lineTo(X(i),232);g.stroke();g.fillStyle='#777';g.font='12px Trebuchet MS,Arial';g.fillText('10^'+i,X(i)-10,250)}
+  g.setLineDash([7,5]);g.strokeStyle='#d9446f';g.lineWidth=2;g.beginPath();g.moveTo(50,Y(L));g.lineTo(870,Y(L));g.stroke();
+  g.strokeStyle='#46c2a0';g.beginPath();g.moveTo(50,Y(2));g.lineTo(870,Y(2));g.stroke();g.setLineDash([]);
+  g.font='700 13px Trebuchet MS,Arial';g.fillStyle='#d9446f';g.fillText('π²/6 = 1.6449…',700,Y(L)+16);g.fillStyle='#0a7d4b';g.fillText('bound 2 (from Section 7.4)',660,Y(2)-6);
+  g.strokeStyle='#8f7bff';g.lineWidth=3;g.beginPath();
+  for(let i=0;i<=300;i++){const lv=v*i/300,k=Math.max(1,Math.round(Math.pow(10,lv)));const x=X(lv),y=Y(BAS[k]);i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();
+  g.fillStyle='#201a4a';g.beginPath();g.arc(X(v),Y(BAS[N]),6,0,TAU);g.fill();
+  const S=BAS[N],err=L-S;
+  $('e_o').innerHTML='S<sub>'+fmtN(N)+'</sub> = <b>'+S.toFixed(9)+'</b><br>π²/6 − S = '+err.toExponential(3)+', and N × error = <b>'+(N*err).toFixed(4)+'</b>: the error is almost exactly 1/N, so each extra digit costs ten times more terms.<br>The telescoping bound gives S &lt; 2 − 1/N = '+(2-1/N).toFixed(9)+' (true).';
+}
+/* --- pi race (BigInt) --- */
+const SCL=10n**60n,PISTR='3.14159265358979323846264338327950288419716939937510';
+function isqrt(n){if(n<2n)return n;let x=BigInt(Math.floor(Math.sqrt(Number(n))));if(x<1n)x=1n;let y=(x+n/x)/2n;while(y<x||y>x+1n){x=y;y=(x+n/x)/2n;if(x===y)break}while(x*x>n)x-=1n;while((x+1n)*(x+1n)<=n)x+=1n;return x}
+function piLeib(t){let s=0n;for(let k=0;k<t;k++){const x=4n*SCL/BigInt(2*k+1);s+=k%2?-x:x}return s}
+function piNila(t){let s=3n*SCL;for(let k=1;k<t;k++){const x=4n*SCL/(BigInt(2*k)*BigInt(2*k+1)*BigInt(2*k+2));s+=k%2?x:-x}return s}
+function atanInv(x,t){let s=0n;const X=BigInt(x),X2=X*X;let p=SCL/X;for(let k=0;k<t;k++){const x1=p/BigInt(2*k+1);s+=k%2?-x1:x1;p/=X2}return s}
+function piMachin(t){return 16n*atanInv(5,t)-4n*atanInv(239,t)}
+function piRam(t){const s2=isqrt(2n*SCL*SCL);let a=SCL,sum=0n;const c=396n**4n;
+  for(let k=0;k<t;k++){const K=BigInt(k);sum+=a*(1103n+26390n*K);a=a*4n*(4n*K+1n)*(4n*K+2n)*(4n*K+3n)/((K+1n)**3n*c)}
+  return 9801n*SCL*SCL*SCL/(2n*s2*sum)}
+function fmtPi(v){const s=v.toString().padStart(61,'0'),ip=s.slice(0,-60),fr=s.slice(-60,-15);
+  const full=ip+'.'+fr;let m=0;while(m<full.length&&full[m]===PISTR[m])m++;
+  const dig=Math.max(0,m-2);
+  return ['<span class="mono"><span class="good">'+full.slice(0,m)+'</span><span style="color:#999">'+full.slice(m)+'</span></span>',dig]}
+function toyPi(){
+  const t=+$('p_t').value;$('p_tv').textContent=t;
+  const rows=[['Leibniz / Madhava','π/4 = 1 − 1/3 + 1/5 − …',piLeib(t)],['Nilakantha','3 + 4/(2·3·4) − 4/(4·5·6) + …',piNila(t)],['Machin (1706)','16 arctan(1/5) − 4 arctan(1/239)',piMachin(t)],['Ramanujan (1914)','1/π = (2√2/9801) Σ (4k)!(1103+26390k) / ((k!)⁴ 396<sup>4k</sup>)',piRam(t)]];
+  let h='<table class="t" style="text-align:left"><tr><th style="text-align:left">series</th><th>correct decimals</th><th style="text-align:left">value after '+t+' term'+(t>1?'s':'')+'</th></tr>';
+  rows.forEach(r=>{const f=fmtPi(r[2]);h+='<tr><td style="text-align:left"><b>'+r[0]+'</b><br><small>'+r[1]+'</small></td><td><b>'+f[1]+'</b></td><td style="text-align:left">'+f[0]+'</td></tr>'});
+  $('p_o').innerHTML=h+'</table>Green digits are correct. Slide to 40 terms: Leibniz is still fighting over its first decimal, while Ramanujan filled the screen after about six terms.';
+}
+/* --- taxicab, partitions --- */
+function toyTaxi(){
+  const N=+$('t_n').value,m=new Map();
+  for(let a=1;a*a*a*2<=N;a++)for(let b=a;a*a*a+b*b*b<=N;b++){const s=a*a*a+b*b*b;if(!m.has(s))m.set(s,[]);m.get(s).push([a,b])}
+  const hit=[...m].filter(x=>x[1].length>1).sort((x,y)=>x[0]-y[0]);
+  const sup=n=>n+'³';
+  $('t_o').innerHTML='Found <b>'+hit.length+'</b> numbers up to '+fmtN(N)+' that are a sum of two positive cubes in at least two ways. The first '+Math.min(10,hit.length)+':<br>'+hit.slice(0,10).map(h=>'<b>'+fmtN(h[0])+'</b> = '+h[1].map(p=>sup(p[0])+' + '+sup(p[1])).join(' = ')).join('<br>')+(hit.length>10?'<br>&hellip;':'')+'<br>The smallest is <b>1729</b>. The next taxicab number with <i>three</i> ways, 87,539,319, is far out of reach of this little search.';
+}
+function toyPart(){
+  const n=Math.min(300,Math.max(1,Math.round(+$('q_n').value||100)));
+  const p=[1n];for(let i=1;i<=n;i++)p.push(0n);for(let k=1;k<=n;k++)for(let i=k;i<=n;i++)p[i]+=p[i-k];
+  const act=p[n],apx=Math.exp(Math.PI*Math.sqrt(2*n/3))/(4*n*Math.sqrt(3)),ratio=apx/Number(act);
+  const s=act.toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');
+  $('q_o').innerHTML='p('+n+') = <b>'+s+'</b><br>Hardy–Ramanujan (1918): e<sup>π√(2n/3)</sup> / (4n√3) = '+apx.toPrecision(5)+', which is '+((ratio-1)*100).toFixed(2)+'% off.'+(n%5===4?'<br>n ≡ 4 (mod 5), so Ramanujan’s congruence says p(n) is a multiple of 5: '+(act%5n===0n?'<span class="good">yes</span>':'<span class="bad">no</span>')+'.':'');
+}
+/* --- collatz --- */
+function toyCollatz(){
+  let n=Math.min(999999999,Math.max(1,Math.round(+$('c_n').value||27)));$('c_n').value=n;
+  const P=collatz(n),mx=Math.max(...P),g=$('c_c').getContext('2d'),W=900,H=260;
+  g.clearRect(0,0,W,H);g.fillStyle='#fffdf7';g.fillRect(0,0,W,H);
+  g.strokeStyle='#e7e0ff';for(let i=0;i<5;i++){g.beginPath();g.moveTo(40,230-i*50);g.lineTo(870,230-i*50);g.stroke()}
+  g.strokeStyle='#46c2a0';g.lineWidth=2.4;g.beginPath();P.forEach((v,i)=>{const x=40+i*(830/Math.max(1,P.length-1)),y=230-v/mx*200;i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();
+  const ip=P.indexOf(mx);g.fillStyle='#ff7a9c';g.beginPath();g.arc(40+ip*(830/Math.max(1,P.length-1)),230-200,6,0,TAU);g.fill();
+  g.fillStyle='#201a4a';g.font='700 14px Trebuchet MS,Arial';g.fillText('peak '+fmtN(mx),Math.min(740,50+ip*(830/Math.max(1,P.length-1))),30);
+  let ev=0,od=0;for(let i=0;i<P.length-1;i++){P[i]%2?od++:ev++}
+  $('c_o').innerHTML='Start <b>'+fmtN(n)+'</b>: reaches 1 after <b>'+(P.length-1)+'</b> steps ('+ev+' halvings, '+od+' triplings). Highest value on the way: <b>'+fmtN(mx)+'</b> ('+(mx/n).toFixed(1)+'× the start).';
+}
+function collatzBest(){let bn=1,bs=0;for(let n=1;n<100000;n++){let x=n,s=0;while(x!==1){x=x%2?3*x+1:x/2;s++}if(s>bs){bs=s;bn=n}}$('c_n').value=bn;toyCollatz()}
+/* --- detective --- */
+function seqLib(){
+  const L=[],N=30;
+  const add=(a,name,f)=>L.push({a:a,name:name,t:f});
+  add('A000040','prime numbers',(()=>{const r=[];for(let n=2;r.length<N;n++){let p=true;for(let d=2;d*d<=n;d++)if(n%d===0){p=false;break}if(p)r.push(n)}return r})());
+  const fn=f=>Array.from({length:N},(_,n)=>f(n));
+  add('A000290','squares n²',fn(n=>n*n));add('A000578','cubes n³',fn(n=>n*n*n));
+  add('A000217','triangular numbers n(n+1)/2',fn(n=>n*(n+1)/2));add('A002378','oblong numbers n(n+1)',fn(n=>n*(n+1)));
+  add('A000326','pentagonal numbers n(3n−1)/2',fn(n=>n*(3*n-1)/2));add('A000124','lazy caterer: n(n+1)/2 + 1',fn(n=>n*(n+1)/2+1));
+  add('A005408','odd numbers',fn(n=>2*n+1));add('A005843','even numbers',fn(n=>2*n));
+  add('A000079','powers of 2',fn(n=>Math.pow(2,n)));add('A000244','powers of 3',fn(n=>Math.pow(3,n)));add('A000225','2ⁿ − 1',fn(n=>Math.pow(2,n)-1));
+  const rec=(a,b,p,q)=>{const r=[a,b];while(r.length<N)r.push(p*r[r.length-1]+q*r[r.length-2]);return r};
+  add('A000045','Fibonacci numbers',rec(0,1,1,1));add('A000032','Lucas numbers',rec(2,1,1,1));add('A000129','Pell numbers',rec(0,1,2,1));add('A001045','Jacobsthal numbers',rec(0,1,1,2));
+  const f=[1];for(let i=1;i<18;i++)f.push(f[i-1]*i);add('A000142','factorials n!',f);
+  const cat=[1];for(let n=0;n<16;n++)cat.push(Math.round(cat[n]*2*(2*n+1)/(n+2)));add('A000108','Catalan numbers',cat);
+  const cb=[1];for(let n=0;n<16;n++)cb.push(Math.round(cb[n]*2*(2*n+1)/(n+1)));add('A000984','central binomial coefficients C(2n, n)',cb);
+  const p=[1];for(let i=1;i<=40;i++)p.push(0);for(let k=1;k<=40;k++)for(let i=k;i<=40;i++)p[i]+=p[i-k];add('A000041','partition numbers p(n)',p);
+  return L;
+}
+function lc(parts){let o='';parts.forEach(function(q,i){const c=q[0],v=q[1];if(!c&&(v||parts.length>1))return;const neg=c<0,a=Math.abs(c);const num=(a===1&&v)?'':String(a);o+=(o===''?(neg?'\u2212':''):(neg?' \u2212 ':' + '))+num+v});return o||'0'}
+function toyDetect(){
+  const raw=$('d_i').value.split(/[\s,;]+/).filter(x=>x!=='').map(Number);
+  if(raw.length<3||raw.some(x=>!isFinite(x))){$('d_o').innerHTML='Type at least three numbers separated by commas.';return}
+  const u=raw.slice(0,12);let out='';
+  const rows=[u.slice()];while(rows[rows.length-1].length>1&&rows.length<6){const r=rows[rows.length-1];if(r.every(x=>x===r[0]))break;rows.push(r.slice(1).map((x,i)=>x-r[i]))}
+  out+='<div class="mono" style="font-size:13px;line-height:1.5">'+rows.map((r,i)=>(i?'diff '+i+': ':'terms:  ')+r.join(', ')).join('<br>')+'</div>';
+  const last=rows[rows.length-1];const msgs=[];
+  if(last.length>=2&&last.every(x=>x===last[0])){
+    const deg=rows.length-1;
+    if(deg===0)msgs.push('Constant sequence.');
+    else{const rr=rows.map(r=>r.slice());
+      for(let s=0;s<3;s++){rr[deg].push(last[0]);for(let j=deg-1;j>=0;j--)rr[j].push(rr[j][rr[j].length-1]+rr[j+1][rr[j+1].length-1])}
+      const nxt=rr[0].slice(u.length,u.length+3);
+      const nm=['','linear (arithmetic)','quadratic','cubic','quartic'][deg]||('degree '+deg);
+      let f='';if(deg===1)f=' u<sub>n</sub> = '+lc([[last[0],'n'],[u[0]-last[0],'']])+'.';if(deg===2){const a=last[0]/2,b=rows[1][0]-3*a,c=u[0]-a-b;f=' u<sub>n</sub> = '+lc([[a,'n²'],[b,'n'],[c,'']])+'.'}
+      msgs.push('Constant row '+deg+': a <b>'+nm+'</b> sequence.'+f+' Next terms: <b>'+nxt.join(', ')+'</b>.')}}
+  const ratios=u.slice(1).map((x,i)=>x/u[i]);
+  if(u[0]!==0&&u.every(x=>x!==0)&&ratios.every(r=>Math.abs(r-ratios[0])<1e-9)&&ratios[0]!==1)msgs.push('Constant ratio '+ratios[0]+': a <b>geometric</b> sequence, u<sub>n</sub> = '+u[0]+' × '+ratios[0]+'<sup>n−1</sup>.');
+  if(u.length>=5){const [a0,a1,a2,a3]=u;const det=a1*a1-a0*a2;
+    if(Math.abs(det)>1e-9){const p=(a2*a1-a0*a3)/det,q=(a1*a3-a2*a2)/det;
+      let ok=true;for(let i=2;i<u.length;i++)if(Math.abs(u[i]-(p*u[i-1]+q*u[i-2]))>1e-6)ok=false;
+      if(ok&&Number.isInteger(p)&&Number.isInteger(q)&&q!==0)msgs.push('Recurrence found: <b>u<sub>n+2</sub> = '+lc([[p,'u<sub>n+1</sub>'],[q,'u<sub>n</sub>']])+'</b>. Next term: '+(p*u[u.length-1]+q*u[u.length-2])+'.')}}
+  const lib=seqLib(),hits=[];
+  lib.forEach(s=>{for(let o=0;o+u.length<=s.t.length;o++){let ok=true;for(let i=0;i<u.length;i++)if(s.t[o+i]!==u[i]){ok=false;break}if(ok){hits.push(s.a+': '+s.name+' (terms '+s.t.slice(o,o+u.length).join(', ')+' then <b>'+s.t.slice(o+u.length,o+u.length+3).join(', ')+'</b>)');break}}});
+  out+='<p style="margin:8px 0">'+(msgs.length?msgs.join('<br>'):'No constant difference row, ratio or simple recurrence found.')+'</p>';
+  out+=hits.length?'<p style="margin:6px 0"><b>Library match'+(hits.length>1?'es':'')+':</b><br>'+hits.join('<br>')+'</p>':'<p style="margin:6px 0">Not in this little library of 20 famous sequences. The real OEIS has over 370,000, so try it there.</p>';
+  $('d_o').innerHTML=out;
+}
+/* --- prime progressions --- */
+function toyPrimeAP(){
+  const L=+$('g_l').value,PR=[2,3,5,7,11,13];let prim=1;PR.forEach(q=>{if(q<=L)prim*=q});
+  const caps=[60,300,2000,10000,60000,400000];let best=null,used=0;
+  for(const cap of caps){
+    used=cap;const sv=new Uint8Array(cap+1).fill(1);sv[0]=sv[1]=0;for(let i=2;i*i<=cap;i++)if(sv[i])for(let j=i*i;j<=cap;j+=i)sv[j]=0;
+    for(let p=2;p<=cap;p++){if(!sv[p])continue;const step=p<=L?1:prim;
+      for(let d=step;p+(L-1)*d<=cap;d+=step){const last=p+(L-1)*d;if(best&&last>=best[0])break;let ok=true;for(let k=1;k<L;k++)if(!sv[p+k*d]){ok=false;break}if(ok){best=[last,p,d];break}}}
+    if(best)break}
+  if(!best){$('g_o').innerHTML='Nothing found below 400,000.';return}
+  const terms=[];for(let k=0;k<L;k++)terms.push(best[1]+k*best[2]);
+  $('g_o').innerHTML='Earliest run of '+L+' primes: <b>'+terms.join(', ')+'</b><br>Common difference <b>'+best[2]+'</b>.'+(best[1]>L?' Why so big? Any prime smaller than '+(L+1)+' that does not divide the difference would divide one of the terms, so the difference has to be a multiple of '+prim+'.':' (It starts small enough to use the prime itself as an escape.)');
+}
+/* ---------- wiring ---------- */
+function on(id,ev,fn){$(id).addEventListener(ev,fn)}
+function init(){
+  buildRail();coverArt();figures();
+  const sel=$('g_l');for(let l=3;l<=11;l++){const o=document.createElement('option');o.value=l;o.textContent=l;if(l===8)o.selected=true;sel.appendChild(o)}
+  on('z_go','click',toyZeno);on('z_r','input',toyZeno);on('z_h','input',toyZeno);toyZeno();
+  on('a_n','input',toyArch);toyArch();
+  on('b_go','click',toyRhythm);on('b_n','input',toyRhythm);toyRhythm();
+  on('r_go','click',toyRatio);document.querySelectorAll('#s3 .chip').forEach(b=>b.onclick=()=>{$('r_a').value=b.dataset.a;$('r_b').value=b.dataset.b;toyRatio()});toyRatio();
+  on('s_a','input',toySeed);on('s_n','input',toySeed);
+  document.querySelectorAll('#s4 .chip').forEach(b=>b.onclick=()=>{$('s_a').value=b.dataset.v;toySeed()});toySeed();
+  on('k_n','input',toyBooks);toyBooks();on('h_go','click',toyHarm);on('h_t','input',toyHarm);toyHarm();
+  on('e_n','input',toyBasel);toyBasel();
+  on('p_t','input',toyPi);toyPi();
+  on('t_go','click',toyTaxi);on('t_n','change',toyTaxi);toyTaxi();
+  on('q_go','click',toyPart);on('q_n','input',toyPart);toyPart();
+  on('c_go','click',toyCollatz);document.querySelectorAll('#s9 .chip').forEach(b=>b.onclick=()=>{$('c_n').value=b.dataset.n;toyCollatz()});on('c_best','click',collatzBest);toyCollatz();
+  on('d_go','click',toyDetect);on('d_i','keydown',e=>{if(e.key==='Enter')toyDetect()});document.querySelectorAll('#s10 .chip').forEach(b=>b.onclick=()=>{$('d_i').value=b.dataset.s;toyDetect()});toyDetect();
+  on('g_go','click',toyPrimeAP);on('g_l','change',toyPrimeAP);toyPrimeAP();
+  initFilm();
+  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+}
+document.addEventListener('DOMContentLoaded',init);
+addEventListener('load',()=>{mathAll();});
+
+</script>
+<footer class="shen-footer"><svg viewBox="0 0 100 100" role="img" aria-label="申 Shen Studio"><rect width="100" height="100" rx="12" fill="#B3261E"/><path d="M41.57 27.7V42.46H27.58V27.7ZM15.1 25.34V70.78H16.95C22.18 70.78 27.58 67.91 27.58 66.65V62.18H41.57V90H44.01C48.82 90 54.3 86.88 54.3 85.62V62.18H68.97V68.93H71.07C75.37 68.93 81.53 66.65 81.61 65.89V29.64C83.38 29.3 84.39 28.55 84.9 27.87L73.69 19.19L68.12 25.34H54.3V13.96C56.74 13.62 57.33 12.7 57.5 11.52L41.57 10V25.34H28.42L15.1 20.2ZM54.3 27.7H68.97V42.46H54.3ZM41.57 59.82H27.58V44.82H41.57ZM54.3 59.82V44.82H68.97V59.82Z" fill="#FFFFFF"/></svg><span><b>Shen Studio</b> · Designed by Mr. Shen</span></footer>
+<div class="shen-print-mark" aria-hidden="true"><svg viewBox="0 0 100 100" role="img" aria-label="申 Shen Studio"><rect width="100" height="100" rx="12" fill="#B3261E"/><path d="M41.57 27.7V42.46H27.58V27.7ZM15.1 25.34V70.78H16.95C22.18 70.78 27.58 67.91 27.58 66.65V62.18H41.57V90H44.01C48.82 90 54.3 86.88 54.3 85.62V62.18H68.97V68.93H71.07C75.37 68.93 81.53 66.65 81.61 65.89V29.64C83.38 29.3 84.39 28.55 84.9 27.87L73.69 19.19L68.12 25.34H54.3V13.96C56.74 13.62 57.33 12.7 57.5 11.52L41.57 10V25.34H28.42L15.1 20.2ZM54.3 27.7H68.97V42.46H54.3ZM41.57 59.82H27.58V44.82H41.57ZM54.3 59.82V44.82H68.97V59.82Z" fill="#FFFFFF"/></svg><span>Shen Studio</span></div>
+
+<a class="homebtn gatehome" href="../index.html#horizon" aria-label="Back to the Maths Atlas home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Home</a>
+<!-- table-scroll-fix --><style id="tblfix">.katex{position:relative}.tblwrap{position:relative;display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.tblwrap>table{display:table!important;overflow:visible!important;max-width:none!important}</style><script id="tblfix-js">(function(){function wrap(){document.querySelectorAll("table").forEach(function(t){var p=t.parentElement;if(!p||p.classList.contains("tblwrap"))return;var w=document.createElement("div");w.className="tblwrap";p.insertBefore(w,t);w.appendChild(t);});}function go(){wrap();new MutationObserver(wrap).observe(document.body,{childList:true,subtree:true});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();</script><!-- end table-scroll-fix -->
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4572b9e5c4984cd3a0d53765770f398c"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

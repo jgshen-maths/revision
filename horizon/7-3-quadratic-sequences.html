@@ -1,0 +1,2189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style id="tw">/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
+@layer properties;
+@layer theme, base, components, utilities;
+@layer theme {
+  :root, :host {
+    --font-sans: "Avenir Next","Segoe UI",system-ui,sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+    --color-red-700: oklch(50.5% 0.213 27.518);
+    --color-amber-50: oklch(98.7% 0.022 95.277);
+    --color-amber-400: oklch(82.8% 0.189 84.429);
+    --color-amber-700: oklch(55.5% 0.163 48.998);
+    --color-amber-800: oklch(47.3% 0.137 46.201);
+    --color-emerald-700: oklch(50.8% 0.118 165.612);
+    --color-teal-50: #f1f3fb;
+    --color-teal-200: #c9d0ef;
+    --color-teal-600: #3b4fa8;
+    --color-teal-700: #33449a;
+    --color-slate-100: oklch(96.8% 0.007 247.896);
+    --color-slate-300: oklch(86.9% 0.022 252.894);
+    --color-slate-400: oklch(70.4% 0.04 256.788);
+    --color-slate-500: oklch(55.4% 0.046 257.417);
+    --color-slate-600: oklch(44.6% 0.043 257.281);
+    --color-slate-700: oklch(37.2% 0.044 257.287);
+    --color-slate-800: oklch(27.9% 0.041 260.031);
+    --spacing: 0.25rem;
+    --text-xs: 0.75rem;
+    --text-xs--line-height: calc(1 / 0.75);
+    --text-sm: 0.875rem;
+    --text-sm--line-height: calc(1.25 / 0.875);
+    --text-lg: 1.125rem;
+    --text-lg--line-height: calc(1.75 / 1.125);
+    --text-xl: 1.25rem;
+    --text-xl--line-height: calc(1.75 / 1.25);
+    --text-2xl: 1.5rem;
+    --text-2xl--line-height: calc(2 / 1.5);
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --leading-relaxed: 1.625;
+    --radius-lg: 0.5rem;
+    --ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --default-font-family: var(--font-sans);
+    --default-mono-font-family: var(--font-mono);
+  }
+}
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+  html, :host {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    font-family: var(--default-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji');
+    font-feature-settings: var(--default-font-feature-settings, normal);
+    font-variation-settings: var(--default-font-variation-settings, normal);
+    -webkit-tap-highlight-color: transparent;
+  }
+  hr {
+    height: 0;
+    color: inherit;
+    border-top-width: 1px;
+  }
+  abbr:where([title]) {
+    -webkit-text-decoration: underline dotted;
+    text-decoration: underline dotted;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  a {
+    color: inherit;
+    -webkit-text-decoration: inherit;
+    text-decoration: inherit;
+  }
+  b, strong {
+    font-weight: bolder;
+  }
+  code, kbd, samp, pre {
+    font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace);
+    font-feature-settings: var(--default-mono-font-feature-settings, normal);
+    font-variation-settings: var(--default-mono-font-variation-settings, normal);
+    font-size: 1em;
+  }
+  small {
+    font-size: 80%;
+  }
+  sub, sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+  sub {
+    bottom: -0.25em;
+  }
+  sup {
+    top: -0.5em;
+  }
+  table {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+  :-moz-focusring:where(:not(iframe)) {
+    outline: auto;
+  }
+  progress {
+    vertical-align: baseline;
+  }
+  summary {
+    display: list-item;
+  }
+  ol, ul, menu {
+    list-style: none;
+  }
+  img, svg, video, canvas, audio, iframe, embed, object {
+    display: block;
+    vertical-align: middle;
+  }
+  img, video {
+    max-width: 100%;
+    height: auto;
+  }
+  button, input, select, optgroup, textarea, ::file-selector-button {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+  :where(select:is([multiple], [size])) optgroup {
+    font-weight: bolder;
+  }
+  :where(select:is([multiple], [size])) optgroup option {
+    padding-inline-start: 20px;
+  }
+  ::file-selector-button {
+    margin-inline-end: 4px;
+  }
+  ::placeholder {
+    opacity: 1;
+  }
+  @supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
+    ::placeholder {
+      color: currentcolor;
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, currentcolor 50%, transparent);
+      }
+    }
+  }
+  textarea {
+    resize: vertical;
+  }
+  ::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+  ::-webkit-date-and-time-value {
+    min-height: 1lh;
+    text-align: inherit;
+  }
+  ::-webkit-datetime-edit {
+    display: inline-flex;
+  }
+  ::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+  }
+  ::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field {
+    padding-block: 0;
+  }
+  ::-webkit-calendar-picker-indicator {
+    line-height: 1;
+  }
+  :-moz-ui-invalid {
+    box-shadow: none;
+  }
+  button, input:where([type='button'], [type='reset'], [type='submit']), ::file-selector-button {
+    appearance: button;
+  }
+  ::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
+    height: auto;
+  }
+  [hidden]:where(:not([hidden='until-found'])) {
+    display: none !important;
+  }
+}
+@layer utilities {
+  .mt-1 {
+    margin-top: var(--spacing);
+  }
+  .mt-2 {
+    margin-top: calc(var(--spacing) * 2);
+  }
+  .mt-3 {
+    margin-top: calc(var(--spacing) * 3);
+  }
+  .mt-4 {
+    margin-top: calc(var(--spacing) * 4);
+  }
+  .mt-5 {
+    margin-top: calc(var(--spacing) * 5);
+  }
+  .mt-6 {
+    margin-top: calc(var(--spacing) * 6);
+  }
+  .mt-8 {
+    margin-top: calc(var(--spacing) * 8);
+  }
+  .mb-1 {
+    margin-bottom: var(--spacing);
+  }
+  .mb-2 {
+    margin-bottom: calc(var(--spacing) * 2);
+  }
+  .mb-3 {
+    margin-bottom: calc(var(--spacing) * 3);
+  }
+  .mb-4 {
+    margin-bottom: calc(var(--spacing) * 4);
+  }
+  .mb-5 {
+    margin-bottom: calc(var(--spacing) * 5);
+  }
+  .block {
+    display: block;
+  }
+  .flex {
+    display: flex;
+  }
+  .grid {
+    display: grid;
+  }
+  .hidden {
+    display: none;
+  }
+  .inline-block {
+    display: inline-block;
+  }
+  .table {
+    display: table;
+  }
+  .min-w-0 {
+    min-width: 0px;
+  }
+  .flex-1 {
+    flex: 1;
+  }
+  .border-collapse {
+    border-collapse: collapse;
+  }
+  .cursor-pointer {
+    cursor: pointer;
+  }
+  .list-decimal {
+    list-style-type: decimal;
+  }
+  .list-disc {
+    list-style-type: disc;
+  }
+  .grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .flex-wrap {
+    flex-wrap: wrap;
+  }
+  .items-center {
+    align-items: center;
+  }
+  .items-start {
+    align-items: flex-start;
+  }
+  .gap-2 {
+    gap: calc(var(--spacing) * 2);
+  }
+  .gap-3 {
+    gap: calc(var(--spacing) * 3);
+  }
+  .gap-4 {
+    gap: calc(var(--spacing) * 4);
+  }
+  :where(.space-y-1 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(var(--spacing) * var(--tw-space-y-reverse));
+    margin-block-end: calc(var(--spacing) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  .gap-x-6 {
+    column-gap: calc(var(--spacing) * 6);
+  }
+  .gap-y-1 {
+    row-gap: var(--spacing);
+  }
+  .overflow-x-auto {
+    overflow-x: auto;
+  }
+  .rounded {
+    border-radius: 0.25rem;
+  }
+  .rounded-lg {
+    border-radius: var(--radius-lg);
+  }
+  .border {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
+  .border-b-4 {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 4px;
+  }
+  .border-l-4 {
+    border-left-style: var(--tw-border-style);
+    border-left-width: 4px;
+  }
+  .border-amber-400 {
+    border-color: var(--color-amber-400);
+  }
+  .border-teal-200 {
+    border-color: var(--color-teal-200);
+  }
+  .border-teal-600 {
+    border-color: var(--color-teal-600);
+  }
+  .bg-amber-50 {
+    background-color: var(--color-amber-50);
+  }
+  .bg-slate-100 {
+    background-color: var(--color-slate-100);
+  }
+  .bg-teal-50 {
+    background-color: var(--color-teal-50);
+  }
+  .p-3 {
+    padding: calc(var(--spacing) * 3);
+  }
+  .px-2 {
+    padding-inline: calc(var(--spacing) * 2);
+  }
+  .px-3 {
+    padding-inline: calc(var(--spacing) * 3);
+  }
+  .py-1 {
+    padding-block: var(--spacing);
+  }
+  .pl-5 {
+    padding-left: calc(var(--spacing) * 5);
+  }
+  .pl-6 {
+    padding-left: calc(var(--spacing) * 6);
+  }
+  .text-center {
+    text-align: center;
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+  .text-2xl {
+    font-size: var(--text-2xl);
+    line-height: var(--tw-leading, var(--text-2xl--line-height));
+  }
+  .text-lg {
+    font-size: var(--text-lg);
+    line-height: var(--tw-leading, var(--text-lg--line-height));
+  }
+  .text-sm {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+  .text-xl {
+    font-size: var(--text-xl);
+    line-height: var(--tw-leading, var(--text-xl--line-height));
+  }
+  .text-xs {
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+  }
+  .leading-relaxed {
+    --tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
+  }
+  .font-bold {
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+  }
+  .font-semibold {
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+  }
+  .text-amber-700 {
+    color: var(--color-amber-700);
+  }
+  .text-amber-800 {
+    color: var(--color-amber-800);
+  }
+  .text-emerald-700 {
+    color: var(--color-emerald-700);
+  }
+  .text-red-700 {
+    color: var(--color-red-700);
+  }
+  .text-slate-300 {
+    color: var(--color-slate-300);
+  }
+  .text-slate-400 {
+    color: var(--color-slate-400);
+  }
+  .text-slate-500 {
+    color: var(--color-slate-500);
+  }
+  .text-slate-600 {
+    color: var(--color-slate-600);
+  }
+  .text-slate-700 {
+    color: var(--color-slate-700);
+  }
+  .text-slate-800 {
+    color: var(--color-slate-800);
+  }
+  .text-teal-700 {
+    color: var(--color-teal-700);
+  }
+  .overline {
+    text-decoration-line: overline;
+  }
+  .underline {
+    text-decoration-line: underline;
+  }
+  .ease-out {
+    --tw-ease: var(--ease-out);
+    transition-timing-function: var(--ease-out);
+  }
+  @media (width >= 48rem) {
+    .md\:grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .md\:grid-cols-5 {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+}
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ease {
+  syntax: "*";
+  inherits: false;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-space-y-reverse: 0;
+      --tw-border-style: solid;
+      --tw-leading: initial;
+      --tw-font-weight: initial;
+      --tw-ease: initial;
+    }
+  }
+}
+</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Horizon · Section 7.3 · Quadratic sequences and recurrence</title>
+<style>
+  body { font-family: 'Inter', system-ui, sans-serif; background-color: #f1f5f9; color: #0f172a; overflow-x: hidden; }
+  .tab-content { display: none; animation: fadeIn 0.4s ease-out; }
+  .tab-content.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; background: transparent; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; height: 20px; width: 20px; border-radius: 50%; background: #059669; cursor: pointer; margin-top: -8px; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+  input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 6px; cursor: pointer; background: #cbd5e1; border-radius: 3px; }
+  .btn { background:#059669; color:#fff; font-weight:700; padding:.45rem 1rem; border-radius:.4rem; font-size:.875rem; transition:.15s; box-shadow:0 1px 2px rgba(0,0,0,.15); }
+  .btn:hover { background:#047857; } .btn:disabled { background:#94a3b8; cursor:not-allowed; }
+  .btn-ghost { background:#fff; color:#047857; border:2px solid #a7f3d0; font-weight:700; padding:.3rem .75rem; border-radius:.4rem; font-size:.8rem; transition:.15s; }
+  .btn-ghost:hover { background:#ecfdf5; border-color:#059669; } .btn-ghost.on { background:#059669; color:#fff; border-color:#059669; }
+  .card { background:#fff; border:1px solid #e2e8f0; border-radius:.75rem; padding:1.25rem; }
+  .key { background:#ecfdf5; border-left:5px solid #059669; border-radius:.5rem; padding:1rem 1.25rem; }
+  .warn { background:#fffbeb; border-left:5px solid #f59e0b; border-radius:.5rem; padding:1rem 1.25rem; }
+  .step-badge { display:inline-flex; align-items:center; justify-content:center; width:1.75rem; height:1.75rem; border-radius:9999px; background:#059669; color:#fff; font-weight:800; font-size:.85rem; flex-shrink:0; }
+  .ex-card { background:#fff; border:1px solid #cbd5e1; border-radius:.75rem; padding:1.1rem 1.25rem; margin-bottom:1rem; }
+  .ex-card.ok { border-color:#34d399; background:#f0fdf4; } .ex-card.bad { border-color:#fca5a5; background:#fef2f2; }
+  .qnum { width:2rem; height:2rem; border-radius:.5rem; background:#064e3b; color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .inp { border:2px solid #cbd5e1; border-radius:.4rem; padding:.45rem .7rem; font-family: ui-monospace, monospace; font-weight:700; width:100%; max-width:22rem; }
+  .inp:focus { outline:none; border-color:#059669; box-shadow:0 0 0 3px #a7f3d0; }
+  .opt { display:block; width:100%; text-align:left; border:2px solid #cbd5e1; background:#fff; border-radius:.5rem; padding:.5rem .8rem; margin-bottom:.4rem; font-size:.9rem; transition:.15s; }
+  .opt:hover { border-color:#059669; background:#ecfdf5; } .opt.sel { border-color:#059669; background:#d1fae5; font-weight:700; }
+  .opt.right { border-color:#10b981; background:#d1fae5; } .opt.wrong { border-color:#ef4444; background:#fee2e2; }
+  .chip { display:inline-flex; align-items:center; justify-content:center; min-width:2.6rem; height:2.4rem; padding:0 .5rem; border:2px solid #cbd5e1; border-radius:.5rem; background:#fff; font-weight:700; cursor:pointer; transition:.15s; user-select:none; }
+  .chip:hover { border-color:#059669; background:#ecfdf5; transform:translateY(-2px); }
+  .chip.selA { background:#a7f3d0; border-color:#059669; color:#064e3b; } .chip.selB { background:#fde68a; border-color:#d97706; color:#78350f; }
+  .chip.pos { background:#ecfeff; border-color:#22d3ee; color:#155e75; } .chip.neg { background:#fff1f2; border-color:#fb7185; color:#9f1239; }
+  .chip.pick { outline:4px solid #f59e0b; }
+  .chip.static { cursor:default; } .chip.static:hover { transform:none; }
+  .sol-box { background:#f0fdf4; border:1px solid #bbf7d0; border-radius:.6rem; padding:1rem 1.2rem; } .sol-box.fail { background:#fff7ed; border-color:#fed7aa; }
+  .lvl { background:#064e3b; color:#fff; border-radius:.6rem; padding:.6rem 1rem; font-weight:800; margin:1.5rem 0 .8rem; }
+  .tab-done::after { content:" ✓"; color:#10b981; }
+  .ok-t { color:#047857; font-weight:700; } .bad-t { color:#b91c1c; font-weight:700; }
+  table.tb { border-collapse:collapse; font-size:.85rem; } table.tb th, table.tb td { border:1px solid #cbd5e1; padding:.35rem .6rem; text-align:center; }
+  table.tb th { background:#ecfdf5; }
+  .tech { background:#fff; border:1px solid #a7f3d0; border-left:6px solid #059669; border-radius:.6rem; padding:1rem 1.2rem; margin-bottom:1rem; }
+  .tech .tt { font-weight:800; color:#047857; margin-bottom:.35rem; }
+  .eg { background:#f8fafc; border:1px dashed #94a3b8; border-radius:.5rem; padding:.6rem .9rem; margin-top:.5rem; font-size:.9rem; }
+  .turn { display:inline-block; background:#fef3c7; color:#92400e; font-weight:800; font-size:.72rem; padding:.1rem .5rem; border-radius:9999px; margin-bottom:.4rem; }
+  .chip.sm { min-width:2.1rem; height:2rem; font-size:.8rem; padding:0 .3rem; }
+  .chip.prime { background:#a7f3d0; border-color:#059669; color:#064e3b; }
+  .chip.struck { background:#f1f5f9; color:#94a3b8; text-decoration:line-through; border-color:#e2e8f0; }
+  .chip.one { background:#fee2e2; border-color:#f87171; color:#991b1b; }
+  .chip.oddd { background:#fef3c7; border-color:#f59e0b; color:#78350f; }
+  .dot { width:1.15rem; height:1.15rem; border-radius:9999px; background:#10b981; display:inline-block; }
+  .dot.b { background:#f59e0b; }
+  sup { font-size:.7em; }
+
+  /* ---- additions ---- */
+  .qtext p { margin:.4rem 0; } .qtext p:first-child { margin-top:0; } .qtext p:last-child { margin-bottom:0; }
+  .qtext ul { list-style:disc; padding-left:1.4rem; margin:.4rem 0; } .qtext li { margin:.15rem 0; }
+  .qlabel { display:inline-block; background:#d1fae5; color:#064e3b; font-weight:800; font-size:.78rem; letter-spacing:.02em; padding:.1rem .65rem; border-radius:9999px; }
+  .hint { background:#fffbeb; border-left:4px solid #f59e0b; padding:.4rem .75rem; border-radius:.35rem; font-size:.88rem; color:#78350f; }
+  .codetab { margin:.2rem 0 .5rem; } .codetab td, .codetab th { min-width:2.1rem; padding:.2rem .35rem; }
+  .codetab th { background:#d1fae5; }
+  mjx-container[display="true"] { overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .fprev { margin-top:.55rem; border:2px dashed #6ee7b7; background:#ecfdf5; border-radius:.5rem; padding:.4rem .8rem; min-height:3rem; max-width:34rem; }
+  .fprev .lab { font-size:.68rem; font-weight:800; color:#047857; text-transform:uppercase; letter-spacing:.05em; display:block; }
+  .fprev .msg { font-size:.85rem; color:#475569; }
+  kbd.k { background:#f1f5f9; border:1px solid #94a3b8; border-bottom-width:3px; border-radius:.3rem; padding:0 .4rem; font-family:ui-monospace,monospace; font-weight:700; font-size:.85em; }
+  .proof { background:#fff; border:2px solid #047857; border-radius:.75rem; padding:1.1rem 1.3rem; margin-bottom:1.2rem; }
+  .proof .ph { font-weight:800; color:#047857; font-size:1.05rem; margin-bottom:.4rem; }
+  .proof .ps { margin:.7rem 0; padding-left:.9rem; border-left:4px solid #a7f3d0; font-size:.92rem; color:#1e293b; }
+  .proof .ps b.n { color:#047857; }
+  .rp-tile { background:#f8fafc; border:1px solid #cbd5e1; border-radius:.6rem; padding:.7rem .9rem; text-align:center; }
+  .rp-tile .v { font-size:1.6rem; font-weight:800; color:#064e3b; } .rp-tile .l { font-size:.72rem; color:#475569; font-weight:700; }
+  .badge { display:inline-block; font-size:.72rem; font-weight:800; padding:.1rem .55rem; border-radius:9999px; white-space:nowrap; }
+  .b-sec { background:#d1fae5; color:#065f46; } .b-dev { background:#fef3c7; color:#92400e; } .b-need { background:#fee2e2; color:#991b1b; }
+  .b-flu { background:#d1fae5; color:#065f46; } .b-per { background:#cffafe; color:#155e75; } .b-gue { background:#fef3c7; color:#92400e; } .b-rus { background:#fee2e2; color:#991b1b; } .b-str { background:#ede9fe; color:#5b21b6; }
+  .rp-bar { display:flex; height:1.6rem; border-radius:.4rem; overflow:hidden; border:1px solid #cbd5e1; }
+  .rp-bar div { display:flex; align-items:center; justify-content:center; font-size:.72rem; font-weight:800; color:#fff; }
+  .meter { height:.6rem; background:#e2e8f0; border-radius:9999px; overflow:hidden; min-width:6rem; } .meter > div { height:100%; background:#059669; }
+  table.rp { border-collapse:collapse; width:100%; font-size:.84rem; } table.rp th, table.rp td { border-bottom:1px solid #e2e8f0; padding:.45rem .5rem; text-align:left; vertical-align:top; }
+  table.rp th { background:#ecfdf5; font-size:.75rem; text-transform:uppercase; letter-spacing:.03em; color:#047857; }
+  .heat td.h { text-align:center; font-weight:800; border-radius:.3rem; }
+  .toast { position:fixed; right:1rem; bottom:1rem; background:#064e3b; color:#fff; padding:.8rem 1.1rem; border-radius:.6rem; box-shadow:0 6px 18px rgba(0,0,0,.3); z-index:50; max-width:20rem; font-size:.9rem; }
+  @media print { body { background:#fff; } .toast, .tab-link, .no-print { display:none !important; } }
+
+  /* ---- additions ---- */
+  .chip.struck-lite { opacity:.55; }
+  select.inp { background:#fff; }
+  /* ---- additions: examples, proof drawers, scenes, scoring, map ---- */
+  .seeit { background:#fffbeb; border:2px solid #fcd34d; border-radius:.6rem; padding:.7rem 1rem; margin:.7rem 0; }
+  .seeit .sh { font-weight:800; color:#92400e; font-size:.95rem; margin-bottom:.35rem; }
+  .seg { margin:.55rem 0; padding:.1rem 0 .1rem .8rem; border-left:4px solid #f59e0b; font-size:.9rem; color:#1e293b; }
+  .seg .et { font-weight:800; color:#78350f; margin-bottom:.15rem; } .seg p { margin:.25rem 0; }
+  details.pf { border:1px dashed #6ee7b7; border-radius:.5rem; background:#f8fafc; padding:.45rem .8rem; margin:.6rem 0 .2rem; }
+  details.pf > summary { cursor:pointer; font-weight:800; color:#047857; font-size:.92rem; }
+  details.pf[open] > summary { margin-bottom:.4rem; }
+  .scene { border:2px solid #cbd5e1; border-radius:.75rem; padding:.9rem 1.15rem; margin-bottom:1rem; background:#fff; font-size:.92rem; color:#1e293b; }
+  .scene.bad { border-color:#fca5a5; background:#fef2f2; } .scene.good { border-color:#6ee7b7; background:#ecfdf5; }
+  .scene .sh { font-weight:800; color:#047857; font-size:.78rem; text-transform:uppercase; letter-spacing:.05em; margin-bottom:.4rem; }
+  .scene.bad .sh { color:#b91c1c; } .scene .ask { margin-top:.7rem; background:#fffbeb; border-left:4px solid #f59e0b; padding:.45rem .75rem; border-radius:.35rem; }
+  .machine { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.8rem; background:#0f172a; color:#a7f3d0; border-radius:.45rem; padding:.45rem .75rem; margin:.5rem 0; overflow-x:auto; }
+  .mono { font-family:ui-monospace,Menlo,Consolas,monospace; font-weight:700; background:#e2e8f0; padding:0 .3rem; border-radius:.25rem; }
+  .pts { display:inline-block; min-width:2.6rem; text-align:center; font-weight:800; font-size:.75rem; padding:.1rem .45rem; border-radius:9999px; color:#fff; }
+  .pts.p3 { background:#059669; } .pts.p2 { background:#0891b2; } .pts.p1 { background:#d97706; } .pts.p0 { background:#dc2626; }
+  .kmswatch { padding:.05rem .6rem; border-radius:9999px; border:1px solid #94a3b8; font-weight:700; }
+
+  .qlabel { display:inline-block; background:#4f46e5; color:#fff; font-weight:800; font-size:.7rem; letter-spacing:.04em; text-transform:uppercase; border-radius:.35rem; padding:.1rem .5rem; margin-bottom:.35rem; }
+  .good-m { color:#166534; background:#f0fdf4; border-left:4px solid #22c55e; padding:.3rem .6rem; border-radius:.25rem; }
+  .bad-m { color:#7c2d12; background:#fff7ed; border-left:4px solid #f97316; padding:.3rem .6rem; border-radius:.25rem; }
+  .mono { font-family:ui-monospace,Menlo,Consolas,monospace; background:#f1f5f9; border-radius:.25rem; padding:0 .25rem; }
+  @media (max-width:480px){ .card .inp{max-width:100% !important; width:100%; box-sizing:border-box;} }
+  .hint { font-size:.75rem; color:#64748b; margin-top:.25rem; }
+  .chip { display:inline-block; width:1.5rem; height:1.5rem; line-height:1.5rem; border-radius:9999px; background:#059669; color:#fff; font-weight:700; text-align:center; font-size:.8rem; margin:2px; }
+  .chip.b { background:#4f46e5; }
+  .chip.x { background:#e2e8f0; color:#94a3b8; text-decoration:line-through; }
+  .chiprow { display:flex; flex-wrap:wrap; align-items:center; }
+  .fline { border-top:2px solid #334155; margin:.25rem 0; width:100%; }
+  .mchip { display:inline-flex; align-items:center; padding:.15rem .6rem; border-radius:9999px; background:#ecfdf5; border:1px solid #a7f3d0; margin:2px; font-size:.95rem; }
+  .mchip.op { background:#eef2ff; border-color:#c7d2fe; }
+  .marr { color:#64748b; margin:0 .1rem; }
+  .eqline { margin:.15rem 0 .35rem .1rem; overflow-x:auto; }
+  .ckt { border-collapse:collapse; width:100%; font-size:.85rem; }
+  .ckt th, .ckt td { border:1px solid #e2e8f0; padding:.25rem .5rem; text-align:left; }
+  .ckt th { background:#f1f5f9; }
+  .plsvg { width:100%; max-width:340px; height:auto; display:block; border:1px solid #e2e8f0; border-radius:.5rem; background:#fff; }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+/* MathJax-compatible shim: the lesson code calls MathJax.typesetPromise; we render with KaTeX */
+window.MathJax={typesetPromise:function(els){try{(els&&els.length?els:[document.body]).forEach(function(e){if(e&&window.renderMathInElement)renderMathInElement(e,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}],throwOnError:false,ignoredClasses:['nomath']})})}catch(err){}return Promise.resolve()}};
+</script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%20role%3D%22img%22%20aria-label%3D%22%E7%94%B3%20Shen%20Studio%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2212%22%20fill%3D%22%23B3261E%22/%3E%3Cpath%20d%3D%22M41.57%2027.7V42.46H27.58V27.7ZM15.1%2025.34V70.78H16.95C22.18%2070.78%2027.58%2067.91%2027.58%2066.65V62.18H41.57V90H44.01C48.82%2090%2054.3%2086.88%2054.3%2085.62V62.18H68.97V68.93H71.07C75.37%2068.93%2081.53%2066.65%2081.61%2065.89V29.64C83.38%2029.3%2084.39%2028.55%2084.9%2027.87L73.69%2019.19L68.12%2025.34H54.3V13.96C56.74%2013.62%2057.33%2012.7%2057.5%2011.52L41.57%2010V25.34H28.42L15.1%2020.2ZM54.3%2027.7H68.97V42.46H54.3ZM41.57%2059.82H27.58V44.82H41.57ZM54.3%2059.82V44.82H68.97V59.82Z%22%20fill%3D%22%23FFFFFF%22/%3E%3C/svg%3E">
+<style id="shen-brand">
+.shen-footer{display:flex;align-items:center;justify-content:center;gap:8px;padding:18px 12px 26px;font:500 13px/1.3 Inter,"Helvetica Neue",Arial,sans-serif;color:#6B6458;letter-spacing:.03em;text-align:center}
+.shen-footer svg{width:20px;height:20px;flex-shrink:0}
+.shen-footer b{font-weight:600;color:#1A1A1A}
+.shen-print-mark{display:none}
+@media print{.shen-footer{display:none!important}
+.shen-print-mark{display:flex!important;position:fixed;right:0;bottom:0;align-items:center;gap:1.5mm;font:500 7.5pt/1 Inter,Arial,sans-serif;color:#555;opacity:.75;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.shen-print-mark svg{width:4mm;height:4mm}}
+</style>
+<style id="home-link">
+.homebtn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--line,#ddd);border-radius:999px;background:#fff;color:var(--ink,#1c2230);text-decoration:none;font:600 .88rem/1 Inter,system-ui,sans-serif;white-space:nowrap;flex-shrink:0}
+.homebtn:hover{background:#f1eff6}
+.homebtn svg{width:16px;height:16px}
+@media print{.homebtn{display:none!important}}
+</style>
+<style id="hz">/* ===== Horizon lessons on the Maths Atlas theme ===== */
+:root{--ink:#1c2230;--muted:#5b6475;--paper:#f7f6fb;--line:#e2e0ea;--a:#3b4fa8;--a-soft:#e8ebf8;--b:#b5487a;--hz:#d4693a;--hz-soft:#fdf0e8}
+html,body{margin:0;padding:0}
+body{background:var(--paper)!important;color:var(--ink);font:17px/1.62 "Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif!important;overflow-x:hidden}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif}
+h2{color:var(--ink)}
+header.top{position:sticky;top:0;z-index:30;background:rgba(247,246,251,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.topin{max-width:980px;margin:0 auto;padding:.55rem 1rem .35rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.brand{font-family:Georgia,serif;font-weight:600;font-size:1.02rem;flex:1;min-width:180px;line-height:1.3}
+.brand .hzk{display:inline-block;font:700 .66rem/1 "Avenir Next",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:linear-gradient(90deg,#2b2350,var(--hz));border-radius:999px;padding:.28rem .6rem;margin-right:.4rem;vertical-align:2px}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:.84rem}
+.prog{font-size:.82rem;color:var(--muted);text-align:right;white-space:nowrap}
+nav.tabs{max-width:980px;margin:0 auto;display:flex;gap:.35rem;overflow-x:auto;padding:.1rem 1rem .6rem;scrollbar-width:thin}
+nav.tabs .tab-link{flex:0 0 auto;border:1px solid var(--line)!important;background:#fff!important;color:var(--ink)!important;border-radius:999px!important;padding:.32rem .8rem!important;font:400 .9rem/1.4 "Avenir Next",system-ui,sans-serif!important;cursor:pointer;white-space:nowrap}
+nav.tabs .tab-link.border-teal-600{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
+nav.tabs .tab-link.tab-done::after{color:#2f8a4c}
+nav.tabs .tab-link.border-teal-600.tab-done::after{color:#9be3b0}
+main.hzmain{max-width:980px;margin:0 auto;padding:1.4rem 1rem 3rem}
+main.hzmain h2{font-size:1.65rem!important}
+main.hzmain .card{border-color:var(--line)}
+.katex{font-size:1.06em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+input,select,button,textarea{font-family:inherit}
+@media print{header.top{position:static}}
+
+.hzr h3{font-size:1.15rem;margin:1.4rem 0 .4rem;font-weight:600}
+.hzr .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.8rem 1rem;margin:.5rem 0}
+.hzr-t{overflow-x:auto}.hzr-t table{width:100%;border-collapse:collapse}
+.hzr-t td{padding:.3rem .35rem;vertical-align:middle;font-size:.95rem}
+.hzr-t td:last-child{white-space:nowrap;font-size:.82rem}
+.hzr-ul{list-style:disc;padding-left:1.2rem;margin:.2rem 0}.hzr-ul li{margin:.25rem 0}
+@media(max-width:480px){.hzr-t td:nth-child(2){min-width:70px}.hzr-t td:nth-child(2) div{min-width:60px!important}}
+.codetab,table.tb,table.rp{display:block;overflow-x:auto;max-width:100%}
+</style>
+<style>
+  /* page utilities (from 5.1): used by this page's grids and notes (site palette) */
+  .p-2{padding:.5rem} .pr-3{padding-right:.75rem} .w-full{width:100%} .self-center{align-self:center}
+  .text-left{text-align:left} .text-right{text-align:right}
+  .border-b-2{border-bottom-style:solid;border-bottom-width:2px} .border-r-2{border-right-style:solid;border-right-width:2px}
+  .bg-emerald-50{background-color:#f1f3fb} .border-emerald-200{border-color:#c9d0ef} .border-emerald-600{border-color:#3b4fa8}
+  .text-green-800{color:#166534}
+  .text-rose-700{color:#be123c} .mr-3{margin-right:.75rem} .ml-3{margin-left:.75rem} .gap-1{gap:.25rem}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin"><a class="homebtn" href="../index.html#horizon" aria-label="Back to the Maths Atlas home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Home</a><div class="brand"><span class="hzk">Horizon</span>Chapter 7 · Sequences<small>Section 7.3 · Quadratic sequences and recurrence</small></div><div class="prog"><span id="prog-count">0</span> / <span id="prog-total">0</span> done</div></div><nav class="tabs" id="tabs"><button type="button" class="tab-link text-teal-700 border-b-4 border-teal-600 font-bold" data-tab="t1" onclick="openTab(event,'t1')">1. Differences &amp; Quadratics</button><button type="button" class="tab-link" data-tab="t2" onclick="openTab(event,'t2')">2. Figurate Numbers</button><button type="button" class="tab-link" data-tab="t3" onclick="openTab(event,'t3')">3. Sigma &amp; Partial Sums</button><button type="button" class="tab-link" data-tab="t4" onclick="openTab(event,'t4')">4. Recurrence Relations</button><button type="button" class="tab-link" data-tab="t5" onclick="openTab(event,'t5')">5. Reasoning (E)</button><button type="button" class="tab-link" data-tab="t6" onclick="openTab(event,'t6')">6. Homework</button><button type="button" class="tab-link" data-tab="t7" onclick="openTab(event,'t7')"><span id="t7-label">7. Learning Report</span></button></nav></header>
+<main class="hzmain">
+
+  <div id="t1" class="tab-content active">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 1: Differences and Quadratic Sequences</h2>
+    <p class="text-slate-600 mb-5">In an arithmetic sequence the <em>differences</em> between terms are constant. Many patterns are not like that, but their differences <em>of differences</em> are. These are <strong>quadratic sequences</strong>, with a rule of the form $u_n=an^2+bn+c$. Differences tell you what kind of sequence you have, and let you find its formula.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">The rolling ball</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: Galileo&rsquo;s ramp</div>
+      <p>Around 1600 Galileo rolled a ball down a gentle slope and marked where it was at the end of each second. The distances from the start were in the ratio $1,4,9,16,25,\dots$ Look at the <em>gaps</em>: $3,5,7,9,\dots$ The ball covers more ground every second, and each second covers exactly $2$ more than the one before.</p>
+      <p class="mt-2">So the first differences are $3,5,7,9$ (not constant) but the <strong>second differences</strong> are $2,2,2$ (constant). The distance rule is $u_n=n^2$. A constant second difference is the fingerprint of a quadratic sequence: it is why a falling stone, a thrown ball and a car which speeds up steadily all follow squares.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 72: the second difference of a quadratic sequence</div>
+      <p class="text-sm">If $u_n=an^2+bn+c$, then the first differences are $d_n=u_{n+1}-u_n=2an+(a+b)$, and the <strong>second difference is constant and equal to $2a$</strong>. Conversely, if the second differences of a sequence are all equal to $D$, then $u_n=an^2+bn+c$ with $$a=\frac D2,\qquad b=d_1-3a,\qquad c=u_1-a-b,$$ where $d_1=u_2-u_1$ is the first of the first differences.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: the squares</p><p>$1,4,9,16,25$: first differences $3,5,7,9$; second differences all $2$. So $a=1$, $b=3-3=0$, $c=1-1-0=0$: $u_n=n^2$.</p></div>
+        <div class="seg"><p class="et">Example 2: a shifted pattern</p><p>$5,8,13,20,29$: differences $3,5,7,9$; second differences $2$. Again $a=1$, then $b=3-3=0$ and $c=5-1=4$: $u_n=n^2+4$. A constant added to every term leaves all the differences unchanged.</p></div>
+        <div class="seg"><p class="et">Example 3: second difference 6</p><p>$2,9,24,47$: first differences $7,15,23$; second differences $8,8$, so $a=4$, $b=7-12=-5$, $c=2-4+5=3$: $u_n=4n^2-5n+3$. Test: $u_3=36-15+3=24$ &#10003;.</p></div>
+        <div class="seg"><p class="et">Example 4: not quadratic</p><p>$1,2,4,8,16$: first differences $1,2,4,8$; second differences $1,2,4$. They are not constant, so this is not quadratic (it is geometric). If the <em>first</em> differences are constant the sequence is linear (arithmetic) and the second differences are all $0$.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">First differences.</b> $u_{n+1}-u_n=a(n+1)^2+b(n+1)+c-an^2-bn-c=a(2n+1)+b=2an+(a+b)$.</div>
+      <div class="ps"><b class="n">Second differences.</b> $d_{n+1}-d_n=2a(n+1)+(a+b)-2an-(a+b)=2a$, which does not depend on $n$.</div>
+      <div class="ps"><b class="n">The converse.</b> Put $n=1$ into $d_n=2an+(a+b)$: $d_1=3a+b$, so $b=d_1-3a$. Put $n=1$ into $u_n$: $u_1=a+b+c$, so $c=u_1-a-b$. A sequence is completely decided by $u_1$, $d_1$ and the constant second difference, and the formula has the same three numbers, so they must agree. $\blacksquare$</div>
+      </details>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 176: classify a sequence by its differences</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Write the first differences $u_{n+1}-u_n$ in a row below the sequence.</li>
+        <li>If they are constant: linear (arithmetic). If not, write the <strong>second differences</strong>.</li>
+        <li>If those are constant: quadratic. If they are not, try the ratios (geometric) or the third differences (cubic).</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $4,5,8,13,20$. First differences $1,3,5,7$ (not constant). Second differences $2,2,2$ (constant): quadratic. The next first difference is $9$, so the next term is $20+9=29$.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 177: find $an^2+bn+c$</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Find the constant second difference $D$ and put $a=D/2$.</li>
+        <li>Put $b=d_1-3a$ (the first first-difference minus $3a$).</li>
+        <li>Put $c=u_1-a-b$.</li>
+        <li><strong>Test</strong> the formula on $u_2$ and one more term.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $5,12,23,38,57$. Differences $7,11,15,19$; second difference $4$, so $a=2$. $b=7-6=1$, $c=5-2-1=2$: $u_n=2n^2+n+2$. Test: $u_3=18+3+2=23$ &#10003; and $u_5=50+5+2=57$ &#10003;.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 178: is $N$ a term, and which one?</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Set $an^2+bn+c=N$ and rearrange to $an^2+bn+(c-N)=0$.</li>
+        <li>Solve (factorise, or use the quadratic formula). $N$ is a term only if there is a <strong>positive whole number</strong> solution.</li>
+        <li>If there is none, find the two terms on either side of $N$ to show it is skipped.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $u_n=n^2+3n$. Is $130$ a term? $n^2+3n-130=0$ factorises as $(n+13)(n-10)=0$: $n=10$ (yes, the $10$th term; the root $-13$ is not a position). Is $100$ a term? $n^2+3n-100=0$ has discriminant $9+400=409$, not a perfect square, so no: $u_8=88$ and $u_9=108$.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Try it: the difference table</h3></div>
+    <p class="text-sm text-slate-600 mb-2">Type five terms. The tool writes the first and second differences and, if the second differences are constant, finds $an^2+bn+c$ using Theorem 72.</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-1 flex-wrap mb-2"><input type="number" id="qd1-a" class="inp" style="max-width:4.5rem" value="2" oninput="qdUpdate()" aria-label="term 1"><input type="number" id="qd1-b" class="inp" style="max-width:4.5rem" value="5" oninput="qdUpdate()" aria-label="term 2"><input type="number" id="qd1-c" class="inp" style="max-width:4.5rem" value="10" oninput="qdUpdate()" aria-label="term 3"><input type="number" id="qd1-d" class="inp" style="max-width:4.5rem" value="17" oninput="qdUpdate()" aria-label="term 4"><input type="number" id="qd1-e" class="inp" style="max-width:4.5rem" value="26" oninput="qdUpdate()" aria-label="term 5"></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="qdSet(1,4,9,16,25)">squares</button><button class="btn-ghost" onclick="qdSet(5,12,23,38,57)">5, 12, 23, &hellip;</button><button class="btn-ghost" onclick="qdSet(9,14,17,18,17)">rising then falling</button><button class="btn-ghost" onclick="qdSet(3,7,11,15,19)">linear</button><button class="btn-ghost" onclick="qdSet(1,2,4,8,16)">doubling</button></div>
+      <div id="qd1-out" class="text-sm"></div>
+    </div>
+
+    <div class="tutor" data-stepper="t1"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t1"></div>
+  </div>
+
+  <div id="t2" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 2: Figurate Numbers</h2>
+    <p class="text-slate-600 mb-5">Ancient Greek mathematicians arranged pebbles into shapes and counted them. The counts form quadratic sequences: <strong>triangular numbers</strong>, <strong>square numbers</strong>, <strong>pentagonal numbers</strong>. Every formula comes from a picture.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">Pebbles on the beach</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: counting by shapes</div>
+      <p>A follower of Pythagoras lays out pebbles: $1$ pebble, then a row of $2$ under it ($3$ in all), then a row of $3$ ($6$ in all), then a row of $4$ ($10$ in all). The shape is a triangle, and the totals $1,3,6,10,15,\dots$ are the <strong>triangular numbers</strong> $T_n$. The first differences are $2,3,4,5$ and the second difference is $1$, so this is a quadratic sequence with $a=\tfrac12$.</p>
+      <p class="mt-2">Legend says that a young Gauss, asked to add $1+2+\dots+100$, found the total in seconds: pair the first with the last ($1+100$), the second with the next-to-last ($2+99$), and so on: $50$ pairs, each $101$. The total is $5050$. That is $T_{100}$.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 73: triangular and square numbers</div>
+      <p class="text-sm">Let $T_n=1+2+\dots+n$. Then</p>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>$T_n=\dfrac{n(n+1)}{2}$.</li>
+        <li>$T_{n-1}+T_n=n^2$: two consecutive triangular numbers make a square.</li>
+        <li>$1+3+5+\dots+(2n-1)=n^2$: the sum of the first $n$ odd numbers is a square.</li>
+        <li>$8T_n+1=(2n+1)^2$, so $N$ is triangular exactly when $8N+1$ is a perfect square.</li>
+      </ol>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: the formula</p><p>$T_{10}=\dfrac{10\times11}{2}=55$ and $T_{100}=\dfrac{100\times101}{2}=5050$ (Gauss).</p></div>
+        <div class="seg"><p class="et">Example 2: two triangles make a square</p><p>$T_5+T_6=15+21=36=6^2$. In the picture, a triangle of side $5$ and a triangle of side $6$ fit together into a $6$ by $6$ square.</p></div>
+        <div class="seg"><p class="et">Example 3: odd numbers</p><p>$1+3+5+7+9=25=5^2$. Each new odd number is an L-shaped border which grows the square by one row and one column.</p></div>
+        <div class="seg"><p class="et">Example 4: the test</p><p>Is $66$ triangular? $8\times66+1=529=23^2$: yes, $2n+1=23$ so $n=11$. Is $50$ triangular? $401$ is not a square ($20^2=400$): no.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">The formula.</b> Put two copies of the triangle together, one upside down: they fill a rectangle $n$ rows by $n+1$ columns. So $2T_n=n(n+1)$. (Algebraically: add $1+2+\dots+n$ to $n+\dots+2+1$; each of the $n$ column sums is $n+1$.)</div>
+      <div class="ps"><b class="n">Consecutive triangles.</b> $T_{n-1}+T_n=\dfrac{(n-1)n}{2}+\dfrac{n(n+1)}{2}=\dfrac{n\left[(n-1)+(n+1)\right]}{2}=n^2$.</div>
+      <div class="ps"><b class="n">Odd numbers.</b> $1+3+\dots+(2n-1)=2(1+2+\dots+n)-n=n(n+1)-n=n^2$.</div>
+      <div class="ps"><b class="n">The test.</b> $8T_n+1=4n(n+1)+1=4n^2+4n+1=(2n+1)^2$. Conversely, if $8N+1=m^2$ then $m$ is odd, $m=2n+1$, and $N=\dfrac{n(n+1)}{2}$. $\blacksquare$</div>
+      </details>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 179: recognise and use figurate numbers</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Compute the first and second differences. Triangular numbers have second difference $1$, square numbers $2$, pentagonal numbers $3$.</li>
+        <li>Use Technique 177 or a known formula: $T_n=\tfrac{n(n+1)}2$, square $n^2$, pentagonal $P_n=\tfrac{n(3n-1)}2$.</li>
+        <li><strong>Test</strong> the formula on the first few terms.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> Pentagonal numbers $1,5,12,22,35$. Differences $4,7,10,13$; second difference $3$, so $a=\tfrac32$, $b=4-\tfrac92=-\tfrac12$, $c=0$: $P_n=\dfrac{3n^2-n}{2}$. Test: $P_4=\dfrac{48-4}{2}=22$ &#10003;.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 180: is $N$ triangular? which one?</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Compute $8N+1$.</li>
+        <li>If it is a perfect square $m^2$, then $N$ is triangular and $n=\dfrac{m-1}{2}$. If not, it is not triangular.</li>
+        <li><strong>Test</strong> with $\tfrac{n(n+1)}2$.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $N=120$: $8\times120+1=961=31^2$, so $n=15$ and $T_{15}=\dfrac{15\times16}2=120$ &#10003;. $N=100$: $801$ is not a square ($28^2=784$, $29^2=841$), so $100$ is not triangular.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 181: counting problems which are triangular numbers</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Count in order: the first person or item gives $n-1$ pairs, the next gives $n-2$ <em>new</em> ones, and so on, down to $1$.</li>
+        <li>The total is $(n-1)+(n-2)+\dots+1=T_{n-1}=\dfrac{n(n-1)}2$.</li>
+        <li><strong>Check</strong> with a small case you can list.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $8$ teams, each pair plays once. Total matches $=7+6+\dots+1=T_7=28$. Check with $n=3$ teams: $T_2=3$ matches (AB, AC, BC) &#10003;. The same count gives the number of handshakes, of lines joining $n$ points, and of diagonals plus sides of a polygon.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Try it: two triangles make a rectangle</h3></div>
+    <p class="text-sm text-slate-600 mb-2">Choose $n$. The tool draws a triangle of dots and the same triangle turned upside down (different colour): together they fill an $n$ by $n+1$ rectangle. Tick the second box to see two consecutive triangles make a square.</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-2 flex-wrap mb-2"><span>$n$</span><input type="number" id="fg2-n" class="inp" style="max-width:4.5rem" value="5" min="1" max="12" oninput="fgUpdate()" aria-label="n"><label class="text-sm"><input type="checkbox" id="fg2-sq" onchange="fgUpdate()"> show $T_{n-1}+T_n=n^2$ instead</label></div>
+      <svg id="fg2-svg" class="plsvg" viewBox="0 0 320 250" role="img" aria-label="dot picture of triangular numbers"></svg>
+      <div id="fg2-out" class="text-sm mt-2"></div>
+    </div>
+
+    <div class="tutor" data-stepper="t2"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t2"></div>
+  </div>
+
+  <div id="t3" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 3: Sigma Notation and Partial Sums</h2>
+    <p class="text-slate-600 mb-5">Adding up many terms is so common that mathematicians invented a short way to write it: the Greek capital letter sigma, $\sum$. A running total of a sequence is called a <strong>partial sum</strong> $S_n$, and the partial sums of an arithmetic sequence turn out to be a <em>quadratic</em> sequence.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">Saving for a bike</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: the piggy bank</div>
+      <p>Sam saves $\$5$ in week $1$, $\$8$ in week $2$, $\$11$ in week $3$, and so on: $\$3$ more each week. The weekly amounts are the arithmetic sequence $5,8,11,14,\dots$ The <em>total saved so far</em> after each week is $5,\ 13,\ 24,\ 38,\ 55,\dots$ Look at these totals: first differences $8,11,14,17$, second differences $3,3,3$. The totals form a quadratic sequence!</p>
+      <p class="mt-2">Mathematicians write &ldquo;add up the weekly amounts from week $1$ to week $n$&rdquo; as $S_n=\sum_{k=1}^{n}u_k$. Read it as: &ldquo;the sum of $u_k$ as $k$ runs from $1$ to $n$&rdquo;. Notice also that each week&rsquo;s saving is the difference of two totals: $u_n=S_n-S_{n-1}$. For example $24-13=11$.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 74: partial sums and sigma rules</div>
+      <p class="text-sm">Let $S_n=u_1+u_2+\dots+u_n=\sum_{k=1}^{n}u_k$.</p>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li><strong>Terms from sums.</strong> $u_1=S_1$ and $u_n=S_n-S_{n-1}$ for $n\ge2$.</li>
+        <li><strong>Sigma rules.</strong> $\sum_{k=1}^{n}(p\,u_k+q\,v_k)=p\sum u_k+q\sum v_k$; $\sum_{k=1}^{n}c=nc$; and $\sum_{k=1}^{n}k=\frac{n(n+1)}{2}$.</li>
+        <li><strong>Arithmetic sequences.</strong> If $u_n$ is arithmetic with first term $a$ and difference $d$, then $S_n=\dfrac d2\,n^2+\left(a-\dfrac d2\right)n$: quadratic with <strong>no constant term</strong> and second difference $d$. Conversely, if $S_n=An^2+Bn$ then the sequence is arithmetic with $d=2A$ and $u_1=A+B$.</li>
+      </ol>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: Sam&rsquo;s savings</p><p>$a=5$, $d=3$: $S_n=\tfrac32n^2+\tfrac72n=\dfrac{3n^2+7n}{2}$. After $10$ weeks $S_{10}=\dfrac{300+70}{2}=185$. Check: $5+8+\dots+32=\dfrac{10(5+32)}{2}=185$ &#10003;.</p></div>
+        <div class="seg"><p class="et">Example 2: from a sum back to the terms</p><p>$S_n=3n^2+2n$ has $A=3$, $B=2$, so the sequence is arithmetic with $d=6$ and $u_1=5$: $u_n=6n-1$. Check: $u_n=S_n-S_{n-1}=3(2n-1)+2=6n-1$ &#10003;.</p></div>
+        <div class="seg"><p class="et">Example 3: the rules</p><p>$\sum_{k=1}^{10}(2k+1)=2\times55+10\times1=120$. Check: $3+5+\dots+21$ has $10$ terms with average $12$, total $120$ &#10003;.</p></div>
+        <div class="seg"><p class="et">Example 4: a constant in $S_n$</p><p>$S_n=2n^2+n+5$. Then $u_1=S_1=8$, but for $n\ge2$, $u_n=S_n-S_{n-1}=4n-1$ (which would give $3$ at $n=1$). The sequence $8,7,11,15,\dots$ is arithmetic only from the second term, because the constant $5$ lives in the first term only.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Terms from sums.</b> $S_n=S_{n-1}+u_n$ (the total after $n$ steps is the total after $n-1$ steps plus the $n$th term), so $u_n=S_n-S_{n-1}$. For $n=1$ there is no $S_0$ in the problem, so $u_1=S_1$.</div>
+      <div class="ps"><b class="n">Sigma rules.</b> Adding term by term is the same as adding the separate sums, and a constant can be taken outside the brackets: these are the usual rules of arithmetic applied to a long sum. $\sum c=c+c+\dots+c=nc$, and $\sum k=T_n$ is Theorem 73.</div>
+      <div class="ps"><b class="n">Arithmetic sequences.</b> $u_k=a+(k-1)d$, so $S_n=\sum\left[a-d+kd\right]=n(a-d)+d\dfrac{n(n+1)}{2}=\dfrac d2n^2+\left(a-\dfrac d2\right)n$.</div>
+      <div class="ps"><b class="n">The converse.</b> If $S_n=An^2+Bn$ then $u_1=A+B$ and for $n\ge2$, $u_n=A\left[n^2-(n-1)^2\right]+B=2An-A+B$. At $n=1$ this gives $A+B=u_1$, so the one formula $u_n=2An+(B-A)$ is correct for every $n$: arithmetic with $d=2A$. $\blacksquare$</div>
+      </details>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 182: read and expand a sigma sum</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>The numbers below and above $\sum$ are the <strong>first</strong> and <strong>last</strong> value of $k$. The number of terms is $\text{last}-\text{first}+1$.</li>
+        <li>Substitute each value of $k$ into the expression and write the terms out.</li>
+        <li>Add (or use a formula). Check the count of terms.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $\sum_{k=2}^{5}(k^2-1)$: $4$ terms ($5-2+1$). $k=2$: $3$; $k=3$: $8$; $k=4$: $15$; $k=5$: $24$. Total $3+8+15+24=50$.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 183: evaluate a sum with the rules</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Split the expression: $\sum(pk+q)=p\sum k+\sum q$.</li>
+        <li>Use $\sum_{k=1}^{n}k=\dfrac{n(n+1)}2$ and $\sum_{k=1}^{n}q=nq$.</li>
+        <li>If the sum starts at $k=m>1$, subtract: $\sum_{k=m}^{n}=\sum_{k=1}^{n}-\sum_{k=1}^{m-1}$.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $\sum_{k=1}^{15}(4k-1)=4\times120-15=465$. For $k=6$ to $15$: subtract the first five terms $\sum_{k=1}^{5}(4k-1)=4\times15-5=55$, giving $465-55=410$. Check: $23+27+\dots+59$ is $10$ terms with average $41$: $410$ &#10003;.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 184: from the sum $S_n$ to the term $u_n$</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Write $u_n=S_n-S_{n-1}$ and replace $n$ by $n-1$ in $S_n$ <strong>inside brackets</strong>.</li>
+        <li>Expand and simplify. This is valid for $n\ge2$.</li>
+        <li>Find $u_1=S_1$ separately and check whether the formula also gives it.</li>
+        <li>To add terms $u_m$ to $u_n$ you can use $S_n-S_{m-1}$.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $S_n=3n^2-n$. $u_n=3n^2-n-\left[3(n-1)^2-(n-1)\right]=3(2n-1)-1=6n-4$. Check $n=1$: $S_1=2$ and $6-4=2$ &#10003;. The sum of $u_{11}$ to $u_{20}$ is $S_{20}-S_{10}=1180-290=890$.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Try it: running totals are quadratic</h3></div>
+    <p class="text-sm text-slate-600 mb-2">Choose the first term $a$ and common difference $d$ of an arithmetic sequence. The tool lists the terms and the partial sums and shows that the second difference of $S_n$ is $d$.</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-1 flex-wrap mb-2"><span>$a$</span><input type="number" id="ps3-a" class="inp" style="max-width:4.5rem" value="5" oninput="psUpdate()" aria-label="first term"><span>$d$</span><input type="number" id="ps3-d" class="inp" style="max-width:4.5rem" value="3" oninput="psUpdate()" aria-label="common difference"></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="psSet(5,3)">Sam: 5, +3</button><button class="btn-ghost" onclick="psSet(1,2)">odd numbers</button><button class="btn-ghost" onclick="psSet(10,-2)">10, &minus;2</button><button class="btn-ghost" onclick="psSet(2,0)">constant</button></div>
+      <div id="ps3-out" class="text-sm"></div>
+    </div>
+
+    <div class="tutor" data-stepper="t3"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t3"></div>
+  </div>
+
+  <div id="t4" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 4: Recurrence Relations</h2>
+    <p class="text-slate-600 mb-5">So far a sequence was described by a <em>position-to-term</em> rule such as $u_n=3n+1$. A <strong>recurrence relation</strong> describes it step by step instead: &ldquo;each term is made from the one before&rdquo;. Many real processes (medicine in the body, savings with deposits, populations) are naturally written this way.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">The daily tablet</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: how much medicine is in the body?</div>
+      <p>A patient takes a $100$ mg tablet every morning. During the day the body removes $60\%$ of the drug, so by the next morning only $40\%$ is left. What happens if someone forgets the pattern and just keeps taking tablets? Let $u_n$ be the amount in the body just after the $n$th tablet.</p>
+      <p class="mt-2">Just after tablet $1$: $u_1=100$. Next morning $40\%$ of that remains and a new tablet is added: $u_2=0.4\times100+100=140$. Then $u_3=0.4\times140+100=156$, $u_4=162.4$, $u_5=164.96$, $\dots$ The recurrence is $u_{n+1}=0.4\,u_n+100$. The amounts climb but more and more slowly: they level off near $166.7$ mg, where what is lost in a day equals the new tablet. Doctors use exactly this to choose a safe dose.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 75: the rule $u_{n+1}=p\,u_n+q$</div>
+      <p class="text-sm">Let $u_{n+1}=p\,u_n+q$ with $p\ne1$, and let $L=\dfrac{q}{1-p}$ (the <strong>fixed point</strong>: the number with $L=pL+q$). Then $$u_n-L=p^{\,n-1}\,(u_1-L),\qquad\text{so}\qquad u_n=L+(u_1-L)\,p^{\,n-1}.$$ The distance from the fixed point is multiplied by $p$ at each step. If $p=1$ the rule is $u_{n+1}=u_n+q$: arithmetic with common difference $q$.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: doubling and adding 1</p><p>$u_{n+1}=2u_n+1$, $u_1=2$: $L=-1$ and $u_n=-1+3\times2^{n-1}$. This gives $2,5,11,23,47,\dots$ &#10003;.</p></div>
+        <div class="seg"><p class="et">Example 2: settling down</p><p>$u_{n+1}=\tfrac12u_n+10$, $u_1=100$: $L=20$ and $u_n=20+80\left(\tfrac12\right)^{n-1}$: $100,60,40,30,25,\dots$ The terms approach $20$ because $\left(\tfrac12\right)^{n-1}$ shrinks.</p></div>
+        <div class="seg"><p class="et">Example 3: starting at the fixed point</p><p>$u_{n+1}=3u_n-4$ has $L=2$. If $u_1=2$ then $u_n-2=3^{n-1}\times0=0$: every term is $2$. The rule leaves $L$ unchanged.</p></div>
+        <div class="seg"><p class="et">Example 4: the case $p=1$</p><p>$u_{n+1}=u_n+5$ has no fixed point (the equation $L=L+5$ has no solution). It is arithmetic with $d=5$.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">The fixed point.</b> $L=pL+q$ gives $L(1-p)=q$, so $L=\dfrac q{1-p}$ when $p\ne1$. Also $q=L-pL$.</div>
+      <div class="ps"><b class="n">Distance from $L$.</b> $u_{n+1}-L=pu_n+q-L=pu_n+(L-pL)-L=pu_n-pL=p(u_n-L)$.</div>
+      <div class="ps"><b class="n">A geometric sequence.</b> Write $v_n=u_n-L$. Then $v_{n+1}=pv_n$: $v_n$ is geometric with ratio $p$ and first term $v_1=u_1-L$, so $v_n=p^{n-1}(u_1-L)$ by Theorem 67. Adding $L$ back gives the formula. $\blacksquare$</div>
+      </details>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 185: generate terms from a recurrence</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Note the starting value(s): one for $u_{n+1}=f(u_n)$, two for $u_{n+2}=f(u_{n+1},u_n)$.</li>
+        <li>Substitute carefully, one term at a time, writing each result.</li>
+        <li>Check the rule on the last term you found by working backwards.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $u_1=1$, $u_2=3$, $u_{n+2}=u_{n+1}+u_n$. $u_3=3+1=4$, $u_4=4+3=7$, $u_5=11$, $u_6=18$, $u_7=29$. Check: $u_7=u_6+u_5=18+11=29$ &#10003;.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 186: closed form for $u_{n+1}=pu_n+q$</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Solve $L=pL+q$ for the fixed point $L$.</li>
+        <li>Write $u_n=L+(u_1-L)\,p^{\,n-1}$.</li>
+        <li>Simplify. <strong>Test</strong> $u_1$ and $u_2$.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $u_1=7$, $u_{n+1}=2u_n-3$. $L=2L-3$ gives $L=3$. $u_n=3+(7-3)2^{n-1}=3+2^{n+1}$. Test: $u_1=3+4=7$ &#10003; and $u_2=3+8=11=2\times7-3$ &#10003;.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 187: build a recurrence from a story</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Say exactly <strong>when</strong> $u_n$ is measured (for example &ldquo;just after the $n$th deposit&rdquo;).</li>
+        <li>Say what happens to the old amount (multiply by a factor) and what is added or removed.</li>
+        <li>Write $u_{n+1}=p\,u_n+q$ and check it on the first step by hand.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> A savings account holds $\$1000$ (this is $u_1$). Each year it earns $5\%$ and then $\$200$ is deposited. $u_{n+1}=1.05u_n+200$. Check: $u_2=1050+200=1250$. Then $L=\dfrac{200}{1-1.05}=-4000$ and $u_n=-4000+5000\times1.05^{n-1}$; test $u_2=-4000+5250=1250$ &#10003;.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Try it: step, step, step</h3></div>
+    <p class="text-sm text-slate-600 mb-2">Set the rule $u_{n+1}=p\,u_n+q$ and the first term. The tool lists ten terms, finds the fixed point $L$ (the dashed line) and compares with the formula of Theorem 75.</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-1 flex-wrap mb-2"><span>$u_1$</span><input type="number" id="rc4-u" class="inp" style="max-width:4.5rem" value="100" oninput="rcUpdate()" aria-label="first term"><span>$p$</span><input type="number" step="any" id="rc4-p" class="inp" style="max-width:4.5rem" value="0.4" oninput="rcUpdate()" aria-label="p"><span>$q$</span><input type="number" step="any" id="rc4-q" class="inp" style="max-width:4.5rem" value="100" oninput="rcUpdate()" aria-label="q"></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="rcSet(100,0.4,100)">daily tablet</button><button class="btn-ghost" onclick="rcSet(2,2,1)">double and add 1</button><button class="btn-ghost" onclick="rcSet(500,0.8,50)">tank</button><button class="btn-ghost" onclick="rcSet(7,2,-3)">2u &minus; 3</button><button class="btn-ghost" onclick="rcSet(3,1,5)">p = 1</button></div>
+      <svg id="rc4-svg" class="plsvg" viewBox="0 0 320 190" role="img" aria-label="bar chart of the first ten terms with the fixed point"></svg>
+      <div id="rc4-out" class="text-sm mt-2"></div>
+    </div>
+
+    <div class="tutor" data-stepper="t4"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t4"></div>
+  </div>
+
+  <div id="t5" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 5: Reasoning with Recurrences (E)</h2>
+    <p class="text-slate-600 mb-5">This extension step uses recurrences to <em>discover</em> things. The famous Fibonacci sequence hides identities which can be proved by one clever rewrite, patterns repeat in cycles, and a rule like $u_{n+1}=u_n+f(n)$ builds a formula by adding differences. These are the tools of competition problems.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">Rabbits in a field</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: Fibonacci&rsquo;s rabbits</div>
+      <p>In $1202$ Leonardo of Pisa (called Fibonacci) asked a question about rabbits. Start with one pair. A pair needs one month to grow up and from then on produces one new pair every month. How many pairs are there each month? Month by month the count is $1,1,2,3,5,8,13,21,\dots$ Each month&rsquo;s total is the sum of the two before it: the pairs alive last month, plus the new pairs made by those who were already adults the month before.</p>
+      <p class="mt-2">The rule $F_{n+2}=F_{n+1}+F_n$ (with $F_1=F_2=1$) gives the <strong>Fibonacci numbers</strong>. They appear in the spirals of sunflowers and pineapples, and the ratio of consecutive terms $\tfrac{2}{1},\tfrac32,\tfrac53,\tfrac85,\tfrac{13}8,\dots$ settles near $1.618$, the golden ratio.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 76: sums of Fibonacci numbers (E)</div>
+      <p class="text-sm">For the Fibonacci numbers $F_1=F_2=1$, $F_{n+2}=F_{n+1}+F_n$: $$F_1+F_2+\dots+F_n=F_{n+2}-1,\qquad F_1^2+F_2^2+\dots+F_n^2=F_n\,F_{n+1}.$$ More generally, if $u_{n+2}=u_{n+1}+u_n$ for any starting values, then $u_1+u_2+\dots+u_n=u_{n+2}-u_2$.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: sums</p><p>$1+1+2+3+5+8=20$ and $F_8-1=21-1=20$ &#10003;.</p></div>
+        <div class="seg"><p class="et">Example 2: sums of squares</p><p>$1+1+4+9+25=40$ and $F_5F_6=5\times8=40$ &#10003;. The squares fit together into a rectangle with sides $F_n$ and $F_{n+1}$.</p></div>
+        <div class="seg"><p class="et">Example 3: another starting pair</p><p>$1,3,4,7,11,18,29$: $1+3+4+7+11=26$ and $u_7-u_2=29-3=26$ &#10003;.</p></div>
+        <div class="seg"><p class="et">Example 4: a big sum without adding</p><p>$F_1+\dots+F_{20}=F_{22}-1=17711-1=17710$.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Sums.</b> Rewrite each term as a difference using the rule: $u_k=u_{k+2}-u_{k+1}$. Then $$u_1+u_2+\dots+u_n=(u_3-u_2)+(u_4-u_3)+\dots+(u_{n+2}-u_{n+1}).$$ Every term cancels with the next one except $-u_2$ and $u_{n+2}$, so the sum is $u_{n+2}-u_2$. For Fibonacci numbers $u_2=1$.</div>
+      <div class="ps"><b class="n">Squares.</b> For $n=1$: $F_1^2=1=F_1F_2$. Suppose the formula holds for $n$. Add $F_{n+1}^2$: $F_nF_{n+1}+F_{n+1}^2=F_{n+1}(F_n+F_{n+1})=F_{n+1}F_{n+2}$, which is the formula for $n+1$. So it holds for $n=1,2,3,\dots$ one after another. $\blacksquare$</div>
+      </details>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 188: recurrences of the form $u_{n+1}=u_n+f(n)$</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>The difference $u_{n+1}-u_n$ equals $f(n)$, so the terms are built by adding differences.</li>
+        <li>$u_n=u_1+f(1)+f(2)+\dots+f(n-1)$. Add these with sigma rules (Technique 183).</li>
+        <li><strong>Test</strong> on $u_2$ and $u_3$.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $u_1=1$, $u_{n+1}=u_n+2n$. $u_n=1+2(1+2+\dots+(n-1))=1+n(n-1)=n^2-n+1$. Test: $u_2=4-2+1=3=1+2$ &#10003; and $u_3=7=3+4$ &#10003;. Since the differences $2n$ are linear, the sequence is quadratic.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 189: repeating (periodic) sequences</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Calculate terms until the <strong>starting value(s) come back</strong>. The number of terms before that is the period $p$.</li>
+        <li>Then $u_n=u_r$ where $r$ is the remainder of $n$ on division by $p$ (use $r=p$ if the remainder is $0$).</li>
+        <li>Check the period on one more term.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $u_1=2$, $u_{n+1}=1-\dfrac1{u_n}$. $u_2=\tfrac12$, $u_3=1-2=-1$, $u_4=1-\dfrac1{-1}=2$. The sequence $2,\tfrac12,-1$ repeats with period $3$. $50=3\times16+2$, so $u_{50}=u_2=\tfrac12$.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 190: Fibonacci-type sequences: cycles and sums</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li><strong>Remainders.</strong> Write the terms modulo $m$ (only remainders) until the first <em>pair</em> repeats. The block before that is a cycle.</li>
+        <li>Reduce the position modulo the cycle length. Parity (odd or even) is the case $m=2$.</li>
+        <li><strong>Sums.</strong> Use $u_1+\dots+u_n=u_{n+2}-u_2$ (Theorem 76).</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $F_n$ modulo $3$: $1,1,2,0,2,2,1,0,\ 1,1,\dots$ The pair $(1,1)$ returns after $8$ terms, so the cycle length is $8$. $50=8\times6+2$, so $F_{50}$ leaves the same remainder as $F_2$, which is $1$. Parity: odd, odd, even repeat, so $F_n$ is even exactly when $3\mid n$.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Try it: the Fibonacci machine</h3></div>
+    <p class="text-sm text-slate-600 mb-2">Choose the first two terms and a number $m$. The tool lists twelve terms, the running sums against $u_{n+2}-u_2$, and the cycle of remainders modulo $m$.</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-1 flex-wrap mb-2"><span>$u_1$</span><input type="number" id="rz5-a" class="inp" style="max-width:4.5rem" value="1" oninput="rzUpdate()" aria-label="first term"><span>$u_2$</span><input type="number" id="rz5-b" class="inp" style="max-width:4.5rem" value="1" oninput="rzUpdate()" aria-label="second term"><span>$m$</span><input type="number" id="rz5-m" class="inp" style="max-width:4.5rem" value="3" oninput="rzUpdate()" aria-label="modulus"></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="rzSet(1,1,3)">Fibonacci mod 3</button><button class="btn-ghost" onclick="rzSet(1,1,2)">parity</button><button class="btn-ghost" onclick="rzSet(1,3,5)">1, 3, 4, 7, &hellip; mod 5</button><button class="btn-ghost" onclick="rzSet(4,6,4)">4, 6, 10, &hellip; mod 4</button></div>
+      <div id="rz5-out" class="text-sm"></div>
+    </div>
+
+    <div class="tutor" data-stepper="t5"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t5"></div>
+  </div>
+
+  <div id="t6" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Homework: Quadratic Sequences and Recurrence</h2>
+    <p class="text-slate-600 mb-3">Five groups of questions: quadratic sequences, figurate numbers, sigma notation and partial sums, recurrence relations and reasoning with a challenge. Each question gives you 3 attempts, then shows the full solution. When every question in this section is finished, your <strong>Learning Report</strong> unlocks in Tab 7.</p>
+    <div class="card mb-3 bg-emerald-50 border-emerald-200"><p class="text-sm text-slate-800" id="hw-score">Homework status: 0 correct, 0 revealed, 0 remaining</p></div>
+    <div id="ex-t6"></div>
+  </div>
+
+  <div id="t7" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Your Learning Report</h2>
+    <div id="report-root"></div>
+  </div>
+
+
+  </main>
+<footer class="shen-footer"><svg viewBox="0 0 100 100" role="img" aria-label="申 Shen Studio"><rect width="100" height="100" rx="12" fill="#B3261E"/><path d="M41.57 27.7V42.46H27.58V27.7ZM15.1 25.34V70.78H16.95C22.18 70.78 27.58 67.91 27.58 66.65V62.18H41.57V90H44.01C48.82 90 54.3 86.88 54.3 85.62V62.18H68.97V68.93H71.07C75.37 68.93 81.53 66.65 81.61 65.89V29.64C83.38 29.3 84.39 28.55 84.9 27.87L73.69 19.19L68.12 25.34H54.3V13.96C56.74 13.62 57.33 12.7 57.5 11.52L41.57 10V25.34H28.42L15.1 20.2ZM54.3 27.7H68.97V42.46H54.3ZM41.57 59.82H27.58V44.82H41.57ZM54.3 59.82V44.82H68.97V59.82Z" fill="#FFFFFF"/></svg><span><b>Shen Studio</b> · Designed by Mr. Shen</span></footer>
+<div class="shen-print-mark" aria-hidden="true"><svg viewBox="0 0 100 100" role="img" aria-label="申 Shen Studio"><rect width="100" height="100" rx="12" fill="#B3261E"/><path d="M41.57 27.7V42.46H27.58V27.7ZM15.1 25.34V70.78H16.95C22.18 70.78 27.58 67.91 27.58 66.65V62.18H41.57V90H44.01C48.82 90 54.3 86.88 54.3 85.62V62.18H68.97V68.93H71.07C75.37 68.93 81.53 66.65 81.61 65.89V29.64C83.38 29.3 84.39 28.55 84.9 27.87L73.69 19.19L68.12 25.34H54.3V13.96C56.74 13.62 57.33 12.7 57.5 11.52L41.57 10V25.34H28.42L15.1 20.2ZM54.3 27.7H68.97V42.46H54.3ZM41.57 59.82H27.58V44.82H41.57ZM54.3 59.82V44.82H68.97V59.82Z" fill="#FFFFFF"/></svg><span>Shen Studio</span></div>
+
+
+<script>
+
+/* ============ helpers ============ */
+const R = String.raw;
+function typeset(el){ try{ if(window.MathJax && MathJax.typesetPromise){ MathJax.typesetPromise(el?[el]:undefined).catch(()=>{}); } }catch(e){} }
+function sorter(a,b){ const na=Number(a), nb=Number(b); if(!isNaN(na)&&!isNaN(nb)) return na-nb; return String(a)<String(b)?-1:String(a)>String(b)?1:0; }
+function fm(n){ return n<0 ? '−'+(-n) : ''+n; }
+function fp(n){ return n<0 ? '(−'+(-n)+')' : ''+n; }
+function range(a,b){ const r=[]; for(let i=a;i<=b;i++) r.push(i); return r; }
+function fmtSet(arr){ return arr.length? '{ '+arr.join(', ')+' }' : '∅'; }
+function cleanNum(s){ return String(s).replace(/[−–—]/g,'-'); }
+function gcd(a,b){ while(b){ [a,b]=[b,a%b]; } return a; }
+function isPrime(n){ if(n<2) return false; for(let i=2;i*i<=n;i++) if(n%i===0) return false; return true; }
+function factorize(n){ const f={}; let d=2; while(d*d<=n){ while(n%d===0){ f[d]=(f[d]||0)+1; n/=d; } d++; } if(n>1) f[n]=(f[n]||0)+1; return f; }
+function indexForm(f){ const ks=Object.keys(f).map(Number).sort((a,b)=>a-b); return ks.map(p=>f[p]>1? p+'<sup>'+f[p]+'</sup>' : ''+p).join(' × ') || '1'; }
+function divisorsOf(n){ const r=[]; for(let d=1; d<=n; d++) if(n%d===0) r.push(d); return r; }
+function clampInt(v,lo,hi){ v=parseInt(v); if(isNaN(v)) return lo; return Math.max(lo,Math.min(hi,v)); }
+
+function openTab(evt, id){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-link').forEach(b=>{ b.classList.remove('text-teal-700','border-b-4','border-teal-600','font-bold'); b.classList.add('text-slate-500','font-semibold'); });
+  document.getElementById(id).classList.add('active');
+  const btn=document.querySelector('.tab-link[data-tab="'+id+'"]'); btn.classList.remove('text-slate-500','font-semibold'); btn.classList.add('text-teal-700','border-b-4','border-teal-600','font-bold');
+  if(id==='t7') buildReport();
+  typeset(document.getElementById(id)); window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ============ modular helpers ============ */
+
+function S(steps){ return '<ol class="list-decimal pl-5 space-y-1 text-sm text-slate-700">'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol>'; }
+const EX={};
+const P=(...ps)=>ps.map(p=>`<p>${p}</p>`).join('');
+
+/* ============ ALGEBRA ENGINE: parse, evaluate, preview, form checks ============ */
+function algNorm(s){ return String(s).replace(/[−–—]/g,'-').replace(/[×·∗]/g,'*').replace(/÷/g,'/').replace(/²/g,'^2').replace(/³/g,'^3').replace(/\s+/g,''); }
+function algParse(src){
+  const s=algNorm(src), T=[]; let i=0;
+  while(i<s.length){ const c=s[i];
+    if(/[0-9.]/.test(c)){ let j=i; while(j<s.length&&/[0-9.]/.test(s[j])) j++; const str=s.slice(i,j); if(!/^(\d+\.?\d*|\.\d+)$/.test(str)) throw new Error('number'); T.push({k:'n',v:parseFloat(str),s:str}); i=j; }
+    else if(s.startsWith('sqrt',i)){ T.push({k:'f',v:'sqrt'}); i+=4; }
+    else if(s.startsWith('pi',i)){ T.push({k:'c',v:'pi'}); i+=2; }
+    else if(/[a-zA-Z]/.test(c)){ T.push({k:'v',v:c}); i++; }
+    else if('+-*/^()'.indexOf(c)>=0){ T.push({k:'o',v:c}); i++; }
+    else throw new Error('char');
+  }
+  let p=0; const isO=v=>T[p]&&T[p].k==='o'&&T[p].v===v;
+  function atom(){ const t=T[p]; if(!t) throw new Error('end');
+    if(t.k==='n'){ p++; return {t:'num',v:t.v,s:t.s}; }
+    if(t.k==='v'){ p++; return {t:'var',v:t.v}; }
+    if(t.k==='c'){ p++; return {t:'pi'}; }
+    if(t.k==='f'){ p++; if(!isO('(')) throw new Error('sqrt'); p++; const x=expr(); if(!isO(')')) throw new Error('paren'); p++; return {t:'sqrt',x}; }
+    if(isO('(')){ p++; const x=expr(); if(!isO(')')) throw new Error('paren'); p++; return {t:'par',x}; }
+    throw new Error('atom'); }
+  function power(){ const b=atom(); if(isO('^')){ p++; let neg=false; if(isO('-')){ p++; neg=true; } let e=atom(); if(neg) e={t:'neg',x:e}; if(isO('^')) throw new Error('chain'); return {t:'pow',b,e}; } return b; }
+  function unary(){ if(isO('-')){ p++; return {t:'neg',x:unary()}; } if(isO('+')){ p++; return unary(); } return power(); }
+  function term(){ let n=unary();
+    for(;;){
+      if(isO('*')){ p++; n={t:'mul',a:n,b:unary(),im:false}; }
+      else if(isO('/')){ p++; n={t:'div',a:n,b:unary()}; }
+      else if(T[p]&&(T[p].k==='v'||T[p].k==='c'||T[p].k==='f'||isO('('))){ n={t:'mul',a:n,b:power(),im:true}; }
+      else if(T[p]&&T[p].k==='n') throw new Error('implicit-number');
+      else break; }
+    return n; }
+  function expr(){ const a=[term()]; while(isO('+')||isO('-')){ const o=T[p++].v; const t=term(); a.push(o==='-'?{t:'neg',x:t}:t); } return a.length===1?a[0]:{t:'sum',a}; }
+  if(!T.length) throw new Error('empty');
+  const r=expr(); if(p<T.length) throw new Error('extra'); return r;
+}
+function algTry(src){ try{ return {ok:true,ast:algParse(src)}; }catch(e){ return {ok:false,err:String(e.message||e)}; } }
+function algEval(n,env){
+  switch(n.t){
+    case 'num': return n.v; case 'var': return env[n.v]===undefined?NaN:env[n.v];
+    case 'pi': return Math.PI; case 'sqrt': return Math.sqrt(algEval(n.x,env));
+    case 'neg': return -algEval(n.x,env); case 'par': return algEval(n.x,env);
+    case 'sum': return n.a.reduce((s,x)=>s+algEval(x,env),0);
+    case 'mul': return algEval(n.a,env)*algEval(n.b,env);
+    case 'div': return algEval(n.a,env)/algEval(n.b,env);
+    case 'pow': return Math.pow(algEval(n.b,env),algEval(n.e,env));
+  } return NaN; }
+function algVars(n,set){ set=set||new Set(); if(n.t==='var') set.add(n.v); ['x','a','b','e'].forEach(k=>{ if(n[k]&&typeof n[k]==='object'&&!Array.isArray(n[k])) algVars(n[k],set); }); if(n.t==='sum') n.a.forEach(x=>algVars(x,set)); return set; }
+function algVarList(n){ return [...algVars(n)].sort(); }
+let _algSeed=12345; function algRand(){ _algSeed=(_algSeed*1103515245+12345)&0x7fffffff; return _algSeed/0x7fffffff; }
+function algHasVarExp(n){ if(!n||typeof n!=='object') return false; if(n.t==='sqrt') return true; if(n.t==='pow'){ const e=algStrip(n.e); if(algVars(n.e).size>0||e.t==='div'||(e.t==='num'&&!Number.isInteger(e.v))) return true; }
+  if(n.t==='sum') return n.a.some(algHasVarExp); return ['x','a','b','e'].some(k=>n[k]&&typeof n[k]==='object'&&!Array.isArray(n[k])&&algHasVarExp(n[k])); }
+function algEquiv(a,b){
+  const vs=[...new Set([...algVars(a),...algVars(b)])]; let good=0; const posMode=algHasVarExp(a)||algHasVarExp(b);
+  for(let k=0;k<24;k++){ const env={}; vs.forEach(v=>{ if(posMode){ env[v]=0.6+Math.round(algRand()*40)/20; } else { env[v]=Math.round((algRand()*16-8)*4)/4+0.5*(k%3===0?0:0.37); if(Math.abs(env[v])<0.2) env[v]=1.3; } });
+    const x=algEval(a,env), y=algEval(b,env); if(!isFinite(x)||!isFinite(y)){ if(isFinite(x)!==isFinite(y)) return false; continue; }
+    if(Math.abs(x-y)>1e-7*Math.max(1,Math.abs(x),Math.abs(y))) return false; good++; }
+  return good>=6; }
+/* ---------- LaTeX ---------- */
+function algStrip(n){ while(n.t==='par') n=n.x; return n; }
+function algTex(n){
+  const par=x=>'\\left('+algTex(x)+'\\right)';
+  switch(n.t){
+    case 'num': return n.s.replace(/^\./,'0.');
+    case 'var': return n.v;
+    case 'pi': return '\\pi';
+    case 'sqrt': return '\\sqrt{'+algTex(n.x)+'}';
+    case 'par': return par(n.x);
+    case 'neg': return '-'+(n.x.t==='sum'?'\\left('+algTex(n.x)+'\\right)':algTex(n.x));
+    case 'sum': return n.a.map((x,i)=>{ if(x.t==='neg'){ const inner=algTex(x.x); return '-'+(x.x.t==='sum'?'\\left('+inner+'\\right)':inner); } return (i?'+':'')+algTex(x); }).join('');
+    case 'mul': { const L=n.a, R=n.b; const lt=L.t==='num'?'num':'o'; const rIsNum=algStrip(R).t==='num'&&R.t==='num';
+      const sep=(L.t==='num'&&R.t==='num')||(!n.im&&R.t==='num'&&L.t!=='num')? '\\times ':'';
+      const wrapL=(L.t==='neg'||L.t==='sum')?'\\left('+algTex(L)+'\\right)':algTex(L); const wrapR=(R.t==='neg'||R.t==='sum')?'\\left('+algTex(R)+'\\right)':algTex(R); const sp=(!sep&&/\\[A-Za-z]+$/.test(wrapL)&&/^[A-Za-z]/.test(wrapR))?' ':sep; return wrapL+sp+wrapR; }
+    case 'div': return '\\dfrac{'+algTex(algStrip(n.a))+'}{'+algTex(algStrip(n.b))+'}';
+    case 'pow': { const b=(n.b.t==='num'||n.b.t==='var'||n.b.t==='par'||n.b.t==='pi')?algTex(n.b):'\\left('+algTex(n.b)+'\\right)'; return b+'^{'+algTex(algStrip(n.e)).replace(/\\dfrac/g,'\\tfrac')+'}'; }
+  } return ''; }
+function algPreviewTex(raw){
+  const r=algTry(raw); if(r.ok) return {ok:true,tex:algTex(r.ast)};
+  const m=algNorm(raw).match(/^(.*?)([+\-*\/^]+)$/);
+  if(m&&m[1]&&m[2].length===1){ const r2=algTry(m[1]); if(r2.ok){ const o=m[2]==='*'?'\\times':m[2]; return {ok:true,tex:algTex(r2.ast)+(o==='/'?'\\div':o)+'\\square'}; } }
+  return {ok:false,err:r.err}; }
+const _alp={};
+function algPreview(id){
+  const el=document.getElementById('prev-'+id), inp=document.getElementById('inp-'+id); if(!el||!inp) return;
+  let h='<span class="lab">Preview</span>';
+  if(inp.value.trim()==='') h+='<span class="msg">Your answer will appear here as you type, for example $3x^{2}-5x+2$ is typed as 3x^2-5x+2.</span>';
+  else { const r=algPreviewTex(inp.value);
+    if(!r.ok){ let why='This cannot be read yet.'; if(r.err==='implicit-number') why='A number can only come in front of a letter or bracket: write 3x, not x3 (use ^ for powers, as in x^3).'; else if(r.err==='paren') why='A bracket is not closed or opened properly.'; else if(r.err==='chain') why='Use brackets for a power of a power, for example (x^2)^3.'; h+='<span class="msg">'+why+'</span>'; }
+    else h+='<span class="text-lg">$'+r.tex+'$</span>'; }
+  el.innerHTML=h; clearTimeout(_alp[id]); _alp[id]=setTimeout(()=>typeset(el),120);
+}
+/* ---------- form check: expanded and simplified ---------- */
+function algMono(n){
+  switch(n.t){
+    case 'num': return {c:n.v,v:{},nn:n.v===1?0:1,lit1:n.v===1};
+    case 'var': return {c:1,v:{[n.v]:1},nn:0};
+    case 'neg': { const m=algMono(n.x); if(!m) return null; return {c:-m.c,v:m.v,nn:m.nn,lit1:m.lit1}; }
+    case 'pow': { if(n.b.t!=='var') return null; const e=n.e.t==='num'?n.e.v:null; if(e===null||e<2||Math.floor(e)!==e) return null; return {c:1,v:{[n.b.v]:e},nn:0}; }
+    case 'mul': { const a=algMono(n.a), b=algMono(n.b); if(!a||!b) return null; if(a.nn+b.nn>1) return {bad:'tidy'}; if(a.bad||b.bad) return {bad:'tidy'};
+      const v=Object.assign({},a.v); for(const k in b.v){ if(v[k]) return {bad:'tidy'}; v[k]=b.v[k]; } return {c:a.c*b.c,v,nn:a.nn+b.nn,lit1:a.lit1||b.lit1}; }
+    case 'div': { const a=algMono(n.a); const d=algStrip(n.b); if(!a||a.bad||d.t!=='num'||d.v===0) return null; if(a.nn>1) return {bad:'tidy'};
+      const num=a.c, den=d.v; if(Number.isInteger(num)&&Number.isInteger(den)){ const g=gcd(Math.abs(num),den); if(g>1) return {bad:'frac'}; } return {c:a.c/den,v:a.v,nn:1}; }
+  } return null; }
+function algSimple(ast){
+  let n=algStrip(ast); const terms=[]; const flat=x=>{ if(x.t==='sum') x.a.forEach(flat); else terms.push(x); }; flat(n);
+  const seen={}; let nconst=0;
+  for(const t of terms){ const m=algMono(t); if(!m) return {ok:false,msg:'There are still brackets, or a form that is not a single term. Expand and simplify fully.'};
+    if(m.bad==='frac') return {ok:false,msg:'A fraction in your answer can still be simplified.'}; if(m.bad) return {ok:false,msg:'Tidy the numbers: multiply numbers together and write each letter once (use powers like x^2).'};
+    if(m.lit1&&Object.keys(m.v).length) return {ok:false,msg:'Write x instead of 1x (a coefficient of 1 is not written).'};
+    if(m.c===0) return {ok:false,msg:'A term with coefficient 0 should be left out.'};
+    const key=Object.keys(m.v).sort().map(k=>k+m.v[k]).join(''); if(seen[key]) return {ok:false,msg:'Some like terms are not collected yet.'}; seen[key]=1; }
+  return {ok:true}; }
+/* ---------- polynomials (for widgets) ---------- */
+function polyAdd(a,b,s){ const r=Object.assign({},a); for(const k in b){ r[k]=(r[k]||0)+(s||1)*b[k]; if(Math.abs(r[k])<1e-12) delete r[k]; } return r; }
+function polyMul(a,b){ const r={}; for(const ka in a) for(const kb in b){ const m={}; const pa=ka?ka.split(','):[], pb=kb?kb.split(','):[]; [...pa,...pb].forEach(t=>{ const c=t[0], e=+t.slice(1); m[c]=(m[c]||0)+e; }); const key=Object.keys(m).sort().map(c=>c+m[c]).join(','); r[key]=(r[key]||0)+a[ka]*b[kb]; if(Math.abs(r[key])<1e-12) delete r[key]; } return r; }
+function polyFrom(n){
+  switch(n.t){
+    case 'num': return n.v===0?{}:{'':n.v}; case 'var': return {[n.v+'1']:1};
+    case 'par': return polyFrom(n.x); case 'neg': return polyAdd({},polyFrom(n.x),-1);
+    case 'sum': return n.a.reduce((s,x)=>polyAdd(s,polyFrom(x)),{});
+    case 'mul': return polyMul(polyFrom(n.a),polyFrom(n.b));
+    case 'div': { const d=algStrip(n.b); if(d.t!=='num') throw new Error('div'); const p=polyFrom(n.a), r={}; for(const k in p) r[k]=p[k]/d.v; return r; }
+    case 'pow': { const e=algStrip(n.e); if(e.t!=='num'||e.v<0||Math.floor(e.v)!==e.v) throw new Error('pow'); let r={'':1}; const b=polyFrom(n.b); for(let i=0;i<e.v;i++) r=polyMul(r,b); return r; }
+  } throw new Error('poly'); }
+function polyFmtNum(c){ if(Number.isInteger(c)) return String(c); for(let d=2;d<=60;d++){ const nm=c*d; if(Math.abs(nm-Math.round(nm))<1e-9) return '\\dfrac{'+Math.round(nm)+'}{'+d+'}'; } return String(Math.round(c*1e6)/1e6); }
+function polyTex(p){
+  const keys=Object.keys(p); if(!keys.length) return '0';
+  const deg=k=>k?k.split(',').reduce((s,t)=>s+(+t.slice(1)),0):0;
+  keys.sort((a,b)=>deg(b)-deg(a)||(a<b?-1:1));
+  return keys.map((k,i)=>{ const c=p[k]; const mono=k?k.split(',').map(t=>t[0]+(+t.slice(1)>1?'^{'+t.slice(1)+'}':'')).join(''):''; const ac=Math.abs(c);
+    let body= (ac===1&&mono)?mono:polyFmtNum(ac)+mono; if(!Number.isInteger(c)&&mono&&body.indexOf('dfrac')>=0) body=body; return (c<0?'-':(i?'+':''))+body; }).join(''); }
+function polyKeyTex(k){ return k?k.split(',').map(t=>t[0]+(+t.slice(1)>1?'^{'+t.slice(1)+'}':'')).join(''):'1'; }
+/* ============ 6.1b: factorising and algebraic-fraction checks ============ */
+function polyDeg(p){ let d=0; for(const k in p){ const e=k?k.split(',').reduce((s,t)=>s+(+t.slice(1)),0):0; if(e>d) d=e; } return d; }
+function polyIsInt(p){ return Object.values(p).every(c=>Math.abs(c-Math.round(c))<1e-9); }
+function polyContent(p){ let g=0; Object.values(p).forEach(c=>{ g=gcd(g,Math.abs(Math.round(c))); }); return g; }
+function polyLead(p){ const keys=Object.keys(p); const deg=k=>k?k.split(',').reduce((s,t)=>s+(+t.slice(1)),0):0; keys.sort((a,b)=>deg(b)-deg(a)||(a<b?-1:1)); return keys.length?p[keys[0]]:0; }
+function polyScale(p,s){ const r={}; for(const k in p) r[k]=p[k]*s; return r; }
+/* univariate helpers (variable v) */
+function polyUniVar(p){ const vs=new Set(); Object.keys(p).forEach(k=>k&&k.split(',').forEach(t=>vs.add(t[0]))); return vs.size===1?[...vs][0]:(vs.size===0?'x':null); }
+function polyToArr(p,v){ const a=[]; for(const k in p){ const e=k?+k.split(',')[0].slice(1):0; a[e]=p[k]; } for(let i=0;i<a.length;i++) if(a[i]===undefined) a[i]=0; return a; }
+function arrToPoly(a,v){ const p={}; a.forEach((c,e)=>{ if(Math.abs(c)>1e-12) p[e===0?'':v+e]=c; }); return p; }
+function divisorsPos(n){ n=Math.abs(n); const r=[]; for(let d=1;d<=n;d++) if(n%d===0) r.push(d); return r; }
+function arrFactorInt(a){ /* a: integer coefficients, low to high. returns list of primitive factor arrays (rational-root factors + leftover) */
+  const out=[]; a=a.slice(); while(a.length&&a[a.length-1]===0) a.pop();
+  while(a.length>2){
+    let found=false;
+    if(a[0]===0){ out.push([0,1]); a=a.slice(1); found=true; continue; }
+    const lead=a[a.length-1], c0=a[0], n=a.length-1;
+    for(const u of divisorsPos(c0)){ for(const v of divisorsPos(lead)){ for(const s of [1,-1]){
+      let val=0; for(let i=0;i<=n;i++) val+=a[i]*Math.pow(s*u,i)*Math.pow(v,n-i);
+      if(val===0){ /* factor (v x - s u): divide */
+        const q=[]; let rem=a.slice(); const dv=[-s*u,v];
+        for(let d=n; d>=1; d--){ const co=rem[d]/v; q[d-1]=co; rem[d]-=co*v; rem[d-1]-=co*(-s*u); }
+        if(Math.abs(rem[0])<1e-9 && q.every(x=>Math.abs(x-Math.round(x))<1e-9)){ out.push(dv); a=q.map(Math.round); found=true; } }
+      if(found) break; } if(found) break; } if(found) break; }
+    if(!found) break;
+  }
+  if(a.length>1 || (a.length===1&&a[0]!==1)) out.push(a); return out; }
+function polyFactorX(p){ /* returns {content, factors:[poly]} for univariate integer polys; null if not applicable */
+  const v=polyUniVar(p); if(v===null||!polyIsInt(p)) return null; let g=polyContent(p); if(g===0) return {content:0,factors:[]};
+  let a=polyToArr(polyScale(p,1/g),v); const fs=arrFactorInt(a); const sign=1;
+  return {content:g,v,factors:fs.map(f=>{ let q=f.slice(); const gg=q.reduce((s,c)=>gcd(s,Math.abs(c)),0)||1; q=q.map(c=>c/gg); if(q[q.length-1]<0) q=q.map(c=>-c); return arrToPoly(q,v); })}; }
+/* flatten a product expression into scalar + normalised factors */
+function facNorm(p){ /* normalise a factor polynomial: returns {tex,content,multi} */
+  const keys=Object.keys(p); if(keys.length===1){ return {mono:true}; }
+  const g=polyContent(p)||1; let q=polyScale(p,1/g); if(polyLead(q)<0) q=polyScale(q,-1); return {tex:polyTex(q),content:g,multi:true}; }
+function algFlat(n,out){
+  switch(n.t){
+    case 'par': return algFlat(n.x,out);
+    case 'neg': out.c*=-1; return algFlat(n.x,out);
+    case 'num': out.c*=n.v; return;
+    case 'mul': algFlat(n.a,out); algFlat(n.b,out); return;
+    case 'div': { const d=algStrip(n.b); if(d.t!=='num') throw new Error('frac'); out.c/=d.v; return algFlat(n.a,out); }
+    case 'pow': { const e=algStrip(n.e); if(e.t!=='num'||e.v<0||Math.floor(e.v)!==e.v) throw new Error('pow'); for(let i=0;i<e.v;i++) algFlat(n.b,out); return; }
+    case 'var': out.f.push({x:{[n.v+'1']:1}}); return;
+    default: out.f.push({p:polyFrom(n)}); }
+}
+function algFacList(ast){ const o={c:1,f:[]}; const n=algStrip(ast); if(n.t==='sum') throw new Error('sum'); algFlat(n,o); const list=[], bad=[];
+  o.f.forEach(x=>{ if(x.x){ list.push(Object.keys(x.x)[0][0]); return; } const p=x.p; const keys=Object.keys(p);
+    if(keys.length===0) return;
+    if(keys.length===1){ const k=keys[0]; if(k==='') return; k.split(',').forEach(t=>{ for(let i=0;i<+t.slice(1);i++) list.push(t[0]); }); return; }
+    const fn=facNorm(p); if(fn.content>1) bad.push(fn.tex); list.push(fn.tex); });
+  return {list:list.sort(),bad}; }
+function algFacCheck(ast,keyAst){
+  let s,k; try{ s=algFacList(ast); }catch(e){ if(e.message==='sum') return {ok:false,msg:'This is still a sum of terms. Write it as a product: brackets multiplied together.'}; return {ok:false,msg:'This cannot be read as a product of factors.'}; }
+  k=algFacList(keyAst);
+  if(s.bad.length) return {ok:false,msg:'A bracket still has a common number factor inside it. Take that out as well.'};
+  if(s.list.join('|')!==k.list.join('|')) return {ok:false,msg:'This is not fully factorised yet. Look for a common factor, or a bracket that can be factorised again (for example a difference of two squares).'};
+  return {ok:true}; }
+/* algebraic fraction: single fraction in lowest terms */
+function algNumDen(ast){ let n=ast, sign=1; for(;;){ if(n.t==='par') n=n.x; else if(n.t==='neg'){ sign*=-1; n=n.x; } else break; }
+  if(n.t==='div') return {N:n.a,D:n.b,sign}; return {N:n,D:{t:'num',v:1,s:'1'},sign}; }
+function algFracCheck(ast,keyAst){
+  const bad={ok:false,msg:'Write your answer as one fraction, with the numerator and the denominator each fully simplified (use brackets around the whole denominator, like 3/((x+1)(x+2))).'};
+  let s,k; try{ const a=algNumDen(ast), b=algNumDen(keyAst); s={N:polyFrom(a.N),D:polyFrom(a.D)}; k={N:polyFrom(b.N),D:polyFrom(b.D)}; }catch(e){ return bad; }
+  if(!polyIsInt(s.N)||!polyIsInt(s.D)) return bad;
+  if(polyDeg(s.N)!==polyDeg(k.N)||polyDeg(s.D)!==polyDeg(k.D)) return {ok:false,msg:'Your fraction has the right value but can still be simplified: cancel the common factor from the top and the bottom (factorise both first).'};
+  const g=gcd(polyContent(s.N),polyContent(s.D)); if(g>1) return {ok:false,msg:'The numbers in the numerator and denominator still have a common factor. Cancel it.'};
+  return {ok:true}; }
+/* ============ 6.2a: index-form checker and monomial collector ============ */
+function algFlatMulF(n,out){ n=n; if(n.t==='mul'){ algFlatMulF(n.a,out); algFlatMulF(n.b,out); } else out.push(n); return out; }
+function algIsNegExp(e){ e=algStrip(e); if(e.t==='neg') return true; if(e.t==='num') return false; return false; }
+function algIndSide(ast,opts){
+  let n=ast, neg=false; if(n.t==='neg'){ neg=true; n=n.x; }
+  const fs=algFlatMulF(n,[]); const coef=[]; const keys={}; let msg=null;
+  for(let f of fs){
+    if(f.t==='neg'){ if(!msg) msg='Put the minus sign only once, at the front.'; f=f.x; }
+    if(f.t==='par'){ return {msg:'There are still brackets to remove: apply the laws so that no bracket is raised to a power or multiplied out.'}; }
+    if(f.t==='div'){ return {msg:'Write your answer as one single fraction (or a single product), not a fraction inside a product.'}; }
+    if(f.t==='num'){ coef.push(f.v); continue; }
+    let key, ex=null;
+    if(f.t==='var'){ key=f.v; ex=1; }
+    else if(f.t==='pow'){
+      if(f.b.t==='par'||f.b.t==='pow') return {msg:'A bracket with a power on it is still there: give the power to every factor inside the bracket (and multiply the indices) so that no bracket remains.'};
+      if(f.b.t==='num'){ key='#'+f.b.v; } else if(f.b.t==='var'){ key=f.b.v; } else return {msg:'The answer is not in a simple form yet.'};
+      const e=algStrip(f.e);
+      if(algVars(e).size>0) ex='sym';
+      else { const val=algEval(e,{}); if(!isFinite(val)) return {msg:'The index cannot be worked out.'}; ex=val;
+        if(e.t==='div'&&algStrip(e.a).t==='num'&&algStrip(e.b).t==='num'){ const A=algStrip(e.a).v,Bv=algStrip(e.b).v; if(Number.isInteger(A)&&Number.isInteger(Bv)&&gcd(Math.abs(A),Bv)>1) return {msg:'Reduce the fraction in the index to its simplest form.'}; }
+        if(f.b.t==='num'&&Number.isInteger(ex)) return {msg:'Work out the number: a power of a number such as 2^3 should be written as its value.'};
+        if(ex===1) return {msg:'Write the power without the index 1 (write a, not a^1).'}; if(ex===0) return {msg:'A power with index 0 equals 1, so it should not appear.'};
+        if(ex<0&&opts.pos) return {msg:'Give your answer with positive indices only: a negative index means the letter belongs on the other side of the fraction line.'}; }
+    } else return {msg:'The answer is not in a simple form yet.'};
+    if(keys[key]) return {msg:'The letter '+key.replace('#','')+' appears more than once: combine the powers of the same base into one power.'};
+    keys[key]=ex;
+  }
+  if(msg) return {msg};
+  if(coef.length>1) return {msg:'Multiply the numbers together to give a single number in front.'};
+  return {coef:coef.length?coef[0]:1,keys,neg,explicit:coef.length>0};
+}
+function algIndSplit(ast){
+  let n=algStrip(ast), num=n, den=null;
+  if(n.t==='neg'&&algStrip(n.x).t==='div'){ const d=algStrip(n.x); num={t:'neg',x:algStrip(d.a)}; den=algStrip(d.b); }
+  else if(n.t==='div'){ num=algStrip(n.a); den=algStrip(n.b); }
+  return {num,den}; }
+function algIndCheck(ast,opts,key){
+  opts=opts||{}; const {num,den}=algIndSplit(ast);
+  const A=algIndSide(num,opts); if(A.msg) return {ok:false,msg:A.msg};
+  let B=null;
+  if(den){ B=algIndSide(den,opts); if(B.msg) return {ok:false,msg:B.msg};
+    for(const k in A.keys) if(k in B.keys) return {ok:false,msg:'The letter '+k.replace('#','')+' appears on the top and on the bottom: cancel it using the quotient law.'};
+    if(Number.isInteger(A.coef)&&Number.isInteger(B.coef)&&gcd(Math.abs(A.coef),Math.abs(B.coef))>1) return {ok:false,msg:'The numbers in your fraction can still be cancelled.'};
+    if(B.coef<0||B.neg) return {ok:false,msg:'Keep any minus sign at the front of the fraction.'};
+    if(B.coef===1&&Object.keys(B.keys).length===0) return {ok:false,msg:'Dividing by 1 is not needed: write the top only.'}; }
+  if(key){ try{ const K=algIndSplit(key); const KA=algIndSide(K.num,{}), KB=K.den?algIndSide(K.den,{}):null;
+    const symK=new Set(); [KA,KB].forEach(S=>{ if(S&&S.keys) for(const k in S.keys) if(S.keys[k]==='sym') symK.add(k); });
+    for(const S of [A,B]) if(S) for(const k in S.keys) if(S.keys[k]==='sym'&&!symK.has(k)) return {ok:false,msg:'The index can be simplified further: collect the letters and numbers in the index.'}; }catch(e){} }
+  return {ok:true}; }
+/* ----- monomial collector for the simplifier widget ----- */
+function msFail(m){ const e=new Error(m); e.ms=true; return e; }
+function msMono(n){
+  switch(n.t){
+    case 'num': { if(!Number.isInteger(n.v)) throw msFail('Use whole numbers for the number part.'); return {n:n.v,d:1,L:{}}; }
+    case 'var': return {n:1,d:1,L:{[n.v]:[1]}};
+    case 'par': return msMono(n.x);
+    case 'neg': { const m=msMono(n.x); return {n:-m.n,d:m.d,L:m.L}; }
+    case 'mul': { const a=msMono(n.a), b=msMono(n.b); const L={}; [a.L,b.L].forEach(l=>{ for(const k in l) L[k]=(L[k]||[]).concat(l[k]); }); return {n:a.n*b.n,d:a.d*b.d,L}; }
+    case 'div': { const a=msMono(n.a), b=msMono(n.b); if(b.n===0) throw msFail('Cannot divide by zero.'); const L={}; for(const k in a.L) L[k]=(L[k]||[]).concat(a.L[k]); for(const k in b.L) L[k]=(L[k]||[]).concat(b.L[k].map(v=>-v)); return {n:a.n*b.d*(b.n<0?-1:1),d:a.d*Math.abs(b.n),L}; }
+    case 'pow': { const e=algStrip(n.e); let k; if(e.t==='num'&&Number.isInteger(e.v)) k=e.v; else if(e.t==='neg'&&algStrip(e.x).t==='num'&&Number.isInteger(algStrip(e.x).v)) k=-algStrip(e.x).v; else throw msFail('Use whole-number indices (for example 3 or -2).');
+      const m=msMono(n.b); if(k>12||k<-12) throw msFail('Keep indices between -12 and 12.'); const L={}; for(const c in m.L) L[c]=m.L[c].map(v=>v*k);
+      let nn=m.n, dd=m.d; if(k>=0){ nn=Math.pow(m.n,k); dd=Math.pow(m.d,k); } else { if(m.n===0) throw msFail('Cannot divide by zero.'); nn=Math.pow(m.d,-k)*(m.n<0&&(-k)%2?-1:1); dd=Math.pow(Math.abs(m.n),-k); }
+      return {n:nn,d:dd,L}; }
+    case 'sum': throw msFail('Type a single product or quotient (no + or - between terms).');
+  } throw msFail('This cannot be read.'); }
+function msTexTerm(c,e){ return c+(e===1?'':'^{'+e+'}'); }
+
+/* ============ 7.3 widgets ============ */
+function gv(id){ return Number(document.getElementById(id).value); }
+function sv(id){ return document.getElementById(id).value; }
+function bad(out,msg){ out.innerHTML='<p class="text-amber-700 font-semibold">'+msg+'</p>'; typeset(out); }
+function done(out){ typeset(out); }
+function qf(n,d){ if(d<0){ n=-n; d=-d; } const g=gcd(Math.abs(n),d)||1; return {n:n/g,d:d/g}; }
+function qfromNum(x){ for(let d=1;d<=240;d++){ const n=Math.round(x*d); if(Math.abs(n/d-x)<1e-9) return qf(n,d); } return null; }
+function fmtN(x){ if(!isFinite(x)) return '?'; if(Math.abs(x-Math.round(x))<1e-9) return String(Math.round(x)); return String(Number(x.toPrecision(5))); }
+function nt(x){ const q=qfromNum(x); if(!q) return fmtN(x); if(q.d===1) return String(q.n); return (q.n<0?'-':'')+'\\dfrac{'+Math.abs(q.n)+'}{'+q.d+'}'; }
+function cx(p){ if(p===1) return ''; if(p===-1) return '-'; return nt(p); }
+function readN(ids){ const v=ids.map(i=>document.getElementById(i).value); if(v.some(s=>s.trim()===''||isNaN(Number(cleanNum(s))))) return null; return v.map(s=>Number(cleanNum(s))); }
+
+
+function pw(x,n){ return Math.pow(x,n); }
+function big(x){ if(!isFinite(x)) return 'too big'; if(Math.abs(x)>=1e9||(x!==0&&Math.abs(x)<1e-4)) return Number(x.toPrecision(5)).toExponential(3); return fmtN(Math.round(x*1e6)/1e6); }
+
+function pstr(c,v){ /* coefficient c times variable text v, as signed LaTeX piece (no leading + handled by caller) */
+  if(Math.abs(c)<1e-12) return ''; const q=qfromNum(Math.abs(c)); let m=q?(q.d===1?String(q.n):'\\dfrac{'+q.n+'}{'+q.d+'}'):fmtN(Math.abs(c)); if(v!==''&&m==='1') m=''; return (c<0?'-':'+')+m+v; }
+function polyStr(a,b,c){ let s=pstr(a,'n^2')+pstr(b,'n')+pstr(c,''); if(s==='') return '0'; if(s[0]==='+') s=s.slice(1); return s; }
+/* ---- Tab 1: difference table ---- */
+function qdSet(a,b,c,d,e){ ['a','b','c','d','e'].forEach((k,i)=>document.getElementById('qd1-'+k).value=[a,b,c,d,e][i]); qdUpdate(); }
+function qdUpdate(){
+  const out=document.getElementById('qd1-out'), v=readN(['qd1-a','qd1-b','qd1-c','qd1-d','qd1-e']); if(!v) return bad(out,'Fill in all five terms.');
+  const d1=[0,1,2,3].map(i=>v[i+1]-v[i]), d2=[0,1,2].map(i=>d1[i+1]-d1[i]), d3=[0,1].map(i=>d2[i+1]-d2[i]);
+  const eq=a=>a.every(x=>Math.abs(x-a[0])<1e-9);
+  let h='<table class="ckt"><tr><th>Terms</th>'+v.map(x=>'<td>'+fmtN(x)+'</td>').join('')+'</tr><tr><th>First differences</th>'+d1.map(x=>'<td>'+fmtN(x)+'</td>').join('')+'<td></td></tr><tr><th>Second differences</th>'+d2.map(x=>'<td>'+fmtN(x)+'</td>').join('')+'<td></td><td></td></tr></table>';
+  if(eq(d1)){ const d=d1[0]; h+='<p class="good-m mt-2">The first differences are constant ($'+nt(d)+'$): this is a <strong>linear (arithmetic)</strong> sequence, $u_n='+polyStr(0,d,v[0]-d)+'$.</p>'; }
+  else if(eq(d2)){ const D=d2[0], a=D/2, b=d1[0]-3*a, c=v[0]-a-b;
+    h+='<p class="good-m mt-2">The second differences are constant, $D='+nt(D)+'$: a <strong>quadratic</strong> sequence (Theorem 72).</p>';
+    h+='<p class="text-sm mt-2">$a=\\dfrac D2='+nt(a)+'$, &nbsp; $b=d_1-3a='+nt(d1[0])+'-'+nt(3*a)+'='+nt(b)+'$, &nbsp; $c=u_1-a-b='+nt(c)+'$.</p>';
+    h+='<p class="text-sm">$u_n='+polyStr(a,b,c)+'$. Next terms: $u_6='+nt(a*36+b*6+c)+'$, $u_7='+nt(a*49+b*7+c)+'$.</p>';
+    const ok=v.every((x,i)=>Math.abs(a*(i+1)*(i+1)+b*(i+1)+c-x)<1e-9); h+='<p class="text-sm">Test on all five terms: '+(ok?'&#10003; the formula reproduces them.':'x')+'</p>'; }
+  else if(eq(d3)) h+='<p class="bad-m mt-2">The second differences are not constant, but the third differences are: a <strong>cubic</strong> sequence. Quadratic methods do not apply.</p>';
+  else h+='<p class="bad-m mt-2">Neither the first nor the second differences are constant. This is not linear or quadratic (check whether the ratios are constant: geometric).</p>';
+  out.innerHTML=h; done(out);
+}
+/* ---- Tab 2: dot triangles ---- */
+function fgUpdate(){
+  const out=document.getElementById('fg2-out'), svg=document.getElementById('fg2-svg'); let n=Math.round(gv('fg2-n')); if(!(n>=1&&n<=12)) return bad(out,'Choose $n$ from 1 to 12.');
+  const sq=document.getElementById('fg2-sq').checked, R=n, C=sq?n:n+1, W=320,H=250, cs=Math.min((W-20)/C,(H-20)/R), r=Math.max(3,cs*0.32);
+  const x0=(W-cs*C)/2, y0=(H-cs*R)/2; let g='<rect width="'+W+'" height="'+H+'" fill="#fff"/>';
+  for(let i=1;i<=R;i++) for(let j=1;j<=C;j++){ const first=sq?(j<=i):(j<=i); g+='<circle cx="'+(x0+cs*(j-0.5))+'" cy="'+(y0+cs*(i-0.5))+'" r="'+r+'" fill="'+(first?'#059669':'#f97316')+'"/>'; }
+  svg.innerHTML=g;
+  const T=k=>k*(k+1)/2;
+  let h;
+  if(!sq) h='<p class="text-sm">Green: $T_{'+n+'}='+T(n)+'$. Orange: the same triangle turned upside down, also $'+T(n)+'$. Together $2T_{'+n+'}='+n+'\\times'+(n+1)+'='+(n*(n+1))+'$, so $T_{'+n+'}=\\dfrac{'+n+'\\times'+(n+1)+'}{2}='+T(n)+'$.</p>';
+  else h='<p class="text-sm">Green: $T_{'+n+'}='+T(n)+'$. Orange: $T_{'+(n-1)+'}='+T(n-1)+'$. Together they fill an $'+n+'$ by $'+n+'$ square: $T_{'+(n-1)+'}+T_{'+n+'}='+(T(n)+T(n-1))+'='+n+'^2$.</p>';
+  out.innerHTML=h; done(out);
+}
+/* ---- Tab 3: partial sums ---- */
+function psSet(a,d){ document.getElementById('ps3-a').value=a; document.getElementById('ps3-d').value=d; psUpdate(); }
+function psUpdate(){
+  const out=document.getElementById('ps3-out'), v=readN(['ps3-a','ps3-d']); if(!v) return bad(out,'Fill in both numbers.'); const [a,d]=v;
+  const N=8, U=range(1,N).map(k=>a+(k-1)*d); let s=0; const S=U.map(u=>(s+=u)); const D1=S.slice(1).map((x,i)=>x-S[i]), D2=D1.slice(1).map((x,i)=>x-D1[i]);
+  let h='<table class="ckt"><tr><th>$k$</th>'+U.map((_,i)=>'<td>'+(i+1)+'</td>').join('')+'</tr><tr><th>$u_k$</th>'+U.map(x=>'<td>'+fmtN(x)+'</td>').join('')+'</tr><tr><th>$S_k$</th>'+S.map(x=>'<td>'+fmtN(x)+'</td>').join('')+'</tr><tr><th>first diff of $S$</th>'+D1.map(x=>'<td>'+fmtN(x)+'</td>').join('')+'<td></td></tr><tr><th>second diff</th>'+D2.map(x=>'<td>'+fmtN(x)+'</td>').join('')+'<td></td><td></td></tr></table>';
+  h+='<p class="text-sm mt-2">The first differences of $S$ are the terms $u_2,u_3,\\dots$ (since $u_n=S_n-S_{n-1}$) and the second differences are all $d='+nt(d)+'$.</p>';
+  h+='<p class="text-sm">Theorem 74: $S_n=\\dfrac d2n^2+\\left(a-\\dfrac d2\\right)n='+polyStr(d/2,a-d/2,0)+'$. Check: $S_8='+nt(d/2*64+(a-d/2)*8)+'$ &#10003;.</p>';
+  out.innerHTML=h; done(out);
+}
+/* ---- Tab 4: recurrence ---- */
+function lab(x){ if(!isFinite(x)) return '?'; if(Math.abs(x)>=1e5||(x!==0&&Math.abs(x)<1e-3)) return Number(x.toPrecision(2)).toExponential(0); return String(Number(x.toPrecision(4))); }
+function rcSet(u,p,q){ ['u','p','q'].forEach((k,i)=>document.getElementById('rc4-'+k).value=[u,p,q][i]); rcUpdate(); }
+function rcUpdate(){
+  const out=document.getElementById('rc4-out'), svg=document.getElementById('rc4-svg'), v=readN(['rc4-u','rc4-p','rc4-q']); if(!v) return bad(out,'Fill in all three numbers.'); const [u1,p,q]=v;
+  const N=10, U=[u1]; for(let i=1;i<N;i++) U.push(p*U[i-1]+q);
+  const hasL=Math.abs(p-1)>1e-12, L=hasL?q/(1-p):null;
+  const vals=U.concat(hasL&&Math.abs(L)<1e12?[L]:[]).concat([0]); let ymin=Math.min(...vals), ymax=Math.max(...vals); if(!isFinite(ymin)||!isFinite(ymax)||ymax===ymin){ ymax=ymin+1; }
+  const W=320,H=190,top=16,bot=H-22, Y=x=>top+(ymax-x)/(ymax-ymin)*(bot-top), bw=(W-40)/N;
+  let g='<rect width="'+W+'" height="'+H+'" fill="#fff"/><line x1="20" y1="'+Y(0)+'" x2="'+(W-6)+'" y2="'+Y(0)+'" stroke="#94a3b8"/>';
+  U.forEach((u,i)=>{ const x=24+i*bw, y1=Y(Math.max(u,0)), y2=Y(Math.min(u,0)); g+='<rect x="'+x+'" y="'+y1+'" width="'+(bw-8)+'" height="'+Math.max(y2-y1,1)+'" fill="'+(u>=0?'#059669':'#f97316')+'" rx="2"/><text x="'+(x+(bw-8)/2)+'" y="'+(y1-3)+'" font-size="8" text-anchor="middle" fill="#334155">'+lab(u)+'</text><text x="'+(x+(bw-8)/2)+'" y="'+(H-6)+'" font-size="10" text-anchor="middle" fill="#334155">'+(i+1)+'</text>'; });
+  if(hasL&&Math.abs(L)<1e12) g+='<line x1="20" y1="'+Y(L)+'" x2="'+(W-6)+'" y2="'+Y(L)+'" stroke="#4f46e5" stroke-width="2" stroke-dasharray="5 4"/><text x="22" y="'+(Y(L)+11)+'" font-size="9" fill="#4f46e5">L = '+lab(L)+'</text>';
+  svg.innerHTML=g;
+  let h='<p class="text-sm">Rule: $u_{n+1}='+nt(p)+'\\,u_n'+(q<0?'-'+nt(-q):'+'+nt(q))+'$, with $u_1='+nt(u1)+'$.</p>';
+  if(hasL){ const f=n=>L+(u1-L)*pw(p,n-1);
+    h+='<p class="text-sm">Fixed point: $L=\\dfrac{q}{1-p}='+nt(L)+'$. Theorem 75: $u_n='+nt(L)+'+('+nt(u1-L)+')\\times('+nt(p)+')^{n-1}$.</p>';
+    h+='<p class="text-sm">Check: formula gives $u_{10}='+big(f(10))+'$ and the step-by-step list gives $'+big(U[9])+'$ '+(Math.abs(f(10)-U[9])<1e-6*Math.max(1,Math.abs(U[9]))?'&#10003;':'x')+'.</p>';
+    h+=Math.abs(p)<1?'<p class="good-m">Because $|p|&lt;1$ the distance from $L$ shrinks every step, so the terms settle towards $'+nt(L)+'$.</p>':(Math.abs(u1-L)<1e-12?'<p class="good-m">The start is the fixed point, so every term is $'+nt(L)+'$.</p>':'<p class="bad-m">Because $|p|&gt;1$ the distance from $L$ grows: the terms move away from $'+nt(L)+'$.</p>'); }
+  else h+='<p class="text-sm">With $p=1$ the rule is $u_{n+1}=u_n+'+nt(q)+'$: an arithmetic sequence with $d='+nt(q)+'$. There is no fixed point.</p>';
+  out.innerHTML=h; done(out);
+}
+/* ---- Tab 5: Fibonacci machine ---- */
+function rzSet(a,b,m){ ['a','b','m'].forEach((k,i)=>document.getElementById('rz5-'+k).value=[a,b,m][i]); rzUpdate(); }
+function rzUpdate(){
+  const out=document.getElementById('rz5-out'), v=readN(['rz5-a','rz5-b','rz5-m']); if(!v) return bad(out,'Fill in all three numbers.'); const [a,b,m]=v;
+  if(![a,b,m].every(Number.isInteger)||m<2||m>20||Math.abs(a)>1000||Math.abs(b)>1000) return bad(out,'Use whole numbers (terms up to 1000) and $m$ from 2 to 20.');
+  const N=12, U=[a,b]; for(let i=2;i<N+2;i++) U.push(U[i-1]+U[i-2]);
+  let s=0; const rows=range(1,N).map(k=>{ s+=U[k-1]; return '<tr><td>'+k+'</td><td>'+U[k-1]+'</td><td>'+s+'</td><td>'+(U[k+1]-U[1])+'</td></tr>'; }).join('');
+  let h='<table class="ckt"><tr><th>$n$</th><th>$u_n$</th><th>$u_1+\\dots+u_n$</th><th>$u_{n+2}-u_2$</th></tr>'+rows+'</table>';
+  h+='<p class="text-sm mt-2">The last two columns agree on every row (Theorem 76).</p>';
+  const md=x=>((x%m)+m)%m, R=[md(a),md(b)]; let per=null; for(let i=2;i<400;i++){ R.push(md(R[i-1]+R[i-2])) }
+  for(let k=1;k<398;k++){ if(R[k]===R[0]&&R[k+1]===R[1]){ per=k; break; } }
+  h+='<p class="text-sm">Remainders modulo $'+m+'$: '+R.slice(0,Math.min(per?per+2:24,26)).join(', ')+(per?'':', &hellip;')+'.</p>';
+  h+=per?'<p class="good-m">The pair $('+R[0]+','+R[1]+')$ comes back after $'+per+'$ terms: the cycle length is $'+per+'$. So $u_n$ and $u_{n+'+per+'}$ leave the same remainder.</p>':'<p class="bad-m">No repeat of the first pair was found in 400 terms (the cycle may not return to the start).</p>';
+  out.innerHTML=h; done(out);
+}
+function initWidgets(){ qdUpdate(); fgUpdate(); psUpdate(); rcUpdate(); rzUpdate(); }
+
+const CQ=R`<span class="qlabel">Competition-style question</span>`;
+const NUMF=R`Give an exact answer: a whole number, a decimal, or a fraction such as 9/4.`;
+const FORMF=R`Type a formula in $n$ using * for multiplication, for example 3*n^2+1 or (n^2+n)/2.`;
+EX.t1=[
+ { level:'A. Differences', id:'t1q1', type:'mc', q:R`Which of these sequences is quadratic (its second differences are constant and not zero)?`, opts:[R`$2,5,10,17,26,\dots$`,R`$4,7,10,13,16,\dots$`,R`$1,2,4,8,16,\dots$`,R`$5,5,5,5,5,\dots$`], ans:0,
+   sol:S([R`$2,5,10,17,26$: first differences $3,5,7,9$, second differences $2,2,2$: constant, so quadratic.`,R`$4,7,10,13,16$ has constant <em>first</em> differences $3$ (linear); $1,2,4,8,16$ has differences $1,2,4,8$ and second differences $1,2,4$ (not constant); $5,5,5,\dots$ is constant.`]) },
+ { id:'t1q2', type:'num', q:R`What is the second difference of $3,8,15,24,35,\dots$? ${NUMF}`, ans:2,
+   sol:S([R`First differences: $5,7,9,11$.`,R`Second differences: $2,2,2$. The second difference is $\mathbf2$ (Technique 176).`]) },
+ { id:'t1q3', type:'num', q:R`The sequence $4,5,8,13,20,\dots$ has constant second differences. What is the next term? ${NUMF}`, ans:29,
+   sol:S([R`First differences: $1,3,5,7$. Second differences: $2,2,2$.`,R`The next first difference is $9$, so the next term is $20+9=\mathbf{29}$.`]) },
+ { id:'t1q4', type:'alg', q:R`Find the $n$th term of $3,6,11,18,27,\dots$. ${FORMF}`, ans:'n^2+2',
+   sol:S([R`Second difference $2$, so $a=1$. Then $b=d_1-3a=3-3=0$ and $c=u_1-a-b=3-1-0=2$ (Technique 177).`,R`$u_n=n^2+2$. Test: $u_4=16+2=18$ &#10003;.`]) },
+ { level:'B. Finding the formula', id:'t1q5', type:'alg', q:R`Find the $n$th term of $5,12,23,38,57,\dots$. ${FORMF}`, ans:'2*n^2+n+2',
+   sol:S([R`First differences $7,11,15,19$; second differences $4$, so $a=\dfrac42=2$.`,R`$b=d_1-3a=7-6=1$ and $c=u_1-a-b=5-2-1=2$.`,R`$u_n=2n^2+n+2$. Test: $u_3=18+3+2=23$ &#10003; and $u_5=50+5+2=57$ &#10003;.`]) },
+ { id:'t1q6', type:'alg', q:R`Find the $n$th term of $9,14,17,18,17,\dots$. ${FORMF}`, ans:'-n^2+8*n+2',
+   sol:S([R`First differences $5,3,1,-1$; second differences $-2$, so $a=-1$.`,R`$b=5-3(-1)=8$ and $c=9-(-1)-8=2$.`,R`$u_n=-n^2+8n+2$. Test: $u_3=-9+24+2=17$ &#10003;. The terms rise and then fall: the sequence has a maximum.`]) },
+ { id:'t1q7', type:'alg', q:R`Find the $n$th term of $4,7,13,22,34,\dots$. ${FORMF}`, ans:'(3*n^2-3*n+8)/2',
+   sol:S([R`First differences $3,6,9,12$; second differences $3$, so $a=\tfrac32$.`,R`$b=3-3\times\tfrac32=-\tfrac32$ and $c=4-\tfrac32+\tfrac32=4$.`,R`$u_n=\tfrac32n^2-\tfrac32n+4=\dfrac{3n^2-3n+8}{2}$. Test: $u_4=\dfrac{48-12+8}{2}=22$ &#10003;.`]) },
+ { id:'t1q8', type:'num', q:R`The $n$th term of a sequence is $3n^2-2n+1$. Which term is equal to $281$? ${NUMF}`, ans:10,
+   sol:S([R`Solve $3n^2-2n+1=281$: $3n^2-2n-280=0$ (Technique 178).`,R`Factorise: $(3n+28)(n-10)=0$, so $n=10$ (the other root is negative).`,R`Check: $300-20+1=281$ &#10003;. The answer is the $\mathbf{10}$th term.`]) },
+ { level:'C. Applications and competition', id:'t1q9', type:'mc', q:R`The $n$th term of a sequence is $n^2+2n-5$. Is $100$ a term of the sequence?`, opts:[R`No: $u_9=94$ and $u_{10}=115$, so $100$ falls between two terms`,R`Yes, it is the $9$th term`,R`Yes, it is the $10$th term`,R`No, because $100$ is even`], ans:0,
+   sol:S([R`$n^2+2n-5=100$ gives $n^2+2n-105=0$. The discriminant $4+420=424$ is not a perfect square, so there is no whole-number solution.`,R`Direct check: $u_9=81+18-5=94$ and $u_{10}=100+20-5=115$. The terms increase, so $100$ is skipped.`]) },
+ { id:'t1q10', type:'num', q:R`${CQ} The first differences of a sequence are $4,7,10,13,\dots$ (going up by $3$ each time) and $u_1=3$. What is $u_{20}$? ${NUMF}`, ans:592,
+   sol:S([R`The second difference is $3$, so $a=\tfrac32$, $b=4-\tfrac92=-\tfrac12$ and $c=3-\tfrac32+\tfrac12=2$.`,R`$u_n=\dfrac{3n^2-n+4}{2}$, so $u_{20}=\dfrac{1200-20+4}{2}=\mathbf{592}$.`,R`Check by adding the differences: $19$ differences $4,7,\dots,58$ add to $\dfrac{19(4+58)}{2}=589$ and $3+589=592$ &#10003;.`]) }
+];
+EX.t2=[
+ { level:'A. Figurate numbers', id:'t2q1', type:'num', q:R`What is the $12$th triangular number? ${NUMF}`, ans:78,
+   sol:S([R`$T_n=\dfrac{n(n+1)}2$ (Theorem 73), so $T_{12}=\dfrac{12\times13}{2}=\mathbf{78}$.`]) },
+ { id:'t2q2', type:'num', q:R`Find $T_9+T_{10}$, the sum of the $9$th and $10$th triangular numbers. ${NUMF}`, ans:100,
+   sol:S([R`$T_9=45$ and $T_{10}=55$, so the sum is $100$.`,R`Shortcut: two consecutive triangular numbers make a square: $T_{n-1}+T_n=n^2$. Here $n=10$, so $10^2=\mathbf{100}$.`]) },
+ { id:'t2q3', type:'num', q:R`Find $1+3+5+\dots+29$ (the first $15$ odd numbers). ${NUMF}`, ans:225,
+   sol:S([R`The sum of the first $n$ odd numbers is $n^2$ (Theorem 73).`,R`$29=2\times15-1$, so there are $15$ terms and the sum is $15^2=\mathbf{225}$.`]) },
+ { id:'t2q4', type:'alg', q:R`The $n$th triangular number is $T_n=1+2+\dots+n$. Type a formula for $T_n$. ${FORMF}`, ans:'n*(n+1)/2',
+   sol:S([R`Two copies of the triangle fit into an $n$ by $n+1$ rectangle, so $2T_n=n(n+1)$.`,R`$T_n=\dfrac{n(n+1)}{2}$. Test: $T_4=\dfrac{4\times5}2=10=1+2+3+4$ &#10003;.`]) },
+ { level:'B. Using the formulas', id:'t2q5', type:'num', q:R`At a party each of $12$ people shakes hands once with every other person. How many handshakes are there? ${NUMF}`, ans:66,
+   sol:S([R`Person $1$ shakes $11$ hands, person $2$ shakes $10$ new hands, and so on: $11+10+\dots+1=T_{11}$ (Technique 181).`,R`$T_{11}=\dfrac{11\times12}2=\mathbf{66}$. (Another way: each of $12$ people shakes $11$ hands, but every handshake is counted twice: $\tfrac{12\times11}2=66$ &#10003;.)`]) },
+ { id:'t2q6', type:'mc', q:R`Which of these numbers is triangular?`, opts:[R`$91$`,R`$92$`,R`$93$`,R`$95$`], ans:0,
+   sol:S([R`A number $N$ is triangular exactly when $8N+1$ is a perfect square (Technique 180).`,R`$8\times91+1=729=27^2$ &#10003;. The others give $737,\ 745,\ 761$, none of which is a square ($27^2=729$ and $28^2=784$).`,R`Indeed $91=T_{13}$.`]) },
+ { id:'t2q7', type:'num', q:R`$210$ is a triangular number, $T_n=210$. Find $n$. ${NUMF}`, ans:20,
+   sol:S([R`$8\times210+1=1681=41^2$.`,R`From $8T_n+1=(2n+1)^2$ we get $2n+1=41$, so $n=\mathbf{20}$. Check: $T_{20}=\dfrac{20\times21}{2}=210$ &#10003;.`]) },
+ { id:'t2q8', type:'num', q:R`The pentagonal numbers are $1,5,12,22,35,\dots$ What is the $10$th pentagonal number? ${NUMF}`, ans:145,
+   sol:S([R`First differences $4,7,10,13$; second differences $3$, so $a=\tfrac32$, $b=4-\tfrac92=-\tfrac12$, $c=1-\tfrac32+\tfrac12=0$.`,R`$P_n=\dfrac{3n^2-n}{2}=\dfrac{n(3n-1)}{2}$. Test: $P_5=\dfrac{5\times14}2=35$ &#10003;.`,R`$P_{10}=\dfrac{10\times29}{2}=\mathbf{145}$.`]) },
+ { level:'C. Applications and competition', id:'t2q9', type:'num', q:R`Sam saves $\$1$ on day $1$, $\$2$ on day $2$, $\$3$ on day $3$, and so on, one more dollar each day. How many dollars has Sam saved after $40$ days? ${NUMF}`, ans:820,
+   sol:S([R`The total after $n$ days is $1+2+\dots+n=T_n$.`,R`$T_{40}=\dfrac{40\times41}{2}=\mathbf{820}$ dollars.`]) },
+ { id:'t2q10', type:'num', q:R`${CQ} The sum of two consecutive triangular numbers is $169$. What is the larger of the two? ${NUMF}`, ans:91,
+   sol:S([R`$T_{n-1}+T_n=n^2$, so $n^2=169$ and $n=13$.`,R`The larger one is $T_{13}=\dfrac{13\times14}{2}=\mathbf{91}$ (and the smaller is $T_{12}=78$; $78+91=169$ &#10003;).`]) }
+];
+EX.t3=[
+ { level:'A. Reading sigma notation', id:'t3q1', type:'num', q:R`Evaluate $\displaystyle\sum_{k=1}^{5}(2k+3)$. ${NUMF}`, ans:45,
+   sol:S([R`Write out the terms (Technique 182): $k=1$ gives $5$, then $7,9,11,13$.`,R`$5+7+9+11+13=\mathbf{45}$.`]) },
+ { id:'t3q2', type:'num', q:R`Evaluate $\displaystyle\sum_{k=1}^{4}k^2$. ${NUMF}`, ans:30,
+   sol:S([R`$1^2+2^2+3^2+4^2=1+4+9+16=\mathbf{30}$.`]) },
+ { id:'t3q3', type:'mc', q:R`What is $\displaystyle\sum_{k=1}^{10}3$?`, opts:[R`$30$`,R`$3$`,R`$13$`,R`$10$`], ans:0,
+   sol:S([R`The expression does not contain $k$, so every one of the $10$ terms is $3$.`,R`$10\times3=\mathbf{30}$. (The sum of a constant $c$ over $n$ terms is $nc$.)`]) },
+ { id:'t3q4', type:'num', q:R`Evaluate $\displaystyle\sum_{k=3}^{7}(k+1)$. ${NUMF}`, ans:30,
+   sol:S([R`The sum starts at $k=3$ and ends at $k=7$: that is $5$ terms.`,R`$4+5+6+7+8=\mathbf{30}$.`]) },
+ { level:'B. Rules and partial sums', id:'t3q5', type:'num', q:R`Use $\displaystyle\sum_{k=1}^{n}k=\frac{n(n+1)}2$ to evaluate $\displaystyle\sum_{k=1}^{20}(3k-2)$. ${NUMF}`, ans:590,
+   sol:S([R`Split (Technique 183): $\displaystyle\sum(3k-2)=3\sum k-\sum2$.`,R`$3\times\dfrac{20\times21}2-2\times20=3\times210-40=\mathbf{590}$.`,R`Check: the terms $1,4,\dots,58$ form an arithmetic sequence with sum $\dfrac{20(1+58)}{2}=590$ &#10003;.`]) },
+ { id:'t3q6', type:'num', q:R`The sum of the first $n$ terms of a sequence is $S_n=3n^2+2n$. Find $u_{10}$. ${NUMF}`, ans:59,
+   sol:S([R`$u_n=S_n-S_{n-1}$ (Theorem 74, Technique 184).`,R`$S_{10}=300+20=320$ and $S_9=243+18=261$, so $u_{10}=320-261=\mathbf{59}$.`,R`Check with the general formula $u_n=6n-1$: $u_{10}=59$ &#10003;.`]) },
+ { id:'t3q7', type:'alg', q:R`The sum of the first $n$ terms of a sequence is $S_n=n^2+4n$. Find a formula for $u_n$. ${FORMF}`, ans:'2*n+3',
+   sol:S([R`$u_n=S_n-S_{n-1}=n^2+4n-\left[(n-1)^2+4(n-1)\right]$.`,R`$(n-1)^2+4(n-1)=n^2+2n-3$, so $u_n=2n+3$.`,R`Check $n=1$: $u_1=S_1=5$ and $2+3=5$ &#10003;. The sequence $5,7,9,\dots$ is arithmetic with $d=2$.`]) },
+ { id:'t3q8', type:'mc', q:R`A sequence has $S_n=2n^2+n+5$. Which statement is correct?`, opts:[R`$u_1=8$, and $u_n=4n-1$ for $n\ge2$, so the first term does not follow the pattern`,R`$u_n=4n-1$ for every $n\ge1$`,R`$u_1=S_0=5$`,R`$u_1=3$`], ans:0,
+   sol:S([R`$u_1=S_1=2+1+5=8$. For $n\ge2$: $u_n=S_n-S_{n-1}=2(2n-1)+1=4n-1$.`,R`But $4\times1-1=3\ne8$. The constant $+5$ in $S_n$ only disturbs the first term (Theorem 74): the sequence is $8,7,11,15,\dots$ and is arithmetic only from the second term.`]) },
+ { level:'C. Applications and competition', id:'t3q9', type:'num', q:R`A stack of tiles has $4$ tiles in the first row, $7$ in the second, $10$ in the third, and so on: row $k$ has $3k+1$ tiles. How many tiles are in the first $12$ rows altogether? ${NUMF}`, ans:246,
+   sol:S([R`Total $=\displaystyle\sum_{k=1}^{12}(3k+1)=3\times\dfrac{12\times13}2+12=234+12=\mathbf{246}$.`,R`Check: arithmetic series $4,7,\dots,37$: $\dfrac{12(4+37)}2=246$ &#10003;.`]) },
+ { id:'t3q10', type:'num', q:R`${CQ} The sum of the first $n$ terms of a sequence is $S_n=3n^2-n$. Find $u_{11}+u_{12}+\dots+u_{20}$. ${NUMF}`, ans:890,
+   sol:S([R`The terms $u_{11}$ to $u_{20}$ are what is left when the first $10$ terms are removed from the first $20$: $S_{20}-S_{10}$.`,R`$S_{20}=1200-20=1180$ and $S_{10}=300-10=290$, so the answer is $1180-290=\mathbf{890}$.`,R`Check: $u_n=S_n-S_{n-1}=6n-4$, so $u_{11}=62$, $u_{20}=116$ and $\dfrac{10(62+116)}2=890$ &#10003;.`]) }
+];
+EX.t4=[
+ { level:'A. Using a recurrence', id:'t4q1', type:'num', q:R`A sequence has $u_1=3$ and $u_{n+1}=2u_n+1$. Find $u_5$. ${NUMF}`, ans:63,
+   sol:S([R`Apply the rule four times (Technique 185): $u_2=2\times3+1=7$, $u_3=15$, $u_4=31$, $u_5=\mathbf{63}$.`]) },
+ { id:'t4q2', type:'num', q:R`A sequence has $u_1=100$ and $u_{n+1}=\dfrac{u_n}{2}+10$. Find $u_5$. ${NUMF}`, ans:25,
+   sol:S([R`$u_2=50+10=60$, $u_3=30+10=40$, $u_4=20+10=30$, $u_5=15+10=\mathbf{25}$.`,R`The terms are settling towards $20$, the fixed point.`]) },
+ { id:'t4q3', type:'mc', q:R`Which rule produces $2,5,11,23,47,\dots$?`, opts:[R`$u_{n+1}=2u_n+1$`,R`$u_{n+1}=u_n+3$`,R`$u_{n+1}=2u_n-1$`,R`$u_{n+1}=3u_n-1$`], ans:0,
+   sol:S([R`Test each rule on the first two steps. $2\to5$ and $5\to11$: doubling and adding $1$ works ($2\times2+1=5$, $2\times5+1=11$, $2\times11+1=23$, $2\times23+1=47$).`,R`$u_n+3$ fails at $5\to11$; $2u_n-1$ gives $3$ at the first step; $3u_n-1$ gives $14$ at the second step.`]) },
+ { id:'t4q4', type:'num', q:R`For $u_{n+1}=0.5\,u_n+6$, the fixed point $L$ satisfies $L=0.5L+6$. Find $L$. ${NUMF}`, ans:12,
+   sol:S([R`$L-0.5L=6$ gives $0.5L=6$, so $L=\mathbf{12}$ (Technique 186).`,R`Check: $0.5\times12+6=12$ &#10003; (the rule leaves $12$ unchanged).`]) },
+ { level:'B. Closed forms and stories', id:'t4q5', type:'alg', q:R`A sequence has $u_1=5$ and $u_{n+1}=3u_n-4$. Find a formula for $u_n$. ${FORMF}`, ans:'3^n+2',
+   sol:S([R`Fixed point: $L=3L-4$, so $L=2$.`,R`Theorem 75: $u_n-2=3^{n-1}(5-2)=3^n$, so $u_n=3^n+2$.`,R`Test: $u_1=3+2=5$ &#10003; and $u_2=9+2=11=3\times5-4$ &#10003;.`]) },
+ { id:'t4q6', type:'alg', q:R`A sequence has $u_1=10$ and $u_{n+1}=\dfrac45u_n+20$. Find a formula for $u_n$. ${FORMF}`, ans:'100-90*(4/5)^(n-1)',
+   sol:S([R`Fixed point: $L=\tfrac45L+20$, so $\tfrac15L=20$ and $L=100$.`,R`$u_n-100=\left(\tfrac45\right)^{n-1}(10-100)$, so $u_n=100-90\left(\tfrac45\right)^{n-1}$.`,R`Test: $u_2=100-72=28=\tfrac45\times10+20$ &#10003;. As $n$ grows the second part shrinks and $u_n$ approaches $100$.`]) },
+ { id:'t4q7', type:'num', q:R`A patient takes a $100$ mg tablet every morning. By the next morning $60\%$ of the drug in the body has been removed, so $40\%$ remains. Let $u_n$ be the number of mg in the body just after the $n$th tablet. Find $u_4$ (in mg). ${NUMF}`, ans:162.4,
+   sol:S([R`Set up the rule (Technique 187): $u_1=100$ and $u_{n+1}=0.4u_n+100$ (what is left, plus the new tablet).`,R`$u_2=0.4\times100+100=140$, $u_3=0.4\times140+100=156$, $u_4=0.4\times156+100=\mathbf{162.4}$ mg.`,R`The fixed point is $L=\dfrac{100}{0.6}=166.\overline6$ mg, so the level climbs but never exceeds about $166.7$ mg.`]) },
+ { id:'t4q8', type:'num', q:R`A tank holds $500$ litres. Every day $20\%$ of the water evaporates and then $50$ litres are added: $u_{n+1}=0.8u_n+50$. What volume (in litres) does the tank level off at? ${NUMF}`, ans:250,
+   sol:S([R`The volume levels off at the fixed point: $L=0.8L+50$, so $0.2L=50$ and $L=\mathbf{250}$.`,R`Check: $0.8\times250+50=250$ &#10003;. Starting from $500$ the volumes are $450,410,378,\dots$ falling towards $250$.`]) },
+ { level:'C. Applications and competition', id:'t4q9', type:'num', q:R`A sequence has $u_1=2$, $u_2=3$ and $u_{n+2}=u_{n+1}+u_n$ (each term is the sum of the two before it). Find $u_8$. ${NUMF}`, ans:55,
+   sol:S([R`Build the list: $2,3,5,8,13,21,34,55$.`,R`$u_8=\mathbf{55}$.`]) },
+ { id:'t4q10', type:'num', q:R`${CQ} A sequence satisfies $u_{n+1}=3u_n-2$ and $u_4=82$. Find $u_1$. ${NUMF}`, ans:4,
+   sol:S([R`The fixed point is $L=3L-2$, so $L=1$. By Theorem 75, $u_n-1=3^{n-1}(u_1-1)$.`,R`$u_4-1=81=27(u_1-1)$, so $u_1-1=3$ and $u_1=\mathbf4$.`,R`Check forwards: $4\to10\to28\to82$ &#10003;.`]) }
+];
+EX.t5=[
+ { level:'A. Fibonacci-type sequences (E)', id:'t5q1', type:'num', q:R`(E) The Fibonacci numbers are $F_1=1$, $F_2=1$, $F_{n+2}=F_{n+1}+F_n$. Find $F_1+F_2+\dots+F_{10}$. ${NUMF}`, ans:143,
+   sol:S([R`Theorem 76: $F_1+\dots+F_n=F_{n+2}-1$, so the sum is $F_{12}-1$.`,R`The list is $1,1,2,3,5,8,13,21,34,55,89,144$, so $F_{12}=144$ and the sum is $\mathbf{143}$. Check: $1+1+2+3+5+8+13+21+34+55=143$ &#10003;.`]) },
+ { id:'t5q2', type:'num', q:R`(E) Find $F_1^2+F_2^2+\dots+F_8^2$ (the squares of the first eight Fibonacci numbers). ${NUMF}`, ans:714,
+   sol:S([R`Theorem 76: $F_1^2+\dots+F_n^2=F_nF_{n+1}$.`,R`$F_8=21$ and $F_9=34$, so the sum is $21\times34=\mathbf{714}$. Check: $1+1+4+9+25+64+169+441=714$ &#10003;.`]) },
+ { id:'t5q3', type:'mc', q:R`(E) Which statement is proved in Theorem 76?`, opts:[R`$F_1+F_2+\dots+F_n=F_{n+2}-1$`,R`$F_1+F_2+\dots+F_n=F_{n+2}$`,R`$F_1+F_2+\dots+F_n=F_{n+1}-1$`,R`$F_1+F_2+\dots+F_n=F_nF_{n+1}$`], ans:0,
+   sol:S([R`Test $n=4$: $1+1+2+3=7$ and $F_6=8$, so the sum is $F_6-1$, which is $F_{n+2}-1$.`,R`Option B is one too big; C gives $F_5-1=4$; D is the formula for the sum of the <em>squares</em>.`]) },
+ { id:'t5q4', type:'num', q:R`(E) A sequence has $u_1=3$ and $u_{n+1}=u_n+n$. Find $u_{20}$. ${NUMF}`, ans:193,
+   sol:S([R`Add up the differences (Technique 188): $u_{20}=3+(1+2+\dots+19)$.`,R`$1+2+\dots+19=T_{19}=190$, so $u_{20}=\mathbf{193}$. (General formula: $u_n=3+\dfrac{n(n-1)}2$.)`]) },
+ { level:'B. Patterns in recurrences (E)', id:'t5q5', type:'alg', q:R`(E) A sequence has $u_1=2$ and $u_{n+1}=u_n+2n+1$. Find a formula for $u_n$. ${FORMF}`, ans:'n^2+1',
+   sol:S([R`The differences $2n+1$ are $3,5,7,\dots$: second difference $2$, so the formula is quadratic with $a=1$ (Theorem 72).`,R`$u_2=5$ gives $b=3-3=0$ and $c=2-1-0=1$, so $u_n=n^2+1$.`,R`Test: $u_3=5+5=10=9+1$ &#10003;.`]) },
+ { id:'t5q6', type:'num', q:R`(E) A sequence has $u_1=2$ and $u_{n+1}=\dfrac{1}{1-u_n}$. Find $u_{101}$. ${NUMF}`, ans:-1,
+   sol:S([R`Compute until it repeats (Technique 189): $u_2=\dfrac1{1-2}=-1$, $u_3=\dfrac1{1-(-1)}=\tfrac12$, $u_4=\dfrac1{1-\frac12}=2$.`,R`$u_4=u_1$, so the sequence repeats with period $3$: $2,-1,\tfrac12,2,-1,\tfrac12,\dots$`,R`$101=3\times33+2$, so $u_{101}=u_2=\mathbf{-1}$.`]) },
+ { id:'t5q7', type:'num', q:R`(E) How many of the first $100$ Fibonacci numbers $F_1,\dots,F_{100}$ are even? ${NUMF}`, ans:33,
+   sol:S([R`Look at parity (odd, even): $F_1,F_2,F_3,\dots$ are O, O, E, O, O, E, $\dots$ The pattern repeats because each term is the sum of the two before it (Technique 190).`,R`So $F_n$ is even exactly when $3\mid n$. The multiples of $3$ up to $100$ are $3,6,\dots,99$: $\mathbf{33}$ numbers.`]) },
+ { id:'t5q8', type:'num', q:R`(E) What is the remainder when $F_{100}$ is divided by $4$? ${NUMF}`, ans:3,
+   sol:S([R`Remainders of $F_n$ on division by $4$: $1,1,2,3,1,0,\ 1,1,2,3,1,0,\dots$ After $F_6$ the pair $(1,1)$ appears again, so the cycle has length $6$.`,R`$100=6\times16+4$, so $F_{100}$ has the same remainder as $F_4=3$. The answer is $\mathbf3$.`]) },
+ { level:'C. Competition-style problems (E)', id:'t5q9', type:'num', q:R`${CQ} (E) A sequence starts $4,6$ and each later term is the sum of the two before it: $4,6,10,16,\dots$ Find $u_1+u_2+\dots+u_8$. ${NUMF}`, ans:282,
+   sol:S([R`Write each term as $u_k=u_{k+2}-u_{k+1}$ and add: the sum telescopes to $u_{10}-u_2$ (Technique 190).`,R`The terms are $4,6,10,16,26,42,68,110,178,288$, so $u_{10}=288$ and the sum is $288-6=\mathbf{282}$.`,R`Check: $4+6+10+16+26+42+68+110=282$ &#10003;.`]) },
+ { id:'t5q10', type:'num', q:R`${CQ} (E) A sequence has $u_1=2$ and $u_{n+1}=2u_n+1$. What is the remainder when $u_{20}$ is divided by $7$? ${NUMF}`, ans:5,
+   sol:S([R`Fixed point $L=2L+1$ gives $L=-1$, so $u_n+1=2^{n-1}\times3$ and $u_n=3\times2^{n-1}-1$ (Theorem 75).`,R`Powers of $2$ leave remainders $1,2,4,1,2,4,\dots$ on division by $7$ (period $3$). $2^{19}=2^{18}\times2$ and $2^{18}=(2^3)^6$ leaves remainder $1$, so $2^{19}$ leaves $2$.`,R`$u_{20}=3\times2^{19}-1$ leaves $3\times2-1=\mathbf5$.`]) }
+];
+EX.t6=[
+ { level:'A. Quadratic sequences', id:'h1', type:'mc', q:R`A quadratic sequence $an^2+bn+c$ has a constant second difference of $6$. What is $a$?`, opts:[R`$3$`,R`$6$`,R`$12$`,R`$2$`], ans:0,
+   sol:S([R`The second difference is $2a$ (Theorem 72), so $2a=6$ and $a=\mathbf3$.`]) },
+ { id:'h2', type:'alg', q:R`Find the $n$th term of $6,11,20,33,50,\dots$. ${FORMF}`, ans:'2*n^2-n+5',
+   sol:S([R`First differences $5,9,13,17$; second difference $4$, so $a=2$.`,R`$b=5-6=-1$ and $c=6-2+1=5$.`,R`$u_n=2n^2-n+5$. Test: $u_3=18-3+5=20$ &#10003; and $u_5=50-5+5=50$ &#10003;.`]) },
+ { id:'h3', type:'num', q:R`The $n$th term of a sequence is $2n^2-3n+4$. Find $u_{15}$. ${NUMF}`, ans:409,
+   sol:S([R`$u_{15}=2\times225-45+4=450-45+4=\mathbf{409}$.`]) },
+ { id:'h4', type:'num', q:R`The $n$th term of a sequence is $n^2+5n-2$. Which term is equal to $124$? ${NUMF}`, ans:9,
+   sol:S([R`$n^2+5n-2=124$ gives $n^2+5n-126=0$, so $(n+14)(n-9)=0$.`,R`$n=\mathbf9$ (the root $-14$ is not a position). Check: $81+45-2=124$ &#10003;.`]) },
+ { level:'B. Figurate numbers', id:'h5', type:'num', q:R`Find the $15$th triangular number. ${NUMF}`, ans:120,
+   sol:S([R`$T_{15}=\dfrac{15\times16}{2}=\mathbf{120}$.`]) },
+ { id:'h6', type:'num', q:R`$T_n=1275$. Find $n$. ${NUMF}`, ans:50,
+   sol:S([R`$8\times1275+1=10201=101^2$, so $2n+1=101$ and $n=\mathbf{50}$.`,R`Check: $\dfrac{50\times51}{2}=1275$ &#10003;.`]) },
+ { id:'h7', type:'num', q:R`In a league of $16$ teams every team plays every other team exactly once. How many matches are played? ${NUMF}`, ans:120,
+   sol:S([R`Team $1$ plays $15$ matches, team $2$ plays $14$ new ones, and so on: $15+14+\dots+1=T_{15}=\mathbf{120}$.`,R`Check: $\dfrac{16\times15}{2}=120$ &#10003;.`]) },
+ { id:'h8', type:'num', q:R`Find $1+3+5+\dots+99$. ${NUMF}`, ans:2500,
+   sol:S([R`$99=2\times50-1$, so there are $50$ odd numbers and the sum is $50^2=\mathbf{2500}$.`]) },
+ { level:'C. Sigma notation and partial sums', id:'h9', type:'num', q:R`Evaluate $\displaystyle\sum_{k=1}^{12}(5k-3)$. ${NUMF}`, ans:354,
+   sol:S([R`$5\times\dfrac{12\times13}2-3\times12=390-36=\mathbf{354}$.`]) },
+ { id:'h10', type:'num', q:R`Evaluate $\displaystyle\sum_{k=4}^{10}2k$. ${NUMF}`, ans:98,
+   sol:S([R`$2(4+5+6+7+8+9+10)=2\times49=\mathbf{98}$.`]) },
+ { id:'h11', type:'alg', q:R`The sum of the first $n$ terms of a sequence is $S_n=2n^2+3n$. Find a formula for $u_n$. ${FORMF}`, ans:'4*n+1',
+   sol:S([R`$u_n=S_n-S_{n-1}=2n^2+3n-\left[2(n-1)^2+3(n-1)\right]=4n+1$.`,R`Check: $u_1=S_1=5$ and $4+1=5$ &#10003;.`]) },
+ { id:'h12', type:'num', q:R`A sequence has $S_n=n^2+5n$. Find $u_{15}$. ${NUMF}`, ans:34,
+   sol:S([R`$S_{15}=225+75=300$ and $S_{14}=196+70=266$, so $u_{15}=\mathbf{34}$.`,R`Check: $u_n=2n+4$ gives $34$ &#10003;.`]) },
+ { level:'D. Recurrence relations', id:'h13', type:'num', q:R`A sequence has $u_1=4$ and $u_{n+1}=3u_n-5$. Find $u_5$. ${NUMF}`, ans:124,
+   sol:S([R`$u_2=7$, $u_3=16$, $u_4=43$, $u_5=\mathbf{124}$.`]) },
+ { id:'h14', type:'alg', q:R`A sequence has $u_1=1$ and $u_{n+1}=2u_n+3$. Find a formula for $u_n$. ${FORMF}`, ans:'2^(n+1)-3',
+   sol:S([R`Fixed point: $L=2L+3$, so $L=-3$.`,R`$u_n+3=2^{n-1}(1+3)=2^{n+1}$, so $u_n=2^{n+1}-3$.`,R`Test: $u_2=8-3=5=2\times1+3$ &#10003;.`]) },
+ { id:'h15', type:'num', q:R`An account holds $\$500$ at the start. Each year it earns $4\%$ interest and then $\$100$ is deposited: $u_{n+1}=1.04u_n+100$ with $u_0=500$. How many dollars does it hold after $3$ years, i.e. what is $u_3$? ${NUMF}`, ans:874.592,
+   sol:S([R`$u_1=1.04\times500+100=620$.`,R`$u_2=1.04\times620+100=744.8$ and $u_3=1.04\times744.8+100=\mathbf{874.592}$ dollars (about $\$874.59$).`]) },
+ { level:'E. Reasoning (E)', id:'h16', type:'num', q:R`(E) Find $F_1+F_2+\dots+F_{12}$ for the Fibonacci numbers $1,1,2,3,5,\dots$. ${NUMF}`, ans:376,
+   sol:S([R`The sum is $F_{14}-1$ (Theorem 76). $F_{13}=233$ and $F_{14}=377$.`,R`So the sum is $377-1=\mathbf{376}$.`]) },
+ { id:'h17', type:'num', q:R`(E) A sequence has $u_1=2$ and $u_{n+1}=u_n+3n$. Find $u_{10}$. ${NUMF}`, ans:137,
+   sol:S([R`$u_{10}=2+3(1+2+\dots+9)=2+3\times45=\mathbf{137}$.`]) },
+ { id:'h18', type:'num', q:R`(E) A sequence has $u_1=3$, $u_2=4$ and $u_{n+2}=u_{n+1}-u_n$. Find $u_{100}$. ${NUMF}`, ans:-3,
+   sol:S([R`$3,4,1,-3,-4,-1,3,4,\dots$ The pair $(3,4)$ returns after $6$ terms, so the period is $6$.`,R`$100=6\times16+4$, so $u_{100}=u_4=\mathbf{-3}$.`]) }
+];
+const CONCEPTS={
+ qd:{label:'Quadratic sequences and differences',tab:'t1',where:'Tab 1, Theorem 72 and Techniques 176 to 178',
+   tips:['Write the first differences and then the second differences. Constant second differences $D$ mean a quadratic formula with $a=D/2$.','After $a$ is found: $b=d_1-3a$ and $c=u_1-a-b$. Always <strong>test</strong> the formula on two terms.','To find which term equals $N$, solve $an^2+bn+c=N$ and keep only a positive whole-number solution.']},
+ fg:{label:'Figurate numbers',tab:'t2',where:'Tab 2, Theorem 73 and Techniques 179 to 181',
+   tips:['$T_n=\\dfrac{n(n+1)}2$ comes from two copies of the triangle making an $n$ by $n+1$ rectangle. $T_{n-1}+T_n=n^2$.','$N$ is triangular exactly when $8N+1$ is a perfect square; then $n=(\\sqrt{8N+1}-1)/2$.','Counting problems (handshakes, matches) are often $T_{n-1}$: the first person shakes $n-1$ hands, the next $n-2$ new ones, and so on.']},
+ ps:{label:'Sigma notation and partial sums',tab:'t3',where:'Tab 3, Theorem 74 and Techniques 182 to 184',
+   tips:['Write out the first and last term of $\\sum$ and count the terms: from $k=a$ to $k=b$ there are $b-a+1$.','Split a sum into parts: $\\sum(pk+q)=p\\sum k+nq$. A constant added $n$ times gives $nq$.','$u_n=S_n-S_{n-1}$ for $n\\ge2$, and $u_1=S_1$. Check $n=1$ separately.']},
+ rc:{label:'Recurrence relations',tab:'t4',where:'Tab 4, Theorem 75 and Techniques 185 to 187',
+   tips:['Calculate step by step from $u_1$, writing each term. Do not skip a step: one slip spoils all later terms.','For $u_{n+1}=pu_n+q$ find the fixed point $L=q/(1-p)$; then $u_n-L=p^{n-1}(u_1-L)$.','In a story, say what happens to the old amount (multiply) and what is added (plus), then write $u_{n+1}=\\dots$']},
+ rz:{label:'Reasoning with recurrences (E)',tab:'t5',where:'Tab 5, Theorem 76 and Techniques 188 to 190',
+   tips:['If $u_{n+1}=u_n+f(n)$, add up the differences: $u_n=u_1+f(1)+\\dots+f(n-1)$.','When a rule repeats, find the period, then reduce the position modulo the period.','For a Fibonacci-type rule, $u_k=u_{k+2}-u_{k+1}$ makes sums collapse: $u_1+\\dots+u_n=u_{n+2}-u_2$.']}
+};
+const SKILLS={
+ U:{label:'Understand (definitions and properties)',tips:['Before choosing an answer, <strong>explain the idea in one full sentence</strong> in your own words, then match it to an option.']},
+ C:{label:'Compute (carry out a method)',tips:['Cover the worked example, redo it yourself, then compare line by line. <strong>Write every step</strong> rather than doing it in your head.']},
+ A:{label:'Apply (use it in a problem or context)',tips:['Underline what is <strong>given</strong> and what is <strong>asked</strong>, turn the story into a maths sentence, and only then calculate. Check that the answer makes sense in the story.']},
+ Rz:{label:'Reason (multi-step and challenge problems)',tips:['Break the problem into small steps. After each step ask &ldquo;what does this tell me?&rdquo; and test a small case before the big one.']}
+};
+const TAGS={
+ t1q1:['qd','U'],t1q2:['qd','C'],t1q3:['qd','C'],t1q4:['qd','C'],t1q5:['qd','C'],t1q6:['qd','C'],t1q7:['qd','C'],t1q8:['qd','C'],t1q9:['qd','U'],t1q10:['qd','Rz'],
+ t2q1:['fg','C'],t2q2:['fg','U'],t2q3:['fg','C'],t2q4:['fg','U'],t2q5:['fg','A'],t2q6:['fg','U'],t2q7:['fg','C'],t2q8:['fg','C'],t2q9:['fg','A'],t2q10:['fg','Rz'],
+ t3q1:['ps','C'],t3q2:['ps','C'],t3q3:['ps','U'],t3q4:['ps','C'],t3q5:['ps','C'],t3q6:['ps','C'],t3q7:['ps','C'],t3q8:['ps','U'],t3q9:['ps','A'],t3q10:['ps','Rz'],
+ t4q1:['rc','C'],t4q2:['rc','C'],t4q3:['rc','U'],t4q4:['rc','C'],t4q5:['rc','C'],t4q6:['rc','C'],t4q7:['rc','A'],t4q8:['rc','A'],t4q9:['rc','C'],t4q10:['rc','Rz'],
+ t5q1:['rz','C'],t5q2:['rz','C'],t5q3:['rz','U'],t5q4:['rz','C'],t5q5:['rz','Rz'],t5q6:['rz','Rz'],t5q7:['rz','Rz'],t5q8:['rz','Rz'],t5q9:['rz','Rz'],t5q10:['rz','Rz'],
+ h1:['qd','U'],h2:['qd','C'],h3:['qd','C'],h4:['qd','C'],h5:['fg','C'],h6:['fg','C'],h7:['fg','A'],h8:['fg','C'],h9:['ps','C'],h10:['ps','C'],h11:['ps','C'],h12:['ps','C'],h13:['rc','C'],h14:['rc','C'],h15:['rc','A'],h16:['rz','C'],h17:['rz','Rz'],h18:['rz','Rz']
+};
+const TAB_NAMES={t1:'Tab 1 Differences and Quadratic Sequences',t2:'Tab 2 Figurate Numbers',t3:'Tab 3 Sigma Notation and Partial Sums',t4:'Tab 4 Recurrence Relations',t5:'Tab 5 Reasoning with Recurrences',t6:'Tab 6 Homework'};
+
+/* ============ EXERCISE ENGINE ============ */
+const EXMAP={}, ST={};
+const now=()=>Date.now()+(window.__skew||0);
+function normSet(s){
+  s=cleanNum(s).toLowerCase().trim();
+  if(/∅|empty|^\{\s*\}$/.test(s)) return '';
+  s=s.replace(/[{}\s]/g,''); const arr=s.split(',').filter(x=>x!==''); arr.sort(sorter); return arr.join(',');
+}
+function parseFact(s){
+  s=String(s).toLowerCase().replace(/[×x·\*]/g,'*').replace(/²/g,'^2').replace(/³/g,'^3').replace(/\s/g,'');
+  if(!s) return null; const m={};
+  for(const t of s.split('*')){ const mm=t.match(/^(\d+)(?:\^(\d+))?$/); if(!mm) return null; const p=+mm[1], k=mm[2]?+mm[2]:1; m[p]=(m[p]||0)+k; }
+  return m;
+}
+function sameFact(a,b){ const ka=Object.keys(a), kb=Object.keys(b); return ka.length===kb.length && ka.every(k=>a[k]===b[k]); }
+
+/* live LaTeX preview of a typed factorisation */
+function factToLatex(raw){
+  const s0=String(raw).trim(); if(!s0) return {state:'empty'};
+  let t=s0.toLowerCase().replace(/[×x·]/g,'*').replace(/²/g,'^2').replace(/³/g,'^3').replace(/\s/g,'');
+  const tm=t.match(/[*^]+$/); let dang='';
+  if(tm){ if(tm[0].length>1) return {state:'bad'}; dang=tm[0]; t=t.slice(0,-1); }
+  if(!t) return {state:'bad'};
+  const out=[], bases=[];
+  for(const p of t.split('*')){ const m=p.match(/^(\d+)(?:\^(\d+))?$/); if(!m) return {state:'bad'}; bases.push(+m[1]); out.push(m[2]!==undefined? m[1]+'^{'+m[2]+'}' : m[1]); }
+  if(dang==='^') out[out.length-1]+='^{\\square}';
+  let tex=out.join('\\times ');
+  if(dang==='*') tex+='\\times\\,\\square';
+  const notPrime=[...new Set(bases.filter(b=>!isPrime(b)))];
+  return {state:'ok',tex,notPrime};
+}
+const _pt={};
+function factPreview(id){
+  const el=document.getElementById('prev-'+id), inp=document.getElementById('inp-'+id); if(!el||!inp) return;
+  const r=factToLatex(inp.value); let h='<span class="lab">Preview</span>';
+  if(r.state==='empty') h+='<span class="msg">Your answer will appear here as you type, for example $2^3\\times3\\times5$.</span>';
+  else if(r.state==='bad') h+='<span class="msg">This cannot be read yet. Use numbers, <kbd class="k">^</kbd> and <kbd class="k">*</kbd> only.</span>';
+  else { h+='<span class="text-lg">$'+r.tex+'$</span>'; if(r.notPrime.length) h+='<span class="block text-xs text-amber-700 font-semibold mt-1">Not all factors are prime yet: '+r.notPrime.map(b=>'$'+b+'$').join(', ')+' can be split further.</span>'; }
+  el.innerHTML=h; clearTimeout(_pt[id]); _pt[id]=setTimeout(()=>typeset(el),120);
+}
+
+function exHTML(e,n){
+  let inp='';
+  const enter=`onkeydown="if(event.key==='Enter')checkEx('${e.id}')"`;
+  if(e.type==='num') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="Your answer" ${enter}>`;
+  else if(e.type==='set') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="e.g. 2, 3, 5" ${enter}><p class="text-xs text-slate-500 mt-1">Type the elements separated by commas.</p>`;
+  else if(e.type==='fact') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="Type your factorisation" oninput="factPreview('${e.id}')" ${enter}><p class="text-xs text-slate-500 mt-1">Use <kbd class="k">^</kbd> for a power and <kbd class="k">*</kbd> for $\\times$. Primes only.</p><div class="fprev" id="prev-${e.id}"></div>`;
+  else if(e.type==='alg') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="Type your answer" autocomplete="off" oninput="algPreview('${e.id}')" ${enter}><p class="text-xs text-slate-500 mt-1">Use <kbd class="k">^</kbd> for powers, <kbd class="k">/</kbd> for fractions and brackets where needed (3x, x^2, (y+5)/3, sqrt(A/pi)).</p><div class="fprev" id="prev-${e.id}"></div>`;
+  else if(e.type==='text') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="Your answer" ${enter}>`;
+  else if(e.type==='mc') inp=e.opts.map((o,i)=>`<button class="opt" id="opt-${e.id}-${i}" onclick="pickOpt('${e.id}',${i})">${o}</button>`).join('');
+  return `<div class="ex-card" id="card-${e.id}" onfocusin="markSeen('${e.id}')" onclick="markSeen('${e.id}')"><div class="flex items-start gap-3"><div class="qnum">${n}</div><div class="flex-1 min-w-0">
+    <div class="qtext text-slate-800 leading-relaxed">${e.q}</div>
+    <div class="mt-3">${inp}</div>
+    <div class="mt-3 flex items-center gap-3 flex-wrap"><button class="btn" id="btn-${e.id}" onclick="checkEx('${e.id}')">Check answer</button><span id="att-${e.id}" class="text-xs font-semibold text-slate-500">Attempts left: 3</span></div>
+    <div id="fb-${e.id}" class="mt-2 text-sm font-semibold"></div>
+    <div id="sol-${e.id}" class="hidden mt-3 sol-box"><h4 class="font-bold text-slate-800 mb-1" id="solh-${e.id}">Step-by-step solution</h4>${e.sol}</div>
+  </div></div></div>`;
+}
+function markSeen(id){ const st=ST[id]; if(st && !st.t0 && !st.done){ st.t0=st.last=now(); } }
+function mountEx(key){
+  const box=document.getElementById('ex-'+key); let h='', lv='', n=0;
+  EX[key].forEach(e=>{ if(e.level&&e.level!==lv){ lv=e.level; h+=`<div class="lvl">${lv}</div>`; } e.lv=lv; n++; e.no=n; h+=exHTML(e,n); });
+  box.innerHTML=h;
+  EX[key].forEach(e=>{ EXMAP[e.id]=e; ST[e.id]={tries:0,done:false,pick:null,tab:key,correct:false,t0:null,last:null,log:[]}; });
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting && (en.intersectionRatio>=0.15 || en.intersectionRect.height>=180)) markSeen(en.target.id.slice(5)); }),{threshold:[0.05,0.15,0.3,0.5]});
+    box.querySelectorAll('.ex-card').forEach(c=>io.observe(c));
+  }
+}
+function pickOpt(id,i){ const st=ST[id]; if(st.done) return; markSeen(id); st.pick=i; EXMAP[id].opts.forEach((_,k)=>document.getElementById(`opt-${id}-${k}`).classList.toggle('sel',k===i)); }
+function checkEx(id){
+  const e=EXMAP[id], st=ST[id]; if(st.done) return;
+  const fb=document.getElementById('fb-'+id); let correct=false, ansText=''; const warn=m=>{ fb.className='mt-2 text-sm font-semibold text-amber-700'; fb.textContent=m; };
+  if(e.type==='num'){
+    const raw=document.getElementById('inp-'+id).value; const v=cleanNum(raw).replace(/[, ]/g,''); let val=NaN; const fq=v.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/); if(fq) val=Number(fq[1])/Number(fq[2]); else if(v!=='') val=Number(v); if(v===''||isNaN(val)||!isFinite(val)) return warn('Type a number first (a decimal or a fraction such as 9/4).');
+    ansText=raw.trim(); correct=Math.abs(val-e.ans)<1e-9*Math.max(1,Math.abs(e.ans));
+  } else if(e.type==='alg'){
+    const raw=document.getElementById('inp-'+id).value; if(raw.trim()==='') return warn('Type your answer first.');
+    const r=algTry(raw); if(!r.ok) return warn(r.err==='implicit-number'?'A number goes in front of a letter: write 3x, not x3. This does not use up an attempt.':'This cannot be read yet (see the preview). This does not use up an attempt.');
+    const t=algParse(e.ans); const vs=algVarList(t).join(''), vr=algVarList(r.ast).join('');
+    if(vs!==vr && algVarList(r.ast).length>0 && !(algVarList(t).length===0)) { /* different letters: just wrong, but warn when letter missing entirely */ }
+    ansText=raw.trim(); correct=algEquiv(r.ast,t);
+    if(correct && e.form==='simp'){ const why=algSimple(r.ast); if(!why.ok) return warn('Your expression has the right value, but it is not in the required form yet: '+why.msg+' This does not use up an attempt.'); }
+    if(correct && e.form==='fac'){ const fc=algFacCheck(r.ast,t); if(!fc.ok) return warn(fc.msg+' This does not use up an attempt.'); }
+    if(correct && e.form==='frac'){ const fc=algFracCheck(r.ast,t); if(!fc.ok) return warn(fc.msg+' This does not use up an attempt.'); }
+    if(correct && (e.form==='ind'||e.form==='pos')){ const ic=algIndCheck(r.ast,{pos:e.form==='pos'},t); if(!ic.ok) return warn('Your answer has the right value, but it is not in the required form yet: '+ic.msg+' This does not use up an attempt.'); }
+  } else if(e.type==='set'){
+    const v=document.getElementById('inp-'+id).value; if(v.trim()==='') return warn('Type your answer first.'); ansText=v.trim(); correct=normSet(v)===normSet(e.ans);
+  } else if(e.type==='fact'){
+    const v=document.getElementById('inp-'+id).value; if(v.trim()==='') return warn('Type your answer first.');
+    const pf=parseFact(v); if(!pf) return warn('This cannot be read yet. Use numbers, ^ and * only (see the preview).');
+    ansText=v.trim(); correct = sameFact(pf, parseFact(e.ans)) && Object.keys(pf).every(k=>isPrime(+k));
+  } else if(e.type==='text'){
+    const v=document.getElementById('inp-'+id).value.toLowerCase().replace(/\s/g,''); if(v==='') return warn('Type your answer first.'); ansText=v; correct=e.ans.includes(v);
+  } else if(e.type==='mc'){
+    if(st.pick===null) return warn('Choose an option first.'); ansText=String(e.opts[st.pick]); correct=st.pick===e.ans;
+  }
+  const t=now(); if(!st.t0){ st.t0=st.last=t; }
+  st.log.push({dt:t-st.last, ans:ansText, ok:correct}); st.last=t;
+  st.tries++; const left=3-st.tries; document.getElementById('att-'+id).textContent='Attempts left: '+Math.max(left,0);
+  if(correct) finishEx(id,true); else if(left<=0) finishEx(id,false);
+  else { fb.className='mt-2 text-sm font-semibold text-red-700'; fb.textContent='Not quite. Try again: '+left+' attempt'+(left===1?'':'s')+' left.'; const c=document.getElementById('card-'+id); c.classList.add('bad'); setTimeout(()=>{ if(!st.done) c.classList.remove('bad'); },900); }
+}
+function finishEx(id,ok){
+  const e=EXMAP[id], st=ST[id]; st.done=true; st.correct=ok;
+  const card=document.getElementById('card-'+id), fb=document.getElementById('fb-'+id), sol=document.getElementById('sol-'+id);
+  card.classList.remove('bad'); if(ok) card.classList.add('ok');
+  fb.className='mt-2 text-sm font-bold '+(ok?'text-emerald-700':'text-red-700');
+  { const pts=ok?4-st.tries:0; fb.textContent= ok?`Correct! You earned ${pts} point${pts>1?'s':''} (correct on attempt ${st.tries} of 3).`:'All 3 attempts used: 0 points. Study the full solution below.'; }
+  sol.classList.remove('hidden'); if(!ok) sol.classList.add('fail');
+  document.getElementById('solh-'+id).textContent= ok?'Full solution (compare with your method)':'Full step-by-step solution';
+  document.getElementById('btn-'+id).disabled=true;
+  if(e.type==='mc') e.opts.forEach((_,k)=>{ const b=document.getElementById(`opt-${id}-${k}`); b.disabled=true; b.classList.remove('sel'); if(k===e.ans) b.classList.add('right'); else if(k===st.pick) b.classList.add('wrong'); });
+  else document.getElementById('inp-'+id).disabled=true;
+  typeset(sol); refreshProgress();
+}
+let reportUnlocked=false;
+function allDone(){ return Object.keys(EX).every(k=>EX[k].every(e=>ST[e.id]&&ST[e.id].done)); }
+function refreshProgress(){
+  let done=0,total=0;
+  Object.keys(EX).forEach(k=>{ let d=0; EX[k].forEach(e=>{ total++; if(ST[e.id]&&ST[e.id].done){done++;d++;} }); const b=document.querySelector('.tab-link[data-tab="'+k+'"]'); if(b) b.classList.toggle('tab-done',d===EX[k].length); });
+  document.getElementById('prog-count').textContent=done; document.getElementById('prog-total').textContent=total;
+  let c=0,r=0; EX.t6.forEach(e=>{ if(ST[e.id].done){ ST[e.id].correct?c++:r++; } });
+  document.getElementById('hw-score').textContent=`Homework status: ${c} correct, ${r} revealed after 3 attempts, ${EX.t6.length-c-r} remaining`;
+  const ready=allDone(); const lab=document.getElementById('t7-label');
+  if(lab) lab.textContent='7. Learning Report';
+  if(ready && !reportUnlocked){ reportUnlocked=true; showToast(); }
+  if(document.getElementById('t7').classList.contains('active')) buildReport();
+}
+function showToast(){
+  const t=document.createElement('div'); t.className='toast no-print'; t.id='report-toast';
+  t.innerHTML='<strong>All questions finished.</strong> Your Learning Report is ready.<div class="mt-2"><button class="btn" style="background:#fff;color:#1c2230" onclick="document.getElementById(\'report-toast\').remove();openTab(null,\'t7\')">View my report</button></div>';
+  document.body.appendChild(t);
+}
+
+/* ============ LEARNING REPORT ============ */
+const EFFORT={
+ flu:{label:'Secure',long:'Correct first time',cls:'b-flu',score:1},
+ per:{label:'Persistent',long:'Corrected with real thought between attempts',cls:'b-per',score:0.8},
+ gue:{label:'Guess-and-check',long:'Quick retries, close to guessing',cls:'b-gue',score:0.45},
+ rus:{label:'Rushed',long:'Used the attempts quickly to reach the solution',cls:'b-rus',score:0},
+ str:{label:'Needs support',long:'Real effort, but the idea is not secure yet',cls:'b-str',score:0.2}
+};
+function thrFor(e){
+  const base={mc:4,num:7,set:9,fact:10,text:5,alg:12}[e.type]||7; const tg=TAGS[e.id]||[]; let f=1;
+  if(tg[1]==='Rz') f=1.5; else if(tg[1]==='A') f=1.25;
+  if(/Level 2/.test(e.lv||'')) f*=1.2; if(/Level 3/.test(e.lv||'')) f*=1.5;
+  return base*f*1000;
+}
+function analyzeQ(e){
+  const st=ST[e.id], thr=thrFor(e), L=st.log, n=L.length, quick=L.map(a=>a.dt<thr);
+  const norm=a=>String(a).toLowerCase().replace(/\s/g,'');
+  const wrong=L.filter(a=>!a.ok); const repeated=wrong.length>1 && new Set(wrong.map(a=>norm(a.ans))).size<wrong.length;
+  let key;
+  if(st.correct){ if(n===1) key='flu'; else { const qr=quick.slice(1).filter(Boolean).length; key= qr===0?'per':'gue'; } }
+  else { const q=quick.filter(Boolean).length; key= q===n?'rus' : q>=2?'gue':'str'; }
+  const tg=TAGS[e.id]||['smart','C'];
+  return {id:e.id, tab:st.tab, no:e.no, concept:tg[0], skill:tg[1], n, ok:st.correct, key, repeated, score:EFFORT[key].score, pts:(st.correct?4-n:0), log:L, thr};
+}
+function aggregate(rows){
+  const n=rows.length; if(!n) return null;
+  const sum=f=>rows.reduce((a,r)=>a+f(r),0);
+  const first=rows.filter(r=>r.ok&&r.n===1).length, rev=rows.filter(r=>!r.ok).length;
+  const rush=rows.filter(r=>r.key==='rus'||r.key==='gue').length;
+  const pts=sum(r=>r.pts), score=pts/(3*n);
+  const status= score>=0.8?'sec': score>=0.5?'dev':'need';
+  const by=[0,1,2,3].map(p=>rows.filter(r=>r.pts===p).length);
+  return {n, first, rev, rush, att:sum(r=>r.n)/n, score, pts, max:3*n, by, status, habit: rush/n>=0.34, str: rows.filter(r=>r.key==='str').length};
+}
+const STAT={sec:['Secure','b-sec'],dev:['Developing','b-dev'],need:['Needs support','b-need']};
+function pct(x){ return Math.round(x*100)+'%'; }
+function secs(ms){ return (ms/1000).toFixed(ms<10000?1:0)+'s'; }
+/* ============ KNOWLEDGE MAP  ============ */
+const KM_NODES={
+ qd:[95,195,'Quadratic sequences and differences'], fg:[300,75,'Figurate numbers'], ps:[300,315,'Sigma notation and partial sums'],
+ rc:[560,195,'Recurrence relations'], rz:[810,195,'Reasoning with recurrences (E)']
+};
+const KM_EDGES=[
+ ['qd','fg','Triangular and square numbers have constant second difference'],
+ ['qd','ps','Partial sums of an arithmetic sequence are quadratic'],
+ ['fg','ps','The sum 1+2+...+n is a triangular number'],
+ ['ps','rc','S_n = S_(n-1) + u_n is a recurrence'],
+ ['qd','rc','Adding a linear difference builds a quadratic'],
+ ['rc','rz','Recurrences power patterns, cycles and identities'],
+ ['ps','rz','Telescoping sums collapse']
+];
+function kmWrap(s,n){ const w=s.split(' '), L=[]; let cur=''; w.forEach(x=>{ if((cur+' '+x).trim().length>n && cur){ L.push(cur); cur=x; } else cur=(cur+' '+x).trim(); }); if(cur) L.push(cur); return L; }
+function kmDownstream(c){ const out=new Set(), q=[c]; while(q.length){ const x=q.pop(); KM_EDGES.forEach(([a,b])=>{ if(a===x && !out.has(b)){ out.add(b); q.push(b); } }); } return [...out]; }
+function kmSupports(c){ const d=kmDownstream(c); if(!d.length) return ''; return `<p class="text-sm text-slate-700 mt-2"><strong>Why fix this first:</strong> this idea feeds ${d.map(x=>'<em>'+KM_NODES[x][2]+'</em>').join(', ')} on the knowledge map.</p>`; }
+function kmapHTML(agg){
+  const W=160, H=62;
+  const edge=(a,b)=>{
+    const [x1,y1]=KM_NODES[a], [x2,y2]=KM_NODES[b]; const dx=x2-x1, dy=y2-y1;
+    const t=Math.min((W/2)/Math.abs(dx||1e-9),(H/2)/Math.abs(dy||1e-9));
+    const sx=x1+dx*t, sy=y1+dy*t, ex=x2-dx*t-Math.sign(dx)*2, ey=y2-dy*t-Math.sign(dy)*2;
+    const risk=agg[a]&&agg[a].status==='need';
+    return `<line x1="${sx.toFixed(1)}" y1="${sy.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="${risk?'#dc2626':'#64748b'}" stroke-width="${risk?2.6:2}" ${risk?'stroke-dasharray="7 5"':''} marker-end="url(#${risk?'kmr':'kmg'})"><title>${KM_NODES[a][2]} leads to ${KM_NODES[b][2]}</title></line>`;
+  };
+  let svg=`<svg viewBox="0 0 1010 390" style="min-width:780px;width:100%" role="img" aria-label="Knowledge map: how the ideas of this section connect, coloured by your score"><defs><marker id="kmg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker><marker id="kmr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>`;
+  svg+=KM_EDGES.map(([a,b])=>edge(a,b)).join('');
+  Object.keys(KM_NODES).forEach(c=>{
+    const [x,y,label]=KM_NODES[c], g=agg[c]; const f=g?g.score:0, hue=Math.round(f*120);
+    const lines=kmWrap(label,19), total=lines.length+1, y0=y-(total*14)/2+11;
+    const stroke=g&&g.status==='need'?'#dc2626':`hsl(${hue},55%,32%)`;
+    svg+=`<g style="cursor:pointer" onclick="openTab(null,'${CONCEPTS[c].tab}')"><title>${CONCEPTS[c].label}: ${g?g.pts+' of '+g.max+' points':'no questions'}. Click to revisit ${CONCEPTS[c].where}.</title>
+      <rect x="${x-W/2}" y="${y-H/2}" width="${W}" height="${H}" rx="12" fill="hsl(${hue},70%,86%)" stroke="${stroke}" stroke-width="${g&&g.status==='need'?3.5:2}"/>`+
+      lines.map((l,i)=>`<text x="${x}" y="${y0+i*14}" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(${hue},60%,16%)" font-family="Inter,Arial,sans-serif">${l}</text>`).join('')+
+      `<text x="${x}" y="${y0+lines.length*14}" text-anchor="middle" font-size="12" font-weight="800" fill="hsl(${hue},65%,22%)" font-family="Inter,Arial,sans-serif">${g?pct(f)+' ('+g.pts+'/'+g.max+')':'-'}</text></g>`;
+  });
+  svg+='</svg>';
+  const weak=Object.keys(KM_NODES).filter(c=>agg[c]&&agg[c].status==='need');
+  const mid=Object.keys(KM_NODES).filter(c=>agg[c]&&agg[c].status==='dev');
+  let note='';
+  if(weak.length){
+    note=`<div class="warn text-sm text-slate-800 mb-3"><p class="font-bold">Where to start</p><p class="mt-1">The red dashed arrows leave a concept with a low score. Ideas further along those arrows are built on it, so improve the <strong>earliest</strong> red concept first: ${weak.map(c=>'<em>'+KM_NODES[c][2]+'</em>').join(', ')}.</p></div>`;
+  } else if(mid.length){
+    note=`<div class="key text-sm text-slate-800 mb-3"><strong>No concept is in the red.</strong> The amber-looking ones (${mid.map(c=>'<em>'+KM_NODES[c][2]+'</em>').join(', ')}) are the best place to gain more points.</div>`;
+  } else {
+    note=`<div class="key text-sm text-slate-800 mb-3"><strong>The whole network is green.</strong> Every idea is secure, and the ideas that depend on each other support each other.</div>`;
+  }
+  const legend=`<div class="flex items-center gap-2 flex-wrap text-xs text-slate-600 mb-2"><span>Node colour = your score:</span><span class="kmswatch" style="background:hsl(0,70%,86%)">low</span><span class="kmswatch" style="background:hsl(60,70%,86%)">middle</span><span class="kmswatch" style="background:hsl(120,70%,86%)">high</span><span>Arrow A &rarr; B means &ldquo;B builds on A&rdquo;. Click a concept to revisit it.</span></div>`;
+  const how=`<details class="mt-2"><summary class="cursor-pointer font-bold text-slate-800 text-sm">How the ideas connect</summary><ul class="list-disc pl-6 text-sm text-slate-700 mt-2 grid md:grid-cols-2 gap-x-6 gap-y-1">${KM_EDGES.map(([a,b,r])=>`<li><strong>${KM_NODES[a][2]} &rarr; ${KM_NODES[b][2]}:</strong> ${r}.</li>`).join('')}</ul></details>`;
+  return `<h3 class="text-lg font-bold text-slate-800 mt-2 mb-2">Your knowledge map</h3><p class="text-sm text-slate-600 mb-2">The ideas of this section form a network. Each box is a concept, coloured by how many points you earned on its questions. Arrows show which idea builds on which.</p>${legend}<div class="card mb-3 overflow-x-auto">${svg}</div>${note}${how}`;
+}
+/* ============ SCORE  ============ */
+function scoreHTML(rows,A){
+  const tot=rows.length, max=3*tot, st=STAT[A.status];
+  const cols=['#dc2626','#d97706','#0891b2','#059669'], labs=['0 points: not solved in 3 attempts','1 point: correct on attempt 3','2 points: correct on attempt 2','3 points: correct on attempt 1'];
+  let h=`<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">Your score</h3><div class="card mb-3">
+   <p class="text-sm text-slate-700 mb-3"><strong>How points work.</strong> Each question is worth up to <strong>3 points</strong>: <strong>3</strong> if you are correct on the first attempt, <strong>2</strong> on the second, <strong>1</strong> on the third, and <strong>0</strong> if all three attempts fail. Points show how securely you knew the idea. The effort check below shows <em>how</em> you worked.</p>
+   <div class="flex items-center gap-4 flex-wrap mb-3"><div class="rp-tile" style="min-width:13rem"><div class="v">${A.pts} / ${max}</div><div class="l">total points (${pct(A.score)})</div></div><div><span class="badge ${st[1]}">${st[0]}</span><div class="text-xs text-slate-600 mt-1">Secure from 80%, Developing from 50%</div></div></div>
+   <div class="rp-bar mb-2">${[3,2,1,0].filter(p=>A.by[p]).map(p=>`<div style="width:${A.by[p]/tot*100}%;background:${cols[p]}" title="${labs[p]}">${A.by[p]}</div>`).join('')}</div>
+   <div class="grid md:grid-cols-2 gap-x-6 gap-y-1 text-sm mb-3">${[3,2,1,0].map(p=>`<div><span class="pts p${p}">${p}</span> <strong>${A.by[p]}</strong> &nbsp;${labs[p].split(': ')[1]}</div>`).join('')}</div>
+   <table class="rp"><tr><th>Tab</th><th>Questions</th><th>Points</th><th>Score</th></tr>`;
+  Object.keys(EX).forEach(k=>{ const rs=rows.filter(r=>r.tab===k), p=rs.reduce((a,r)=>a+r.pts,0), m=3*rs.length, f=p/m, s=STAT[f>=0.8?'sec':f>=0.5?'dev':'need'];
+    h+=`<tr><td class="font-semibold">${TAB_NAMES[k]}</td><td>${rs.length}</td><td>${p} / ${m}</td><td>${pct(f)}<div class="meter mt-1"><div style="width:${f*100}%"></div></div></td></tr>`; });
+  return h+'</table></div>';
+}
+
+function reportPart(rows,title,note){
+  if(!rows.length) return `<h2 class="text-xl font-bold text-slate-800 mt-8 mb-2">${title}</h2><div class="card mb-3 text-slate-600">No questions finished in this part yet. ${note}</div>`;
+  const A=aggregate(rows), tot=rows.length;
+  const cnt={flu:0,per:0,gue:0,rus:0,str:0}; rows.forEach(r=>cnt[r.key]++);
+  const firstDt=rows.map(r=>r.log[0]?r.log[0].dt:0), avgThink=firstDt.reduce((a,b)=>a+b,0)/tot;
+  const habitShare=(cnt.rus+cnt.gue)/tot;
+  let h='';
+  h+=`<p class="text-slate-600 mb-4">This report is built automatically from what you did on the ${tot} questions you have finished in this part. It looks at <strong>what you got right</strong> and also at <strong>how you got there</strong>: how many attempts you used and whether each attempt showed real thinking. Timing is only a guide, so read the advice as suggestions, not a verdict.</p>`;
+  const concAggAll={}; Object.keys(CONCEPTS).forEach(c=>{ const rs=rows.filter(r=>r.concept===c); if(rs.length) concAggAll[c]=aggregate(rs); });
+  h+=kmapHTML(concAggAll);
+  h+=scoreHTML(rows,A);
+  h+='<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">At a glance</h3>';
+  h+=`<div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-5">
+    <div class="rp-tile"><div class="v">${tot}</div><div class="l">questions finished</div></div>
+    <div class="rp-tile"><div class="v">${pct(A.first/tot)}</div><div class="l">correct on the first attempt</div></div>
+    <div class="rp-tile"><div class="v">${A.att.toFixed(1)}</div><div class="l">average attempts per question</div></div>
+    <div class="rp-tile"><div class="v">${A.rev}</div><div class="l">solutions revealed after 3 attempts</div></div>
+    <div class="rp-tile"><div class="v">${secs(avgThink)}</div><div class="l">average thinking time before the first answer</div></div></div>`;
+  // effort
+  const order=['flu','per','gue','rus','str'], colors={flu:'#059669',per:'#0891b2',gue:'#d97706',rus:'#dc2626',str:'#7c3aed'};
+  h+=`<h3 class="text-lg font-bold text-slate-800 mb-2">1. Effort check: how you got your answers</h3><div class="card mb-3"><div class="rp-bar mb-3">${order.filter(k=>cnt[k]).map(k=>`<div style="width:${cnt[k]/tot*100}%;background:${colors[k]}" title="${EFFORT[k].label}">${cnt[k]}</div>`).join('')}</div>
+   <div class="grid md:grid-cols-2 gap-x-6 gap-y-1 text-sm">${order.map(k=>`<div><span class="badge ${EFFORT[k].cls}">${EFFORT[k].label}</span> <strong>${cnt[k]}</strong> &nbsp;${EFFORT[k].long}</div>`).join('')}</div></div>`;
+  if(habitShare>=0.2){
+    h+=`<div class="warn mb-4 text-sm text-slate-800"><p class="font-bold">Work habit to fix: slow down on retries</p><p class="mt-1">On ${cnt.rus+cnt.gue} of ${tot} questions (${pct(habitShare)}) your attempts came very quickly, one after another. The three attempts are there for <em>thinking</em>, not for trying the next answer. After a wrong answer, do this before you click again:</p>
+    <ol class="list-decimal pl-6 mt-1"><li>Re-read the question and underline what is asked.</li><li>Look back at the worked example in the tab and find the step you skipped.</li><li>Change something in your method, then answer.</li></ol></div>`;
+  } else if(cnt.rus+cnt.gue===0){
+    h+=`<div class="key mb-4 text-sm text-slate-800"><strong>Good work habits.</strong> You did not rush to a solution on any question. Where an answer was wrong, you took time between attempts.</div>`;
+  } else {
+    h+=`<div class="key mb-4 text-sm text-slate-800"><strong>Mostly steady.</strong> A few questions (${cnt.rus+cnt.gue}) had very quick retries. They are marked in the table below. Slow down on those and compare with the worked solution.</div>`;
+  }
+  // concept table
+  const concRows=Object.keys(CONCEPTS).map(c=>({c, rows:rows.filter(r=>r.concept===c)})).filter(x=>x.rows.length);
+  h+=`<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">2. Results by concept</h3><div class="card mb-3 overflow-x-auto"><table class="rp"><tr><th>Concept</th><th>Questions</th><th>Score</th><th>First attempt</th><th>Avg attempts</th><th>Effort flags</th><th>Understanding</th></tr>`;
+  const concAgg={};
+  concRows.forEach(({c,rows:rs})=>{ const g=aggregate(rs); concAgg[c]=g; const st=STAT[g.status];
+    h+=`<tr><td class="font-semibold">${CONCEPTS[c].label}</td><td>${g.n}</td><td>${g.pts} / ${g.max}<div class="meter mt-1"><div style="width:${g.score*100}%"></div></div></td><td>${g.first} of ${g.n}<div class="meter mt-1"><div style="width:${g.first/g.n*100}%"></div></div></td><td>${g.att.toFixed(1)}</td><td>${g.rush?`<span class="badge b-rus">${g.rush} quick</span>`:'<span class="text-slate-400">none</span>'}${g.str?` <span class="badge b-str">${g.str} struggled</span>`:''}</td><td><span class="badge ${st[1]}">${st[0]}</span></td></tr>`; });
+  h+='</table></div>';
+  // skills
+  h+=`<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">3. Results by skill</h3><div class="card mb-3 overflow-x-auto"><table class="rp"><tr><th>Skill</th><th>Questions</th><th>Score</th><th>First attempt</th><th>Avg attempts</th><th>Effort flags</th><th>Level</th></tr>`;
+  const skAgg={};
+  Object.keys(SKILLS).forEach(k=>{ const rs=rows.filter(r=>r.skill===k); if(!rs.length) return; const g=aggregate(rs); skAgg[k]=g; const st=STAT[g.status];
+    h+=`<tr><td class="font-semibold">${SKILLS[k].label}</td><td>${g.n}</td><td>${g.pts} / ${g.max}<div class="meter mt-1"><div style="width:${g.score*100}%"></div></div></td><td>${g.first} of ${g.n}<div class="meter mt-1"><div style="width:${g.first/g.n*100}%"></div></div></td><td>${g.att.toFixed(1)}</td><td>${g.rush?`<span class="badge b-rus">${g.rush} quick</span>`:'<span class="text-slate-400">none</span>'}</td><td><span class="badge ${st[1]}">${st[0]}</span></td></tr>`; });
+  h+='</table></div>';
+  // heat map
+  h+=`<p class="text-sm font-bold text-slate-700 mt-4 mb-1">Concept by skill (each cell: average score, number of questions)</p><div class="card mb-3 overflow-x-auto"><table class="rp heat"><tr><th>Concept</th>${Object.keys(SKILLS).map(k=>`<th>${SKILLS[k].label.split(' (')[0]}</th>`).join('')}</tr>`;
+  concRows.forEach(({c,rows:rs})=>{ h+=`<tr><td class="font-semibold">${CONCEPTS[c].label}</td>`+Object.keys(SKILLS).map(k=>{ const cell=rs.filter(r=>r.skill===k); if(!cell.length) return '<td class="h text-slate-300">&ndash;</td>'; const sc=cell.reduce((a,r)=>a+r.pts/3,0)/cell.length; const hue=Math.round(sc*120); return `<td class="h" style="background:hsl(${hue},70%,88%);color:hsl(${hue},60%,22%)">${Math.round(sc*100)}%<div class="text-xs font-semibold">${cell.length} q</div></td>`; }).join('')+'</tr>'; });
+  h+='</table></div>';
+  // study plan
+  const weak=concRows.map(x=>({c:x.c,g:concAgg[x.c]})).filter(x=>x.g.status!=='sec').sort((a,b)=>a.g.score-b.g.score);
+  h+=`<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">4. How to understand better: your study plan</h3>`;
+  if(!weak.length){
+    h+=`<div class="key text-sm text-slate-800 mb-3"><strong>Every concept looks secure.</strong> Next step: choose the skill with the lowest result in the table above and explain one solved <em>Reason</em> question aloud to a friend, step by step. Then try writing out the printable homework by hand.</div>`;
+  } else {
+    weak.forEach(({c,g})=>{ const cc=CONCEPTS[c], st=STAT[g.status];
+      h+=`<div class="card mb-3"><div class="flex items-center gap-2 flex-wrap mb-1"><span class="font-bold text-slate-800">${cc.label}</span><span class="badge ${st[1]}">${st[0]}</span><span class="text-xs text-slate-500">${g.first} of ${g.n} correct first time</span></div>`;
+      if(g.habit) h+=`<p class="text-sm text-amber-800 bg-amber-50 border-l-4 border-amber-400 rounded px-3 py-1 mb-2"><strong>First, slow down.</strong> Many attempts here were very quick, so the result may show haste more than a gap in understanding. Redo these questions carefully, writing each step.</p>`;
+      h+=`<ul class="list-disc pl-6 text-sm text-slate-700 space-y-1">${cc.tips.map(t=>`<li>${t}</li>`).join('')}</ul>
+        ${kmSupports(c)}<div class="mt-2 flex items-center gap-2 flex-wrap"><button class="btn-ghost" onclick="openTab(null,'${cc.tab}')">Revisit: ${cc.where}</button></div></div>`; });
+  }
+  const weakSk=Object.keys(skAgg).filter(k=>skAgg[k].status!=='sec');
+  if(weakSk.length){
+    h+=`<div class="card mb-3"><p class="font-bold text-slate-800 mb-1">Skill advice</p><ul class="list-disc pl-6 text-sm text-slate-700 space-y-1">${weakSk.map(k=>`<li><strong>${SKILLS[k].label}.</strong> ${SKILLS[k].tips[0]}</li>`).join('')}</ul></div>`;
+  }
+  // question table
+  h+=`<details class="mt-4"><summary class="cursor-pointer font-bold text-slate-800 text-lg">5. Question by question</summary><div class="card mt-2 overflow-x-auto"><table class="rp"><tr><th>Question</th><th>Concept</th><th>Skill</th><th>Attempts</th><th>Result</th><th>Points</th><th>Effort</th><th>Time before each attempt</th></tr>`;
+  rows.forEach(r=>{ const dots=r.log.map(a=>a.ok?'<span class="ok-t">&#10003;</span>':'<span class="bad-t">&#10007;</span>').join(' ');
+    h+=`<tr><td>${TAB_NAMES[r.tab].split(' ').slice(0,2).join(' ')} Q${r.no}</td><td>${CONCEPTS[r.concept].label}</td><td>${SKILLS[r.skill].label.split(' (')[0]}</td><td>${dots}</td><td>${r.ok?'Correct on attempt '+r.n:'Not solved (solution revealed)'}</td><td><span class="pts p${r.pts}">${r.pts} / 3</span></td><td><span class="badge ${EFFORT[r.key].cls}">${EFFORT[r.key].label}</span>${r.repeated?' <span class="text-xs text-slate-500">repeated the same wrong answer</span>':''}</td><td class="text-xs text-slate-600">${r.log.map(a=>secs(a.dt)).join(', ')}</td></tr>`; });
+  h+='</table></div></details>';
+  h+=``;
+  return `<h2 class="text-xl font-bold text-slate-800 mt-8 mb-2">${title}</h2><p class="text-sm text-slate-500 mb-3">${note}</p>`+h;
+}
+
+
+function isComp(e){ return /Competition-style question/.test(e.q||''); }
+function buildReport(){
+  const root=document.getElementById('report-root');
+  const all=[]; Object.keys(EX).forEach(k=>EX[k].forEach(e=>{ if(ST[e.id]&&ST[e.id].done){ const r=analyzeQ(e); r.comp=isComp(Object.assign({tab:k},e)); all.push(r); } }));
+  const nCore=Object.keys(EX).reduce((n,k)=>n+EX[k].filter(e=>!isComp(Object.assign({tab:k},e))).length,0), nAll=Object.keys(EX).reduce((n,k)=>n+EX[k].length,0);
+  const core=all.filter(r=>!r.comp), comp=all.filter(r=>r.comp);
+  let h=`<div class="card mb-3"><p class="text-slate-700">Your report grows as you work. It is built from the questions you have <strong>finished</strong> (correct, or all 3 attempts used): how many attempts you used, whether you made a real effort on each try, and which ideas are secure. Finished so far: <strong>${all.length} of ${nAll}</strong>.</p>
+  <p class="text-slate-700 mt-2">It has two parts. <strong>Part A</strong> is the core knowledge of this section (Tabs 1 to 5 without the competition-style questions, and homework Groups A to E). <strong>Part B</strong> is the competition side (every question marked &ldquo;Competition-style question&rdquo;, all in Tabs 1 to 5). Your core result is not lowered by the competition questions.</p></div>`;
+  if(!all.length){ root.innerHTML=h+'<div class="card text-slate-600">Finish a few questions and come back: your report will start here.</div>'; return; }
+  h+=reportPart(core,'Part A · Core knowledge',`Tabs 1 to 5 without the competition-style questions, and homework Groups A to E (${core.length} of ${nCore} finished).`);
+  h+=reportPart(comp,'Part B · Competition thinking',`The competition-style questions of Tabs 1 to 5 (${comp.length} of ${nAll-nCore} finished). These questions go beyond the core: treat this part as a challenge.`);
+  h+=`<div class="mt-5 flex gap-2 flex-wrap no-print"><button class="btn" onclick="window.print()">Print or save this report</button><button class="btn-ghost" onclick="openTab(null,'t6')">Back to homework</button></div>`;
+  root.innerHTML=h; typeset(root);
+}
+
+window.addEventListener('DOMContentLoaded',()=>{
+  Object.keys(EX).forEach(mountEx);
+  Object.keys(EXMAP).forEach(id=>{ if(!TAGS[id]) console.error('missing tag for '+id); else if(!CONCEPTS[TAGS[id][0]]) console.error('bad concept '+id); });
+  Object.keys(TAGS).forEach(id=>{ if(!EXMAP[id]) console.error('tag without question '+id); });
+  initWidgets();
+  Object.keys(EX).forEach(k=>document.querySelectorAll('#ex-'+k+' .fprev').forEach(el=>{ const id=el.id.slice(5); algPreview(id); }));
+  refreshProgress(); buildReport(); typeset();
+});
+</script>
+<!-- table-scroll-fix --><style id="tblfix">.katex{position:relative}.tblwrap{position:relative;display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.tblwrap>table{display:table!important;overflow:visible!important;max-width:none!important}</style><script id="tblfix-js">(function(){function wrap(){document.querySelectorAll("table").forEach(function(t){var p=t.parentElement;if(!p||p.classList.contains("tblwrap"))return;var w=document.createElement("div");w.className="tblwrap";p.insertBefore(w,t);w.appendChild(t);});}function go(){wrap();new MutationObserver(wrap).observe(document.body,{childList:true,subtree:true});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();</script><!-- end table-scroll-fix -->
+<script id="hz-stepper-data">window.HZ_STEPPERS = {
+  t1: {
+    title: 'Find the $n$th term of $4,\\ 9,\\ 18,\\ 31,\\ 48,\\ \\dots$ and then $u_{12}$.',
+    steps: [
+      { q: 'The first differences are $5,9,13,17$. What is the second difference $D$?',
+        opts: [
+          ['$D=4$', true],
+          ['$D=5$', false, '$5$ is the first first-difference. Take the differences again: $9-5=4$.'],
+          ['$D=9$', false, 'That is a first difference. The second difference is the gap between first differences.']
+        ],
+        ok: 'The second difference is $4$ every time, so the sequence is quadratic (Technique 176).' },
+      { q: 'What is $a$ (Technique 177)?',
+        opts: [
+          ['$a=2$', true],
+          ['$a=4$', false, 'The second difference of $an^2+bn+c$ is $2a$, not $a$. Halve it.'],
+          ['$a=8$', false, 'Divide the second difference by $2$, do not multiply.']
+        ],
+        ok: '$a=D/2=2$.' },
+      { q: 'Now $b=d_1-3a$, where $d_1=5$. What is $b$?',
+        opts: [
+          ['$b=-1$', true],
+          ['$b=11$', false, 'The rule subtracts $3a$: $5-6$, not $5+6$.'],
+          ['$b=3$', false, 'Use $3a=6$, not $a=2$: $5-6=-1$.']
+        ],
+        ok: '$b=5-3\\times2=-1$.' },
+      { q: 'And $c=u_1-a-b$. What is $c$?',
+        opts: [
+          ['$c=3$', true],
+          ['$c=1$', false, 'Careful with the sign: $-b=-(-1)=+1$, so $c=4-2+1$.'],
+          ['$c=4$', false, '$u_1=4$ is the first term, but we still take away $a+b$.']
+        ],
+        ok: '$c=4-2-(-1)=3$, so $u_n=2n^2-n+3$. Test: $u_3=18-3+3=18$ &#10003; and $u_5=50-5+3=48$ &#10003;.' },
+      { q: 'What is $u_{12}$?',
+        opts: [
+          ['$279$', true],
+          ['$567$', false, 'That squares $2\\times12$. Only $n$ is squared: $2\\times144$.'],
+          ['$303$', false, 'The middle term is $-n$, so subtract $12$: $288-12+3$.']
+        ],
+        ok: '$u_{12}=2\\times144-12+3=279$.' }
+    ],
+    end: 'Done! <b>Method (Technique 177):</b> find the constant second difference $D$ and put $a=D/2$, then $b=d_1-3a$ and $c=u_1-a-b$; test the formula $an^2+bn+c$ on two terms before you use it.'
+  },
+  t2: {
+    title: 'Is $231$ a triangular number? If so, which one? Is $230$?',
+    steps: [
+      { q: 'What do we compute first (Technique 180)?',
+        opts: [
+          ['$8\\times231+1=1849$', true],
+          ['$2\\times231=462$', false, 'That is $n(n+1)$, which is hard to undo. The test uses $8N+1$.'],
+          ['$\\sqrt{231}$', false, '$231$ is not a square number; the test is about $8N+1$.']
+        ],
+        ok: '$8N+1=1849$.' },
+      { q: 'Is $1849$ a perfect square?',
+        opts: [
+          ['Yes, $1849=43^2$', true],
+          ['No, it lies between two squares', false, 'Try $43^2=43\\times43=1849$.'],
+          ['Yes, $1849=41^2$', false, '$41^2=1681$. Try $43^2$.']
+        ],
+        ok: '$43^2=1849$, so $231$ is triangular.' },
+      { q: 'Which triangular number is it?',
+        opts: [
+          ['$n=21$', true],
+          ['$n=43$', false, 'Use $n=\\dfrac{m-1}2$ with $m=43$.'],
+          ['$n=22$', false, 'That is $\\dfrac{m+1}2$. The rule is $\\dfrac{m-1}2$.']
+        ],
+        ok: '$n=\\dfrac{43-1}2=21$. Test: $T_{21}=\\dfrac{21\\times22}2=231$ &#10003;.' },
+      { q: 'For $230$: $8\\times230+1=1841$. What does that tell us?',
+        opts: [
+          ['$230$ is not triangular', true],
+          ['$230$ is $T_{21}$ as well', false, 'Each triangular number belongs to one $n$, and $T_{21}=231$.'],
+          ['$230$ is triangular, $n=21$', false, '$42^2=1764$ and $43^2=1849$, so $1841$ is not a square.']
+        ],
+        ok: '$1841$ lies between $42^2$ and $43^2$, so $230$ is not triangular.' }
+    ],
+    end: 'Done! <b>Method (Technique 180):</b> compute $8N+1$; if it is a perfect square $m^2$ then $N$ is the triangular number $T_n$ with $n=\\dfrac{m-1}2$, and if it is not a square then $N$ is not triangular. Check with $\\dfrac{n(n+1)}2$.'
+  },
+  t3: {
+    title: 'The sum of the first $n$ terms of a sequence is $S_n=2n^2+5n$. Find $u_n$ and $u_6+u_7+\\dots+u_{10}$.',
+    steps: [
+      { q: 'Which expression gives the $n$th term (Technique 184)?',
+        opts: [
+          ['$u_n=S_n-S_{n-1}$', true],
+          ['$u_n=S_n$', false, '$S_n$ is the total of all the first $n$ terms, not just the last one.'],
+          ['$u_n=S_n-S_1$', false, 'That takes away only the first term. Take away the first $n-1$ terms.']
+        ],
+        ok: '$u_n$ is the last term added, so $u_n=S_n-S_{n-1}$.' },
+      { q: 'What is $S_{n-1}$?',
+        opts: [
+          ['$2(n-1)^2+5(n-1)$', true],
+          ['$2n^2+5n-1$', false, 'Replace every $n$ by $n-1$, in brackets; do not just take away $1$.'],
+          ['$2n^2-1+5n-1$', false, 'Use brackets: the whole of $n-1$ is squared.']
+        ],
+        ok: '$S_{n-1}=2(n-1)^2+5(n-1)$.' },
+      { q: 'Expand and simplify $S_n-S_{n-1}$.',
+        opts: [
+          ['$4n+3$', true],
+          ['$4n-3$', false, 'Check the sign: $2n^2-2(n-1)^2=4n-2$ and $5n-5(n-1)=5$, so the total is $4n+3$.'],
+          ['$4n^2+3$', false, 'The $n^2$ terms cancel: $2n^2-2n^2=0$.']
+        ],
+        ok: '$u_n=2(2n-1)+5=4n+3$ for $n\\ge2$.' },
+      { q: 'Does it also give $u_1$?',
+        opts: [
+          ['Yes: $S_1=7$ and $4+3=7$', true],
+          ['No: $u_1$ must be $0$', false, '$u_1=S_1=2+5=7$, and the formula also gives $7$.'],
+          ['We cannot tell', false, 'We can: $u_1=S_1$. Compare it with $4\\times1+3$.']
+        ],
+        ok: '$S_1=7=4\\times1+3$ &#10003;, so $u_n=4n+3$ for every $n$.' },
+      { q: 'Which gives $u_6+u_7+\\dots+u_{10}$?',
+        opts: [
+          ['$S_{10}-S_5=175$', true],
+          ['$S_{10}-S_6=148$', false, '$S_6$ already contains $u_6$. Take away only the first $5$ terms.'],
+          ['$S_{10}=250$', false, 'That adds all ten terms. Take away the first five.']
+        ],
+        ok: '$S_{10}-S_5=250-75=175$. Check: $27+31+35+39+43=175$ &#10003;.' }
+    ],
+    end: 'Done! <b>Method (Technique 184):</b> write $u_n=S_n-S_{n-1}$, replace $n$ by $(n-1)$ in brackets, then expand and simplify; check $u_1=S_1$ separately. The terms $u_m$ to $u_n$ add up to $S_n-S_{m-1}$.'
+  },
+  t4: {
+    title: 'A sequence has $u_1=4$ and $u_{n+1}=5u_n-8$. Find a formula for $u_n$ and then $u_5$.',
+    steps: [
+      { q: 'Solve $L=5L-8$ for the fixed point $L$ (Technique 186).',
+        opts: [
+          ['$L=2$', true],
+          ['$L=-2$', false, '$L=5L-8$ gives $4L=8$, so $L=+2$.'],
+          ['$L=\\dfrac85$', false, 'Collect the $L$ terms first: $5L-L=4L$, so $4L=8$.']
+        ],
+        ok: '$4L=8$, so $L=2$.' },
+      { q: 'What is $u_1-L$?',
+        opts: [
+          ['$2$', true],
+          ['$6$', false, 'Subtract $L$, do not add it: $4-2$.'],
+          ['$4$', false, 'That is $u_1$. We need the distance from the fixed point: $4-2$.']
+        ],
+        ok: '$u_1-L=4-2=2$.' },
+      { q: 'Which is the formula $u_n=L+(u_1-L)p^{\\,n-1}$ here?',
+        opts: [
+          ['$u_n=2+2\\times5^{n-1}$', true],
+          ['$u_n=2+4\\times5^{n-1}$', false, 'Use $u_1-L=2$ in front of the power, not $u_1=4$.'],
+          ['$u_n=2+2\\times8^{n-1}$', false, 'The ratio $p$ is the multiplier $5$; the $-8$ only decides $L$.']
+        ],
+        ok: '$u_n=2+2\\times5^{n-1}$.' },
+      { q: 'Test it. What does the formula give for $u_2$?',
+        opts: [
+          ['$12$, and $5\\times4-8=12$ &#10003;', true],
+          ['$52$', false, 'That uses $5^2$. For $n=2$ the power is $2-1=1$: $2+2\\times5=12$.'],
+          ['$4$', false, 'That is $u_1$. Put $n=2$: $2+2\\times5^1$.']
+        ],
+        ok: '$u_1=2+2=4$ &#10003; and $u_2=2+10=12$ &#10003;.' },
+      { q: 'What is $u_5$?',
+        opts: [
+          ['$1252$', true],
+          ['$6252$', false, 'For $n=5$ the power is $5-1=4$: $5^4=625$, not $5^5$.'],
+          ['$2500$', false, 'Do the power first, then multiply by $2$, then add $2$: $2+2\\times625$.']
+        ],
+        ok: '$u_5=2+2\\times625=1252$. Check by the rule: $4,12,52,252,1252$ &#10003;.' }
+    ],
+    end: 'Done! <b>Method (Technique 186):</b> solve $L=pL+q$ for the fixed point $L$, then write $u_n=L+(u_1-L)\\,p^{\\,n-1}$; simplify and test the formula on $u_1$ and $u_2$.'
+  },
+  t5: {
+    title: 'A sequence has $u_1=1$ and $u_{n+1}=-\\dfrac{1}{u_n+1}$. Find $u_{80}$.',
+    steps: [
+      { q: 'What is $u_2$?',
+        opts: [
+          ['$-\\dfrac12$', true],
+          ['$\\dfrac12$', false, 'Keep the minus sign in front: $-\\dfrac1{1+1}$.'],
+          ['$-2$', false, 'Add $1$ first, then take $1$ over it: $-\\dfrac12$, not $-2$.']
+        ],
+        ok: '$u_2=-\\dfrac1{1+1}=-\\dfrac12$.' },
+      { q: 'What is $u_3$?',
+        opts: [
+          ['$-2$', true],
+          ['$2$', false, '$u_2+1=\\dfrac12$, and $-\\dfrac1{1/2}=-2$. Keep the minus sign.'],
+          ['$-\\dfrac23$', false, 'Add $1$ to $u_2$: $-\\dfrac12+1=\\dfrac12$, not $\\dfrac32$.']
+        ],
+        ok: '$u_3=-\\dfrac1{1/2}=-2$.' },
+      { q: 'What is $u_4$, and what is the period (Technique 189)?',
+        opts: [
+          ['$u_4=1$, period $3$', true],
+          ['$u_4=-1$, period $4$', false, '$u_3+1=-1$, and $-\\dfrac1{-1}=+1$.'],
+          ['$u_4=1$, period $4$', false, '$u_4=u_1$, so the pattern repeats after $3$ terms: $1,-\\tfrac12,-2$.']
+        ],
+        ok: '$u_4=-\\dfrac1{-1}=1=u_1$, so $1,-\\tfrac12,-2$ repeats with period $3$.' },
+      { q: 'What is the remainder when $80$ is divided by $3$?',
+        opts: [
+          ['$2$', true],
+          ['$1$', false, '$3\\times26=78$, and $80-78=2$.'],
+          ['$26$', false, '$26$ is the number of full cycles. We need what is left over.']
+        ],
+        ok: '$80=3\\times26+2$.' },
+      { q: 'So what is $u_{80}$?',
+        opts: [
+          ['$-\\dfrac12$', true],
+          ['$1$', false, 'That is $u_1$. A remainder of $2$ means $u_{80}=u_2$.'],
+          ['$-2$', false, 'That is $u_3$, for a remainder of $0$. Here the remainder is $2$.']
+        ],
+        ok: '$u_{80}=u_2=-\\dfrac12$. Check on one more term: $u_5=-\\dfrac1{1+1}=u_2$ &#10003;.' }
+    ],
+    end: 'Done! <b>Method (Technique 189):</b> calculate terms until the starting value comes back; the number of terms before that is the period $p$. Then $u_n=u_r$, where $r$ is the remainder of $n$ on division by $p$ (use $r=p$ if the remainder is $0$).'
+  }
+};
+</script>
+<!-- hz-stepper engine --><style id="hz-stepper-css">
+.tutor{border:2px solid #3b4fa8;border-radius:18px;background:#fff;padding:1rem;margin:1.25rem 0}
+.tutor .who{font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#3b4fa8;margin-bottom:.15rem}
+.tutor .ttl{font-weight:700;color:#1c2230;margin-bottom:.4rem}
+.tutor .tq{font-size:1.05rem;margin:.5rem 0 .7rem;line-height:1.6}
+.tutor .tbtns{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.4rem}
+.tutor .tbtns button{background:#fff;color:#1c2230;border:2px solid #c9d0ef;border-radius:.5rem;padding:.4rem .9rem;font-weight:600;cursor:pointer}
+.tutor .tbtns button:hover{border-color:#3b4fa8;background:#eef0fa}
+.tutor .tbtns button:disabled{opacity:.45;color:#64748b;text-decoration:line-through;cursor:default}
+.tutor .tbtns button.primary{background:#3b4fa8;color:#fff;border-color:#3b4fa8}
+.tutor .tfb{border-radius:10px;padding:.5rem .8rem;margin:.4rem 0;font-size:.95rem}
+.tutor .tfb.ok{background:#e5f4ea;color:#24683b}.tutor .tfb.no{background:#fdecea;color:#9b2c2c}
+.tutor .dots{display:flex;gap:5px;margin:.3rem 0}.tutor .dots i{width:22px;height:6px;border-radius:3px;background:#dcd8e6}.tutor .dots i.on{background:#3b4fa8}
+</style><script id="hz-stepper-js">
+(function(){
+function tex(el){try{if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]);}catch(e){}}
+function run(box,S){var i=0,fb='',ok=true,solved=false;
+ function render(){var h='<div class="who">Let\'s do it together</div><div class="ttl">'+S.title+'</div>';
+  if(i>=S.steps.length){box.innerHTML=h+'<div class="tfb ok">'+S.end+'</div><div class="tbtns"><button type="button" data-again>Do it again</button></div>';
+   box.querySelector('[data-again]').onclick=function(){i=0;fb='';solved=false;render();};tex(box);return;}
+  var st=S.steps[i];h+='<div class="dots">'+S.steps.map(function(_,j){return '<i class="'+(j<=i?'on':'')+'"></i>';}).join('')+'</div>';
+  if(st.vis)h+='<div style="margin:.4rem 0">'+st.vis+'</div>';
+  h+='<div class="tq">'+st.q+'</div>';if(fb)h+='<div class="tfb '+(ok?'ok':'no')+'">'+fb+'</div>';
+  if(!solved){var n=st.opts.length,k=(i*2+1)%n;h+='<div class="tbtns">'+st.opts.map(function(_,j){return (j+k)%n;}).map(function(j){return '<button type="button" data-j="'+j+'"'+(st._off&&st._off[j]?' disabled':'')+'>'+st.opts[j][0]+'</button>';}).join('')+'</div>';}
+  else h+='<div class="tbtns"><button type="button" class="primary" data-next>'+(i<S.steps.length-1?'Next →':'Finish ✓')+'</button></div>';
+  box.innerHTML=h;
+  box.querySelectorAll('[data-j]').forEach(function(b){b.onclick=function(){var j=+b.dataset.j,o=st.opts[j];
+   if(o[1]){fb=st.ok;ok=true;solved=true;st._off=null;}else{fb=o[2]||'Not quite. Have another look.';ok=false;st._off=st._off||{};st._off[j]=1;}render();};});
+  var nx=box.querySelector('[data-next]');if(nx)nx.onclick=function(){i++;fb='';solved=false;render();};
+  tex(box);}
+ render();}
+function go(){var D=window.HZ_STEPPERS||{};document.querySelectorAll('.tutor[data-stepper]').forEach(function(box){var S=D[box.dataset.stepper];if(S)run(box,S);});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+</script><!-- end hz-stepper engine -->
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4572b9e5c4984cd3a0d53765770f398c"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
