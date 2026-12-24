@@ -69,6 +69,7 @@ Chapter 8 · Functions, in `horizon/`:
 - `8-3-variation.html`: 8.3 Variation
 - `gate-8.html`: Horizon Gate VIII: Machines of Thought
 - `9-1-straight-lines.html`: 9.1 The plane and straight lines
+- `9-2-parallel-perpendicular.html`: 9.2 Relations between lines
 
 Horizon sections are listed in `HORIZON` in `index.html`, not in `RESOURCES`.
 
