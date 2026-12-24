@@ -1,0 +1,2287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style id="tw">/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
+@layer properties;
+@layer theme, base, components, utilities;
+@layer theme {
+  :root, :host {
+    --font-sans: "Avenir Next","Segoe UI",system-ui,sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+    --color-red-700: oklch(50.5% 0.213 27.518);
+    --color-amber-50: oklch(98.7% 0.022 95.277);
+    --color-amber-400: oklch(82.8% 0.189 84.429);
+    --color-amber-700: oklch(55.5% 0.163 48.998);
+    --color-amber-800: oklch(47.3% 0.137 46.201);
+    --color-emerald-700: oklch(50.8% 0.118 165.612);
+    --color-teal-50: #f1f3fb;
+    --color-teal-200: #c9d0ef;
+    --color-teal-600: #3b4fa8;
+    --color-teal-700: #33449a;
+    --color-slate-100: oklch(96.8% 0.007 247.896);
+    --color-slate-300: oklch(86.9% 0.022 252.894);
+    --color-slate-400: oklch(70.4% 0.04 256.788);
+    --color-slate-500: oklch(55.4% 0.046 257.417);
+    --color-slate-600: oklch(44.6% 0.043 257.281);
+    --color-slate-700: oklch(37.2% 0.044 257.287);
+    --color-slate-800: oklch(27.9% 0.041 260.031);
+    --spacing: 0.25rem;
+    --text-xs: 0.75rem;
+    --text-xs--line-height: calc(1 / 0.75);
+    --text-sm: 0.875rem;
+    --text-sm--line-height: calc(1.25 / 0.875);
+    --text-lg: 1.125rem;
+    --text-lg--line-height: calc(1.75 / 1.125);
+    --text-xl: 1.25rem;
+    --text-xl--line-height: calc(1.75 / 1.25);
+    --text-2xl: 1.5rem;
+    --text-2xl--line-height: calc(2 / 1.5);
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --leading-relaxed: 1.625;
+    --radius-lg: 0.5rem;
+    --ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --default-font-family: var(--font-sans);
+    --default-mono-font-family: var(--font-mono);
+  }
+}
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+  html, :host {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    font-family: var(--default-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji');
+    font-feature-settings: var(--default-font-feature-settings, normal);
+    font-variation-settings: var(--default-font-variation-settings, normal);
+    -webkit-tap-highlight-color: transparent;
+  }
+  hr {
+    height: 0;
+    color: inherit;
+    border-top-width: 1px;
+  }
+  abbr:where([title]) {
+    -webkit-text-decoration: underline dotted;
+    text-decoration: underline dotted;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  a {
+    color: inherit;
+    -webkit-text-decoration: inherit;
+    text-decoration: inherit;
+  }
+  b, strong {
+    font-weight: bolder;
+  }
+  code, kbd, samp, pre {
+    font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace);
+    font-feature-settings: var(--default-mono-font-feature-settings, normal);
+    font-variation-settings: var(--default-mono-font-variation-settings, normal);
+    font-size: 1em;
+  }
+  small {
+    font-size: 80%;
+  }
+  sub, sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+  sub {
+    bottom: -0.25em;
+  }
+  sup {
+    top: -0.5em;
+  }
+  table {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+  :-moz-focusring:where(:not(iframe)) {
+    outline: auto;
+  }
+  progress {
+    vertical-align: baseline;
+  }
+  summary {
+    display: list-item;
+  }
+  ol, ul, menu {
+    list-style: none;
+  }
+  img, svg, video, canvas, audio, iframe, embed, object {
+    display: block;
+    vertical-align: middle;
+  }
+  img, video {
+    max-width: 100%;
+    height: auto;
+  }
+  button, input, select, optgroup, textarea, ::file-selector-button {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+  :where(select:is([multiple], [size])) optgroup {
+    font-weight: bolder;
+  }
+  :where(select:is([multiple], [size])) optgroup option {
+    padding-inline-start: 20px;
+  }
+  ::file-selector-button {
+    margin-inline-end: 4px;
+  }
+  ::placeholder {
+    opacity: 1;
+  }
+  @supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
+    ::placeholder {
+      color: currentcolor;
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, currentcolor 50%, transparent);
+      }
+    }
+  }
+  textarea {
+    resize: vertical;
+  }
+  ::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+  ::-webkit-date-and-time-value {
+    min-height: 1lh;
+    text-align: inherit;
+  }
+  ::-webkit-datetime-edit {
+    display: inline-flex;
+  }
+  ::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+  }
+  ::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field {
+    padding-block: 0;
+  }
+  ::-webkit-calendar-picker-indicator {
+    line-height: 1;
+  }
+  :-moz-ui-invalid {
+    box-shadow: none;
+  }
+  button, input:where([type='button'], [type='reset'], [type='submit']), ::file-selector-button {
+    appearance: button;
+  }
+  ::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
+    height: auto;
+  }
+  [hidden]:where(:not([hidden='until-found'])) {
+    display: none !important;
+  }
+}
+@layer utilities {
+  .mt-1 {
+    margin-top: var(--spacing);
+  }
+  .mt-2 {
+    margin-top: calc(var(--spacing) * 2);
+  }
+  .mt-3 {
+    margin-top: calc(var(--spacing) * 3);
+  }
+  .mt-4 {
+    margin-top: calc(var(--spacing) * 4);
+  }
+  .mt-5 {
+    margin-top: calc(var(--spacing) * 5);
+  }
+  .mt-6 {
+    margin-top: calc(var(--spacing) * 6);
+  }
+  .mt-8 {
+    margin-top: calc(var(--spacing) * 8);
+  }
+  .mb-1 {
+    margin-bottom: var(--spacing);
+  }
+  .mb-2 {
+    margin-bottom: calc(var(--spacing) * 2);
+  }
+  .mb-3 {
+    margin-bottom: calc(var(--spacing) * 3);
+  }
+  .mb-4 {
+    margin-bottom: calc(var(--spacing) * 4);
+  }
+  .mb-5 {
+    margin-bottom: calc(var(--spacing) * 5);
+  }
+  .block {
+    display: block;
+  }
+  .flex {
+    display: flex;
+  }
+  .grid {
+    display: grid;
+  }
+  .hidden {
+    display: none;
+  }
+  .inline-block {
+    display: inline-block;
+  }
+  .table {
+    display: table;
+  }
+  .min-w-0 {
+    min-width: 0px;
+  }
+  .flex-1 {
+    flex: 1;
+  }
+  .border-collapse {
+    border-collapse: collapse;
+  }
+  .cursor-pointer {
+    cursor: pointer;
+  }
+  .list-decimal {
+    list-style-type: decimal;
+  }
+  .list-disc {
+    list-style-type: disc;
+  }
+  .grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .flex-wrap {
+    flex-wrap: wrap;
+  }
+  .items-center {
+    align-items: center;
+  }
+  .items-start {
+    align-items: flex-start;
+  }
+  .gap-2 {
+    gap: calc(var(--spacing) * 2);
+  }
+  .gap-3 {
+    gap: calc(var(--spacing) * 3);
+  }
+  .gap-4 {
+    gap: calc(var(--spacing) * 4);
+  }
+  :where(.space-y-1 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(var(--spacing) * var(--tw-space-y-reverse));
+    margin-block-end: calc(var(--spacing) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  .gap-x-6 {
+    column-gap: calc(var(--spacing) * 6);
+  }
+  .gap-y-1 {
+    row-gap: var(--spacing);
+  }
+  .overflow-x-auto {
+    overflow-x: auto;
+  }
+  .rounded {
+    border-radius: 0.25rem;
+  }
+  .rounded-lg {
+    border-radius: var(--radius-lg);
+  }
+  .border {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
+  .border-b-4 {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 4px;
+  }
+  .border-l-4 {
+    border-left-style: var(--tw-border-style);
+    border-left-width: 4px;
+  }
+  .border-amber-400 {
+    border-color: var(--color-amber-400);
+  }
+  .border-teal-200 {
+    border-color: var(--color-teal-200);
+  }
+  .border-teal-600 {
+    border-color: var(--color-teal-600);
+  }
+  .bg-amber-50 {
+    background-color: var(--color-amber-50);
+  }
+  .bg-slate-100 {
+    background-color: var(--color-slate-100);
+  }
+  .bg-teal-50 {
+    background-color: var(--color-teal-50);
+  }
+  .p-3 {
+    padding: calc(var(--spacing) * 3);
+  }
+  .px-2 {
+    padding-inline: calc(var(--spacing) * 2);
+  }
+  .px-3 {
+    padding-inline: calc(var(--spacing) * 3);
+  }
+  .py-1 {
+    padding-block: var(--spacing);
+  }
+  .pl-5 {
+    padding-left: calc(var(--spacing) * 5);
+  }
+  .pl-6 {
+    padding-left: calc(var(--spacing) * 6);
+  }
+  .text-center {
+    text-align: center;
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+  .text-2xl {
+    font-size: var(--text-2xl);
+    line-height: var(--tw-leading, var(--text-2xl--line-height));
+  }
+  .text-lg {
+    font-size: var(--text-lg);
+    line-height: var(--tw-leading, var(--text-lg--line-height));
+  }
+  .text-sm {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+  .text-xl {
+    font-size: var(--text-xl);
+    line-height: var(--tw-leading, var(--text-xl--line-height));
+  }
+  .text-xs {
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+  }
+  .leading-relaxed {
+    --tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
+  }
+  .font-bold {
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+  }
+  .font-semibold {
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+  }
+  .text-amber-700 {
+    color: var(--color-amber-700);
+  }
+  .text-amber-800 {
+    color: var(--color-amber-800);
+  }
+  .text-emerald-700 {
+    color: var(--color-emerald-700);
+  }
+  .text-red-700 {
+    color: var(--color-red-700);
+  }
+  .text-slate-300 {
+    color: var(--color-slate-300);
+  }
+  .text-slate-400 {
+    color: var(--color-slate-400);
+  }
+  .text-slate-500 {
+    color: var(--color-slate-500);
+  }
+  .text-slate-600 {
+    color: var(--color-slate-600);
+  }
+  .text-slate-700 {
+    color: var(--color-slate-700);
+  }
+  .text-slate-800 {
+    color: var(--color-slate-800);
+  }
+  .text-teal-700 {
+    color: var(--color-teal-700);
+  }
+  .overline {
+    text-decoration-line: overline;
+  }
+  .underline {
+    text-decoration-line: underline;
+  }
+  .ease-out {
+    --tw-ease: var(--ease-out);
+    transition-timing-function: var(--ease-out);
+  }
+  @media (width >= 48rem) {
+    .md\:grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .md\:grid-cols-5 {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+}
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ease {
+  syntax: "*";
+  inherits: false;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-space-y-reverse: 0;
+      --tw-border-style: solid;
+      --tw-leading: initial;
+      --tw-font-weight: initial;
+      --tw-ease: initial;
+    }
+  }
+}
+</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Horizon · Section 9.1 · The plane and straight lines</title>
+<style>
+  body { font-family: 'Inter', system-ui, sans-serif; background-color: #f1f5f9; color: #0f172a; overflow-x: hidden; }
+  .tab-content { display: none; animation: fadeIn 0.4s ease-out; }
+  .tab-content.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; background: transparent; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; height: 20px; width: 20px; border-radius: 50%; background: #059669; cursor: pointer; margin-top: -8px; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+  input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 6px; cursor: pointer; background: #cbd5e1; border-radius: 3px; }
+  .btn { background:#059669; color:#fff; font-weight:700; padding:.45rem 1rem; border-radius:.4rem; font-size:.875rem; transition:.15s; box-shadow:0 1px 2px rgba(0,0,0,.15); }
+  .btn:hover { background:#047857; } .btn:disabled { background:#94a3b8; cursor:not-allowed; }
+  .btn-ghost { background:#fff; color:#047857; border:2px solid #a7f3d0; font-weight:700; padding:.3rem .75rem; border-radius:.4rem; font-size:.8rem; transition:.15s; }
+  .btn-ghost:hover { background:#ecfdf5; border-color:#059669; } .btn-ghost.on { background:#059669; color:#fff; border-color:#059669; }
+  .card { background:#fff; border:1px solid #e2e8f0; border-radius:.75rem; padding:1.25rem; }
+  .key { background:#ecfdf5; border-left:5px solid #059669; border-radius:.5rem; padding:1rem 1.25rem; }
+  .warn { background:#fffbeb; border-left:5px solid #f59e0b; border-radius:.5rem; padding:1rem 1.25rem; }
+  .step-badge { display:inline-flex; align-items:center; justify-content:center; width:1.75rem; height:1.75rem; border-radius:9999px; background:#059669; color:#fff; font-weight:800; font-size:.85rem; flex-shrink:0; }
+  .ex-card { background:#fff; border:1px solid #cbd5e1; border-radius:.75rem; padding:1.1rem 1.25rem; margin-bottom:1rem; }
+  .ex-card.ok { border-color:#34d399; background:#f0fdf4; } .ex-card.bad { border-color:#fca5a5; background:#fef2f2; }
+  .qnum { width:2rem; height:2rem; border-radius:.5rem; background:#064e3b; color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .inp { border:2px solid #cbd5e1; border-radius:.4rem; padding:.45rem .7rem; font-family: ui-monospace, monospace; font-weight:700; width:100%; max-width:22rem; }
+  .inp:focus { outline:none; border-color:#059669; box-shadow:0 0 0 3px #a7f3d0; }
+  .opt { display:block; width:100%; text-align:left; border:2px solid #cbd5e1; background:#fff; border-radius:.5rem; padding:.5rem .8rem; margin-bottom:.4rem; font-size:.9rem; transition:.15s; }
+  .opt:hover { border-color:#059669; background:#ecfdf5; } .opt.sel { border-color:#059669; background:#d1fae5; font-weight:700; }
+  .opt.right { border-color:#10b981; background:#d1fae5; } .opt.wrong { border-color:#ef4444; background:#fee2e2; }
+  .chip { display:inline-flex; align-items:center; justify-content:center; min-width:2.6rem; height:2.4rem; padding:0 .5rem; border:2px solid #cbd5e1; border-radius:.5rem; background:#fff; font-weight:700; cursor:pointer; transition:.15s; user-select:none; }
+  .chip:hover { border-color:#059669; background:#ecfdf5; transform:translateY(-2px); }
+  .chip.selA { background:#a7f3d0; border-color:#059669; color:#064e3b; } .chip.selB { background:#fde68a; border-color:#d97706; color:#78350f; }
+  .chip.pos { background:#ecfeff; border-color:#22d3ee; color:#155e75; } .chip.neg { background:#fff1f2; border-color:#fb7185; color:#9f1239; }
+  .chip.pick { outline:4px solid #f59e0b; }
+  .chip.static { cursor:default; } .chip.static:hover { transform:none; }
+  .sol-box { background:#f0fdf4; border:1px solid #bbf7d0; border-radius:.6rem; padding:1rem 1.2rem; } .sol-box.fail { background:#fff7ed; border-color:#fed7aa; }
+  .lvl { background:#064e3b; color:#fff; border-radius:.6rem; padding:.6rem 1rem; font-weight:800; margin:1.5rem 0 .8rem; }
+  .tab-done::after { content:" ✓"; color:#10b981; }
+  .ok-t { color:#047857; font-weight:700; } .bad-t { color:#b91c1c; font-weight:700; }
+  table.tb { border-collapse:collapse; font-size:.85rem; } table.tb th, table.tb td { border:1px solid #cbd5e1; padding:.35rem .6rem; text-align:center; }
+  table.tb th { background:#ecfdf5; }
+  .tech { background:#fff; border:1px solid #a7f3d0; border-left:6px solid #059669; border-radius:.6rem; padding:1rem 1.2rem; margin-bottom:1rem; }
+  .tech .tt { font-weight:800; color:#047857; margin-bottom:.35rem; }
+  .eg { background:#f8fafc; border:1px dashed #94a3b8; border-radius:.5rem; padding:.6rem .9rem; margin-top:.5rem; font-size:.9rem; }
+  .turn { display:inline-block; background:#fef3c7; color:#92400e; font-weight:800; font-size:.72rem; padding:.1rem .5rem; border-radius:9999px; margin-bottom:.4rem; }
+  .chip.sm { min-width:2.1rem; height:2rem; font-size:.8rem; padding:0 .3rem; }
+  .chip.prime { background:#a7f3d0; border-color:#059669; color:#064e3b; }
+  .chip.struck { background:#f1f5f9; color:#94a3b8; text-decoration:line-through; border-color:#e2e8f0; }
+  .chip.one { background:#fee2e2; border-color:#f87171; color:#991b1b; }
+  .chip.oddd { background:#fef3c7; border-color:#f59e0b; color:#78350f; }
+  .dot { width:1.15rem; height:1.15rem; border-radius:9999px; background:#10b981; display:inline-block; }
+  .dot.b { background:#f59e0b; }
+  sup { font-size:.7em; }
+
+  /* ---- additions ---- */
+  .qtext p { margin:.4rem 0; } .qtext p:first-child { margin-top:0; } .qtext p:last-child { margin-bottom:0; }
+  .qtext ul { list-style:disc; padding-left:1.4rem; margin:.4rem 0; } .qtext li { margin:.15rem 0; }
+  .qlabel { display:inline-block; background:#d1fae5; color:#064e3b; font-weight:800; font-size:.78rem; letter-spacing:.02em; padding:.1rem .65rem; border-radius:9999px; }
+  .hint { background:#fffbeb; border-left:4px solid #f59e0b; padding:.4rem .75rem; border-radius:.35rem; font-size:.88rem; color:#78350f; }
+  .codetab { margin:.2rem 0 .5rem; } .codetab td, .codetab th { min-width:2.1rem; padding:.2rem .35rem; }
+  .codetab th { background:#d1fae5; }
+  mjx-container[display="true"] { overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .fprev { margin-top:.55rem; border:2px dashed #6ee7b7; background:#ecfdf5; border-radius:.5rem; padding:.4rem .8rem; min-height:3rem; max-width:34rem; }
+  .fprev .lab { font-size:.68rem; font-weight:800; color:#047857; text-transform:uppercase; letter-spacing:.05em; display:block; }
+  .fprev .msg { font-size:.85rem; color:#475569; }
+  kbd.k { background:#f1f5f9; border:1px solid #94a3b8; border-bottom-width:3px; border-radius:.3rem; padding:0 .4rem; font-family:ui-monospace,monospace; font-weight:700; font-size:.85em; }
+  .proof { background:#fff; border:2px solid #047857; border-radius:.75rem; padding:1.1rem 1.3rem; margin-bottom:1.2rem; }
+  .proof .ph { font-weight:800; color:#047857; font-size:1.05rem; margin-bottom:.4rem; }
+  .proof .ps { margin:.7rem 0; padding-left:.9rem; border-left:4px solid #a7f3d0; font-size:.92rem; color:#1e293b; }
+  .proof .ps b.n { color:#047857; }
+  .rp-tile { background:#f8fafc; border:1px solid #cbd5e1; border-radius:.6rem; padding:.7rem .9rem; text-align:center; }
+  .rp-tile .v { font-size:1.6rem; font-weight:800; color:#064e3b; } .rp-tile .l { font-size:.72rem; color:#475569; font-weight:700; }
+  .badge { display:inline-block; font-size:.72rem; font-weight:800; padding:.1rem .55rem; border-radius:9999px; white-space:nowrap; }
+  .b-sec { background:#d1fae5; color:#065f46; } .b-dev { background:#fef3c7; color:#92400e; } .b-need { background:#fee2e2; color:#991b1b; }
+  .b-flu { background:#d1fae5; color:#065f46; } .b-per { background:#cffafe; color:#155e75; } .b-gue { background:#fef3c7; color:#92400e; } .b-rus { background:#fee2e2; color:#991b1b; } .b-str { background:#ede9fe; color:#5b21b6; }
+  .rp-bar { display:flex; height:1.6rem; border-radius:.4rem; overflow:hidden; border:1px solid #cbd5e1; }
+  .rp-bar div { display:flex; align-items:center; justify-content:center; font-size:.72rem; font-weight:800; color:#fff; }
+  .meter { height:.6rem; background:#e2e8f0; border-radius:9999px; overflow:hidden; min-width:6rem; } .meter > div { height:100%; background:#059669; }
+  table.rp { border-collapse:collapse; width:100%; font-size:.84rem; } table.rp th, table.rp td { border-bottom:1px solid #e2e8f0; padding:.45rem .5rem; text-align:left; vertical-align:top; }
+  table.rp th { background:#ecfdf5; font-size:.75rem; text-transform:uppercase; letter-spacing:.03em; color:#047857; }
+  .heat td.h { text-align:center; font-weight:800; border-radius:.3rem; }
+  .toast { position:fixed; right:1rem; bottom:1rem; background:#064e3b; color:#fff; padding:.8rem 1.1rem; border-radius:.6rem; box-shadow:0 6px 18px rgba(0,0,0,.3); z-index:50; max-width:20rem; font-size:.9rem; }
+  @media print { body { background:#fff; } .toast, .tab-link, .no-print { display:none !important; } }
+
+  /* ---- additions ---- */
+  .chip.struck-lite { opacity:.55; }
+  select.inp { background:#fff; }
+  /* ---- additions: examples, proof drawers, scenes, scoring, map ---- */
+  .seeit { background:#fffbeb; border:2px solid #fcd34d; border-radius:.6rem; padding:.7rem 1rem; margin:.7rem 0; }
+  .seeit .sh { font-weight:800; color:#92400e; font-size:.95rem; margin-bottom:.35rem; }
+  .seg { margin:.55rem 0; padding:.1rem 0 .1rem .8rem; border-left:4px solid #f59e0b; font-size:.9rem; color:#1e293b; }
+  .seg .et { font-weight:800; color:#78350f; margin-bottom:.15rem; } .seg p { margin:.25rem 0; }
+  details.pf { border:1px dashed #6ee7b7; border-radius:.5rem; background:#f8fafc; padding:.45rem .8rem; margin:.6rem 0 .2rem; }
+  details.pf > summary { cursor:pointer; font-weight:800; color:#047857; font-size:.92rem; }
+  details.pf[open] > summary { margin-bottom:.4rem; }
+  .scene { border:2px solid #cbd5e1; border-radius:.75rem; padding:.9rem 1.15rem; margin-bottom:1rem; background:#fff; font-size:.92rem; color:#1e293b; }
+  .scene.bad { border-color:#fca5a5; background:#fef2f2; } .scene.good { border-color:#6ee7b7; background:#ecfdf5; }
+  .scene .sh { font-weight:800; color:#047857; font-size:.78rem; text-transform:uppercase; letter-spacing:.05em; margin-bottom:.4rem; }
+  .scene.bad .sh { color:#b91c1c; } .scene .ask { margin-top:.7rem; background:#fffbeb; border-left:4px solid #f59e0b; padding:.45rem .75rem; border-radius:.35rem; }
+  .machine { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.8rem; background:#0f172a; color:#a7f3d0; border-radius:.45rem; padding:.45rem .75rem; margin:.5rem 0; overflow-x:auto; }
+  .mono { font-family:ui-monospace,Menlo,Consolas,monospace; font-weight:700; background:#e2e8f0; padding:0 .3rem; border-radius:.25rem; }
+  .pts { display:inline-block; min-width:2.6rem; text-align:center; font-weight:800; font-size:.75rem; padding:.1rem .45rem; border-radius:9999px; color:#fff; }
+  .pts.p3 { background:#059669; } .pts.p2 { background:#0891b2; } .pts.p1 { background:#d97706; } .pts.p0 { background:#dc2626; }
+  .kmswatch { padding:.05rem .6rem; border-radius:9999px; border:1px solid #94a3b8; font-weight:700; }
+
+  .qlabel { display:inline-block; background:#4f46e5; color:#fff; font-weight:800; font-size:.7rem; letter-spacing:.04em; text-transform:uppercase; border-radius:.35rem; padding:.1rem .5rem; margin-bottom:.35rem; }
+  .good-m { color:#166534; background:#f0fdf4; border-left:4px solid #22c55e; padding:.3rem .6rem; border-radius:.25rem; }
+  .bad-m { color:#7c2d12; background:#fff7ed; border-left:4px solid #f97316; padding:.3rem .6rem; border-radius:.25rem; }
+  .mono { font-family:ui-monospace,Menlo,Consolas,monospace; background:#f1f5f9; border-radius:.25rem; padding:0 .25rem; }
+  @media (max-width:480px){ .card .inp{max-width:100% !important; width:100%; box-sizing:border-box;} }
+  .hint { font-size:.75rem; color:#64748b; margin-top:.25rem; }
+  .chip { display:inline-block; width:1.5rem; height:1.5rem; line-height:1.5rem; border-radius:9999px; background:#059669; color:#fff; font-weight:700; text-align:center; font-size:.8rem; margin:2px; }
+  .chip.b { background:#4f46e5; }
+  .chip.x { background:#e2e8f0; color:#94a3b8; text-decoration:line-through; }
+  .chiprow { display:flex; flex-wrap:wrap; align-items:center; }
+  .fline { border-top:2px solid #334155; margin:.25rem 0; width:100%; }
+  .mchip { display:inline-flex; align-items:center; padding:.15rem .6rem; border-radius:9999px; background:#ecfdf5; border:1px solid #a7f3d0; margin:2px; font-size:.95rem; }
+  .mchip.op { background:#eef2ff; border-color:#c7d2fe; }
+  .marr { color:#64748b; margin:0 .1rem; }
+  .eqline { margin:.15rem 0 .35rem .1rem; overflow-x:auto; }
+  .ckt { border-collapse:collapse; width:100%; font-size:.85rem; }
+  .ckt th, .ckt td { border:1px solid #e2e8f0; padding:.25rem .5rem; text-align:left; }
+  .ckt th { background:#f1f5f9; }
+  .plsvg.wide { max-width:460px; }
+  .plsvg { width:100%; max-width:340px; height:auto; display:block; border:1px solid #e2e8f0; border-radius:.5rem; background:#fff; }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+/* MathJax-compatible shim: the lesson code calls MathJax.typesetPromise; we render with KaTeX */
+window.MathJax={typesetPromise:function(els){try{(els&&els.length?els:[document.body]).forEach(function(e){if(e&&window.renderMathInElement)renderMathInElement(e,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}],throwOnError:false,ignoredClasses:['nomath']})})}catch(err){}return Promise.resolve()}};
+</script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%20role%3D%22img%22%20aria-label%3D%22%E7%94%B3%20Shen%20Studio%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2212%22%20fill%3D%22%23B3261E%22/%3E%3Cpath%20d%3D%22M41.57%2027.7V42.46H27.58V27.7ZM15.1%2025.34V70.78H16.95C22.18%2070.78%2027.58%2067.91%2027.58%2066.65V62.18H41.57V90H44.01C48.82%2090%2054.3%2086.88%2054.3%2085.62V62.18H68.97V68.93H71.07C75.37%2068.93%2081.53%2066.65%2081.61%2065.89V29.64C83.38%2029.3%2084.39%2028.55%2084.9%2027.87L73.69%2019.19L68.12%2025.34H54.3V13.96C56.74%2013.62%2057.33%2012.7%2057.5%2011.52L41.57%2010V25.34H28.42L15.1%2020.2ZM54.3%2027.7H68.97V42.46H54.3ZM41.57%2059.82H27.58V44.82H41.57ZM54.3%2059.82V44.82H68.97V59.82Z%22%20fill%3D%22%23FFFFFF%22/%3E%3C/svg%3E">
+<style id="shen-brand">
+.shen-footer{display:flex;align-items:center;justify-content:center;gap:8px;padding:18px 12px 26px;font:500 13px/1.3 Inter,"Helvetica Neue",Arial,sans-serif;color:#6B6458;letter-spacing:.03em;text-align:center}
+.shen-footer svg{width:20px;height:20px;flex-shrink:0}
+.shen-footer b{font-weight:600;color:#1A1A1A}
+.shen-print-mark{display:none}
+@media print{.shen-footer{display:none!important}
+.shen-print-mark{display:flex!important;position:fixed;right:0;bottom:0;align-items:center;gap:1.5mm;font:500 7.5pt/1 Inter,Arial,sans-serif;color:#555;opacity:.75;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.shen-print-mark svg{width:4mm;height:4mm}}
+</style>
+<style id="home-link">
+.homebtn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--line,#ddd);border-radius:999px;background:#fff;color:var(--ink,#1c2230);text-decoration:none;font:600 .88rem/1 Inter,system-ui,sans-serif;white-space:nowrap;flex-shrink:0}
+.homebtn:hover{background:#f1eff6}
+.homebtn svg{width:16px;height:16px}
+@media print{.homebtn{display:none!important}}
+</style>
+<style id="hz">/* ===== Horizon lessons on the Maths Atlas theme ===== */
+:root{--ink:#1c2230;--muted:#5b6475;--paper:#f7f6fb;--line:#e2e0ea;--a:#3b4fa8;--a-soft:#e8ebf8;--b:#b5487a;--hz:#d4693a;--hz-soft:#fdf0e8}
+html,body{margin:0;padding:0}
+body{background:var(--paper)!important;color:var(--ink);font:17px/1.62 "Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif!important;overflow-x:hidden}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif}
+h2{color:var(--ink)}
+header.top{position:sticky;top:0;z-index:30;background:rgba(247,246,251,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.topin{max-width:980px;margin:0 auto;padding:.55rem 1rem .35rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.brand{font-family:Georgia,serif;font-weight:600;font-size:1.02rem;flex:1;min-width:180px;line-height:1.3}
+.brand .hzk{display:inline-block;font:700 .66rem/1 "Avenir Next",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:linear-gradient(90deg,#2b2350,var(--hz));border-radius:999px;padding:.28rem .6rem;margin-right:.4rem;vertical-align:2px}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:.84rem}
+.prog{font-size:.82rem;color:var(--muted);text-align:right;white-space:nowrap}
+nav.tabs{max-width:980px;margin:0 auto;display:flex;gap:.35rem;overflow-x:auto;padding:.1rem 1rem .6rem;scrollbar-width:thin}
+nav.tabs .tab-link{flex:0 0 auto;border:1px solid var(--line)!important;background:#fff!important;color:var(--ink)!important;border-radius:999px!important;padding:.32rem .8rem!important;font:400 .9rem/1.4 "Avenir Next",system-ui,sans-serif!important;cursor:pointer;white-space:nowrap}
+nav.tabs .tab-link.border-teal-600{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
+nav.tabs .tab-link.tab-done::after{color:#2f8a4c}
+nav.tabs .tab-link.border-teal-600.tab-done::after{color:#9be3b0}
+main.hzmain{max-width:980px;margin:0 auto;padding:1.4rem 1rem 3rem}
+main.hzmain h2{font-size:1.65rem!important}
+main.hzmain .card{border-color:var(--line)}
+.katex{font-size:1.06em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+input,select,button,textarea{font-family:inherit}
+@media print{header.top{position:static}}
+
+.hzr h3{font-size:1.15rem;margin:1.4rem 0 .4rem;font-weight:600}
+.hzr .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.8rem 1rem;margin:.5rem 0}
+.hzr-t{overflow-x:auto}.hzr-t table{width:100%;border-collapse:collapse}
+.hzr-t td{padding:.3rem .35rem;vertical-align:middle;font-size:.95rem}
+.hzr-t td:last-child{white-space:nowrap;font-size:.82rem}
+.hzr-ul{list-style:disc;padding-left:1.2rem;margin:.2rem 0}.hzr-ul li{margin:.25rem 0}
+@media(max-width:480px){.hzr-t td:nth-child(2){min-width:70px}.hzr-t td:nth-child(2) div{min-width:60px!important}}
+.codetab,table.tb,table.rp{display:block;overflow-x:auto;max-width:100%}
+</style>
+<style>
+  /* page utilities (from 5.1): used by this page's grids and notes (site palette) */
+  .p-2{padding:.5rem} .pr-3{padding-right:.75rem} .w-full{width:100%} .self-center{align-self:center}
+  .text-left{text-align:left} .text-right{text-align:right}
+  .border-b-2{border-bottom-style:solid;border-bottom-width:2px} .border-r-2{border-right-style:solid;border-right-width:2px}
+  .bg-emerald-50{background-color:#f1f3fb} .border-emerald-200{border-color:#c9d0ef} .border-emerald-600{border-color:#3b4fa8}
+  .text-green-800{color:#166534}
+  .text-rose-700{color:#be123c} .mr-3{margin-right:.75rem} .ml-3{margin-left:.75rem} .gap-1{gap:.25rem}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin"><a class="homebtn" href="../index.html#horizon" aria-label="Back to the Maths Atlas home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Home</a><div class="brand"><span class="hzk">Horizon</span>Chapter 9 · Coordinate geometry<small>Section 9.1 · The plane and straight lines</small></div><div class="prog"><span id="prog-count">0</span> / <span id="prog-total">0</span> done</div></div><nav class="tabs" id="tabs"><button type="button" class="tab-link text-teal-700 border-b-4 border-teal-600 font-bold" data-tab="t1" onclick="openTab(event,'t1')">1. The Plane</button><button type="button" class="tab-link" data-tab="t2" onclick="openTab(event,'t2')">2. Gradient</button><button type="button" class="tab-link" data-tab="t3" onclick="openTab(event,'t3')">3. The Line y=mx+c</button><button type="button" class="tab-link" data-tab="t4" onclick="openTab(event,'t4')">4. Finding the Equation</button><button type="button" class="tab-link" data-tab="t5" onclick="openTab(event,'t5')">5. Lattice &amp; Applications (E)</button><button type="button" class="tab-link" data-tab="t6" onclick="openTab(event,'t6')">6. Homework</button><button type="button" class="tab-link" data-tab="t7" onclick="openTab(event,'t7')"><span id="t7-label">7. Learning Report</span></button></nav></header>
+<main class="hzmain">
+
+  <div id="t1" class="tab-content active">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 1: The Plane, Ordered Pairs and Cartesian Products</h2>
+    <p class="text-slate-600 mb-5">A treasure map says &ldquo;3 paces east, then 2 paces north&rdquo;. Swap the two numbers and you dig in the wrong place. To describe a position we need <strong>two numbers in a fixed order</strong>. Such a pair is called an <strong>ordered pair</strong>, and the set of all of them is the plane.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">Why order matters</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: the map, the chessboard and the cinema</div>
+      <p>Chess players call a square &ldquo;e4&rdquo;: file first, rank second. A cinema ticket says &ldquo;row 7, seat 12&rdquo;. A ship&rsquo;s position is a latitude and a longitude. In every case the <em>first</em> number answers one question and the <em>second</em> number answers another, so &ldquo;row 7, seat 12&rdquo; and &ldquo;row 12, seat 7&rdquo; are two different seats.</p>
+      <p class="mt-2">In Chapter 1 we met sets like $\{1,2\}$, where order does not matter: $\{1,2\}=\{2,1\}$. An <strong>ordered pair</strong> $(a,b)$ is different: it is equal to $(c,d)$ only when $a=c$ <em>and</em> $b=d$. So $(1,2)\ne(2,1)$.</p>
+      <p class="mt-2">A story often told about Ren&eacute; Descartes says the idea came to him while he watched a fly crawl across his ceiling: two numbers, the distances from two walls, are enough to say exactly where the fly is. Whether or not it happened, the idea changed mathematics: <strong>geometry could now be done with sets of number pairs</strong>.</p>
+    </div>
+    <div class="tech">
+      <div class="tt">Definition: the Cartesian product</div>
+      <p class="text-sm text-slate-700">For sets $A$ and $B$, the <strong>Cartesian product</strong> is the set of all ordered pairs with the first entry from $A$ and the second from $B$:
+      $$A\times B=\{(a,b): a\in A,\ b\in B\}.$$
+      The plane is $\mathbb R\times\mathbb R$: every point is an ordered pair $(x,y)$ of real numbers, where $x$ is the <strong>$x$-coordinate</strong> (across) and $y$ the <strong>$y$-coordinate</strong> (up). A <strong>graph</strong> is simply a <strong>subset</strong> of $\mathbb R\times\mathbb R$: the set of points that satisfy a rule.</p>
+      <div class="eg"><p><strong>Example:</strong> $A=\{1,2,3\}$ and $B=\{p,q\}$. Then $A\times B=\{(1,p),(1,q),(2,p),(2,q),(3,p),(3,q)\}$ has $6$ elements, but $B\times A=\{(p,1),(p,2),\dots\}$ is a different set.</p></div>
+    </div>
+
+    <div class="proof">
+      <div class="ph">Theorem 98: counting and symmetry of the Cartesian product</div>
+      <p class="text-sm">Let $A$ and $B$ be finite sets with $m$ and $n$ elements. Then (1) $A\times B$ has exactly $mn$ elements; (2) if $A$ and $B$ are both non-empty, then $A\times B=B\times A$ if and only if $A=B$.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: counting</p><p>$A=\{1,2,3,4\}$ and $B=\{0,5,9\}$: $|A\times B|=4\times3=12$. Write the pairs as a table with $4$ rows and $3$ columns and you can see why.</p></div>
+        <div class="seg"><p class="et">Example 2: seats in a cinema</p><p>$8$ rows and $15$ seats per row is $\{1,\dots,8\}\times\{1,\dots,15\}$, which has $120$ seats.</p></div>
+        <div class="seg"><p class="et">Example 3: when order does not matter</p><p>$A=\{1,2\}$ and $B=\{1,2\}$: $A\times A$ contains $(1,2)$ and $(2,1)$ and is the same set either way. But $\{1,2\}\times\{3\}=\{(1,3),(2,3)\}$ is not $\{3\}\times\{1,2\}=\{(3,1),(3,2)\}$.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">(1)</b> List the pairs in rows: the first row has all pairs with first entry $a_1$, and there is one for each of the $n$ elements of $B$. There is one such row for each of the $m$ elements of $A$, and no pair appears twice because $(a,b)=(a',b')$ forces $a=a'$ and $b=b'$. So there are $m\times n$ pairs.</div>
+      <div class="ps"><b class="n">(2)</b> If $A=B$ the two products are the same set. Conversely suppose $A\times B=B\times A$. Take any $a\in A$ and any $b\in B$ (both exist). Then $(a,b)\in A\times B=B\times A$, so its first entry $a$ belongs to $B$. Hence $A\subseteq B$. In the same way $(b,a)\in B\times A=A\times B$ gives $b\in A$, so $B\subseteq A$. Therefore $A=B$. $\blacksquare$</div>
+      </details>
+    </div>
+
+    <div class="tech">
+      <div class="tt">Technique 248: list a Cartesian product systematically</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Draw a table: the elements of $A$ down the side, the elements of $B$ along the top.</li>
+        <li>Each cell is one ordered pair (row, column). Read them row by row.</li>
+        <li>Check the count with Theorem 98: $|A|\times|B|$.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> how many pairs $(a,b)\in A\times B$ with $A=\{1,2,3\}$, $B=\{2,4\}$ have $a\lt b$? Row $1$: $b=2,4$ ($2$ pairs); row $2$: $b=4$ ($1$); row $3$: $b=4$ ($1$). Total $4$.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 249: plot and read a point</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>For $(x,y)$: start at the origin $(0,0)$, move <strong>across</strong> $x$ (right if positive, left if negative), then <strong>up or down</strong> $y$.</li>
+        <li>To read a point: drop down or up to the $x$-axis for $x$, then across to the $y$-axis for $y$.</li>
+        <li>The axes cut the plane into four <strong>quadrants</strong> numbered anticlockwise from the top right: I $(+,+)$, II $(-,+)$, III $(-,-)$, IV $(+,-)$.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $(-3,2)$ is $3$ left and $2$ up, in quadrant II. Its swap $(2,-3)$ is $2$ right and $3$ down, in quadrant IV.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 250: describe a set of points by a rule</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Use set-builder notation from Chapter 1: $\{(x,y): \text{rule}\}$.</li>
+        <li>$x=3$ means &ldquo;$x$ is $3$ and $y$ is anything&rdquo;: a <strong>vertical</strong> line. $y=2$ is a <strong>horizontal</strong> line.</li>
+        <li>$y=x$ contains every point whose two coordinates are equal: the diagonal through the origin.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $\{(x,y): x=3\}$ contains $(3,-7)$, $(3,0)$, $(3,100)$, and all points straight above and below $(3,0)$.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 251: test whether a point belongs to a set</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Substitute the coordinates into the rule: first number for $x$, second for $y$.</li>
+        <li>If the statement is true, the point is an element of the set; otherwise it is not.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> is $(4,9)$ in $\{(x,y):y=2x+1\}$? $2(4)+1=9$, yes. Is $(5,10)$ in it? $2(5)+1=11\ne10$, no.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Try it: a point and its swap</h3></div>
+    <p class="text-sm text-slate-600 mb-2">Choose a point $P=(x,y)$. The orange ring is $Q=(y,x)$.</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-1 flex-wrap mb-2"><span>$x=$</span><input type="number" id="pl1-x" class="inp" style="max-width:4.5rem" value="3" oninput="plUpdate()" aria-label="x"><span>$y=$</span><input type="number" id="pl1-y" class="inp" style="max-width:4.5rem" value="-2" oninput="plUpdate()" aria-label="y"></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="plSet(3,-2)">$(3,-2)$</button><button class="btn-ghost" onclick="plSet(-4,5)">$(-4,5)$</button><button class="btn-ghost" onclick="plSet(4,4)">$(4,4)$</button><button class="btn-ghost" onclick="plSet(0,5)">$(0,5)$</button></div>
+      <div id="pl1-out" class="text-sm"></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">3</span><h3 class="text-lg font-bold text-slate-800">Try it: build $A\times B$</h3></div>
+    <p class="text-sm text-slate-600 mb-2">Type the elements of two sets (whole numbers from $-6$ to $6$) and watch the product appear as a rectangle of dots.</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-1 flex-wrap mb-2"><span>$A=$</span><input type="text" id="cp1-a" class="inp" style="max-width:8rem" value="1,2,3" oninput="cpUpdate()" aria-label="set A"><span>$B=$</span><input type="text" id="cp1-b" class="inp" style="max-width:8rem" value="1,2" oninput="cpUpdate()" aria-label="set B"></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="cpSet('1,2,3','1,2')">$\{1,2,3\}\times\{1,2\}$</button><button class="btn-ghost" onclick="cpSet('-2,0,2','1,3,5')">$\{-2,0,2\}\times\{1,3,5\}$</button><button class="btn-ghost" onclick="cpSet('1,2,3','3,2,1')">same set</button></div>
+      <div id="cp1-out" class="text-sm"></div>
+    </div>
+
+    <div class="tutor" data-stepper="t1"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t1"></div>
+  </div>
+
+  <div id="t2" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 2: Gradient, the Steepness of a Line</h2>
+    <p class="text-slate-600 mb-5">A road sign says &ldquo;10% hill&rdquo;. A wheelchair ramp must not be steeper than about $1$ in $12$. Both are saying the same thing: how many units you go <strong>up</strong> for each unit you go <strong>across</strong>. Mathematicians call this number the <strong>gradient</strong> of a line.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">Rise over run</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: climbing a staircase</div>
+      <p>Each step of a staircase is $20$ cm high and $30$ cm deep. After $1$ step you have risen $20$ and run $30$; after $5$ steps you have risen $100$ and run $150$. The ratio $\dfrac{\text{rise}}{\text{run}}$ is $\dfrac{20}{30}=\dfrac{100}{150}=\dfrac23$ every time. That is the <strong>gradient</strong>.</p>
+      <p class="mt-2">For two points $A(x_1,y_1)$ and $B(x_2,y_2)$ with $x_1\ne x_2$,
+      $$m=\frac{\text{rise}}{\text{run}}=\frac{y_2-y_1}{x_2-x_1}.$$
+      Going uphill from left to right gives $m\gt0$, downhill gives $m\lt0$, level gives $m=0$. A vertical line has run $0$, and we never divide by $0$, so a vertical line has <strong>no gradient</strong>.</p>
+      <p class="mt-2">Section 8.3 already contained a line without saying so: for direct variation $y=kx$, doubling $x$ doubles $y$, so the rise over run is always $k$. The constant of variation <em>is</em> the gradient of the line through the origin.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 99: a line has one gradient, and collinear points share it</div>
+      <p class="text-sm">Suppose $P(x_1,y_1)$ and $Q(x_2,y_2)$, with $x_1\ne x_2$, both lie on the line $\{(x,y): y=mx+c\}$. Then $\dfrac{y_2-y_1}{x_2-x_1}=m$, whichever two points you choose. Consequently, three points $A,B,C$ (no two with the same $x$) are <strong>collinear</strong> (on one line) if and only if $m_{AB}=m_{AC}$.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: any two points give the same gradient</p><p>On $y=2x+1$ take $(0,1),(1,3),(4,9)$. Gradients: $\frac{3-1}{1-0}=2$, $\frac{9-1}{4-0}=2$, $\frac{9-3}{4-1}=2$.</p></div>
+        <div class="seg"><p class="et">Example 2: a collinearity test</p><p>$A(1,2)$, $B(3,6)$, $C(6,12)$: $m_{AB}=\frac{4}{2}=2$ and $m_{AC}=\frac{10}{5}=2$, so they are collinear. Replace $C$ by $(6,13)$ and $m_{AC}=\frac{11}{5}\ne2$.</p></div>
+        <div class="seg"><p class="et">Example 3: missing coordinate</p><p>$(2,3)$ and $(5,k)$ lie on a line of gradient $4$: $\dfrac{k-3}{5-2}=4$ gives $k=15$.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">Equal gradients on a line.</b> Since $P$ and $Q$ satisfy the equation, $y_1=mx_1+c$ and $y_2=mx_2+c$. Subtract: $y_2-y_1=m(x_2-x_1)$. Divide by $x_2-x_1\ne0$ to get $\dfrac{y_2-y_1}{x_2-x_1}=m$. (Geometrically, any two rise-and-run triangles on the line are similar, so their ratios agree.)</div>
+      <div class="ps"><b class="n">The collinearity test.</b> If $A,B,C$ lie on one line, then both $m_{AB}$ and $m_{AC}$ equal its gradient. Conversely suppose $m_{AB}=m_{AC}=m$. The line through $A$ with gradient $m$ passes through $B$ (its gradient from $A$ is $m$), and likewise through $C$, so all three are on that line. $\blacksquare$</div>
+      </details>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 252: gradient from two points</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Subtract the $y$-values and the $x$-values <strong>in the same order</strong>: $y_2-y_1$ over $x_2-x_1$.</li>
+        <li>Simplify the fraction. Check the sign against a sketch.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $(-2,5)$ and $(3,-5)$: $m=\dfrac{-5-5}{3-(-2)}=\dfrac{-10}{5}=-2$. Subtracting in the other order gives $\dfrac{10}{-5}=-2$ as well.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 253: read the gradient from a graph</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Find two points on the line that sit exactly on grid crossings, as far apart as you can.</li>
+        <li>Count the rise (up positive, down negative) and the run to the right, then divide.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> a line through $(-1,-2)$ and $(3,4)$ has run $4$ and rise $6$, so $m=\dfrac64=\dfrac32$.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 254: find a missing coordinate</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Write rise over run with the unknown in it and set it equal to the given gradient.</li>
+        <li>Solve the equation (Chapter 6).</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $(1,k)$ and $(4,11)$ with gradient $2$: $\dfrac{11-k}{4-1}=2$, so $11-k=6$ and $k=5$.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 255: test three points for collinearity</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Work out $m_{AB}$ and $m_{AC}$ (the same starting point $A$).</li>
+        <li>Equal: collinear. Different: not collinear.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> are $(0,1)$, $(2,5)$, $(5,11)$ collinear? $m=\frac42=2$ and $\frac{10}5=2$. Yes. If $A,B,C$ are collinear and you know two coordinates of $C$, the same equation gives the third.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Try it: rise and run</h3></div>
+    <p class="text-sm text-slate-600 mb-2">Choose two points (numbers from $-9$ to $9$) and see the triangle.</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-1 flex-wrap mb-2"><span>$A=($</span><input type="number" id="gr2-x1" class="inp" style="max-width:4rem" value="-2" oninput="grUpdate()" aria-label="x1"><span>$,$</span><input type="number" id="gr2-y1" class="inp" style="max-width:4rem" value="-1" oninput="grUpdate()" aria-label="y1"><span>$)$ &nbsp; $B=($</span><input type="number" id="gr2-x2" class="inp" style="max-width:4rem" value="4" oninput="grUpdate()" aria-label="x2"><span>$,$</span><input type="number" id="gr2-y2" class="inp" style="max-width:4rem" value="5" oninput="grUpdate()" aria-label="y2"><span>$)$</span></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="grSet(-2,-1,4,5)">uphill</button><button class="btn-ghost" onclick="grSet(-3,5,3,-4)">downhill</button><button class="btn-ghost" onclick="grSet(-5,2,6,2)">level</button><button class="btn-ghost" onclick="grSet(3,-4,3,6)">vertical</button></div>
+      <div id="gr2-out" class="text-sm"></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">3</span><h3 class="text-lg font-bold text-slate-800">Try it: are three points collinear?</h3></div>
+    <div class="card mb-5">
+      <div class="flex items-center gap-1 flex-wrap mb-2"><span>$A=($</span><input type="number" id="co2-x1" class="inp" style="max-width:3.6rem" value="1" oninput="colUpdate()" aria-label="x1"><span>$,$</span><input type="number" id="co2-y1" class="inp" style="max-width:3.6rem" value="2" oninput="colUpdate()" aria-label="y1"><span>$)$ $B=($</span><input type="number" id="co2-x2" class="inp" style="max-width:3.6rem" value="3" oninput="colUpdate()" aria-label="x2"><span>$,$</span><input type="number" id="co2-y2" class="inp" style="max-width:3.6rem" value="6" oninput="colUpdate()" aria-label="y2"><span>$)$ $C=($</span><input type="number" id="co2-x3" class="inp" style="max-width:3.6rem" value="6" oninput="colUpdate()" aria-label="x3"><span>$,$</span><input type="number" id="co2-y3" class="inp" style="max-width:3.6rem" value="12" oninput="colUpdate()" aria-label="y3"><span>$)$</span></div>
+      <div id="co2-out" class="text-sm"></div>
+    </div>
+
+    <div class="tutor" data-stepper="t2"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t2"></div>
+  </div>
+
+  <div id="t3" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 3: The Line $y=mx+c$</h2>
+    <p class="text-slate-600 mb-5">A mobile plan costs $10$ dollars a month plus $3$ dollars per gigabyte. Plot cost against gigabytes and the points fall on a straight line. The rule is $y=3x+10$: the <strong>gradient</strong> $3$ is the price per gigabyte, and the <strong>intercept</strong> $10$ is the starting cost.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">A line is a set of points</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: the taxi again</div>
+      <p>In Section 8.3 the taxi fare $4+2d$ was <em>not</em> proportional to the distance, because of the starting charge. Now we can see why. Its graph is the set $\{(d,F):F=2d+4\}$: a straight line with gradient $2$ that crosses the vertical axis at $4$, not at the origin. Direct variation $y=kx$ is the special case where the line passes through $(0,0)$.</p>
+      <p class="mt-2">The <strong>$y$-intercept</strong> is where the line meets the $y$-axis (put $x=0$). The <strong>$x$-intercept</strong> is where it meets the $x$-axis (put $y=0$).</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 100: the equation of a straight line</div>
+      <p class="text-sm">(1) For any numbers $m$ and $c$, the set $L=\{(x,y):y=mx+c\}$ is a straight line with gradient $m$ that passes through $(0,c)$. (2) Every straight line that is not vertical is of this form. (3) A vertical line is $\{(x,y):x=a\}$.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: reading a line</p><p>$y=-\tfrac12x+3$ has gradient $-\tfrac12$ and meets the $y$-axis at $(0,3)$. Its $x$-intercept: $0=-\tfrac12x+3$ gives $x=6$.</p></div>
+        <div class="seg"><p class="et">Example 2: an equation that is not yet in the form</p><p>$2y-6x=8$ becomes $y=3x+4$, so $m=3$ and $c=4$.</p></div>
+        <div class="seg"><p class="et">Example 3: a line is a set</p><p>$(2,10)$ is in $\{(x,y):y=4x+2\}$ because $4(2)+2=10$. And $(2,9)$ is not.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">(1)</b> Any two points $(x_1,mx_1+c)$ and $(x_2,mx_2+c)$ of $L$ have gradient $\dfrac{m(x_2-x_1)}{x_2-x_1}=m$. All pairs of points give the same gradient, which is exactly the property of a straight line, and $(0,c)\in L$.</div>
+      <div class="ps"><b class="n">(2)</b> Let the line be non-vertical with gradient $m$. It meets the $y$-axis at some point $(0,c)$. For any other point $(x,y)$ on the line, the gradient from $(0,c)$ to $(x,y)$ is $m$, so $\dfrac{y-c}{x-0}=m$, that is $y=mx+c$. Conversely every solution of $y=mx+c$ is on the line by part (1).</div>
+      <div class="ps"><b class="n">(3)</b> On a vertical line every point has the same $x$-coordinate $a$ and $y$ is free. $\blacksquare$</div>
+      </details>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 256: read $m$ and $c$ from the equation</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Make sure the equation starts &ldquo;$y=$&rdquo;.</li>
+        <li>The number multiplying $x$ is the gradient; the number added on its own is the $y$-intercept.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $y=7-2x$ is $y=-2x+7$: $m=-2$, $c=7$. Careful: the sign belongs to the term.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 257: rearrange $ax+by=d$ into $y=mx+c$</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Move the $x$ term to the other side (change its sign): $by=-ax+d$.</li>
+        <li>Divide <strong>every</strong> term by $b$: $y=-\dfrac abx+\dfrac db$.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $3x+4y=12$ gives $4y=-3x+12$, so $y=-\tfrac34x+3$.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 258: find the intercepts</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>$y$-intercept: put $x=0$ and solve for $y$.</li>
+        <li>$x$-intercept: put $y=0$ and solve for $x$.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $3x+4y=12$: $x=0$ gives $y=3$; $y=0$ gives $x=4$. The line meets the axes at $(0,3)$ and $(4,0)$.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 259: draw a line from two easy points</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Use the two intercepts (or $x=0$ and another small $x$).</li>
+        <li>Plot them, join with a ruler and extend. Test a third point as a check.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $y=2x-4$ passes through $(0,-4)$ and $(2,0)$. Check: $x=3$ gives $y=2$, and $(3,2)$ is on the ruler line.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Try it: the line machine</h3></div>
+    <p class="text-sm text-slate-600 mb-2">Change $m$ and $c$ (from $-8$ to $8$). Which numbers move the line up and down? Which tilt it?</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-1 flex-wrap mb-2"><span>$y=$</span><input type="number" step="0.5" id="ln3-m" class="inp" style="max-width:4.5rem" value="2" oninput="lnUpdate()" aria-label="m"><span>$x+$</span><input type="number" step="0.5" id="ln3-c" class="inp" style="max-width:4.5rem" value="-3" oninput="lnUpdate()" aria-label="c"></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="lnSet(2,-3)">$2x-3$</button><button class="btn-ghost" onclick="lnSet(2,4)">taxi $2x+4$</button><button class="btn-ghost" onclick="lnSet(1.5,0)">$1.5x$</button><button class="btn-ghost" onclick="lnSet(0,3)">$y=3$</button><button class="btn-ghost" onclick="lnSet(-0.5,5)">$-0.5x+5$</button></div>
+      <div id="ln3-out" class="text-sm"></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">3</span><h3 class="text-lg font-bold text-slate-800">Try it: rearrange $ax+by=d$</h3></div>
+    <div class="card mb-5">
+      <div class="flex items-center gap-1 flex-wrap mb-2"><input type="number" id="re3-a" class="inp" style="max-width:4rem" value="3" oninput="reUpdate()" aria-label="a"><span>$x+$</span><input type="number" id="re3-b" class="inp" style="max-width:4rem" value="4" oninput="reUpdate()" aria-label="b"><span>$y=$</span><input type="number" id="re3-d" class="inp" style="max-width:4rem" value="12" oninput="reUpdate()" aria-label="d"></div>
+      <div id="re3-out" class="text-sm"></div>
+    </div>
+
+    <div class="tutor" data-stepper="t3"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t3"></div>
+  </div>
+
+  <div id="t4" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 4: Finding the Equation of a Line</h2>
+    <p class="text-slate-600 mb-5">Water freezes at $0^\circ$C ($32^\circ$F) and boils at $100^\circ$C ($212^\circ$F). With only these two readings we can write the rule that converts any Celsius temperature to Fahrenheit, because <strong>two points are enough to fix a straight line</strong>.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">Two readings, one rule</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: building the thermometer rule</div>
+      <p>Take the points $(0,32)$ and $(100,212)$ with $C$ across and $F$ up. The gradient is $\dfrac{212-32}{100-0}=1.8$. The line crosses the vertical axis at $32$, so $F=1.8C+32$. Test it: $C=37$ gives $F=1.8(37)+32=98.6$, normal body temperature.</p>
+      <p class="mt-2">A GPS, a speedometer and a heart-rate monitor all do something similar: they take a few readings, fit a straight line and use it to predict the next value.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 101: the line through a point or two points</div>
+      <p class="text-sm">(1) The line through $P(x_1,y_1)$ with gradient $m$ is $\{(x,y):y-y_1=m(x-x_1)\}$. (2) Through two distinct points $P(x_1,y_1)$ and $Q(x_2,y_2)$ with $x_1\ne x_2$ there is <strong>exactly one</strong> line, namely $y-y_1=\dfrac{y_2-y_1}{x_2-x_1}(x-x_1)$.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1: point and gradient</p><p>Gradient $3$ through $(2,5)$: $y-5=3(x-2)$, so $y=3x-1$.</p></div>
+        <div class="seg"><p class="et">Example 2: two points</p><p>$(1,1)$ and $(3,7)$: $m=\frac{6}{2}=3$, then $y-1=3(x-1)$ gives $y=3x-2$.</p></div>
+        <div class="seg"><p class="et">Example 3: uniqueness</p><p>You cannot draw a second straight line through both $(1,1)$ and $(3,7)$. Any such line would also have to have gradient $3$ and pass through $(1,1)$, which is the line above.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps"><b class="n">(1)</b> A point $(x,y)\ne P$ lies on the line through $P$ with gradient $m$ exactly when the gradient from $P$ to $(x,y)$ is $m$ (Theorem 99), that is $\dfrac{y-y_1}{x-x_1}=m$, which is $y-y_1=m(x-x_1)$. The point $P$ itself satisfies this too ($0=0$).</div>
+      <div class="ps"><b class="n">(2)</b> Any line through $P$ and $Q$ has gradient $\dfrac{y_2-y_1}{x_2-x_1}$ by Theorem 99 and passes through $P$, so by (1) it is the displayed line. Hence there is only one. $\blacksquare$</div>
+      </details>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 260: gradient and a point</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Write $y=mx+c$ with the gradient filled in.</li>
+        <li>Substitute the coordinates of the point and solve for $c$.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> gradient $-2$ through $(1,4)$: $4=-2(1)+c$, so $c=6$ and $y=-2x+6$.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 261: two points</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Find $m$ from the two points (Technique 252).</li>
+        <li>Use either point with Technique 260 to find $c$.</li>
+        <li>Check with the other point.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $(-1,4)$ and $(2,-2)$: $m=\frac{-6}{3}=-2$; $4=-2(-1)+c$ gives $c=2$; check $(2,-2)$: $-2(2)+2=-2$ &#10003;. So $y=-2x+2$.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 262: from a graph</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Read the $y$-intercept $c$ where the line crosses the vertical axis.</li>
+        <li>Read a second clear lattice point and find $m=\dfrac{\text{rise}}{\text{run}}$.</li>
+        <li>Write $y=mx+c$.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> a line through $(0,-3)$ and $(2,1)$: $m=\frac42=2$, so $y=2x-3$.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 263: use the equation to predict, or find where it meets an axis</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>To predict $y$ for a given $x$, substitute.</li>
+        <li>To find where the line meets the $x$-axis, put $y=0$ and solve for $x$.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $y=2x+1$ meets the $x$-axis where $0=2x+1$, at $x=-\tfrac12$: the point $\left(-\tfrac12,0\right)$.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 264: model a linear situation from two readings</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Turn each reading into a point (input, output).</li>
+        <li>Find the line (Technique 261) and say what $m$ and $c$ mean in the story, with units.</li>
+        <li>Use it to predict, and say whether the prediction is believable.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> a car hire costs $60$ for $2$ days and $100$ for $4$ days. Points $(2,60),(4,100)$ give $m=20$ (dollars per day) and $c=20$ (a fixed fee). The cost for $5$ days is $20(5)+20=120$.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Try it: the line builder</h3></div>
+    <p class="text-sm text-slate-600 mb-2">Pick a mode, type the numbers and read the working step by step.</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-2 flex-wrap mb-2"><label class="text-sm font-semibold">Given:</label><select id="lb4-mode" class="inp" style="max-width:15rem" onchange="lbMode()"><option value="0">two points</option><option value="1">a point and a gradient</option></select></div>
+      <div class="flex items-center gap-1 flex-wrap mb-2"><span>$P=($</span><input type="number" id="lb4-x1" class="inp" style="max-width:4rem" value="1" oninput="lbUpdate()" aria-label="x1"><span>$,$</span><input type="number" id="lb4-y1" class="inp" style="max-width:4rem" value="1" oninput="lbUpdate()" aria-label="y1"><span>$)$</span> <span class="text-sm text-slate-600" id="lb4-plab">second point</span><input type="number" id="lb4-p" class="inp" style="max-width:4rem" value="3" oninput="lbUpdate()" aria-label="p"><span id="lb4-q-wrap"><input type="number" id="lb4-q" class="inp" style="max-width:4rem" value="7" oninput="lbUpdate()" aria-label="q"></span></div>
+      <div id="lb4-out" class="text-sm"></div>
+    </div>
+
+    <div class="tutor" data-stepper="t4"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t4"></div>
+  </div>
+
+  <div id="t5" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 5: Lines in Problems and the Lattice (E)</h2>
+    <p class="text-slate-600 mb-5">Competition problems love grids. Which points with whole-number coordinates (<strong>lattice points</strong>) lie on a line? How big is the triangle a line cuts off from the axes? This tab uses everything so far, plus the highest common factor from Chapter 2.</p>
+
+    <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">Lattice points on a segment</h3></div>
+    <div class="scene">
+      <div class="sh">Scene 1: the ant on graph paper</div>
+      <p>An ant walks in a straight line from $(0,0)$ to $(4,6)$ on graph paper. It passes exactly over $(0,0)$, $(2,3)$ and $(4,6)$: three grid crossings. It walks from $(0,0)$ to $(3,5)$ and touches <em>no</em> crossing in between. What decides? The step $(4,6)$ shrinks to $(2,3)$ because $\gcd(4,6)=2$, but $(3,5)$ cannot shrink because $\gcd(3,5)=1$.</p>
+    </div>
+    <div class="proof">
+      <div class="ph">Theorem 102: lattice points on a segment</div>
+      <p class="text-sm">Let $a$ and $b$ be positive integers and $g=\gcd(a,b)$. The segment from $(0,0)$ to $(a,b)$ contains exactly $g+1$ lattice points, namely $\left(k\cdot\dfrac ag,\ k\cdot\dfrac bg\right)$ for $k=0,1,\dots,g$. For a segment from $(x_1,y_1)$ to $(x_2,y_2)$, use $g=\gcd(|x_2-x_1|,\,|y_2-y_1|)$.</p>
+      <div class="seeit"><div class="sh">What this theorem says, with examples</div>
+        <div class="seg"><p class="et">Example 1</p><p>$(0,0)$ to $(12,18)$: $\gcd=6$, so $7$ lattice points, spaced by the step $(2,3)$.</p></div>
+        <div class="seg"><p class="et">Example 2: a segment that starts elsewhere</p><p>$(3,5)$ to $(11,9)$: run $8$, rise $4$, $\gcd=4$, so $5$ lattice points.</p></div>
+        <div class="seg"><p class="et">Example 3: coprime</p><p>$(0,0)$ to $(9,10)$: $\gcd=1$, so only the two end points.</p></div>
+      </div>
+      <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
+      <div class="ps">Write $a=ga'$ and $b=gb'$, where $\gcd(a',b')=1$. A point $(x,y)$ on the segment satisfies $ay=bx$ with $0\le x\le a$, which simplifies to $a'y=b'x$.</div>
+      <div class="ps">Suppose $x$ and $y$ are integers. Then $a'$ divides $b'x$. Since $a'$ and $b'$ have no common factor, $a'$ divides $x$ (Chapter 2). Write $x=ka'$. Then $a'y=b'ka'$ gives $y=kb'$.</div>
+      <div class="ps">So every lattice point has the form $(ka',kb')$. The condition $0\le x\le a=ga'$ means $0\le k\le g$. Each of these $g+1$ values of $k$ does give a lattice point on the line. $\blacksquare$</div>
+      </details>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 265: count the lattice points on a segment</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Find the run $|x_2-x_1|$ and the rise $|y_2-y_1|$.</li>
+        <li>Compute their $\gcd$ $g$. The answer is $g+1$ (counting both ends), or $g-1$ strictly between the ends.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $(2,3)$ to $(14,21)$: run $12$, rise $18$, $g=6$, so $7$ lattice points, $5$ strictly between.</p>
+      <p class="mt-2"><strong>Extension:</strong> the diagonal of an $m$ by $n$ rectangle drawn on unit squares passes through $m+n-\gcd(m,n)$ squares. The diagonal enters a new square at each of the $m-1$ vertical and $n-1$ horizontal grid lines it crosses, except that at each of the $\gcd(m,n)-1$ interior lattice points it crosses two lines at once. So the count is $1+(m-1)+(n-1)-(\gcd(m,n)-1)=m+n-\gcd(m,n)$. For $4$ by $6$: $4+6-2=8$ squares.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 266: the triangle cut off by the axes</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Find the $x$- and $y$-intercepts (Technique 258).</li>
+        <li>The axes meet at a right angle, so the area is $\dfrac12\times|x\text{-intercept}|\times|y\text{-intercept}|$.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $3x+2y=12$ meets the axes at $(4,0)$ and $(0,6)$: area $\frac12\cdot4\cdot6=12$.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 267: area of a triangle on a grid by enclosing it</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Draw the smallest rectangle with sides parallel to the axes that holds the triangle.</li>
+        <li>Subtract the right-angled triangles in the corners: area $=$ rectangle $-$ the corner triangles.</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> $(0,0),(6,2),(2,6)$ sit in a $6\times6$ square of area $36$. The corner triangles have areas $\frac12\cdot6\cdot2=6$, $\frac12\cdot2\cdot6=6$ and $\frac12\cdot4\cdot4=8$. Triangle $=36-20=16$.</p></div>
+    </div>
+    <div class="tech">
+      <div class="tt">Technique 268: whole-number solutions of $ax+by=d$</div>
+      <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
+        <li>Find one whole-number solution $(x_0,y_0)$ by trial.</li>
+        <li>All others are $(x_0+bt,\ y_0-at)$ for whole $t$ (when $\gcd(a,b)=1$): the lattice points on the line are evenly spaced.</li>
+        <li>Keep only those satisfying the conditions (for example $x\gt0$, $y\gt0$).</li>
+      </ol>
+      <div class="eg"><p><strong>Example:</strong> positive solutions of $3x+5y=100$. One solution: $(5,17)$. Others: $(5+5t,17-3t)$: $(10,14),(15,11),(20,8),(25,5),(30,2)$; the next has $y=-1$. With $(5,17)$ that is $6$ solutions.</p></div>
+    </div>
+
+    <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Try it: the ant on graph paper</h3></div>
+    <p class="text-sm text-slate-600 mb-2">Choose $a$ and $b$ (whole numbers from $1$ to $12$). Red dots are the lattice points on the segment.</p>
+    <div class="card mb-5">
+      <div class="flex items-center gap-1 flex-wrap mb-2"><span>$(0,0)\to($</span><input type="number" id="lt5-a" class="inp" style="max-width:4rem" value="8" oninput="ltUpdate()" aria-label="a"><span>$,$</span><input type="number" id="lt5-b" class="inp" style="max-width:4rem" value="12" oninput="ltUpdate()" aria-label="b"><span>$)$</span></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="ltSet(8,12)">$(8,12)$</button><button class="btn-ghost" onclick="ltSet(9,10)">$(9,10)$</button><button class="btn-ghost" onclick="ltSet(12,12)">$(12,12)$</button><button class="btn-ghost" onclick="ltSet(10,4)">$(10,4)$</button></div>
+      <div id="lt5-out" class="text-sm"></div>
+    </div>
+
+    <div class="tutor" data-stepper="t5"></div>
+<h3 class="text-xl font-bold text-slate-800 mb-3 mt-8 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
+    <div id="ex-t5"></div>
+  </div>
+
+  <div id="t6" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Homework: The Plane and Straight Lines</h2>
+    <p class="text-slate-600 mb-3">Three levels of questions: the plane and ordered pairs, gradient and equations, and lattice points and areas with a challenge. Each question gives you 3 attempts, then shows the full solution. When every question in this section is finished, your <strong>Learning Report</strong> unlocks in Tab 7.</p>
+    <div class="card mb-3 bg-emerald-50 border-emerald-200"><p class="text-sm text-slate-800" id="hw-score">Homework status: 0 correct, 0 revealed, 0 remaining</p></div>
+    <div id="ex-t6"></div>
+  </div>
+
+  <div id="t7" class="tab-content">
+    <h2 class="text-2xl font-bold text-slate-800 mb-1">Your Learning Report</h2>
+    <div id="report-root"></div>
+  </div>
+
+
+  </main>
+<footer class="shen-footer"><svg viewBox="0 0 100 100" role="img" aria-label="申 Shen Studio"><rect width="100" height="100" rx="12" fill="#B3261E"/><path d="M41.57 27.7V42.46H27.58V27.7ZM15.1 25.34V70.78H16.95C22.18 70.78 27.58 67.91 27.58 66.65V62.18H41.57V90H44.01C48.82 90 54.3 86.88 54.3 85.62V62.18H68.97V68.93H71.07C75.37 68.93 81.53 66.65 81.61 65.89V29.64C83.38 29.3 84.39 28.55 84.9 27.87L73.69 19.19L68.12 25.34H54.3V13.96C56.74 13.62 57.33 12.7 57.5 11.52L41.57 10V25.34H28.42L15.1 20.2ZM54.3 27.7H68.97V42.46H54.3ZM41.57 59.82H27.58V44.82H41.57ZM54.3 59.82V44.82H68.97V59.82Z" fill="#FFFFFF"/></svg><span><b>Shen Studio</b> · Designed by Mr. Shen</span></footer>
+<div class="shen-print-mark" aria-hidden="true"><svg viewBox="0 0 100 100" role="img" aria-label="申 Shen Studio"><rect width="100" height="100" rx="12" fill="#B3261E"/><path d="M41.57 27.7V42.46H27.58V27.7ZM15.1 25.34V70.78H16.95C22.18 70.78 27.58 67.91 27.58 66.65V62.18H41.57V90H44.01C48.82 90 54.3 86.88 54.3 85.62V62.18H68.97V68.93H71.07C75.37 68.93 81.53 66.65 81.61 65.89V29.64C83.38 29.3 84.39 28.55 84.9 27.87L73.69 19.19L68.12 25.34H54.3V13.96C56.74 13.62 57.33 12.7 57.5 11.52L41.57 10V25.34H28.42L15.1 20.2ZM54.3 27.7H68.97V42.46H54.3ZM41.57 59.82H27.58V44.82H41.57ZM54.3 59.82V44.82H68.97V59.82Z" fill="#FFFFFF"/></svg><span>Shen Studio</span></div>
+
+
+<script>
+
+/* ============ helpers ============ */
+const R = String.raw;
+function typeset(el){ try{ if(window.MathJax && MathJax.typesetPromise){ MathJax.typesetPromise(el?[el]:undefined).catch(()=>{}); } }catch(e){} }
+function sorter(a,b){ const na=Number(a), nb=Number(b); if(!isNaN(na)&&!isNaN(nb)) return na-nb; return String(a)<String(b)?-1:String(a)>String(b)?1:0; }
+function fm(n){ return n<0 ? '−'+(-n) : ''+n; }
+function fp(n){ return n<0 ? '(−'+(-n)+')' : ''+n; }
+function range(a,b){ const r=[]; for(let i=a;i<=b;i++) r.push(i); return r; }
+function fmtSet(arr){ return arr.length? '{ '+arr.join(', ')+' }' : '∅'; }
+function cleanNum(s){ return String(s).replace(/[−–—]/g,'-'); }
+function gcd(a,b){ while(b){ [a,b]=[b,a%b]; } return a; }
+function isPrime(n){ if(n<2) return false; for(let i=2;i*i<=n;i++) if(n%i===0) return false; return true; }
+function factorize(n){ const f={}; let d=2; while(d*d<=n){ while(n%d===0){ f[d]=(f[d]||0)+1; n/=d; } d++; } if(n>1) f[n]=(f[n]||0)+1; return f; }
+function indexForm(f){ const ks=Object.keys(f).map(Number).sort((a,b)=>a-b); return ks.map(p=>f[p]>1? p+'<sup>'+f[p]+'</sup>' : ''+p).join(' × ') || '1'; }
+function divisorsOf(n){ const r=[]; for(let d=1; d<=n; d++) if(n%d===0) r.push(d); return r; }
+function clampInt(v,lo,hi){ v=parseInt(v); if(isNaN(v)) return lo; return Math.max(lo,Math.min(hi,v)); }
+
+function openTab(evt, id){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-link').forEach(b=>{ b.classList.remove('text-teal-700','border-b-4','border-teal-600','font-bold'); b.classList.add('text-slate-500','font-semibold'); });
+  document.getElementById(id).classList.add('active');
+  const btn=document.querySelector('.tab-link[data-tab="'+id+'"]'); btn.classList.remove('text-slate-500','font-semibold'); btn.classList.add('text-teal-700','border-b-4','border-teal-600','font-bold');
+  if(id==='t7') buildReport();
+  typeset(document.getElementById(id)); window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ============ modular helpers ============ */
+
+
+function ptParse(s){ s=cleanNum(s).replace(/\s/g,''); const m=s.match(/^\(?([^,()]+),([^,()]+)\)?$/); if(!m) return null;
+  const f=t=>{ const q=t.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/); const v=q?Number(q[1])/Number(q[2]):Number(t); return (t!==''&&isFinite(v))?v:null; };
+  const a=f(m[1]), b=f(m[2]); return (a===null||b===null)?null:[a,b]; }
+function ptPreview(id){ const el=document.getElementById('prev-'+id); const raw=document.getElementById('inp-'+id).value; if(raw.trim()===''){ el.innerHTML=''; return; }
+  const p=ptParse(raw); el.innerHTML = p ? '$('+fmtN(p[0])+',\\ '+fmtN(p[1])+')$' : '<span class="text-amber-700 text-xs">Not readable yet: type it like (3,-2).</span>'; typeset(el); }
+
+function S(steps){ return '<ol class="list-decimal pl-5 space-y-1 text-sm text-slate-700">'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol>'; }
+const EX={};
+const P=(...ps)=>ps.map(p=>`<p>${p}</p>`).join('');
+
+/* ============ ALGEBRA ENGINE: parse, evaluate, preview, form checks ============ */
+function algNorm(s){ return String(s).replace(/[−–—]/g,'-').replace(/[×·∗]/g,'*').replace(/÷/g,'/').replace(/²/g,'^2').replace(/³/g,'^3').replace(/\s+/g,''); }
+function algParse(src){
+  const s=algNorm(src), T=[]; let i=0;
+  while(i<s.length){ const c=s[i];
+    if(/[0-9.]/.test(c)){ let j=i; while(j<s.length&&/[0-9.]/.test(s[j])) j++; const str=s.slice(i,j); if(!/^(\d+\.?\d*|\.\d+)$/.test(str)) throw new Error('number'); T.push({k:'n',v:parseFloat(str),s:str}); i=j; }
+    else if(s.startsWith('sqrt',i)){ T.push({k:'f',v:'sqrt'}); i+=4; }
+    else if(s.startsWith('pi',i)){ T.push({k:'c',v:'pi'}); i+=2; }
+    else if(/[a-zA-Z]/.test(c)){ T.push({k:'v',v:c}); i++; }
+    else if('+-*/^()'.indexOf(c)>=0){ T.push({k:'o',v:c}); i++; }
+    else throw new Error('char');
+  }
+  let p=0; const isO=v=>T[p]&&T[p].k==='o'&&T[p].v===v;
+  function atom(){ const t=T[p]; if(!t) throw new Error('end');
+    if(t.k==='n'){ p++; return {t:'num',v:t.v,s:t.s}; }
+    if(t.k==='v'){ p++; return {t:'var',v:t.v}; }
+    if(t.k==='c'){ p++; return {t:'pi'}; }
+    if(t.k==='f'){ p++; if(!isO('(')) throw new Error('sqrt'); p++; const x=expr(); if(!isO(')')) throw new Error('paren'); p++; return {t:'sqrt',x}; }
+    if(isO('(')){ p++; const x=expr(); if(!isO(')')) throw new Error('paren'); p++; return {t:'par',x}; }
+    throw new Error('atom'); }
+  function power(){ const b=atom(); if(isO('^')){ p++; let neg=false; if(isO('-')){ p++; neg=true; } let e=atom(); if(neg) e={t:'neg',x:e}; if(isO('^')) throw new Error('chain'); return {t:'pow',b,e}; } return b; }
+  function unary(){ if(isO('-')){ p++; return {t:'neg',x:unary()}; } if(isO('+')){ p++; return unary(); } return power(); }
+  function term(){ let n=unary();
+    for(;;){
+      if(isO('*')){ p++; n={t:'mul',a:n,b:unary(),im:false}; }
+      else if(isO('/')){ p++; n={t:'div',a:n,b:unary()}; }
+      else if(T[p]&&(T[p].k==='v'||T[p].k==='c'||T[p].k==='f'||isO('('))){ n={t:'mul',a:n,b:power(),im:true}; }
+      else if(T[p]&&T[p].k==='n') throw new Error('implicit-number');
+      else break; }
+    return n; }
+  function expr(){ const a=[term()]; while(isO('+')||isO('-')){ const o=T[p++].v; const t=term(); a.push(o==='-'?{t:'neg',x:t}:t); } return a.length===1?a[0]:{t:'sum',a}; }
+  if(!T.length) throw new Error('empty');
+  const r=expr(); if(p<T.length) throw new Error('extra'); return r;
+}
+function algTry(src){ try{ return {ok:true,ast:algParse(src)}; }catch(e){ return {ok:false,err:String(e.message||e)}; } }
+function algEval(n,env){
+  switch(n.t){
+    case 'num': return n.v; case 'var': return env[n.v]===undefined?NaN:env[n.v];
+    case 'pi': return Math.PI; case 'sqrt': return Math.sqrt(algEval(n.x,env));
+    case 'neg': return -algEval(n.x,env); case 'par': return algEval(n.x,env);
+    case 'sum': return n.a.reduce((s,x)=>s+algEval(x,env),0);
+    case 'mul': return algEval(n.a,env)*algEval(n.b,env);
+    case 'div': return algEval(n.a,env)/algEval(n.b,env);
+    case 'pow': return Math.pow(algEval(n.b,env),algEval(n.e,env));
+  } return NaN; }
+function algVars(n,set){ set=set||new Set(); if(n.t==='var') set.add(n.v); ['x','a','b','e'].forEach(k=>{ if(n[k]&&typeof n[k]==='object'&&!Array.isArray(n[k])) algVars(n[k],set); }); if(n.t==='sum') n.a.forEach(x=>algVars(x,set)); return set; }
+function algVarList(n){ return [...algVars(n)].sort(); }
+let _algSeed=12345; function algRand(){ _algSeed=(_algSeed*1103515245+12345)&0x7fffffff; return _algSeed/0x7fffffff; }
+function algHasVarExp(n){ if(!n||typeof n!=='object') return false; if(n.t==='sqrt') return true; if(n.t==='pow'){ const e=algStrip(n.e); if(algVars(n.e).size>0||e.t==='div'||(e.t==='num'&&!Number.isInteger(e.v))) return true; }
+  if(n.t==='sum') return n.a.some(algHasVarExp); return ['x','a','b','e'].some(k=>n[k]&&typeof n[k]==='object'&&!Array.isArray(n[k])&&algHasVarExp(n[k])); }
+function algEquiv(a,b){
+  const vs=[...new Set([...algVars(a),...algVars(b)])]; let good=0; const posMode=algHasVarExp(a)||algHasVarExp(b);
+  for(let k=0;k<24;k++){ const env={}; vs.forEach(v=>{ if(posMode){ env[v]=0.6+Math.round(algRand()*100)/20; } else { env[v]=Math.round((algRand()*16-8)*4)/4+0.5*(k%3===0?0:0.37); if(Math.abs(env[v])<0.2) env[v]=1.3; } });
+    const x=algEval(a,env), y=algEval(b,env); if(!isFinite(x)||!isFinite(y)){ if(isFinite(x)!==isFinite(y)) return false; continue; }
+    if(Math.abs(x-y)>1e-7*Math.max(1,Math.abs(x),Math.abs(y))) return false; good++; }
+  return good>=6; }
+/* ---------- LaTeX ---------- */
+function algStrip(n){ while(n.t==='par') n=n.x; return n; }
+function algTex(n){
+  const par=x=>'\\left('+algTex(x)+'\\right)';
+  switch(n.t){
+    case 'num': return n.s.replace(/^\./,'0.');
+    case 'var': return n.v;
+    case 'pi': return '\\pi';
+    case 'sqrt': return '\\sqrt{'+algTex(n.x)+'}';
+    case 'par': return par(n.x);
+    case 'neg': return '-'+(n.x.t==='sum'?'\\left('+algTex(n.x)+'\\right)':algTex(n.x));
+    case 'sum': return n.a.map((x,i)=>{ if(x.t==='neg'){ const inner=algTex(x.x); return '-'+(x.x.t==='sum'?'\\left('+inner+'\\right)':inner); } return (i?'+':'')+algTex(x); }).join('');
+    case 'mul': { const L=n.a, R=n.b; const lt=L.t==='num'?'num':'o'; const rIsNum=algStrip(R).t==='num'&&R.t==='num';
+      const sep=(L.t==='num'&&R.t==='num')||(!n.im&&R.t==='num'&&L.t!=='num')? '\\times ':'';
+      const wrapL=(L.t==='neg'||L.t==='sum')?'\\left('+algTex(L)+'\\right)':algTex(L); const wrapR=(R.t==='neg'||R.t==='sum')?'\\left('+algTex(R)+'\\right)':algTex(R); const sp=(!sep&&/\\[A-Za-z]+$/.test(wrapL)&&/^[A-Za-z]/.test(wrapR))?' ':sep; return wrapL+sp+wrapR; }
+    case 'div': return '\\dfrac{'+algTex(algStrip(n.a))+'}{'+algTex(algStrip(n.b))+'}';
+    case 'pow': { const b=(n.b.t==='num'||n.b.t==='var'||n.b.t==='par'||n.b.t==='pi')?algTex(n.b):'\\left('+algTex(n.b)+'\\right)'; return b+'^{'+algTex(algStrip(n.e)).replace(/\\dfrac/g,'\\tfrac')+'}'; }
+  } return ''; }
+function algPreviewTex(raw){
+  const r=algTry(raw); if(r.ok) return {ok:true,tex:algTex(r.ast)};
+  const m=algNorm(raw).match(/^(.*?)([+\-*\/^]+)$/);
+  if(m&&m[1]&&m[2].length===1){ const r2=algTry(m[1]); if(r2.ok){ const o=m[2]==='*'?'\\times':m[2]; return {ok:true,tex:algTex(r2.ast)+(o==='/'?'\\div':o)+'\\square'}; } }
+  return {ok:false,err:r.err}; }
+const _alp={};
+function algPreview(id){
+  const el=document.getElementById('prev-'+id), inp=document.getElementById('inp-'+id); if(!el||!inp) return;
+  let h='<span class="lab">Preview</span>';
+  if(inp.value.trim()==='') h+='<span class="msg">Your answer will appear here as you type, for example $3x^{2}-5x+2$ is typed as 3x^2-5x+2.</span>';
+  else { const r=algPreviewTex(inp.value);
+    if(!r.ok){ let why='This cannot be read yet.'; if(r.err==='implicit-number') why='A number can only come in front of a letter or bracket: write 3x, not x3 (use ^ for powers, as in x^3).'; else if(r.err==='paren') why='A bracket is not closed or opened properly.'; else if(r.err==='chain') why='Use brackets for a power of a power, for example (x^2)^3.'; h+='<span class="msg">'+why+'</span>'; }
+    else h+='<span class="text-lg">$'+r.tex+'$</span>'; }
+  el.innerHTML=h; clearTimeout(_alp[id]); _alp[id]=setTimeout(()=>typeset(el),120);
+}
+/* ---------- form check: expanded and simplified ---------- */
+function algMono(n){
+  switch(n.t){
+    case 'num': return {c:n.v,v:{},nn:n.v===1?0:1,lit1:n.v===1};
+    case 'var': return {c:1,v:{[n.v]:1},nn:0};
+    case 'neg': { const m=algMono(n.x); if(!m) return null; return {c:-m.c,v:m.v,nn:m.nn,lit1:m.lit1}; }
+    case 'pow': { if(n.b.t!=='var') return null; const e=n.e.t==='num'?n.e.v:null; if(e===null||e<2||Math.floor(e)!==e) return null; return {c:1,v:{[n.b.v]:e},nn:0}; }
+    case 'mul': { const a=algMono(n.a), b=algMono(n.b); if(!a||!b) return null; if(a.nn+b.nn>1) return {bad:'tidy'}; if(a.bad||b.bad) return {bad:'tidy'};
+      const v=Object.assign({},a.v); for(const k in b.v){ if(v[k]) return {bad:'tidy'}; v[k]=b.v[k]; } return {c:a.c*b.c,v,nn:a.nn+b.nn,lit1:a.lit1||b.lit1}; }
+    case 'div': { const a=algMono(n.a); const d=algStrip(n.b); if(!a||a.bad||d.t!=='num'||d.v===0) return null; if(a.nn>1) return {bad:'tidy'};
+      const num=a.c, den=d.v; if(Number.isInteger(num)&&Number.isInteger(den)){ const g=gcd(Math.abs(num),den); if(g>1) return {bad:'frac'}; } return {c:a.c/den,v:a.v,nn:1}; }
+  } return null; }
+function algSimple(ast){
+  let n=algStrip(ast); const terms=[]; const flat=x=>{ if(x.t==='sum') x.a.forEach(flat); else terms.push(x); }; flat(n);
+  const seen={}; let nconst=0;
+  for(const t of terms){ const m=algMono(t); if(!m) return {ok:false,msg:'There are still brackets, or a form that is not a single term. Expand and simplify fully.'};
+    if(m.bad==='frac') return {ok:false,msg:'A fraction in your answer can still be simplified.'}; if(m.bad) return {ok:false,msg:'Tidy the numbers: multiply numbers together and write each letter once (use powers like x^2).'};
+    if(m.lit1&&Object.keys(m.v).length) return {ok:false,msg:'Write x instead of 1x (a coefficient of 1 is not written).'};
+    if(m.c===0) return {ok:false,msg:'A term with coefficient 0 should be left out.'};
+    const key=Object.keys(m.v).sort().map(k=>k+m.v[k]).join(''); if(seen[key]) return {ok:false,msg:'Some like terms are not collected yet.'}; seen[key]=1; }
+  return {ok:true}; }
+/* ---------- polynomials (for widgets) ---------- */
+function polyAdd(a,b,s){ const r=Object.assign({},a); for(const k in b){ r[k]=(r[k]||0)+(s||1)*b[k]; if(Math.abs(r[k])<1e-12) delete r[k]; } return r; }
+function polyMul(a,b){ const r={}; for(const ka in a) for(const kb in b){ const m={}; const pa=ka?ka.split(','):[], pb=kb?kb.split(','):[]; [...pa,...pb].forEach(t=>{ const c=t[0], e=+t.slice(1); m[c]=(m[c]||0)+e; }); const key=Object.keys(m).sort().map(c=>c+m[c]).join(','); r[key]=(r[key]||0)+a[ka]*b[kb]; if(Math.abs(r[key])<1e-12) delete r[key]; } return r; }
+function polyFrom(n){
+  switch(n.t){
+    case 'num': return n.v===0?{}:{'':n.v}; case 'var': return {[n.v+'1']:1};
+    case 'par': return polyFrom(n.x); case 'neg': return polyAdd({},polyFrom(n.x),-1);
+    case 'sum': return n.a.reduce((s,x)=>polyAdd(s,polyFrom(x)),{});
+    case 'mul': return polyMul(polyFrom(n.a),polyFrom(n.b));
+    case 'div': { const d=algStrip(n.b); if(d.t!=='num') throw new Error('div'); const p=polyFrom(n.a), r={}; for(const k in p) r[k]=p[k]/d.v; return r; }
+    case 'pow': { const e=algStrip(n.e); if(e.t!=='num'||e.v<0||Math.floor(e.v)!==e.v) throw new Error('pow'); let r={'':1}; const b=polyFrom(n.b); for(let i=0;i<e.v;i++) r=polyMul(r,b); return r; }
+  } throw new Error('poly'); }
+function polyFmtNum(c){ if(Number.isInteger(c)) return String(c); for(let d=2;d<=60;d++){ const nm=c*d; if(Math.abs(nm-Math.round(nm))<1e-9) return '\\dfrac{'+Math.round(nm)+'}{'+d+'}'; } return String(Math.round(c*1e6)/1e6); }
+function polyTex(p){
+  const keys=Object.keys(p); if(!keys.length) return '0';
+  const deg=k=>k?k.split(',').reduce((s,t)=>s+(+t.slice(1)),0):0;
+  keys.sort((a,b)=>deg(b)-deg(a)||(a<b?-1:1));
+  return keys.map((k,i)=>{ const c=p[k]; const mono=k?k.split(',').map(t=>t[0]+(+t.slice(1)>1?'^{'+t.slice(1)+'}':'')).join(''):''; const ac=Math.abs(c);
+    let body= (ac===1&&mono)?mono:polyFmtNum(ac)+mono; if(!Number.isInteger(c)&&mono&&body.indexOf('dfrac')>=0) body=body; return (c<0?'-':(i?'+':''))+body; }).join(''); }
+function polyKeyTex(k){ return k?k.split(',').map(t=>t[0]+(+t.slice(1)>1?'^{'+t.slice(1)+'}':'')).join(''):'1'; }
+/* ============ 6.1b: factorising and algebraic-fraction checks ============ */
+function polyDeg(p){ let d=0; for(const k in p){ const e=k?k.split(',').reduce((s,t)=>s+(+t.slice(1)),0):0; if(e>d) d=e; } return d; }
+function polyIsInt(p){ return Object.values(p).every(c=>Math.abs(c-Math.round(c))<1e-9); }
+function polyContent(p){ let g=0; Object.values(p).forEach(c=>{ g=gcd(g,Math.abs(Math.round(c))); }); return g; }
+function polyLead(p){ const keys=Object.keys(p); const deg=k=>k?k.split(',').reduce((s,t)=>s+(+t.slice(1)),0):0; keys.sort((a,b)=>deg(b)-deg(a)||(a<b?-1:1)); return keys.length?p[keys[0]]:0; }
+function polyScale(p,s){ const r={}; for(const k in p) r[k]=p[k]*s; return r; }
+/* univariate helpers (variable v) */
+function polyUniVar(p){ const vs=new Set(); Object.keys(p).forEach(k=>k&&k.split(',').forEach(t=>vs.add(t[0]))); return vs.size===1?[...vs][0]:(vs.size===0?'x':null); }
+function polyToArr(p,v){ const a=[]; for(const k in p){ const e=k?+k.split(',')[0].slice(1):0; a[e]=p[k]; } for(let i=0;i<a.length;i++) if(a[i]===undefined) a[i]=0; return a; }
+function arrToPoly(a,v){ const p={}; a.forEach((c,e)=>{ if(Math.abs(c)>1e-12) p[e===0?'':v+e]=c; }); return p; }
+function divisorsPos(n){ n=Math.abs(n); const r=[]; for(let d=1;d<=n;d++) if(n%d===0) r.push(d); return r; }
+function arrFactorInt(a){ /* a: integer coefficients, low to high. returns list of primitive factor arrays (rational-root factors + leftover) */
+  const out=[]; a=a.slice(); while(a.length&&a[a.length-1]===0) a.pop();
+  while(a.length>2){
+    let found=false;
+    if(a[0]===0){ out.push([0,1]); a=a.slice(1); found=true; continue; }
+    const lead=a[a.length-1], c0=a[0], n=a.length-1;
+    for(const u of divisorsPos(c0)){ for(const v of divisorsPos(lead)){ for(const s of [1,-1]){
+      let val=0; for(let i=0;i<=n;i++) val+=a[i]*Math.pow(s*u,i)*Math.pow(v,n-i);
+      if(val===0){ /* factor (v x - s u): divide */
+        const q=[]; let rem=a.slice(); const dv=[-s*u,v];
+        for(let d=n; d>=1; d--){ const co=rem[d]/v; q[d-1]=co; rem[d]-=co*v; rem[d-1]-=co*(-s*u); }
+        if(Math.abs(rem[0])<1e-9 && q.every(x=>Math.abs(x-Math.round(x))<1e-9)){ out.push(dv); a=q.map(Math.round); found=true; } }
+      if(found) break; } if(found) break; } if(found) break; }
+    if(!found) break;
+  }
+  if(a.length>1 || (a.length===1&&a[0]!==1)) out.push(a); return out; }
+function polyFactorX(p){ /* returns {content, factors:[poly]} for univariate integer polys; null if not applicable */
+  const v=polyUniVar(p); if(v===null||!polyIsInt(p)) return null; let g=polyContent(p); if(g===0) return {content:0,factors:[]};
+  let a=polyToArr(polyScale(p,1/g),v); const fs=arrFactorInt(a); const sign=1;
+  return {content:g,v,factors:fs.map(f=>{ let q=f.slice(); const gg=q.reduce((s,c)=>gcd(s,Math.abs(c)),0)||1; q=q.map(c=>c/gg); if(q[q.length-1]<0) q=q.map(c=>-c); return arrToPoly(q,v); })}; }
+/* flatten a product expression into scalar + normalised factors */
+function facNorm(p){ /* normalise a factor polynomial: returns {tex,content,multi} */
+  const keys=Object.keys(p); if(keys.length===1){ return {mono:true}; }
+  const g=polyContent(p)||1; let q=polyScale(p,1/g); if(polyLead(q)<0) q=polyScale(q,-1); return {tex:polyTex(q),content:g,multi:true}; }
+function algFlat(n,out){
+  switch(n.t){
+    case 'par': return algFlat(n.x,out);
+    case 'neg': out.c*=-1; return algFlat(n.x,out);
+    case 'num': out.c*=n.v; return;
+    case 'mul': algFlat(n.a,out); algFlat(n.b,out); return;
+    case 'div': { const d=algStrip(n.b); if(d.t!=='num') throw new Error('frac'); out.c/=d.v; return algFlat(n.a,out); }
+    case 'pow': { const e=algStrip(n.e); if(e.t!=='num'||e.v<0||Math.floor(e.v)!==e.v) throw new Error('pow'); for(let i=0;i<e.v;i++) algFlat(n.b,out); return; }
+    case 'var': out.f.push({x:{[n.v+'1']:1}}); return;
+    default: out.f.push({p:polyFrom(n)}); }
+}
+function algFacList(ast){ const o={c:1,f:[]}; const n=algStrip(ast); if(n.t==='sum') throw new Error('sum'); algFlat(n,o); const list=[], bad=[];
+  o.f.forEach(x=>{ if(x.x){ list.push(Object.keys(x.x)[0][0]); return; } const p=x.p; const keys=Object.keys(p);
+    if(keys.length===0) return;
+    if(keys.length===1){ const k=keys[0]; if(k==='') return; k.split(',').forEach(t=>{ for(let i=0;i<+t.slice(1);i++) list.push(t[0]); }); return; }
+    const fn=facNorm(p); if(fn.content>1) bad.push(fn.tex); list.push(fn.tex); });
+  return {list:list.sort(),bad}; }
+function algFacCheck(ast,keyAst){
+  let s,k; try{ s=algFacList(ast); }catch(e){ if(e.message==='sum') return {ok:false,msg:'This is still a sum of terms. Write it as a product: brackets multiplied together.'}; return {ok:false,msg:'This cannot be read as a product of factors.'}; }
+  k=algFacList(keyAst);
+  if(s.bad.length) return {ok:false,msg:'A bracket still has a common number factor inside it. Take that out as well.'};
+  if(s.list.join('|')!==k.list.join('|')) return {ok:false,msg:'This is not fully factorised yet. Look for a common factor, or a bracket that can be factorised again (for example a difference of two squares).'};
+  return {ok:true}; }
+/* algebraic fraction: single fraction in lowest terms */
+function algNumDen(ast){ let n=ast, sign=1; for(;;){ if(n.t==='par') n=n.x; else if(n.t==='neg'){ sign*=-1; n=n.x; } else break; }
+  if(n.t==='div') return {N:n.a,D:n.b,sign}; return {N:n,D:{t:'num',v:1,s:'1'},sign}; }
+function algFracCheck(ast,keyAst){
+  const bad={ok:false,msg:'Write your answer as one fraction, with the numerator and the denominator each fully simplified (use brackets around the whole denominator, like 3/((x+1)(x+2))).'};
+  let s,k; try{ const a=algNumDen(ast), b=algNumDen(keyAst); s={N:polyFrom(a.N),D:polyFrom(a.D)}; k={N:polyFrom(b.N),D:polyFrom(b.D)}; }catch(e){ return bad; }
+  if(!polyIsInt(s.N)||!polyIsInt(s.D)) return bad;
+  if(polyDeg(s.N)!==polyDeg(k.N)||polyDeg(s.D)!==polyDeg(k.D)) return {ok:false,msg:'Your fraction has the right value but can still be simplified: cancel the common factor from the top and the bottom (factorise both first).'};
+  const g=gcd(polyContent(s.N),polyContent(s.D)); if(g>1) return {ok:false,msg:'The numbers in the numerator and denominator still have a common factor. Cancel it.'};
+  return {ok:true}; }
+/* ============ 6.2a: index-form checker and monomial collector ============ */
+function algFlatMulF(n,out){ n=n; if(n.t==='mul'){ algFlatMulF(n.a,out); algFlatMulF(n.b,out); } else out.push(n); return out; }
+function algIsNegExp(e){ e=algStrip(e); if(e.t==='neg') return true; if(e.t==='num') return false; return false; }
+function algIndSide(ast,opts){
+  let n=ast, neg=false; if(n.t==='neg'){ neg=true; n=n.x; }
+  const fs=algFlatMulF(n,[]); const coef=[]; const keys={}; let msg=null;
+  for(let f of fs){
+    if(f.t==='neg'){ if(!msg) msg='Put the minus sign only once, at the front.'; f=f.x; }
+    if(f.t==='par'){ return {msg:'There are still brackets to remove: apply the laws so that no bracket is raised to a power or multiplied out.'}; }
+    if(f.t==='div'){ return {msg:'Write your answer as one single fraction (or a single product), not a fraction inside a product.'}; }
+    if(f.t==='num'){ coef.push(f.v); continue; }
+    let key, ex=null;
+    if(f.t==='var'){ key=f.v; ex=1; }
+    else if(f.t==='pow'){
+      if(f.b.t==='par'||f.b.t==='pow') return {msg:'A bracket with a power on it is still there: give the power to every factor inside the bracket (and multiply the indices) so that no bracket remains.'};
+      if(f.b.t==='num'){ key='#'+f.b.v; } else if(f.b.t==='var'){ key=f.b.v; } else return {msg:'The answer is not in a simple form yet.'};
+      const e=algStrip(f.e);
+      if(algVars(e).size>0) ex='sym';
+      else { const val=algEval(e,{}); if(!isFinite(val)) return {msg:'The index cannot be worked out.'}; ex=val;
+        if(e.t==='div'&&algStrip(e.a).t==='num'&&algStrip(e.b).t==='num'){ const A=algStrip(e.a).v,Bv=algStrip(e.b).v; if(Number.isInteger(A)&&Number.isInteger(Bv)&&gcd(Math.abs(A),Bv)>1) return {msg:'Reduce the fraction in the index to its simplest form.'}; }
+        if(f.b.t==='num'&&Number.isInteger(ex)) return {msg:'Work out the number: a power of a number such as 2^3 should be written as its value.'};
+        if(ex===1) return {msg:'Write the power without the index 1 (write a, not a^1).'}; if(ex===0) return {msg:'A power with index 0 equals 1, so it should not appear.'};
+        if(ex<0&&opts.pos) return {msg:'Give your answer with positive indices only: a negative index means the letter belongs on the other side of the fraction line.'}; }
+    } else return {msg:'The answer is not in a simple form yet.'};
+    if(keys[key]) return {msg:'The letter '+key.replace('#','')+' appears more than once: combine the powers of the same base into one power.'};
+    keys[key]=ex;
+  }
+  if(msg) return {msg};
+  if(coef.length>1) return {msg:'Multiply the numbers together to give a single number in front.'};
+  return {coef:coef.length?coef[0]:1,keys,neg,explicit:coef.length>0};
+}
+function algIndSplit(ast){
+  let n=algStrip(ast), num=n, den=null;
+  if(n.t==='neg'&&algStrip(n.x).t==='div'){ const d=algStrip(n.x); num={t:'neg',x:algStrip(d.a)}; den=algStrip(d.b); }
+  else if(n.t==='div'){ num=algStrip(n.a); den=algStrip(n.b); }
+  return {num,den}; }
+function algIndCheck(ast,opts,key){
+  opts=opts||{}; const {num,den}=algIndSplit(ast);
+  const A=algIndSide(num,opts); if(A.msg) return {ok:false,msg:A.msg};
+  let B=null;
+  if(den){ B=algIndSide(den,opts); if(B.msg) return {ok:false,msg:B.msg};
+    for(const k in A.keys) if(k in B.keys) return {ok:false,msg:'The letter '+k.replace('#','')+' appears on the top and on the bottom: cancel it using the quotient law.'};
+    if(Number.isInteger(A.coef)&&Number.isInteger(B.coef)&&gcd(Math.abs(A.coef),Math.abs(B.coef))>1) return {ok:false,msg:'The numbers in your fraction can still be cancelled.'};
+    if(B.coef<0||B.neg) return {ok:false,msg:'Keep any minus sign at the front of the fraction.'};
+    if(B.coef===1&&Object.keys(B.keys).length===0) return {ok:false,msg:'Dividing by 1 is not needed: write the top only.'}; }
+  if(key){ try{ const K=algIndSplit(key); const KA=algIndSide(K.num,{}), KB=K.den?algIndSide(K.den,{}):null;
+    const symK=new Set(); [KA,KB].forEach(S=>{ if(S&&S.keys) for(const k in S.keys) if(S.keys[k]==='sym') symK.add(k); });
+    for(const S of [A,B]) if(S) for(const k in S.keys) if(S.keys[k]==='sym'&&!symK.has(k)) return {ok:false,msg:'The index can be simplified further: collect the letters and numbers in the index.'}; }catch(e){} }
+  return {ok:true}; }
+/* ----- monomial collector for the simplifier widget ----- */
+function msFail(m){ const e=new Error(m); e.ms=true; return e; }
+function msMono(n){
+  switch(n.t){
+    case 'num': { if(!Number.isInteger(n.v)) throw msFail('Use whole numbers for the number part.'); return {n:n.v,d:1,L:{}}; }
+    case 'var': return {n:1,d:1,L:{[n.v]:[1]}};
+    case 'par': return msMono(n.x);
+    case 'neg': { const m=msMono(n.x); return {n:-m.n,d:m.d,L:m.L}; }
+    case 'mul': { const a=msMono(n.a), b=msMono(n.b); const L={}; [a.L,b.L].forEach(l=>{ for(const k in l) L[k]=(L[k]||[]).concat(l[k]); }); return {n:a.n*b.n,d:a.d*b.d,L}; }
+    case 'div': { const a=msMono(n.a), b=msMono(n.b); if(b.n===0) throw msFail('Cannot divide by zero.'); const L={}; for(const k in a.L) L[k]=(L[k]||[]).concat(a.L[k]); for(const k in b.L) L[k]=(L[k]||[]).concat(b.L[k].map(v=>-v)); return {n:a.n*b.d*(b.n<0?-1:1),d:a.d*Math.abs(b.n),L}; }
+    case 'pow': { const e=algStrip(n.e); let k; if(e.t==='num'&&Number.isInteger(e.v)) k=e.v; else if(e.t==='neg'&&algStrip(e.x).t==='num'&&Number.isInteger(algStrip(e.x).v)) k=-algStrip(e.x).v; else throw msFail('Use whole-number indices (for example 3 or -2).');
+      const m=msMono(n.b); if(k>12||k<-12) throw msFail('Keep indices between -12 and 12.'); const L={}; for(const c in m.L) L[c]=m.L[c].map(v=>v*k);
+      let nn=m.n, dd=m.d; if(k>=0){ nn=Math.pow(m.n,k); dd=Math.pow(m.d,k); } else { if(m.n===0) throw msFail('Cannot divide by zero.'); nn=Math.pow(m.d,-k)*(m.n<0&&(-k)%2?-1:1); dd=Math.pow(Math.abs(m.n),-k); }
+      return {n:nn,d:dd,L}; }
+    case 'sum': throw msFail('Type a single product or quotient (no + or - between terms).');
+  } throw msFail('This cannot be read.'); }
+function msTexTerm(c,e){ return c+(e===1?'':'^{'+e+'}'); }
+
+/* ============ 9.1 widgets ============ */
+function gv(id){ return Number(document.getElementById(id).value); }
+function sv(id){ return document.getElementById(id).value; }
+function bad(out,msg){ out.innerHTML='<p class="text-amber-700 font-semibold">'+msg+'</p>'; typeset(out); }
+function done(out){ typeset(out); }
+function qf(n,d){ if(d<0){ n=-n; d=-d; } const g=gcd(Math.abs(n),d)||1; return {n:n/g,d:d/g}; }
+function qfromNum(x){ for(let d=1;d<=240;d++){ const n=Math.round(x*d); if(Math.abs(n/d-x)<1e-9) return qf(n,d); } return null; }
+function fmtN(x){ if(!isFinite(x)) return '?'; if(Math.abs(x-Math.round(x))<1e-9) return String(Math.round(x)); return String(Number(x.toPrecision(5))); }
+function nt(x){ const q=qfromNum(x); if(!q) return fmtN(x); if(q.d===1) return String(q.n); return (q.n<0?'-':'')+'\\dfrac{'+Math.abs(q.n)+'}{'+q.d+'}'; }
+function readN(ids){ const v=ids.map(i=>document.getElementById(i).value); if(v.some(s=>s.trim()===''||isNaN(Number(cleanNum(s))))) return null; return v.map(s=>Number(cleanNum(s))); }
+/* signed term: +3x, -2 ... */
+function lineEq(m,c){
+  let s='y=';
+  if(Math.abs(m)<1e-12){ return s+nt(c); }
+  s+= (Math.abs(m-1)<1e-12?'':(Math.abs(m+1)<1e-12?'-':nt(m)))+'x';
+  if(Math.abs(c)>1e-12){ s+= (c<0?'-':'+')+nt(Math.abs(c)); }
+  return s;
+}
+
+/* ---- coordinate-plane SVG ---- */
+let PL_ID=0;
+function planeSvg(o){
+  const xmin=o.xmin!==undefined?o.xmin:-6, xmax=o.xmax!==undefined?o.xmax:6, ymin=o.ymin!==undefined?o.ymin:-6, ymax=o.ymax!==undefined?o.ymax:6;
+  const u=o.u||Math.floor(330/Math.max(xmax-xmin,ymax-ymin)), pad=24;
+  const W=(xmax-xmin)*u, H=(ymax-ymin)*u;
+  const X=x=>pad+(x-xmin)*u, Y=y=>pad+(ymax-y)*u;
+  const id='plc'+(PL_ID++); const step=o.step||((xmax-xmin)>16?5:((xmax-xmin)>10?2:1));
+  let s=`<svg class="plsvg${o.wide?' wide':''}" viewBox="0 0 ${W+2*pad} ${H+2*pad}" role="img" aria-label="${o.alt||'coordinate grid'}"><defs><clipPath id="${id}"><rect x="${pad}" y="${pad}" width="${W}" height="${H}"/></clipPath></defs>`;
+  s+=`<rect x="${pad}" y="${pad}" width="${W}" height="${H}" fill="#fff" stroke="#e2e8f0"/>`;
+  for(let x=Math.ceil(xmin);x<=xmax;x++){ s+=`<line x1="${X(x)}" y1="${pad}" x2="${X(x)}" y2="${pad+H}" stroke="${x%step===0?'#e2e8f0':'#f1f5f9'}"/>`; }
+  for(let y=Math.ceil(ymin);y<=ymax;y++){ s+=`<line x1="${pad}" y1="${Y(y)}" x2="${pad+W}" y2="${Y(y)}" stroke="${y%step===0?'#e2e8f0':'#f1f5f9'}"/>`; }
+  if(ymin<=0&&ymax>=0) s+=`<line x1="${pad}" y1="${Y(0)}" x2="${pad+W}" y2="${Y(0)}" stroke="#334155" stroke-width="1.6"/>`;
+  if(xmin<=0&&xmax>=0) s+=`<line x1="${X(0)}" y1="${pad}" x2="${X(0)}" y2="${pad+H}" stroke="#334155" stroke-width="1.6"/>`;
+  const ty=(ymin<=0&&ymax>=0)?Y(0):pad+H, tx=(xmin<=0&&xmax>=0)?X(0):pad;
+  for(let x=Math.ceil(xmin);x<=xmax;x++){ if(x%step===0&&x!==0) s+=`<text x="${X(x)}" y="${Math.min(ty+13,pad+H+14)}" font-size="10" text-anchor="middle" fill="#475569">${x}</text>`; }
+  for(let y=Math.ceil(ymin);y<=ymax;y++){ if(y%step===0&&y!==0) s+=`<text x="${Math.max(tx-5,pad-4)}" y="${Y(y)+3.5}" font-size="10" text-anchor="end" fill="#475569">${y}</text>`; }
+  s+=`<text x="${pad+W+3}" y="${ty-4}" font-size="11" fill="#334155" font-style="italic">x</text><text x="${tx+5}" y="${pad-6}" font-size="11" fill="#334155" font-style="italic">y</text>`;
+  s+=`<g clip-path="url(#${id})">`;
+  (o.fills||[]).forEach(f=>{ s+=`<polygon points="${f.pts.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="${f.c||'#bfdbfe'}" fill-opacity="${f.o||0.5}" stroke="${f.s||'none'}"/>`; });
+  (o.lines||[]).forEach(l=>{
+    let x1,y1,x2,y2;
+    if(l.vx!==undefined){ x1=x2=l.vx; y1=ymin-1; y2=ymax+1; } else { x1=xmin-1; x2=xmax+1; y1=l.m*x1+l.c; y2=l.m*x2+l.c; }
+    s+=`<line x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}" stroke="${l.col||'#4f46e5'}" stroke-width="${l.w||2.2}" ${l.dash?'stroke-dasharray="6 4"':''}/>`;
+  });
+  (o.segs||[]).forEach(g=>{ s+=`<line x1="${X(g.a[0])}" y1="${Y(g.a[1])}" x2="${X(g.b[0])}" y2="${Y(g.b[1])}" stroke="${g.col||'#4f46e5'}" stroke-width="${g.w||2.2}" ${g.dash?'stroke-dasharray="5 4"':''}/>`; });
+  s+=`</g>`;
+  (o.pts||[]).forEach(p=>{
+    if(p.x<xmin||p.x>xmax||p.y<ymin||p.y>ymax) return;
+    s+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="${p.r||4.5}" fill="${p.hollow?'#fff':(p.c||'#059669')}" stroke="${p.c||'#059669'}" stroke-width="2"/>`;
+    if(p.t) s+=`<text x="${X(p.x)+(p.dx!==undefined?p.dx:7)}" y="${Y(p.y)+(p.dy!==undefined?p.dy:-7)}" font-size="11" font-weight="700" fill="${p.c||'#065f46'}" stroke="#fff" stroke-width="3" paint-order="stroke">${p.t}</text>`;
+  });
+  (o.texts||[]).forEach(t=>{ s+=`<text x="${X(t.x)}" y="${Y(t.y)}" font-size="${t.fs||11}" font-weight="700" text-anchor="${t.a||'middle'}" fill="${t.c||'#475569'}" stroke="#fff" stroke-width="3" paint-order="stroke">${t.t}</text>`; });
+  return s+'</svg>';
+}
+function ptStr(x,y){ return '('+fmtN(x)+', '+fmtN(y)+')'; }
+function quadrant(x,y){ if(x===0&&y===0) return 'the origin'; if(x===0) return 'on the $y$-axis'; if(y===0) return 'on the $x$-axis'; return x>0&&y>0?'quadrant I':(x<0&&y>0?'quadrant II':(x<0&&y<0?'quadrant III':'quadrant IV')); }
+
+/* ---- Tab 1: ordered pairs ---- */
+function plUpdate(){
+  const out=document.getElementById('pl1-out'), v=readN(['pl1-x','pl1-y']); if(!v) return bad(out,'Fill in both numbers.');
+  const [x,y]=v; if(Math.abs(x)>7||Math.abs(y)>7) return bad(out,'Keep both numbers between $-7$ and $7$.');
+  const svg=planeSvg({xmin:-7,xmax:7,ymin:-7,ymax:7,pts:[{x:x,y:y,t:'P'+ptStr(x,y),c:'#059669'},{x:y,y:x,t:'Q'+ptStr(y,x),c:'#ea580c',hollow:true,dy:14}],lines:[{m:1,c:0,col:'#cbd5e1',dash:true,w:1.4}],alt:'a point and its swap'});
+  let h=svg+'<p class="mt-2">$P=('+fmtN(x)+','+fmtN(y)+')$ lies in '+quadrant(x,y)+'. Swapping the coordinates gives $Q=('+fmtN(y)+','+fmtN(x)+')$.</p>';
+  h+= (x===y)?'<p class="good-m mt-1">Here $x=y$, so $P$ and $Q$ are the same point. This only happens on the dashed line $y=x$.</p>':'<p class="bad-m mt-1">$P\\ne Q$: the order of the two numbers matters. $Q$ is the mirror image of $P$ in the dashed line $y=x$.</p>';
+  out.innerHTML=h; done(out);
+}
+function plSet(x,y){ document.getElementById('pl1-x').value=x; document.getElementById('pl1-y').value=y; plUpdate(); }
+function parseList(s){ return s.split(',').map(t=>t.trim()).filter(t=>t!=='').map(t=>Number(cleanNum(t))); }
+function cpUpdate(){
+  const out=document.getElementById('cp1-out'); const A=parseList(sv('cp1-a')), B=parseList(sv('cp1-b'));
+  if(!A.length||!B.length||A.concat(B).some(t=>isNaN(t)||t!==Math.round(t)||Math.abs(t)>6)) return bad(out,'Type whole numbers between $-6$ and $6$, separated by commas.');
+  const uA=[...new Set(A)].sort((a,b)=>a-b), uB=[...new Set(B)].sort((a,b)=>a-b);
+  const same=uA.length===uB.length&&uA.every((t,i)=>t===uB[i]);
+  const pts=[]; uA.forEach(a=>uB.forEach(b=>pts.push({x:a,y:b,c:'#4f46e5',r:5.5})));
+  const pts2=[]; if(!same) uB.forEach(b=>uA.forEach(a=>pts2.push({x:b,y:a,c:'#ea580c',hollow:true,r:7})));
+  const svg=planeSvg({xmin:-6,xmax:6,ymin:-6,ymax:6,pts:pts2.concat(pts),alt:'a Cartesian product plotted'});
+  let h=svg+'<p class="mt-2">$A=\\{'+uA.join(',')+'\\}$ has $'+uA.length+'$ elements and $B=\\{'+uB.join(',')+'\\}$ has $'+uB.length+'$, so $A\\times B$ has $'+uA.length+'\\times'+uB.length+'='+(uA.length*uB.length)+'$ ordered pairs (filled dots).</p>';
+  h+= same? '<p class="good-m mt-1">Here $A=B$, so $A\\times B=B\\times A$.</p>' : '<p class="bad-m mt-1">The hollow orange rings show $B\\times A$. The two sets of points are different, so $A\\times B\\ne B\\times A$.</p>';
+  out.innerHTML=h; done(out);
+}
+function cpSet(a,b){ document.getElementById('cp1-a').value=a; document.getElementById('cp1-b').value=b; cpUpdate(); }
+
+/* ---- Tab 2: gradient ---- */
+function grUpdate(){
+  const out=document.getElementById('gr2-out'), v=readN(['gr2-x1','gr2-y1','gr2-x2','gr2-y2']); if(!v) return bad(out,'Fill in all four numbers.');
+  const [x1,y1,x2,y2]=v; if(v.some(t=>Math.abs(t)>9)) return bad(out,'Keep every number between $-9$ and $9$.');
+  if(x1===x2&&y1===y2) return bad(out,'Choose two different points.');
+  const dx=x2-x1, dy=y2-y1;
+  const o={xmin:-10,xmax:10,ymin:-10,ymax:10,pts:[{x:x1,y:y1,t:'A',c:'#059669'},{x:x2,y:y2,t:'B',c:'#059669'}],alt:'two points and the rise and run'};
+  if(dx===0){ o.lines=[{vx:x1}]; let h=planeSvg(o)+'<p class="bad-m mt-2">The run is $0$, so the line is vertical. We cannot divide by zero: a vertical line has <strong>no gradient</strong>. Its equation is $x='+fmtN(x1)+'$.</p>'; out.innerHTML=h; return done(out); }
+  const m=dy/dx, c=y1-m*x1; o.lines=[{m:m,c:c,col:'#c7d2fe',w:2}];
+  o.segs=[{a:[x1,y1],b:[x2,y1],col:'#ea580c',dash:true},{a:[x2,y1],b:[x2,y2],col:'#dc2626',dash:true}];
+  o.texts=[{x:(x1+x2)/2,y:y1+(dy>=0?-0.9:0.9),t:'run '+fmtN(dx),c:'#ea580c'},{x:x2+(dx>=0?1.2:-1.2),y:(y1+y2)/2,t:'rise '+fmtN(dy),c:'#dc2626',a:dx>=0?'start':'end'}];
+  let h=planeSvg(o)+'<p class="mt-2">$m=\\dfrac{\\text{rise}}{\\text{run}}=\\dfrac{y_2-y_1}{x_2-x_1}=\\dfrac{'+fmtN(dy)+'}{'+fmtN(dx)+'}='+nt(m)+'$.</p>';
+  h+= '<p class="mt-1">'+(m>0?'The line goes <strong>up</strong> as you move right (positive gradient).':(m<0?'The line goes <strong>down</strong> as you move right (negative gradient).':'The line is <strong>horizontal</strong> (gradient $0$).'))+'</p>';
+  out.innerHTML=h; done(out);
+}
+function grSet(a,b,c,d){ ['gr2-x1','gr2-y1','gr2-x2','gr2-y2'].forEach((id,i)=>document.getElementById(id).value=[a,b,c,d][i]); grUpdate(); }
+function colUpdate(){
+  const out=document.getElementById('co2-out'), v=readN(['co2-x1','co2-y1','co2-x2','co2-y2','co2-x3','co2-y3']); if(!v) return bad(out,'Fill in all six numbers.');
+  const [x1,y1,x2,y2,x3,y3]=v;
+  if(x1===x2&&x2===x3) return out.innerHTML='<p class="good-m">All three points have the same $x$, so they lie on the vertical line $x='+fmtN(x1)+'$: collinear.</p>', done(out);
+  if(x1===x2||x1===x3||x2===x3) return out.innerHTML='<p class="bad-m">Exactly two of the points share an $x$-value, so one gradient is undefined while the other is not. The points are <strong>not collinear</strong>.</p>', done(out);
+  const m1=(y2-y1)/(x2-x1), m2=(y3-y1)/(x3-x1), ok=Math.abs(m1-m2)<1e-9;
+  let h='<p>$m_{AB}='+nt(m1)+'$ and $m_{AC}='+nt(m2)+'$.</p>';
+  h+= ok?'<p class="good-m mt-1">The gradients are equal, so $A$, $B$, $C$ lie on one straight line (Theorem 99).</p>':'<p class="bad-m mt-1">The gradients differ, so the three points are <strong>not</strong> collinear.</p>';
+  h+=planeSvg({xmin:-10,xmax:10,ymin:-10,ymax:10,pts:[{x:x1,y:y1,t:'A'},{x:x2,y:y2,t:'B'},{x:x3,y:y3,t:'C',c:ok?'#059669':'#dc2626'}],lines:[{m:m1,c:y1-m1*x1,col:'#c7d2fe',w:2}],alt:'three points'});
+  out.innerHTML=h; done(out);
+}
+
+/* ---- Tab 3: y = mx + c ---- */
+function lnUpdate(){
+  const out=document.getElementById('ln3-out'), v=readN(['ln3-m','ln3-c']); if(!v) return bad(out,'Fill in both numbers.');
+  const [m,c]=v; if(Math.abs(m)>8||Math.abs(c)>8) return bad(out,'Keep $m$ and $c$ between $-8$ and $8$.');
+  const pts=[{x:0,y:c,t:'(0, '+fmtN(c)+')',c:'#ea580c'}]; let xi=null;
+  if(Math.abs(m)>1e-12){ xi=-c/m; pts.push({x:xi,y:0,t:'('+fmtN(xi)+', 0)',c:'#7c3aed',dy:-8}); }
+  let h=planeSvg({xmin:-8,xmax:8,ymin:-8,ymax:8,lines:[{m:m,c:c}],pts:pts,alt:'the line y=mx+c'});
+  h+='<p class="mt-2">The set is $\\{(x,y):'+lineEq(m,c)+'\\}$. Gradient $'+nt(m)+'$, $y$-intercept $'+nt(c)+'$'+(xi!==null?', $x$-intercept $'+nt(xi)+'$':', and no $x$-intercept unless $c=0$')+'.</p>';
+  if(Math.abs(c)<1e-12&&Math.abs(m)>1e-12) h+='<p class="good-m mt-1">$c=0$: the line passes through the origin. This is exactly direct variation $y=kx$ from Section 8.3, with $k=m$.</p>';
+  else if(Math.abs(m)<1e-12) h+='<p class="bad-m mt-1">$m=0$: a horizontal line. The output never changes.</p>';
+  else h+='<p class="bad-m mt-1">$c\\ne0$: the line misses the origin, so $y$ is <em>not</em> proportional to $x$ (like the taxi fare $4+2d$).</p>';
+  out.innerHTML=h; done(out);
+}
+function lnSet(m,c){ document.getElementById('ln3-m').value=m; document.getElementById('ln3-c').value=c; lnUpdate(); }
+function reUpdate(){
+  const out=document.getElementById('re3-out'), v=readN(['re3-a','re3-b','re3-d']); if(!v) return bad(out,'Fill in all three numbers.');
+  const [a,b,d]=v; if(a===0&&b===0) return bad(out,'$a$ and $b$ cannot both be $0$.');
+  const term=(k,s)=>k===1?s:(k===-1?'-'+s:fmtN(k)+s);
+  let eq=(a!==0?term(a,'x'):'')+(b!==0?((b<0||a===0?'':'+')+term(b,'y')):'')+'='+fmtN(d);
+  if(b===0) return out.innerHTML='<p>$'+eq+'$ gives $x='+nt(d/a)+'$, a <strong>vertical</strong> line. It cannot be written as $y=mx+c$.</p>', done(out);
+  const m=-a/b, c=d/b;
+  let h='<p>$'+eq+'$</p><ol class="list-decimal pl-5 text-sm space-y-1"><li>Move the $x$ term: $'+term(b,'y')+'='+(a!==0?(a>0?'-':'')+term(Math.abs(a),'x')+(d<0?'-':'+')+fmtN(Math.abs(d)):fmtN(d))+'$.</li><li>Divide every term by $'+fmtN(b)+'$: $'+lineEq(m,c)+'$.</li></ol>';
+  h+='<p class="mt-1">Gradient $'+nt(m)+'$, $y$-intercept $'+nt(c)+'$'+(a!==0?', $x$-intercept $'+nt(d/a)+'$':'')+'.</p>';
+  out.innerHTML=h; done(out);
+}
+
+/* ---- Tab 4: building an equation ---- */
+function lbMode(){ const md=sv('lb4-mode'); document.getElementById('lb4-q-wrap').style.display= md==='0'?'':'none'; document.getElementById('lb4-plab').textContent= md==='0'?'second point':'gradient'; lbUpdate(); }
+function lbUpdate(){
+  const out=document.getElementById('lb4-out'), md=sv('lb4-mode'); const ids= md==='0'?['lb4-x1','lb4-y1','lb4-p','lb4-q']:['lb4-x1','lb4-y1','lb4-p']; const v=readN(ids); if(!v) return bad(out,'Fill in every box.');
+  const x1=v[0], y1=v[1]; let m, steps=[], x2, y2;
+  if(md==='0'){ x2=v[2]; y2=v[3]; if(x1===x2&&y1===y2) return bad(out,'Choose two different points.'); if(x1===x2) return out.innerHTML='<p class="bad-m">Same $x$-value: the line is vertical, $x='+fmtN(x1)+'$.</p>', done(out);
+    m=(y2-y1)/(x2-x1); steps.push('Gradient: $m=\\dfrac{'+fmtN(y2)+'-'+(y1<0?'('+fmtN(y1)+')':fmtN(y1))+'}{'+fmtN(x2)+'-'+(x1<0?'('+fmtN(x1)+')':fmtN(x1))+'}='+nt(m)+'$.'); }
+  else { m=v[2]; steps.push('Gradient given: $m='+nt(m)+'$.'); }
+  const c=y1-m*x1;
+  steps.push('Put $y='+nt(m)+'x+c$ through $('+fmtN(x1)+','+fmtN(y1)+')$: $'+fmtN(y1)+'='+nt(m)+'\\times'+(x1<0?'('+fmtN(x1)+')':fmtN(x1))+'+c$, so $c='+nt(c)+'$.');
+  steps.push('The line is $'+lineEq(m,c)+'$.');
+  const pts=[{x:x1,y:y1,t:'A'}]; if(md==='0') pts.push({x:x2,y:y2,t:'B'});
+  const h=planeSvg({xmin:-10,xmax:10,ymin:-10,ymax:10,lines:[{m:m,c:c}],pts:pts,alt:'the line built from the data'})+'<ol class="list-decimal pl-5 text-sm space-y-1 mt-2">'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol>';
+  out.innerHTML=h; done(out);
+}
+
+/* ---- Tab 5: lattice points ---- */
+function ltUpdate(){
+  const out=document.getElementById('lt5-out'), v=readN(['lt5-a','lt5-b']); if(!v) return bad(out,'Fill in both numbers.');
+  const [a,b]=v; if(a!==Math.round(a)||b!==Math.round(b)||a<1||b<1||a>12||b>12) return bad(out,'Use whole numbers from $1$ to $12$.');
+  const g=gcd(a,b), pts=[];
+  for(let k=0;k<=g;k++) pts.push({x:k*a/g,y:k*b/g,c:'#dc2626',r:5});
+  const grid=[]; for(let x=0;x<=12;x++) for(let y=0;y<=12;y++) grid.push({x:x,y:y,c:'#cbd5e1',r:1.8});
+  const svg=planeSvg({xmin:-1,xmax:13,ymin:-1,ymax:13,u:22,pts:grid.concat(pts),segs:[{a:[0,0],b:[a,b],col:'#4f46e5'}],alt:'lattice points on a segment'});
+  let h=svg+'<p class="mt-2">$\\gcd('+a+','+b+')='+g+'$, so the segment from $(0,0)$ to $('+a+','+b+')$ passes through exactly $'+g+'+1='+(g+1)+'$ lattice points (red), counting both ends.</p>';
+  h+= g===1?'<p class="bad-m mt-1">The gcd is $1$: the segment touches no lattice point except its two ends.</p>':'<p class="good-m mt-1">The points are spaced by the step $\\left('+(a/g)+','+(b/g)+'\\right)$, the reduced form of $('+a+','+b+')$.</p>';
+  out.innerHTML=h; done(out);
+}
+function ltSet(a,b){ document.getElementById('lt5-a').value=a; document.getElementById('lt5-b').value=b; ltUpdate(); }
+function initWidgets(){ plUpdate(); cpUpdate(); grUpdate(); colUpdate(); lnUpdate(); reUpdate(); lbUpdate(); ltUpdate(); }
+
+const CQ=R`<span class="qlabel">Competition-style question</span>`;
+const NUMF2=R`Give an exact answer: a whole number, a decimal or a fraction such as 3/4.`;
+const PTF=R`Type the point as $(x,y)$, for example (3,-2). Decimals and fractions such as 1/2 are allowed.`;
+const ALGF=R`Type $y$ in terms of $x$ using * for multiplication, / for division and ^ for powers, for example 3*x-1 or 3*x/2+4. Do not type "y=".`;
+EX.t1=[
+ { level:'A. Ordered pairs and Cartesian products', id:'t1q1', type:'num', q:R`$A$ has $5$ elements and $B$ has $4$ elements. How many ordered pairs are in $A\times B$? ${NUMF2}`, ans:20,
+   sol:S([R`Theorem 98: $|A\times B|=|A|\times|B|$.`,R`$5\times4=\mathbf{20}$.`]) },
+ { id:'t1q2', type:'num', q:R`$A=\{a,b,c\}$ and $B=\{1,2,3,4,5,6,7\}$. How many elements does $B\times A$ have? ${NUMF2}`, ans:21,
+   sol:S([R`$|B|=7$ and $|A|=3$.`,R`$|B\times A|=7\times3=\mathbf{21}$. (The same count as $A\times B$, though the two sets are different.)`]) },
+ { id:'t1q3', type:'pt', q:R`A point is $4$ units to the left of the $y$-axis and $6$ units above the $x$-axis. Write its coordinates. ${PTF}`, ans:[-4,6],
+   sol:S([R`Technique 249: across first. Left $4$ means $x=-4$.`,R`Up $6$ means $y=6$. The point is $\mathbf{(-4,6)}$, in quadrant II.`]) },
+ { id:'t1q4', type:'pt', q:R`The point $P=(-2,4)$ has its two coordinates swapped. Write the new point. ${PTF}`, ans:[4,-2],
+   sol:S([R`Swapping gives $(4,-2)$.`,R`Ordered pairs are equal only when both coordinates match, so $(4,-2)\ne(-2,4)$. The new point is $\mathbf{(4,-2)}$.`]) },
+ { level:'B. Sets of points', id:'t1q5', type:'mc', q:R`Which description fits the set $\{(x,y):y=3\}$?`, opts:[R`The horizontal line through $(0,3)$`,R`The vertical line through $(3,0)$`,R`The single point $(3,3)$`,R`The diagonal line $y=x$`], ans:0,
+   sol:S([R`Technique 250: the rule only restricts $y$. Every point whose $y$-coordinate is $3$ is included, whatever $x$ is.`,R`That is the horizontal line through $(0,3)$.`]) },
+ { id:'t1q6', type:'mc', q:R`Which point belongs to $\{(x,y):y=2x-1\}$?`, opts:[R`$(3,5)$`,R`$(2,5)$`,R`$(1,3)$`,R`$(0,1)$`], ans:0,
+   sol:S([R`Technique 251: substitute each point.`,R`$(3,5)$: $2(3)-1=5$ &#10003;. $(2,5)$: $3\ne5$. $(1,3)$: $1\ne3$. $(0,1)$: $-1\ne1$.`]) },
+ { id:'t1q7', type:'num', q:R`How many of the points $(1,2)$, $(2,4)$, $(3,6)$, $(4,9)$, $(5,10)$ belong to $\{(x,y):y=2x\}$? ${NUMF2}`, ans:4,
+   sol:S([R`Check $y=2x$ for each point.`,R`$(1,2)$ yes, $(2,4)$ yes, $(3,6)$ yes, $(4,9)$ no ($2\times4=8$), $(5,10)$ yes.`,R`**4** points.`.replace('**4**','<strong>4</strong>')]) },
+ { level:'C. Counting and reasoning', id:'t1q8', type:'num', q:R`$A=\{1,2,3,4\}$ and $B=\{2,4,6\}$. How many pairs $(a,b)\in A\times B$ have $a\lt b$? ${NUMF2}`, ans:8,
+   sol:S([R`Technique 248: go row by row.`,R`$a=1$: $b=2,4,6$ ($3$). $a=2$: $b=4,6$ ($2$). $a=3$: $b=4,6$ ($2$). $a=4$: $b=6$ ($1$).`,R`Total $3+2+2+1=\mathbf8$.`]) },
+ { id:'t1q9', type:'mc', q:R`$A=\{1,2\}$. For which of these sets $B$ is $A\times B=B\times A$?`, opts:[R`$B=\{2,1\}$`,R`$B=\{1,2,3\}$`,R`$B=\{1\}$`,R`$B=\{2\}$`], ans:0,
+   sol:S([R`Theorem 98(2): for non-empty sets, $A\times B=B\times A$ exactly when $A=B$.`,R`$\{2,1\}=\{1,2\}$ because order does not matter in a set (Chapter 1). So the first option works; the others are different sets.`]) },
+ { id:'t1q10', type:'num', q:R`${CQ} Consider the points $(x,y)$ with $x$ and $y$ both whole numbers from $1$ to $10$. How many of them satisfy $y\gt x$? ${NUMF2}`, ans:45,
+   sol:S([R`Count by the value of $x$: if $x=1$ then $y=2,\dots,10$ ($9$ choices); $x=2$ gives $8$; $\dots$; $x=9$ gives $1$; $x=10$ gives $0$.`,R`$9+8+\dots+1=\mathbf{45}$. (Check: the $100$ points split into $y\gt x$, $y\lt x$ and $y=x$, and by symmetry the first two are equal: $\frac{100-10}{2}=45$.)`]) }
+];
+EX.t2=[
+ { level:'A. Gradient from two points', id:'t2q1', type:'num', q:R`Find the gradient of the line through $(1,2)$ and $(4,11)$. ${NUMF2}`, ans:3,
+   sol:S([R`Technique 252: $m=\dfrac{11-2}{4-1}=\dfrac93$.`,R`$m=\mathbf3$.`]) },
+ { id:'t2q2', type:'num', q:R`Find the gradient of the line through $(-2,5)$ and $(3,-5)$. ${NUMF2}`, ans:-2,
+   sol:S([R`$m=\dfrac{-5-5}{3-(-2)}=\dfrac{-10}{5}$.`,R`$m=\mathbf{-2}$: the line goes downhill.`]) },
+ { id:'t2q3', type:'num', q:R`${planeSvg({xmin:-4,xmax:5,ymin:-4,ymax:6,u:30,lines:[{m:1.5,c:-0.5}],pts:[{x:-1,y:-2,t:'(-1,-2)',dx:-62,dy:16},{x:3,y:4,t:'(3,4)'}],alt:'a line through (-1,-2) and (3,4)'})}<p class="mt-2">The line in the picture passes through the marked lattice points. Find its gradient. ${NUMF2}</p>`, ans:1.5,
+   sol:S([R`Technique 253: from $(-1,-2)$ to $(3,4)$ the run is $4$ and the rise is $6$.`,R`$m=\dfrac64=\mathbf{\dfrac32}$.`]) },
+ { id:'t2q4', type:'num', q:R`Find the gradient of the line through $(0,-3)$ and $(6,-3)$. ${NUMF2}`, ans:0,
+   sol:S([R`The rise is $-3-(-3)=0$, so $m=\dfrac06=\mathbf0$.`,R`The line is horizontal.`]) },
+ { level:'B. Collinear points and missing coordinates', id:'t2q5', type:'mc', q:R`Which pair of points lies on a line that has <strong>no gradient</strong>?`, opts:[R`$(2,5)$ and $(7,5)$`,R`$(3,1)$ and $(3,7)$`,R`$(0,0)$ and $(4,4)$`,R`$(1,2)$ and $(2,1)$`], ans:1,
+   sol:S([R`A line has no gradient when the run is $0$, that is when both points have the same $x$-coordinate.`,R`$(3,1)$ and $(3,7)$ give run $0$: the vertical line $x=3$. The first pair is horizontal (gradient $0$).`]) },
+ { id:'t2q6', type:'num', q:R`A line with gradient $2$ passes through $(1,3)$ and $(5,k)$. Find $k$. ${NUMF2}`, ans:11,
+   sol:S([R`Technique 254: $\dfrac{k-3}{5-1}=2$.`,R`$k-3=8$, so $k=\mathbf{11}$.`]) },
+ { id:'t2q7', type:'mc', q:R`Which three points are collinear?`, opts:[R`$(0,0)$, $(1,2)$, $(3,5)$`,R`$(1,1)$, $(2,3)$, $(4,7)$`,R`$(0,1)$, $(2,2)$, $(4,4)$`,R`$(1,5)$, $(2,3)$, $(3,2)$`], ans:1,
+   sol:S([R`Technique 255: compare $m_{AB}$ and $m_{AC}$ from the first point.`,R`Second option: $m_{AB}=\dfrac{3-1}{2-1}=2$ and $m_{AC}=\dfrac{7-1}{4-1}=2$. Equal, so collinear.`,R`The others: $2$ vs $\frac53$; $\frac12$ vs $\frac34$; $-2$ vs $-\frac32$.`]) },
+ { id:'t2q8', type:'num', q:R`The points $A(0,1)$, $B(2,5)$ and $C(5,k)$ are collinear. Find $k$. ${NUMF2}`, ans:11,
+   sol:S([R`$m_{AB}=\dfrac{5-1}{2-0}=2$.`,R`$m_{AC}=\dfrac{k-1}{5}=2$, so $k=\mathbf{11}$.`]) },
+ { level:'C. Apply and reason', id:'t2q9', type:'num', q:R`A road climbs $36$ m over a horizontal distance of $600$ m. Its gradient is often quoted as a percentage. What is the gradient as a percentage? ${NUMF2}`, ans:6,
+   sol:S([R`$m=\dfrac{36}{600}=0.06$.`,R`As a percentage, $0.06=\mathbf6\%$.`]) },
+ { id:'t2q10', type:'num', q:R`${CQ} The points $A(1,2)$, $B(4,8)$ and $C(7,k)$ lie on a straight line. Find $k$. ${NUMF2}`, ans:14,
+   sol:S([R`$m_{AB}=\dfrac{8-2}{4-1}=2$ (Theorem 99: collinear points share one gradient).`,R`$m_{AC}=\dfrac{k-2}{6}=2$ gives $k-2=12$, so $k=\mathbf{14}$.`]) }
+];
+EX.t3=[
+ { level:'A. Reading the equation', id:'t3q1', type:'num', q:R`The point $(4,k)$ lies on the line $y=3x-7$. Find $k$. ${NUMF2}`, ans:5,
+   sol:S([R`Technique 251: substitute $x=4$.`,R`$k=3(4)-7=\mathbf5$.`]) },
+ { id:'t3q2', type:'num', q:R`What is the gradient of the line $y=-2x+9$? ${NUMF2}`, ans:-2,
+   sol:S([R`Technique 256: the number multiplying $x$ is the gradient.`,R`$m=\mathbf{-2}$.`]) },
+ { id:'t3q3', type:'num', q:R`Find the $y$-intercept of the line $4y=8x+12$. ${NUMF2}`, ans:3,
+   sol:S([R`Technique 257: divide every term by $4$: $y=2x+3$.`,R`The $y$-intercept is $\mathbf3$.`]) },
+ { id:'t3q4', type:'num', q:R`Find the gradient of the line $3x+4y=12$. ${NUMF2}`, ans:-0.75,
+   sol:S([R`$4y=-3x+12$, so $y=-\dfrac34x+3$.`,R`$m=\mathbf{-\dfrac34}=-0.75$.`]) },
+ { id:'t3q5', type:'num', q:R`Find the $x$-intercept of the line $3x+4y=12$. ${NUMF2}`, ans:4,
+   sol:S([R`Technique 258: put $y=0$.`,R`$3x=12$, so $x=\mathbf4$.`]) },
+ { level:'B. Choosing and rearranging', id:'t3q6', type:'mc', q:R`Which line has gradient $2$ and passes through $(0,-5)$?`, opts:[R`$y=-5x+2$`,R`$y=2x+5$`,R`$y=2x-5$`,R`$y=5x-2$`], ans:2,
+   sol:S([R`Gradient $2$ means $y=2x+c$. Passing through $(0,-5)$ means $c=-5$ (Theorem 100).`,R`$y=2x-5$.`]) },
+ { id:'t3q7', type:'alg', q:R`Rearrange $2y-6x=8$ to write $y$ in terms of $x$. ${ALGF}`, ans:'3*x+4',
+   sol:S([R`Technique 257: add $6x$ to both sides: $2y=6x+8$.`,R`Divide every term by $2$: $y=\mathbf{3x+4}$.`]) },
+ { id:'t3q8', type:'mc', q:R`Which point lies on the line $y=4x-2$?`, opts:[R`$(3,10)$`,R`$(2,10)$`,R`$(5,21)$`,R`$(-1,2)$`], ans:0,
+   sol:S([R`Substitute each point.`,R`$(3,10)$: $4(3)-2=10$ &#10003;. $(2,10)$: $6\ne10$. $(5,21)$: $18\ne21$. $(-1,2)$: $-6\ne2$.`]) },
+ { level:'C. Apply and reason', id:'t3q9', type:'num', q:R`A line meets the $x$-axis at $(6,0)$ and the $y$-axis at $(0,-3)$. Find its gradient. ${NUMF2}`, ans:0.5,
+   sol:S([R`Technique 252: $m=\dfrac{0-(-3)}{6-0}=\dfrac36$.`,R`$m=\mathbf{\dfrac12}$.`]) },
+ { id:'t3q10', type:'num', q:R`${CQ} The line $5x+12y=60$ and the two axes enclose a triangle. Find its area. ${NUMF2}`, ans:30,
+   sol:S([R`Technique 258: $x=0$ gives $y=5$; $y=0$ gives $x=12$.`,R`The axes meet at a right angle, so the area is $\dfrac12\times12\times5=\mathbf{30}$.`]) }
+];
+EX.t4=[
+ { level:'A. Building the equation', id:'t4q1', type:'alg', q:R`Find the line with gradient $3$ through $(2,5)$. ${ALGF}`, ans:'3*x-1',
+   sol:S([R`Technique 260: $y=3x+c$ and $5=3(2)+c$.`,R`$c=-1$, so $y=\mathbf{3x-1}$.`]) },
+ { id:'t4q2', type:'alg', q:R`Find the line with gradient $-2$ through $(1,4)$. ${ALGF}`, ans:'-2*x+6',
+   sol:S([R`$4=-2(1)+c$, so $c=6$.`,R`$y=\mathbf{-2x+6}$.`]) },
+ { id:'t4q3', type:'alg', q:R`Find the line through $(0,2)$ and $(4,10)$. ${ALGF}`, ans:'2*x+2',
+   sol:S([R`Technique 261: $m=\dfrac{10-2}{4-0}=2$.`,R`$(0,2)$ is the $y$-intercept, so $c=2$ and $y=\mathbf{2x+2}$.`]) },
+ { id:'t4q4', type:'alg', q:R`Find the line through $(1,1)$ and $(3,7)$. ${ALGF}`, ans:'3*x-2',
+   sol:S([R`$m=\dfrac{7-1}{3-1}=3$.`,R`$1=3(1)+c$ gives $c=-2$. So $y=\mathbf{3x-2}$. (Check with $(3,7)$: $3\cdot3-2=7$ &#10003;.)`]) },
+ { level:'B. Using the line', id:'t4q5', type:'num', q:R`Find the $y$-intercept of the line through $(-1,4)$ and $(2,-2)$. ${NUMF2}`, ans:2,
+   sol:S([R`$m=\dfrac{-2-4}{2-(-1)}=-2$.`,R`$4=-2(-1)+c$ gives $c=\mathbf2$.`]) },
+ { id:'t4q6', type:'mc', q:R`Which equation is the line through $(0,5)$ and $(5,0)$?`, opts:[R`$y=x+5$`,R`$y=5-x$`,R`$y=5x$`,R`$y=x-5$`], ans:1,
+   sol:S([R`$m=\dfrac{0-5}{5-0}=-1$ and the $y$-intercept is $5$.`,R`$y=-x+5=5-x$.`]) },
+ { id:'t4q7', type:'num', q:R`A line passes through $(2,3)$ and $(6,11)$. Find $y$ when $x=10$. ${NUMF2}`, ans:19,
+   sol:S([R`$m=\dfrac{11-3}{6-2}=2$ and $3=2(2)+c$ gives $c=-1$, so $y=2x-1$.`,R`At $x=10$: $y=\mathbf{19}$.`]) },
+ { id:'t4q8', type:'pt', q:R`The line through $(1,3)$ and $(3,7)$ crosses the $x$-axis. Find the point where it does. ${PTF}`, ans:[-0.5,0],
+   sol:S([R`$m=\dfrac{7-3}{3-1}=2$, $3=2(1)+c$, so $y=2x+1$.`,R`Technique 263: put $y=0$: $2x+1=0$, $x=-\tfrac12$. The point is $\mathbf{\left(-\tfrac12,0\right)}$.`]) },
+ { level:'C. Apply and reason', id:'t4q9', type:'num', q:R`A car hire costs $60$ dollars for $2$ days and $100$ dollars for $4$ days. The cost is a linear function of the number of days. What does it cost for $7$ days? ${NUMF2}`, ans:160,
+   sol:S([R`Technique 264: points $(2,60)$ and $(4,100)$ give $m=\dfrac{40}{2}=20$ dollars per day.`,R`$60=20(2)+c$, so $c=20$: a fixed fee of $20$ dollars. $y=20x+20$.`,R`For $7$ days: $20(7)+20=\mathbf{160}$ dollars.`]) },
+ { id:'t4q10', type:'num', q:R`${CQ} The line $y=mx+c$ passes through $(1,5)$ and $(3,11)$. Find $m+c$. ${NUMF2}`, ans:5,
+   sol:S([R`$m=\dfrac{11-5}{3-1}=3$.`,R`$5=3(1)+c$ gives $c=2$.`,R`$m+c=\mathbf5$.`]) }
+];
+EX.t5=[
+ { level:'A. Lattice points on a segment', id:'t5q1', type:'num', q:R`How many lattice points (including both ends) lie on the segment from $(0,0)$ to $(20,15)$? ${NUMF2}`, ans:6,
+   sol:S([R`Technique 265: $\gcd(20,15)=5$.`,R`$5+1=\mathbf6$ points, spaced by the step $(4,3)$.`]) },
+ { id:'t5q2', type:'num', q:R`How many lattice points (including both ends) lie on the segment from $(2,3)$ to $(14,21)$? ${NUMF2}`, ans:7,
+   sol:S([R`Run $=12$, rise $=18$, $\gcd(12,18)=6$.`,R`$6+1=\mathbf7$ points.`]) },
+ { id:'t5q3', type:'num', q:R`${CQ} How many points with whole-number coordinates lie on the segment from $(0,0)$ to $(84,126)$, including both ends? ${NUMF2}`, ans:43,
+   sol:S([R`$84=2^2\cdot3\cdot7$ and $126=2\cdot3^2\cdot7$, so $\gcd=2\cdot3\cdot7=42$.`,R`Theorem 102: $42+1=\mathbf{43}$ points.`]) },
+ { id:'t5q4', type:'mc', q:R`The segment from $(0,0)$ to $(a,b)$ has exactly one lattice point strictly between its ends. Which $(a,b)$ could it be?`, opts:[R`$(4,6)$`,R`$(3,5)$`,R`$(6,9)$`,R`$(5,10)$`], ans:0,
+   sol:S([R`Exactly one point strictly between means $g+1=3$ points in all, so $g=2$.`,R`$\gcd(4,6)=2$ &#10003;. The others have $\gcd=1,3,5$.`]) },
+ { level:'B. Areas and intercepts', id:'t5q5', type:'num', q:R`The line $3x+2y=12$ and the axes enclose a triangle. Find its area. ${NUMF2}`, ans:12,
+   sol:S([R`Technique 266: $x=0$ gives $y=6$; $y=0$ gives $x=4$.`,R`Area $=\dfrac12\times4\times6=\mathbf{12}$.`]) },
+ { id:'t5q6', type:'num', q:R`The line $y=2x-6$ and the axes enclose a triangle. Find its area. ${NUMF2}`, ans:9,
+   sol:S([R`$y=0$ gives $x=3$; $x=0$ gives $y=-6$.`,R`Lengths are the absolute values: $\dfrac12\times3\times6=\mathbf9$.`]) },
+ { id:'t5q7', type:'num', q:R`${CQ} How many pairs of positive whole numbers $(x,y)$ satisfy $3x+5y=100$? ${NUMF2}`, ans:6,
+   sol:S([R`Technique 268: $(5,17)$ is one solution since $15+85=100$.`,R`The others are $(5+5t,17-3t)$: $(10,14),(15,11),(20,8),(25,5),(30,2)$. The next would have $y=-1$, and $t=-1$ gives $x=0$.`,R`There are $\mathbf6$ solutions.`]) },
+ { id:'t5q8', type:'num', q:R`${CQ} Find the area of the triangle with vertices $(0,0)$, $(6,2)$ and $(2,6)$. ${NUMF2}`, ans:16,
+   sol:S([R`Technique 267: the enclosing square is $6\times6=36$.`,R`Corner triangles: $\frac12\cdot6\cdot2=6$, $\frac12\cdot2\cdot6=6$, $\frac12\cdot4\cdot4=8$.`,R`Area $=36-20=\mathbf{16}$.`]) },
+ { level:'C. Challenge', id:'t5q9', type:'num', q:R`A line with positive gradient passes through $(4,0)$. Together with the axes it encloses a triangle of area $24$. Find its gradient. ${NUMF2}`, ans:3,
+   sol:S([R`Let the gradient be $m$. The line is $y=m(x-4)$, so the $y$-intercept is $-4m$ (a length $4m$ since $m\gt0$).`,R`Area $=\dfrac12\times4\times4m=8m=24$, so $m=\mathbf3$ (the line is $y=3x-12$).`]) },
+ { id:'t5q10', type:'num', q:R`${CQ} The diagonal of a $12$ by $18$ rectangle drawn on unit squares passes through the inside of how many unit squares? ${NUMF2}`, ans:24,
+   sol:S([R`The diagonal enters a new square each time it crosses a grid line, and it starts inside one square.`,R`Vertical lines strictly inside: $18-1=17$. Horizontal lines strictly inside: $12-1=11$. At each of the $\gcd(18,12)-1=5$ interior lattice points it crosses a vertical and a horizontal line at the same instant, so those $5$ were counted twice.`,R`Squares $=1+17+11-5=\mathbf{24}$, which is $18+12-6$.`]) }
+];
+EX.t6=[
+ { level:'A. The plane', id:'h1', type:'num', q:R`$A=\{a,b,c\}$ and $B=\{1,2,3,4,5\}$. How many elements does $B\times A$ have? ${NUMF2}`, ans:15,
+   sol:S([R`Theorem 98: $5\times3=\mathbf{15}$.`]) },
+ { id:'h2', type:'pt', q:R`A point is $5$ units to the right of the $y$-axis and $2$ units below the $x$-axis. Write its coordinates. ${PTF}`, ans:[5,-2],
+   sol:S([R`Across $5$ to the right: $x=5$. Down $2$: $y=-2$.`,R`The point is $\mathbf{(5,-2)}$, in quadrant IV.`]) },
+ { id:'h3', type:'mc', q:R`Which statement is true?`, opts:[R`$(2,7)=(7,2)$`,R`$\{2,7\}=\{7,2\}$`,R`$\{2,7\}\times\{1\}=\{1\}\times\{2,7\}$`,R`$(2,7)$ and $(7,2)$ are the same point`], ans:1,
+   sol:S([R`A set does not care about order, so $\{2,7\}=\{7,2\}$.`,R`An ordered pair does: $(2,7)\ne(7,2)$. And $\{2,7\}\times\{1\}$ has pairs $(2,1),(7,1)$, while $\{1\}\times\{2,7\}$ has $(1,2),(1,7)$.`]) },
+ { level:'B. Gradient and equations', id:'h4', type:'num', q:R`Find the gradient of the line through $(-3,7)$ and $(1,-1)$. ${NUMF2}`, ans:-2,
+   sol:S([R`$m=\dfrac{-1-7}{1-(-3)}=\dfrac{-8}{4}=\mathbf{-2}$.`]) },
+ { id:'h5', type:'num', q:R`The points $A(1,1)$, $B(3,6)$ and $C(7,k)$ are collinear. Find $k$. ${NUMF2}`, ans:16,
+   sol:S([R`$m_{AB}=\dfrac{6-1}{3-1}=2.5$.`,R`$\dfrac{k-1}{7-1}=2.5$ gives $k-1=15$, so $k=\mathbf{16}$.`]) },
+ { id:'h6', type:'num', q:R`A road sign warns of an $8\%$ gradient. How many metres does the road rise over a horizontal distance of $250$ m? ${NUMF2}`, ans:20,
+   sol:S([R`Gradient $=0.08=\dfrac{\text{rise}}{250}$.`,R`Rise $=0.08\times250=\mathbf{20}$ m.`]) },
+ { id:'h7', type:'num', q:R`Find the gradient of the line $6x-2y=10$. ${NUMF2}`, ans:3,
+   sol:S([R`Technique 257: $-2y=-6x+10$, divide by $-2$: $y=3x-5$.`,R`$m=\mathbf3$.`]) },
+ { id:'h8', type:'num', q:R`Find the $y$-intercept of the line $2x+5y=20$. ${NUMF2}`, ans:4,
+   sol:S([R`Put $x=0$: $5y=20$, so $y=\mathbf4$.`]) },
+ { id:'h9', type:'num', q:R`Find the $x$-intercept of the line $y=-3x+12$. ${NUMF2}`, ans:4,
+   sol:S([R`Put $y=0$: $3x=12$, so $x=\mathbf4$.`]) },
+ { id:'h10', type:'alg', q:R`Rearrange $4y+8x=20$ to write $y$ in terms of $x$. ${ALGF}`, ans:'-2*x+5',
+   sol:S([R`$4y=-8x+20$.`,R`Divide every term by $4$: $y=\mathbf{-2x+5}$.`]) },
+ { id:'h11', type:'alg', q:R`Find the line with gradient $4$ through $(1,-3)$. ${ALGF}`, ans:'4*x-7',
+   sol:S([R`$-3=4(1)+c$ gives $c=-7$.`,R`$y=\mathbf{4x-7}$.`]) },
+ { id:'h12', type:'alg', q:R`Find the line through $(-2,1)$ and $(4,10)$. ${ALGF}`, ans:'3*x/2+4',
+   sol:S([R`$m=\dfrac{10-1}{4-(-2)}=\dfrac96=\dfrac32$.`,R`$1=\dfrac32(-2)+c$ gives $c=4$.`,R`$y=\mathbf{\dfrac32x+4}$.`]) },
+ { id:'h13', type:'num', q:R`A line passes through $(1,5)$ and $(4,-1)$. Find $y$ when $x=10$. ${NUMF2}`, ans:-13,
+   sol:S([R`$m=\dfrac{-1-5}{4-1}=-2$ and $5=-2(1)+c$ gives $c=7$: $y=-2x+7$.`,R`At $x=10$: $y=\mathbf{-13}$.`]) },
+ { id:'h14', type:'num', q:R`A gym charges $150$ dollars for $3$ months and $310$ dollars for $7$ months, and the cost is linear in the number of months. What does $12$ months cost? ${NUMF2}`, ans:510,
+   sol:S([R`Points $(3,150)$ and $(7,310)$: $m=\dfrac{160}{4}=40$ dollars per month.`,R`$150=40(3)+c$ gives $c=30$ (a joining fee).`,R`$12$ months: $40(12)+30=\mathbf{510}$ dollars.`]) },
+ { level:'C. Lattice points and areas', id:'h15', type:'num', q:R`How many lattice points (including both ends) lie on the segment from $(0,0)$ to $(36,60)$? ${NUMF2}`, ans:13,
+   sol:S([R`$\gcd(36,60)=12$.`,R`$12+1=\mathbf{13}$.`]) },
+ { id:'h16', type:'num', q:R`The line $2x+3y=18$ and the axes enclose a triangle. Find its area. ${NUMF2}`, ans:27,
+   sol:S([R`$x=0$ gives $y=6$; $y=0$ gives $x=9$.`,R`Area $=\dfrac12\times9\times6=\mathbf{27}$.`]) },
+ { id:'h17', type:'num', q:R`How many pairs of positive whole numbers $(x,y)$ satisfy $4x+7y=60$? ${NUMF2}`, ans:2,
+   sol:S([R`Try $y=1,2,\dots$ until $60-7y$ is a positive multiple of $4$: $y=4$ gives $32$, so $x=8$; $y=8$ gives $4$, so $x=1$.`,R`The solutions are $(8,4)$ and $(1,8)$, so $\mathbf2$ pairs. (Step: $(x,y)\to(x-7,y+4)$.)`]) },
+ { id:'h18', type:'num', q:R`${CQ} The diagonal of a $20$ by $30$ rectangle drawn on unit squares passes through the inside of how many unit squares? ${NUMF2}`, ans:40,
+   sol:S([R`Use the idea from Tab 5, Technique 265 (extension): squares $=m+n-\gcd(m,n)$.`,R`$20+30-\gcd(20,30)=20+30-10=\mathbf{40}$.`]) }
+];
+const CONCEPTS={
+ pl:{label:'The plane and ordered pairs',tab:'t1',where:'Tab 1, Theorem 98 and Techniques 248 to 251',
+   tips:['An ordered pair $(x,y)$: first number across, second number up. Swapping them gives a different point.','$|A\\times B|=|A|\\times|B|$, but $A\\times B\\ne B\\times A$ unless $A=B$.','To test a point, substitute into the rule and see if the statement is true.']},
+ gr:{label:'Gradient and collinear points',tab:'t2',where:'Tab 2, Theorem 99 and Techniques 252 to 255',
+   tips:['Gradient is rise over run: subtract $y$-values and $x$-values <strong>in the same order</strong>.','Collinear points share one gradient: compare $m_{AB}$ and $m_{AC}$.','A vertical line has no gradient (run $0$); a horizontal line has gradient $0$.']},
+ eq:{label:'The line y = mx + c',tab:'t3',where:'Tab 3, Theorem 100 and Techniques 256 to 259',
+   tips:['Rearrange into $y=\\ldots$ first, dividing <strong>every</strong> term.','$y$-intercept: put $x=0$. $x$-intercept: put $y=0$.','A line through the origin ($c=0$) is direct variation $y=kx$.']},
+ fd:{label:'Finding the equation of a line',tab:'t4',where:'Tab 4, Theorem 101 and Techniques 260 to 264',
+   tips:['Two points: gradient first, then substitute one point to find $c$, then check with the other.','Interpret $m$ (rate, with units) and $c$ (starting value) in the story.','To find where a line meets the $x$-axis, put $y=0$.']},
+ lt:{label:'Lattice points and applications (E)',tab:'t5',where:'Tab 5, Theorem 102 and Techniques 265 to 268',
+   tips:['Lattice points on a segment: $\\gcd(\\text{run},\\text{rise})+1$.','Triangle with the axes: $\\frac12\\times$ the two intercepts (as lengths).','For whole-number solutions of $ax+by=d$, find one and step by $(b,-a)$.']}
+};
+const SKILLS={
+ U:{label:'Understand (definitions and properties)',tips:['Before choosing an answer, <strong>explain the idea in one full sentence</strong> in your own words, then match it to an option.']},
+ C:{label:'Compute (carry out a method)',tips:['Cover the worked example, redo it yourself, then compare line by line. <strong>Write every step</strong> rather than doing it in your head.']},
+ A:{label:'Apply (use it in a problem or context)',tips:['Underline what is <strong>given</strong> and what is <strong>asked</strong>, turn the story into points on a graph or an equation, and only then calculate. Check that the answer makes sense in the story.']},
+ Rz:{label:'Reason (multi-step and challenge problems)',tips:['Break the problem into small steps. After each step ask &ldquo;what does this tell me?&rdquo; and draw a quick sketch on a grid.']}
+};
+const TAGS={
+ t1q1:['pl','C'],t1q2:['pl','C'],t1q3:['pl','C'],t1q4:['pl','U'],t1q5:['pl','U'],t1q6:['pl','C'],t1q7:['pl','C'],t1q8:['pl','Rz'],t1q9:['pl','U'],t1q10:['pl','Rz'],
+ t2q1:['gr','C'],t2q2:['gr','C'],t2q3:['gr','C'],t2q4:['gr','C'],t2q5:['gr','U'],t2q6:['gr','C'],t2q7:['gr','U'],t2q8:['gr','C'],t2q9:['gr','A'],t2q10:['gr','Rz'],
+ t3q1:['eq','C'],t3q2:['eq','U'],t3q3:['eq','C'],t3q4:['eq','C'],t3q5:['eq','C'],t3q6:['eq','U'],t3q7:['eq','C'],t3q8:['eq','C'],t3q9:['eq','A'],t3q10:['eq','Rz'],
+ t4q1:['fd','C'],t4q2:['fd','C'],t4q3:['fd','C'],t4q4:['fd','C'],t4q5:['fd','C'],t4q6:['fd','U'],t4q7:['fd','C'],t4q8:['fd','A'],t4q9:['fd','A'],t4q10:['fd','Rz'],
+ t5q1:['lt','C'],t5q2:['lt','C'],t5q3:['lt','Rz'],t5q4:['lt','U'],t5q5:['lt','C'],t5q6:['lt','C'],t5q7:['lt','Rz'],t5q8:['lt','Rz'],t5q9:['lt','Rz'],t5q10:['lt','Rz'],
+ h1:['pl','C'],h2:['pl','C'],h3:['pl','U'],h4:['gr','C'],h5:['gr','C'],h6:['gr','A'],h7:['eq','C'],h8:['eq','C'],h9:['eq','C'],h10:['eq','C'],h11:['fd','C'],h12:['fd','C'],h13:['fd','C'],h14:['fd','A'],h15:['lt','C'],h16:['lt','C'],h17:['lt','Rz'],h18:['lt','Rz']
+};
+const TAB_NAMES={t1:'Tab 1 The Plane',t2:'Tab 2 Gradient',t3:'Tab 3 The Line y = mx + c',t4:'Tab 4 Finding the Equation',t5:'Tab 5 Lattice and Applications',t6:'Tab 6 Homework'};
+
+/* ============ EXERCISE ENGINE ============ */
+const EXMAP={}, ST={};
+const now=()=>Date.now()+(window.__skew||0);
+function normSet(s){
+  s=cleanNum(s).toLowerCase().trim();
+  if(/∅|empty|^\{\s*\}$/.test(s)) return '';
+  s=s.replace(/[{}\s]/g,''); const arr=s.split(',').filter(x=>x!==''); arr.sort(sorter); return arr.join(',');
+}
+function parseFact(s){
+  s=String(s).toLowerCase().replace(/[×x·\*]/g,'*').replace(/²/g,'^2').replace(/³/g,'^3').replace(/\s/g,'');
+  if(!s) return null; const m={};
+  for(const t of s.split('*')){ const mm=t.match(/^(\d+)(?:\^(\d+))?$/); if(!mm) return null; const p=+mm[1], k=mm[2]?+mm[2]:1; m[p]=(m[p]||0)+k; }
+  return m;
+}
+function sameFact(a,b){ const ka=Object.keys(a), kb=Object.keys(b); return ka.length===kb.length && ka.every(k=>a[k]===b[k]); }
+
+/* live LaTeX preview of a typed factorisation */
+function factToLatex(raw){
+  const s0=String(raw).trim(); if(!s0) return {state:'empty'};
+  let t=s0.toLowerCase().replace(/[×x·]/g,'*').replace(/²/g,'^2').replace(/³/g,'^3').replace(/\s/g,'');
+  const tm=t.match(/[*^]+$/); let dang='';
+  if(tm){ if(tm[0].length>1) return {state:'bad'}; dang=tm[0]; t=t.slice(0,-1); }
+  if(!t) return {state:'bad'};
+  const out=[], bases=[];
+  for(const p of t.split('*')){ const m=p.match(/^(\d+)(?:\^(\d+))?$/); if(!m) return {state:'bad'}; bases.push(+m[1]); out.push(m[2]!==undefined? m[1]+'^{'+m[2]+'}' : m[1]); }
+  if(dang==='^') out[out.length-1]+='^{\\square}';
+  let tex=out.join('\\times ');
+  if(dang==='*') tex+='\\times\\,\\square';
+  const notPrime=[...new Set(bases.filter(b=>!isPrime(b)))];
+  return {state:'ok',tex,notPrime};
+}
+const _pt={};
+function factPreview(id){
+  const el=document.getElementById('prev-'+id), inp=document.getElementById('inp-'+id); if(!el||!inp) return;
+  const r=factToLatex(inp.value); let h='<span class="lab">Preview</span>';
+  if(r.state==='empty') h+='<span class="msg">Your answer will appear here as you type, for example $2^3\\times3\\times5$.</span>';
+  else if(r.state==='bad') h+='<span class="msg">This cannot be read yet. Use numbers, <kbd class="k">^</kbd> and <kbd class="k">*</kbd> only.</span>';
+  else { h+='<span class="text-lg">$'+r.tex+'$</span>'; if(r.notPrime.length) h+='<span class="block text-xs text-amber-700 font-semibold mt-1">Not all factors are prime yet: '+r.notPrime.map(b=>'$'+b+'$').join(', ')+' can be split further.</span>'; }
+  el.innerHTML=h; clearTimeout(_pt[id]); _pt[id]=setTimeout(()=>typeset(el),120);
+}
+
+function exHTML(e,n){
+  let inp='';
+  const enter=`onkeydown="if(event.key==='Enter')checkEx('${e.id}')"`;
+  if(e.type==='num') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="Your answer" ${enter}>`;
+  else if(e.type==='set') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="e.g. 2, 3, 5" ${enter}><p class="text-xs text-slate-500 mt-1">Type the elements separated by commas.</p>`;
+  else if(e.type==='fact') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="Type your factorisation" oninput="factPreview('${e.id}')" ${enter}><p class="text-xs text-slate-500 mt-1">Use <kbd class="k">^</kbd> for a power and <kbd class="k">*</kbd> for $\\times$. Primes only.</p><div class="fprev" id="prev-${e.id}"></div>`;
+  else if(e.type==='pt') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="(x, y)" autocomplete="off" oninput="ptPreview('${e.id}')" ${enter}><p class="text-xs text-slate-500 mt-1">Type the ordered pair with brackets and a comma, for example <kbd class="k">(3,-2)</kbd>.</p><div class="fprev" id="prev-${e.id}"></div>`;
+  else if(e.type==='alg') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="Type your answer" autocomplete="off" oninput="algPreview('${e.id}')" ${enter}><p class="text-xs text-slate-500 mt-1">Use <kbd class="k">^</kbd> for powers, <kbd class="k">/</kbd> for fractions and brackets where needed (3x, x^2, (y+5)/3, sqrt(A/pi)).</p><div class="fprev" id="prev-${e.id}"></div>`;
+  else if(e.type==='text') inp=`<input type="text" class="inp" id="inp-${e.id}" placeholder="Your answer" ${enter}>`;
+  else if(e.type==='mc') inp=e.opts.map((o,i)=>`<button class="opt" id="opt-${e.id}-${i}" onclick="pickOpt('${e.id}',${i})">${o}</button>`).join('');
+  return `<div class="ex-card" id="card-${e.id}" onfocusin="markSeen('${e.id}')" onclick="markSeen('${e.id}')"><div class="flex items-start gap-3"><div class="qnum">${n}</div><div class="flex-1 min-w-0">
+    <div class="qtext text-slate-800 leading-relaxed">${e.q}</div>
+    <div class="mt-3">${inp}</div>
+    <div class="mt-3 flex items-center gap-3 flex-wrap"><button class="btn" id="btn-${e.id}" onclick="checkEx('${e.id}')">Check answer</button><span id="att-${e.id}" class="text-xs font-semibold text-slate-500">Attempts left: 3</span></div>
+    <div id="fb-${e.id}" class="mt-2 text-sm font-semibold"></div>
+    <div id="sol-${e.id}" class="hidden mt-3 sol-box"><h4 class="font-bold text-slate-800 mb-1" id="solh-${e.id}">Step-by-step solution</h4>${e.sol}</div>
+  </div></div></div>`;
+}
+function markSeen(id){ const st=ST[id]; if(st && !st.t0 && !st.done){ st.t0=st.last=now(); } }
+function mountEx(key){
+  const box=document.getElementById('ex-'+key); let h='', lv='', n=0;
+  EX[key].forEach(e=>{ if(e.level&&e.level!==lv){ lv=e.level; h+=`<div class="lvl">${lv}</div>`; } e.lv=lv; n++; e.no=n; h+=exHTML(e,n); });
+  box.innerHTML=h;
+  EX[key].forEach(e=>{ EXMAP[e.id]=e; ST[e.id]={tries:0,done:false,pick:null,tab:key,correct:false,t0:null,last:null,log:[]}; });
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting && (en.intersectionRatio>=0.15 || en.intersectionRect.height>=180)) markSeen(en.target.id.slice(5)); }),{threshold:[0.05,0.15,0.3,0.5]});
+    box.querySelectorAll('.ex-card').forEach(c=>io.observe(c));
+  }
+}
+function pickOpt(id,i){ const st=ST[id]; if(st.done) return; markSeen(id); st.pick=i; EXMAP[id].opts.forEach((_,k)=>document.getElementById(`opt-${id}-${k}`).classList.toggle('sel',k===i)); }
+function checkEx(id){
+  const e=EXMAP[id], st=ST[id]; if(st.done) return;
+  const fb=document.getElementById('fb-'+id); let correct=false, ansText=''; const warn=m=>{ fb.className='mt-2 text-sm font-semibold text-amber-700'; fb.textContent=m; };
+  if(e.type==='num'){
+    const raw=document.getElementById('inp-'+id).value; const v=cleanNum(raw).replace(/[, ]/g,''); let val=NaN; const fq=v.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/); if(fq) val=Number(fq[1])/Number(fq[2]); else if(v!=='') val=Number(v); if(v===''||isNaN(val)||!isFinite(val)) return warn('Type a number first (a decimal or a fraction such as 9/4).');
+    ansText=raw.trim(); correct=Math.abs(val-e.ans)<1e-9*Math.max(1,Math.abs(e.ans));
+  } else if(e.type==='pt'){
+    const raw=document.getElementById('inp-'+id).value; if(raw.trim()==='') return warn('Type your point first.');
+    const pp=ptParse(raw); if(!pp) return warn('Type the point like (3,-2): two numbers separated by a comma. This does not use up an attempt.');
+    ansText=raw.trim(); correct=Math.abs(pp[0]-e.ans[0])<1e-9&&Math.abs(pp[1]-e.ans[1])<1e-9;
+  } else if(e.type==='alg'){
+    const raw=document.getElementById('inp-'+id).value; if(raw.trim()==='') return warn('Type your answer first.');
+    const r=algTry(raw); if(!r.ok) return warn(r.err==='implicit-number'?'A number goes in front of a letter: write 3x, not x3. This does not use up an attempt.':'This cannot be read yet (see the preview). This does not use up an attempt.');
+    const t=algParse(e.ans); const vs=algVarList(t).join(''), vr=algVarList(r.ast).join('');
+    if(vs!==vr && algVarList(r.ast).length>0 && !(algVarList(t).length===0)) { /* different letters: just wrong, but warn when letter missing entirely */ }
+    ansText=raw.trim(); correct=algEquiv(r.ast,t);
+    if(correct && e.form==='simp'){ const why=algSimple(r.ast); if(!why.ok) return warn('Your expression has the right value, but it is not in the required form yet: '+why.msg+' This does not use up an attempt.'); }
+    if(correct && e.form==='fac'){ const fc=algFacCheck(r.ast,t); if(!fc.ok) return warn(fc.msg+' This does not use up an attempt.'); }
+    if(correct && e.form==='frac'){ const fc=algFracCheck(r.ast,t); if(!fc.ok) return warn(fc.msg+' This does not use up an attempt.'); }
+    if(correct && (e.form==='ind'||e.form==='pos')){ const ic=algIndCheck(r.ast,{pos:e.form==='pos'},t); if(!ic.ok) return warn('Your answer has the right value, but it is not in the required form yet: '+ic.msg+' This does not use up an attempt.'); }
+  } else if(e.type==='set'){
+    const v=document.getElementById('inp-'+id).value; if(v.trim()==='') return warn('Type your answer first.'); ansText=v.trim(); correct=normSet(v)===normSet(e.ans);
+  } else if(e.type==='fact'){
+    const v=document.getElementById('inp-'+id).value; if(v.trim()==='') return warn('Type your answer first.');
+    const pf=parseFact(v); if(!pf) return warn('This cannot be read yet. Use numbers, ^ and * only (see the preview).');
+    ansText=v.trim(); correct = sameFact(pf, parseFact(e.ans)) && Object.keys(pf).every(k=>isPrime(+k));
+  } else if(e.type==='text'){
+    const v=document.getElementById('inp-'+id).value.toLowerCase().replace(/\s/g,''); if(v==='') return warn('Type your answer first.'); ansText=v; correct=e.ans.includes(v);
+  } else if(e.type==='mc'){
+    if(st.pick===null) return warn('Choose an option first.'); ansText=String(e.opts[st.pick]); correct=st.pick===e.ans;
+  }
+  const t=now(); if(!st.t0){ st.t0=st.last=t; }
+  st.log.push({dt:t-st.last, ans:ansText, ok:correct}); st.last=t;
+  st.tries++; const left=3-st.tries; document.getElementById('att-'+id).textContent='Attempts left: '+Math.max(left,0);
+  if(correct) finishEx(id,true); else if(left<=0) finishEx(id,false);
+  else { fb.className='mt-2 text-sm font-semibold text-red-700'; fb.textContent='Not quite. Try again: '+left+' attempt'+(left===1?'':'s')+' left.'; const c=document.getElementById('card-'+id); c.classList.add('bad'); setTimeout(()=>{ if(!st.done) c.classList.remove('bad'); },900); }
+}
+function finishEx(id,ok){
+  const e=EXMAP[id], st=ST[id]; st.done=true; st.correct=ok;
+  const card=document.getElementById('card-'+id), fb=document.getElementById('fb-'+id), sol=document.getElementById('sol-'+id);
+  card.classList.remove('bad'); if(ok) card.classList.add('ok');
+  fb.className='mt-2 text-sm font-bold '+(ok?'text-emerald-700':'text-red-700');
+  { const pts=ok?4-st.tries:0; fb.textContent= ok?`Correct! You earned ${pts} point${pts>1?'s':''} (correct on attempt ${st.tries} of 3).`:'All 3 attempts used: 0 points. Study the full solution below.'; }
+  sol.classList.remove('hidden'); if(!ok) sol.classList.add('fail');
+  document.getElementById('solh-'+id).textContent= ok?'Full solution (compare with your method)':'Full step-by-step solution';
+  document.getElementById('btn-'+id).disabled=true;
+  if(e.type==='mc') e.opts.forEach((_,k)=>{ const b=document.getElementById(`opt-${id}-${k}`); b.disabled=true; b.classList.remove('sel'); if(k===e.ans) b.classList.add('right'); else if(k===st.pick) b.classList.add('wrong'); });
+  else document.getElementById('inp-'+id).disabled=true;
+  typeset(sol); refreshProgress();
+}
+let reportUnlocked=false;
+function allDone(){ return Object.keys(EX).every(k=>EX[k].every(e=>ST[e.id]&&ST[e.id].done)); }
+function refreshProgress(){
+  let done=0,total=0;
+  Object.keys(EX).forEach(k=>{ let d=0; EX[k].forEach(e=>{ total++; if(ST[e.id]&&ST[e.id].done){done++;d++;} }); const b=document.querySelector('.tab-link[data-tab="'+k+'"]'); if(b) b.classList.toggle('tab-done',d===EX[k].length); });
+  document.getElementById('prog-count').textContent=done; document.getElementById('prog-total').textContent=total;
+  let c=0,r=0; EX.t6.forEach(e=>{ if(ST[e.id].done){ ST[e.id].correct?c++:r++; } });
+  document.getElementById('hw-score').textContent=`Homework status: ${c} correct, ${r} revealed after 3 attempts, ${EX.t6.length-c-r} remaining`;
+  const ready=allDone(); const lab=document.getElementById('t7-label');
+  if(lab) lab.textContent='7. Learning Report';
+  if(ready && !reportUnlocked){ reportUnlocked=true; showToast(); }
+  if(document.getElementById('t7').classList.contains('active')) buildReport();
+}
+function showToast(){
+  const t=document.createElement('div'); t.className='toast no-print'; t.id='report-toast';
+  t.innerHTML='<strong>All questions finished.</strong> Your Learning Report is ready.<div class="mt-2"><button class="btn" style="background:#fff;color:#1c2230" onclick="document.getElementById(\'report-toast\').remove();openTab(null,\'t7\')">View my report</button></div>';
+  document.body.appendChild(t);
+}
+
+/* ============ LEARNING REPORT ============ */
+const EFFORT={
+ flu:{label:'Secure',long:'Correct first time',cls:'b-flu',score:1},
+ per:{label:'Persistent',long:'Corrected with real thought between attempts',cls:'b-per',score:0.8},
+ gue:{label:'Guess-and-check',long:'Quick retries, close to guessing',cls:'b-gue',score:0.45},
+ rus:{label:'Rushed',long:'Used the attempts quickly to reach the solution',cls:'b-rus',score:0},
+ str:{label:'Needs support',long:'Real effort, but the idea is not secure yet',cls:'b-str',score:0.2}
+};
+function thrFor(e){
+  const base={mc:4,num:7,set:9,fact:10,text:5,alg:12,pt:8}[e.type]||7; const tg=TAGS[e.id]||[]; let f=1;
+  if(tg[1]==='Rz') f=1.5; else if(tg[1]==='A') f=1.25;
+  if(/Level 2/.test(e.lv||'')) f*=1.2; if(/Level 3/.test(e.lv||'')) f*=1.5;
+  return base*f*1000;
+}
+function analyzeQ(e){
+  const st=ST[e.id], thr=thrFor(e), L=st.log, n=L.length, quick=L.map(a=>a.dt<thr);
+  const norm=a=>String(a).toLowerCase().replace(/\s/g,'');
+  const wrong=L.filter(a=>!a.ok); const repeated=wrong.length>1 && new Set(wrong.map(a=>norm(a.ans))).size<wrong.length;
+  let key;
+  if(st.correct){ if(n===1) key='flu'; else { const qr=quick.slice(1).filter(Boolean).length; key= qr===0?'per':'gue'; } }
+  else { const q=quick.filter(Boolean).length; key= q===n?'rus' : q>=2?'gue':'str'; }
+  const tg=TAGS[e.id]||['smart','C'];
+  return {id:e.id, tab:st.tab, no:e.no, concept:tg[0], skill:tg[1], n, ok:st.correct, key, repeated, score:EFFORT[key].score, pts:(st.correct?4-n:0), log:L, thr};
+}
+function aggregate(rows){
+  const n=rows.length; if(!n) return null;
+  const sum=f=>rows.reduce((a,r)=>a+f(r),0);
+  const first=rows.filter(r=>r.ok&&r.n===1).length, rev=rows.filter(r=>!r.ok).length;
+  const rush=rows.filter(r=>r.key==='rus'||r.key==='gue').length;
+  const pts=sum(r=>r.pts), score=pts/(3*n);
+  const status= score>=0.8?'sec': score>=0.5?'dev':'need';
+  const by=[0,1,2,3].map(p=>rows.filter(r=>r.pts===p).length);
+  return {n, first, rev, rush, att:sum(r=>r.n)/n, score, pts, max:3*n, by, status, habit: rush/n>=0.34, str: rows.filter(r=>r.key==='str').length};
+}
+const STAT={sec:['Secure','b-sec'],dev:['Developing','b-dev'],need:['Needs support','b-need']};
+function pct(x){ return Math.round(x*100)+'%'; }
+function secs(ms){ return (ms/1000).toFixed(ms<10000?1:0)+'s'; }
+/* ============ KNOWLEDGE MAP  ============ */
+const KM_NODES={
+ pl:[95,195,'Plane and ordered pairs'], gr:[300,75,'Gradient'], eq:[300,315,'The line y=mx+c'],
+ fd:[560,195,'Finding the equation'], lt:[810,195,'Lattice and applications (E)']
+};
+const KM_EDGES=[
+ ['pl','gr','Points need coordinates'],
+ ['pl','eq','A line is a set of points'],
+ ['gr','eq','m is the gradient'],
+ ['gr','fd','Two points give m'],
+ ['eq','fd','Substitute to find c'],
+ ['gr','lt','Rise and run share a factor'],
+ ['fd','lt','Intercepts and areas']
+];
+function kmWrap(s,n){ const w=s.split(' '), L=[]; let cur=''; w.forEach(x=>{ if((cur+' '+x).trim().length>n && cur){ L.push(cur); cur=x; } else cur=(cur+' '+x).trim(); }); if(cur) L.push(cur); return L; }
+function kmDownstream(c){ const out=new Set(), q=[c]; while(q.length){ const x=q.pop(); KM_EDGES.forEach(([a,b])=>{ if(a===x && !out.has(b)){ out.add(b); q.push(b); } }); } return [...out]; }
+function kmSupports(c){ const d=kmDownstream(c); if(!d.length) return ''; return `<p class="text-sm text-slate-700 mt-2"><strong>Why fix this first:</strong> this idea feeds ${d.map(x=>'<em>'+KM_NODES[x][2]+'</em>').join(', ')} on the knowledge map.</p>`; }
+function kmapHTML(agg){
+  const W=160, H=62;
+  const edge=(a,b)=>{
+    const [x1,y1]=KM_NODES[a], [x2,y2]=KM_NODES[b]; const dx=x2-x1, dy=y2-y1;
+    const t=Math.min((W/2)/Math.abs(dx||1e-9),(H/2)/Math.abs(dy||1e-9));
+    const sx=x1+dx*t, sy=y1+dy*t, ex=x2-dx*t-Math.sign(dx)*2, ey=y2-dy*t-Math.sign(dy)*2;
+    const risk=agg[a]&&agg[a].status==='need';
+    return `<line x1="${sx.toFixed(1)}" y1="${sy.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="${risk?'#dc2626':'#64748b'}" stroke-width="${risk?2.6:2}" ${risk?'stroke-dasharray="7 5"':''} marker-end="url(#${risk?'kmr':'kmg'})"><title>${KM_NODES[a][2]} leads to ${KM_NODES[b][2]}</title></line>`;
+  };
+  let svg=`<svg viewBox="0 0 1010 390" style="min-width:780px;width:100%" role="img" aria-label="Knowledge map: how the ideas of this section connect, coloured by your score"><defs><marker id="kmg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker><marker id="kmr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>`;
+  svg+=KM_EDGES.map(([a,b])=>edge(a,b)).join('');
+  Object.keys(KM_NODES).forEach(c=>{
+    const [x,y,label]=KM_NODES[c], g=agg[c]; const f=g?g.score:0, hue=Math.round(f*120);
+    const lines=kmWrap(label,19), total=lines.length+1, y0=y-(total*14)/2+11;
+    const stroke=g&&g.status==='need'?'#dc2626':`hsl(${hue},55%,32%)`;
+    svg+=`<g style="cursor:pointer" onclick="openTab(null,'${CONCEPTS[c].tab}')"><title>${CONCEPTS[c].label}: ${g?g.pts+' of '+g.max+' points':'no questions'}. Click to revisit ${CONCEPTS[c].where}.</title>
+      <rect x="${x-W/2}" y="${y-H/2}" width="${W}" height="${H}" rx="12" fill="hsl(${hue},70%,86%)" stroke="${stroke}" stroke-width="${g&&g.status==='need'?3.5:2}"/>`+
+      lines.map((l,i)=>`<text x="${x}" y="${y0+i*14}" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(${hue},60%,16%)" font-family="Inter,Arial,sans-serif">${l}</text>`).join('')+
+      `<text x="${x}" y="${y0+lines.length*14}" text-anchor="middle" font-size="12" font-weight="800" fill="hsl(${hue},65%,22%)" font-family="Inter,Arial,sans-serif">${g?pct(f)+' ('+g.pts+'/'+g.max+')':'-'}</text></g>`;
+  });
+  svg+='</svg>';
+  const weak=Object.keys(KM_NODES).filter(c=>agg[c]&&agg[c].status==='need');
+  const mid=Object.keys(KM_NODES).filter(c=>agg[c]&&agg[c].status==='dev');
+  let note='';
+  if(weak.length){
+    note=`<div class="warn text-sm text-slate-800 mb-3"><p class="font-bold">Where to start</p><p class="mt-1">The red dashed arrows leave a concept with a low score. Ideas further along those arrows are built on it, so improve the <strong>earliest</strong> red concept first: ${weak.map(c=>'<em>'+KM_NODES[c][2]+'</em>').join(', ')}.</p></div>`;
+  } else if(mid.length){
+    note=`<div class="key text-sm text-slate-800 mb-3"><strong>No concept is in the red.</strong> The amber-looking ones (${mid.map(c=>'<em>'+KM_NODES[c][2]+'</em>').join(', ')}) are the best place to gain more points.</div>`;
+  } else {
+    note=`<div class="key text-sm text-slate-800 mb-3"><strong>The whole network is green.</strong> Every idea is secure, and the ideas that depend on each other support each other.</div>`;
+  }
+  const legend=`<div class="flex items-center gap-2 flex-wrap text-xs text-slate-600 mb-2"><span>Node colour = your score:</span><span class="kmswatch" style="background:hsl(0,70%,86%)">low</span><span class="kmswatch" style="background:hsl(60,70%,86%)">middle</span><span class="kmswatch" style="background:hsl(120,70%,86%)">high</span><span>Arrow A &rarr; B means &ldquo;B builds on A&rdquo;. Click a concept to revisit it.</span></div>`;
+  const how=`<details class="mt-2"><summary class="cursor-pointer font-bold text-slate-800 text-sm">How the ideas connect</summary><ul class="list-disc pl-6 text-sm text-slate-700 mt-2 grid md:grid-cols-2 gap-x-6 gap-y-1">${KM_EDGES.map(([a,b,r])=>`<li><strong>${KM_NODES[a][2]} &rarr; ${KM_NODES[b][2]}:</strong> ${r}.</li>`).join('')}</ul></details>`;
+  return `<h3 class="text-lg font-bold text-slate-800 mt-2 mb-2">Your knowledge map</h3><p class="text-sm text-slate-600 mb-2">The ideas of this section form a network. Each box is a concept, coloured by how many points you earned on its questions. Arrows show which idea builds on which.</p>${legend}<div class="card mb-3 overflow-x-auto">${svg}</div>${note}${how}`;
+}
+/* ============ SCORE  ============ */
+function scoreHTML(rows,A){
+  const tot=rows.length, max=3*tot, st=STAT[A.status];
+  const cols=['#dc2626','#d97706','#0891b2','#059669'], labs=['0 points: not solved in 3 attempts','1 point: correct on attempt 3','2 points: correct on attempt 2','3 points: correct on attempt 1'];
+  let h=`<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">Your score</h3><div class="card mb-3">
+   <p class="text-sm text-slate-700 mb-3"><strong>How points work.</strong> Each question is worth up to <strong>3 points</strong>: <strong>3</strong> if you are correct on the first attempt, <strong>2</strong> on the second, <strong>1</strong> on the third, and <strong>0</strong> if all three attempts fail. Points show how securely you knew the idea. The effort check below shows <em>how</em> you worked.</p>
+   <div class="flex items-center gap-4 flex-wrap mb-3"><div class="rp-tile" style="min-width:13rem"><div class="v">${A.pts} / ${max}</div><div class="l">total points (${pct(A.score)})</div></div><div><span class="badge ${st[1]}">${st[0]}</span><div class="text-xs text-slate-600 mt-1">Secure from 80%, Developing from 50%</div></div></div>
+   <div class="rp-bar mb-2">${[3,2,1,0].filter(p=>A.by[p]).map(p=>`<div style="width:${A.by[p]/tot*100}%;background:${cols[p]}" title="${labs[p]}">${A.by[p]}</div>`).join('')}</div>
+   <div class="grid md:grid-cols-2 gap-x-6 gap-y-1 text-sm mb-3">${[3,2,1,0].map(p=>`<div><span class="pts p${p}">${p}</span> <strong>${A.by[p]}</strong> &nbsp;${labs[p].split(': ')[1]}</div>`).join('')}</div>
+   <table class="rp"><tr><th>Tab</th><th>Questions</th><th>Points</th><th>Score</th></tr>`;
+  Object.keys(EX).forEach(k=>{ const rs=rows.filter(r=>r.tab===k), p=rs.reduce((a,r)=>a+r.pts,0), m=3*rs.length, f=p/m, s=STAT[f>=0.8?'sec':f>=0.5?'dev':'need'];
+    h+=`<tr><td class="font-semibold">${TAB_NAMES[k]}</td><td>${rs.length}</td><td>${p} / ${m}</td><td>${pct(f)}<div class="meter mt-1"><div style="width:${f*100}%"></div></div></td></tr>`; });
+  return h+'</table></div>';
+}
+
+function reportPart(rows,title,note){
+  if(!rows.length) return `<h2 class="text-xl font-bold text-slate-800 mt-8 mb-2">${title}</h2><div class="card mb-3 text-slate-600">No questions finished in this part yet. ${note}</div>`;
+  const A=aggregate(rows), tot=rows.length;
+  const cnt={flu:0,per:0,gue:0,rus:0,str:0}; rows.forEach(r=>cnt[r.key]++);
+  const firstDt=rows.map(r=>r.log[0]?r.log[0].dt:0), avgThink=firstDt.reduce((a,b)=>a+b,0)/tot;
+  const habitShare=(cnt.rus+cnt.gue)/tot;
+  let h='';
+  h+=`<p class="text-slate-600 mb-4">This report is built automatically from what you did on the ${tot} questions you have finished in this part. It looks at <strong>what you got right</strong> and also at <strong>how you got there</strong>: how many attempts you used and whether each attempt showed real thinking. Timing is only a guide, so read the advice as suggestions, not a verdict.</p>`;
+  const concAggAll={}; Object.keys(CONCEPTS).forEach(c=>{ const rs=rows.filter(r=>r.concept===c); if(rs.length) concAggAll[c]=aggregate(rs); });
+  h+=kmapHTML(concAggAll);
+  h+=scoreHTML(rows,A);
+  h+='<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">At a glance</h3>';
+  h+=`<div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-5">
+    <div class="rp-tile"><div class="v">${tot}</div><div class="l">questions finished</div></div>
+    <div class="rp-tile"><div class="v">${pct(A.first/tot)}</div><div class="l">correct on the first attempt</div></div>
+    <div class="rp-tile"><div class="v">${A.att.toFixed(1)}</div><div class="l">average attempts per question</div></div>
+    <div class="rp-tile"><div class="v">${A.rev}</div><div class="l">solutions revealed after 3 attempts</div></div>
+    <div class="rp-tile"><div class="v">${secs(avgThink)}</div><div class="l">average thinking time before the first answer</div></div></div>`;
+  // effort
+  const order=['flu','per','gue','rus','str'], colors={flu:'#059669',per:'#0891b2',gue:'#d97706',rus:'#dc2626',str:'#7c3aed'};
+  h+=`<h3 class="text-lg font-bold text-slate-800 mb-2">1. Effort check: how you got your answers</h3><div class="card mb-3"><div class="rp-bar mb-3">${order.filter(k=>cnt[k]).map(k=>`<div style="width:${cnt[k]/tot*100}%;background:${colors[k]}" title="${EFFORT[k].label}">${cnt[k]}</div>`).join('')}</div>
+   <div class="grid md:grid-cols-2 gap-x-6 gap-y-1 text-sm">${order.map(k=>`<div><span class="badge ${EFFORT[k].cls}">${EFFORT[k].label}</span> <strong>${cnt[k]}</strong> &nbsp;${EFFORT[k].long}</div>`).join('')}</div></div>`;
+  if(habitShare>=0.2){
+    h+=`<div class="warn mb-4 text-sm text-slate-800"><p class="font-bold">Work habit to fix: slow down on retries</p><p class="mt-1">On ${cnt.rus+cnt.gue} of ${tot} questions (${pct(habitShare)}) your attempts came very quickly, one after another. The three attempts are there for <em>thinking</em>, not for trying the next answer. After a wrong answer, do this before you click again:</p>
+    <ol class="list-decimal pl-6 mt-1"><li>Re-read the question and underline what is asked.</li><li>Look back at the worked example in the tab and find the step you skipped.</li><li>Change something in your method, then answer.</li></ol></div>`;
+  } else if(cnt.rus+cnt.gue===0){
+    h+=`<div class="key mb-4 text-sm text-slate-800"><strong>Good work habits.</strong> You did not rush to a solution on any question. Where an answer was wrong, you took time between attempts.</div>`;
+  } else {
+    h+=`<div class="key mb-4 text-sm text-slate-800"><strong>Mostly steady.</strong> A few questions (${cnt.rus+cnt.gue}) had very quick retries. They are marked in the table below. Slow down on those and compare with the worked solution.</div>`;
+  }
+  // concept table
+  const concRows=Object.keys(CONCEPTS).map(c=>({c, rows:rows.filter(r=>r.concept===c)})).filter(x=>x.rows.length);
+  h+=`<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">2. Results by concept</h3><div class="card mb-3 overflow-x-auto"><table class="rp"><tr><th>Concept</th><th>Questions</th><th>Score</th><th>First attempt</th><th>Avg attempts</th><th>Effort flags</th><th>Understanding</th></tr>`;
+  const concAgg={};
+  concRows.forEach(({c,rows:rs})=>{ const g=aggregate(rs); concAgg[c]=g; const st=STAT[g.status];
+    h+=`<tr><td class="font-semibold">${CONCEPTS[c].label}</td><td>${g.n}</td><td>${g.pts} / ${g.max}<div class="meter mt-1"><div style="width:${g.score*100}%"></div></div></td><td>${g.first} of ${g.n}<div class="meter mt-1"><div style="width:${g.first/g.n*100}%"></div></div></td><td>${g.att.toFixed(1)}</td><td>${g.rush?`<span class="badge b-rus">${g.rush} quick</span>`:'<span class="text-slate-400">none</span>'}${g.str?` <span class="badge b-str">${g.str} struggled</span>`:''}</td><td><span class="badge ${st[1]}">${st[0]}</span></td></tr>`; });
+  h+='</table></div>';
+  // skills
+  h+=`<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">3. Results by skill</h3><div class="card mb-3 overflow-x-auto"><table class="rp"><tr><th>Skill</th><th>Questions</th><th>Score</th><th>First attempt</th><th>Avg attempts</th><th>Effort flags</th><th>Level</th></tr>`;
+  const skAgg={};
+  Object.keys(SKILLS).forEach(k=>{ const rs=rows.filter(r=>r.skill===k); if(!rs.length) return; const g=aggregate(rs); skAgg[k]=g; const st=STAT[g.status];
+    h+=`<tr><td class="font-semibold">${SKILLS[k].label}</td><td>${g.n}</td><td>${g.pts} / ${g.max}<div class="meter mt-1"><div style="width:${g.score*100}%"></div></div></td><td>${g.first} of ${g.n}<div class="meter mt-1"><div style="width:${g.first/g.n*100}%"></div></div></td><td>${g.att.toFixed(1)}</td><td>${g.rush?`<span class="badge b-rus">${g.rush} quick</span>`:'<span class="text-slate-400">none</span>'}</td><td><span class="badge ${st[1]}">${st[0]}</span></td></tr>`; });
+  h+='</table></div>';
+  // heat map
+  h+=`<p class="text-sm font-bold text-slate-700 mt-4 mb-1">Concept by skill (each cell: average score, number of questions)</p><div class="card mb-3 overflow-x-auto"><table class="rp heat"><tr><th>Concept</th>${Object.keys(SKILLS).map(k=>`<th>${SKILLS[k].label.split(' (')[0]}</th>`).join('')}</tr>`;
+  concRows.forEach(({c,rows:rs})=>{ h+=`<tr><td class="font-semibold">${CONCEPTS[c].label}</td>`+Object.keys(SKILLS).map(k=>{ const cell=rs.filter(r=>r.skill===k); if(!cell.length) return '<td class="h text-slate-300">&ndash;</td>'; const sc=cell.reduce((a,r)=>a+r.pts/3,0)/cell.length; const hue=Math.round(sc*120); return `<td class="h" style="background:hsl(${hue},70%,88%);color:hsl(${hue},60%,22%)">${Math.round(sc*100)}%<div class="text-xs font-semibold">${cell.length} q</div></td>`; }).join('')+'</tr>'; });
+  h+='</table></div>';
+  // study plan
+  const weak=concRows.map(x=>({c:x.c,g:concAgg[x.c]})).filter(x=>x.g.status!=='sec').sort((a,b)=>a.g.score-b.g.score);
+  h+=`<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">4. How to understand better: your study plan</h3>`;
+  if(!weak.length){
+    h+=`<div class="key text-sm text-slate-800 mb-3"><strong>Every concept looks secure.</strong> Next step: choose the skill with the lowest result in the table above and explain one solved <em>Reason</em> question aloud to a friend, step by step. Then try writing out the printable homework by hand.</div>`;
+  } else {
+    weak.forEach(({c,g})=>{ const cc=CONCEPTS[c], st=STAT[g.status];
+      h+=`<div class="card mb-3"><div class="flex items-center gap-2 flex-wrap mb-1"><span class="font-bold text-slate-800">${cc.label}</span><span class="badge ${st[1]}">${st[0]}</span><span class="text-xs text-slate-500">${g.first} of ${g.n} correct first time</span></div>`;
+      if(g.habit) h+=`<p class="text-sm text-amber-800 bg-amber-50 border-l-4 border-amber-400 rounded px-3 py-1 mb-2"><strong>First, slow down.</strong> Many attempts here were very quick, so the result may show haste more than a gap in understanding. Redo these questions carefully, writing each step.</p>`;
+      h+=`<ul class="list-disc pl-6 text-sm text-slate-700 space-y-1">${cc.tips.map(t=>`<li>${t}</li>`).join('')}</ul>
+        ${kmSupports(c)}<div class="mt-2 flex items-center gap-2 flex-wrap"><button class="btn-ghost" onclick="openTab(null,'${cc.tab}')">Revisit: ${cc.where}</button></div></div>`; });
+  }
+  const weakSk=Object.keys(skAgg).filter(k=>skAgg[k].status!=='sec');
+  if(weakSk.length){
+    h+=`<div class="card mb-3"><p class="font-bold text-slate-800 mb-1">Skill advice</p><ul class="list-disc pl-6 text-sm text-slate-700 space-y-1">${weakSk.map(k=>`<li><strong>${SKILLS[k].label}.</strong> ${SKILLS[k].tips[0]}</li>`).join('')}</ul></div>`;
+  }
+  // question table
+  h+=`<details class="mt-4"><summary class="cursor-pointer font-bold text-slate-800 text-lg">5. Question by question</summary><div class="card mt-2 overflow-x-auto"><table class="rp"><tr><th>Question</th><th>Concept</th><th>Skill</th><th>Attempts</th><th>Result</th><th>Points</th><th>Effort</th><th>Time before each attempt</th></tr>`;
+  rows.forEach(r=>{ const dots=r.log.map(a=>a.ok?'<span class="ok-t">&#10003;</span>':'<span class="bad-t">&#10007;</span>').join(' ');
+    h+=`<tr><td>${TAB_NAMES[r.tab].split(' ').slice(0,2).join(' ')} Q${r.no}</td><td>${CONCEPTS[r.concept].label}</td><td>${SKILLS[r.skill].label.split(' (')[0]}</td><td>${dots}</td><td>${r.ok?'Correct on attempt '+r.n:'Not solved (solution revealed)'}</td><td><span class="pts p${r.pts}">${r.pts} / 3</span></td><td><span class="badge ${EFFORT[r.key].cls}">${EFFORT[r.key].label}</span>${r.repeated?' <span class="text-xs text-slate-500">repeated the same wrong answer</span>':''}</td><td class="text-xs text-slate-600">${r.log.map(a=>secs(a.dt)).join(', ')}</td></tr>`; });
+  h+='</table></div></details>';
+  h+=``;
+  return `<h2 class="text-xl font-bold text-slate-800 mt-8 mb-2">${title}</h2><p class="text-sm text-slate-500 mb-3">${note}</p>`+h;
+}
+
+
+function isComp(e){ return /Competition-style question/.test(e.q||''); }
+function buildReport(){
+  const root=document.getElementById('report-root');
+  const all=[]; Object.keys(EX).forEach(k=>EX[k].forEach(e=>{ if(ST[e.id]&&ST[e.id].done){ const r=analyzeQ(e); r.comp=isComp(Object.assign({tab:k},e)); all.push(r); } }));
+  const nCore=Object.keys(EX).reduce((n,k)=>n+EX[k].filter(e=>!isComp(Object.assign({tab:k},e))).length,0), nAll=Object.keys(EX).reduce((n,k)=>n+EX[k].length,0);
+  const core=all.filter(r=>!r.comp), comp=all.filter(r=>r.comp);
+  let h=`<div class="card mb-3"><p class="text-slate-700">Your report grows as you work. It is built from the questions you have <strong>finished</strong> (correct, or all 3 attempts used): how many attempts you used, whether you made a real effort on each try, and which ideas are secure. Finished so far: <strong>${all.length} of ${nAll}</strong>.</p>
+  <p class="text-slate-700 mt-2">It has two parts. <strong>Part A</strong> is the core knowledge of this section (Tabs 1 to 5 without the competition-style questions, and homework Groups A to E). <strong>Part B</strong> is the competition side (every question marked &ldquo;Competition-style question&rdquo;, all in Tabs 1 to 5). Your core result is not lowered by the competition questions.</p></div>`;
+  if(!all.length){ root.innerHTML=h+'<div class="card text-slate-600">Finish a few questions and come back: your report will start here.</div>'; return; }
+  h+=reportPart(core,'Part A · Core knowledge',`Tabs 1 to 5 without the competition-style questions, and homework Groups A to E (${core.length} of ${nCore} finished).`);
+  h+=reportPart(comp,'Part B · Competition thinking',`The competition-style questions of Tabs 1 to 5 (${comp.length} of ${nAll-nCore} finished). These questions go beyond the core: treat this part as a challenge.`);
+  h+=`<div class="mt-5 flex gap-2 flex-wrap no-print"><button class="btn" onclick="window.print()">Print or save this report</button><button class="btn-ghost" onclick="openTab(null,'t6')">Back to homework</button></div>`;
+  root.innerHTML=h; typeset(root);
+}
+
+window.addEventListener('DOMContentLoaded',()=>{
+  Object.keys(EX).forEach(mountEx);
+  Object.keys(EXMAP).forEach(id=>{ if(!TAGS[id]) console.error('missing tag for '+id); else if(!CONCEPTS[TAGS[id][0]]) console.error('bad concept '+id); });
+  Object.keys(TAGS).forEach(id=>{ if(!EXMAP[id]) console.error('tag without question '+id); });
+  initWidgets();
+  Object.keys(EX).forEach(k=>document.querySelectorAll('#ex-'+k+' .fprev').forEach(el=>{ const id=el.id.slice(5); algPreview(id); }));
+  refreshProgress(); buildReport(); typeset();
+});
+</script>
+<script id="hz-stepper-data">window.HZ_STEPPERS = {
+  t1: {
+    title: 'Does the point $(3,-4)$ belong to the set $\\{(x,y):y=5-3x\\}$?',
+    steps: [
+      { q: 'In the point $(3,-4)$, which number is $x$ and which is $y$?',
+        opts: [
+          ['$x=3$ and $y=-4$', true],
+          ['$x=-4$ and $y=3$', false, 'An ordered pair is written $(x,y)$: the <b>first</b> number is $x$, the second is $y$.']
+        ],
+        ok: 'The first coordinate is $x=3$, the second is $y=-4$.' },
+      { q: 'Put $x=3$ into the rule $y=5-3x$. What $y$ does the rule give?',
+        opts: [
+          ['$y=-4$', true],
+          ['$y=6$', false, '$3\\times3=9$, and $5-9=-4$. Do the multiplication before the subtraction.'],
+          ['$y=14$', false, 'The rule <b>subtracts</b> $3x$: $5-9$, not $5+9$.']
+        ],
+        ok: '$5-3\\times3=5-9=-4$.' },
+      { q: 'Compare: the rule gives $y=-4$, and the point has $y=-4$. Is the point in the set?',
+        opts: [
+          ['Yes, the two $y$-values agree', true],
+          ['No', false, 'A point belongs to the set exactly when its $y$ equals the $y$ the rule gives. Here both are $-4$.']
+        ],
+        ok: 'Yes: $(3,-4)$ belongs to the set (Technique 251).' },
+      { q: 'Now swap the coordinates. Does $(-4,3)$ belong to the same set?',
+        opts: [
+          ['No: the rule gives $5-3(-4)=17$, not $3$', true],
+          ['Yes, it uses the same two numbers', false, 'Order matters in an ordered pair. With $x=-4$ the rule gives $5+12=17\\ne3$.']
+        ],
+        ok: '$5-3(-4)=17\\ne3$, so $(-4,3)$ is <b>not</b> in the set.' }
+    ],
+    end: 'Done! <b>Method (Technique 251):</b> read $x$ (first) and $y$ (second) from the point, put $x$ into the rule, and compare the result with the point&rsquo;s $y$. Equal means the point is in the set; different means it is not. Never swap the coordinates.'
+  },
+  t2: {
+    title: 'Find the gradient of the line through $(-1,7)$ and $(3,-9)$.',
+    steps: [
+      { q: 'Find the rise $y_2-y_1$, going from $(-1,7)$ to $(3,-9)$.',
+        opts: [
+          ['$-16$', true],
+          ['$-2$', false, '$-9-7$ is $-16$: you go down $7$ to reach $0$, then down $9$ more.'],
+          ['$16$', false, 'The $y$-value goes <b>down</b> from $7$ to $-9$, so the rise is negative.']
+        ],
+        ok: 'Rise $=-9-7=-16$.' },
+      { q: 'Find the run $x_2-x_1$, in the same order.',
+        opts: [
+          ['$4$', true],
+          ['$2$', false, '$3-(-1)=3+1=4$. Subtracting a negative adds.'],
+          ['$-4$', false, 'Take the $x$-values in the same order as the $y$-values: $3-(-1)=4$.']
+        ],
+        ok: 'Run $=3-(-1)=4$.' },
+      { q: 'Divide rise by run. What is the gradient?',
+        opts: [
+          ['$-4$', true],
+          ['$-\\dfrac14$', false, 'Gradient is rise over run, $\\dfrac{-16}{4}$, not run over rise.'],
+          ['$4$', false, 'The rise is negative, so the gradient is negative.']
+        ],
+        ok: '$m=\\dfrac{-16}{4}=-4$ (Technique 252).' },
+      { q: 'Check: does a gradient of $-4$ fit the two points?',
+        opts: [
+          ['Yes: going right, the line goes down, so the gradient is negative', true],
+          ['No, a line through a point with $y=7$ must go up', false, 'Look at both points: $y$ falls from $7$ to $-9$ as $x$ grows, so the line goes down.']
+        ],
+        ok: 'The line falls from left to right, so a negative gradient is right. The gradient is $-4$.' }
+    ],
+    end: 'Done! <b>Method (Technique 252):</b> subtract the $y$-values to get the rise and the $x$-values in the same order to get the run, then divide: $m=\\dfrac{y_2-y_1}{x_2-x_1}$. Check the sign: a line going down to the right has a negative gradient.'
+  },
+  t3: {
+    title: 'Write $5x+2y=14$ in the form $y=mx+c$. State its gradient and $y$-intercept.',
+    steps: [
+      { q: 'First get the $y$ term alone. What do you do to both sides?',
+        opts: [
+          ['Subtract $5x$: $2y=14-5x$', true],
+          ['Divide by $5$', false, 'First move the $x$ term away from the $y$ term. Dividing comes after.'],
+          ['Subtract $2$: $5x+y=12$', false, 'The $2$ multiplies $y$, so you cannot subtract it. Move $5x$ first.']
+        ],
+        ok: '$2y=14-5x$.' },
+      { q: 'Now divide both sides by $2$. What is $y$?',
+        opts: [
+          ['$y=7-2.5x$', true],
+          ['$y=7-5x$', false, 'Divide <b>every</b> term by $2$, also $5x$: $5x\\div2=2.5x$.'],
+          ['$y=12-5x$', false, 'Dividing by $2$ is not the same as subtracting $2$: $14\\div2=7$.']
+        ],
+        ok: '$y=7-2.5x$, which is $y=-2.5x+7$ (Technique 257).' },
+      { q: 'Read off the gradient $m$ and the $y$-intercept $c$.',
+        opts: [
+          ['$m=-2.5$ and $c=7$', true],
+          ['$m=5$ and $c=14$', false, 'You can only read $m$ and $c$ once the equation is in the form $y=mx+c$.'],
+          ['$m=7$ and $c=-2.5$', false, '$m$ is the number in front of $x$; $c$ is the number on its own.']
+        ],
+        ok: '$m=-2.5$ and $c=7$ (Technique 256).' },
+      { q: 'Check with a point. On $y=-2.5x+7$, $x=2$ gives $y=2$. Does $(2,2)$ fit $5x+2y=14$?',
+        opts: [
+          ['Yes: $5(2)+2(2)=14$', true],
+          ['No', false, '$5\\times2+2\\times2=10+4=14$. It fits.']
+        ],
+        ok: '$10+4=14$, so the rearranged equation describes the same line.' }
+    ],
+    end: 'Done! <b>Method (Technique 257):</b> move the $x$ term to the other side, then divide every term by the number in front of $y$. Read $m$ (in front of $x$) and $c$ (the number on its own), and check one point in the original equation.'
+  },
+  t4: {
+    title: 'Find the equation of the line through $(2,-1)$ and $(6,15)$.',
+    steps: [
+      { q: 'First find the gradient.',
+        opts: [
+          ['$m=4$', true],
+          ['$m=\\dfrac14$', false, 'Rise over run: $\\dfrac{15-(-1)}{6-2}=\\dfrac{16}4$, not $\\dfrac4{16}$.'],
+          ['$m=3.5$', false, '$15-(-1)=16$, not $14$. Subtracting $-1$ adds $1$.']
+        ],
+        ok: '$m=\\dfrac{15-(-1)}{6-2}=\\dfrac{16}{4}=4$.' },
+      { q: 'Write $y=4x+c$ and put in the point $(2,-1)$. What is $c$?',
+        opts: [
+          ['$c=-9$', true],
+          ['$c=7$', false, '$-1=8+c$ means $c=-1-8=-9$.'],
+          ['$c=-1$', false, '$-1$ is the $y$-value at $x=2$, not at $x=0$. Solve $-1=4(2)+c$.']
+        ],
+        ok: '$-1=4\\times2+c$, so $c=-9$.' },
+      { q: 'Write the equation.',
+        opts: [
+          ['$y=4x-9$', true],
+          ['$y=-9x+4$', false, 'The gradient goes in front of $x$: $y=mx+c$ with $m=4$, $c=-9$.']
+        ],
+        ok: '$y=4x-9$ (Technique 261).' },
+      { q: 'Check with the other point $(6,15)$.',
+        opts: [
+          ['$4(6)-9=15$ &#10003;', true],
+          ['It does not fit', false, '$4\\times6=24$ and $24-9=15$. It fits.']
+        ],
+        ok: '$24-9=15$, so both points lie on $y=4x-9$.' }
+    ],
+    end: 'Done! <b>Method (Technique 261):</b> find the gradient from the two points, put one point into $y=mx+c$ to find $c$, write the equation, then check it with the <b>other</b> point.'
+  },
+  t5: {
+    title: 'How many lattice points (including both ends) lie on the segment from $(0,0)$ to $(18,24)$?',
+    steps: [
+      { q: 'How far does the segment go across and up?',
+        opts: [
+          ['$18$ across and $24$ up', true],
+          ['$24$ across and $18$ up', false, 'Across is the change in $x$ ($0$ to $18$); up is the change in $y$ ($0$ to $24$).']
+        ],
+        ok: 'Across $18$, up $24$.' },
+      { q: 'What is the highest common factor of $18$ and $24$?',
+        opts: [
+          ['$6$', true],
+          ['$3$', false, '$3$ divides both, but so does $6$, and $6$ is bigger.'],
+          ['$2$', false, '$2$ divides both, but $6$ is the <b>highest</b> common factor.']
+        ],
+        ok: '$\\gcd(18,24)=6$.' },
+      { q: 'So the segment splits into $6$ equal steps. What is each step?',
+        opts: [
+          ['$3$ across and $4$ up', true],
+          ['$6$ across and $6$ up', false, 'Divide each distance by $6$: $18\\div6=3$ and $24\\div6=4$.'],
+          ['$1$ across and $\\dfrac43$ up', false, 'That step does not end on a lattice point. Use the HCF: $18\\div6$ and $24\\div6$.']
+        ],
+        ok: 'Each step is $(3,4)$: $(0,0),(3,4),(6,8),\\dots,(18,24)$.' },
+      { q: '$6$ steps. How many lattice points, counting both ends?',
+        opts: [
+          ['$7$', true],
+          ['$6$', false, '$6$ steps join $7$ points: you must count the start point $(0,0)$ as well.'],
+          ['$5$', false, 'That counts only the points strictly between the ends. The question includes both ends.']
+        ],
+        ok: '$6+1=7$ lattice points (Technique 265).' }
+    ],
+    end: 'Done! <b>Method (Technique 265):</b> find how far the segment goes across and up, take their highest common factor $g$, and the segment has $g+1$ lattice points including both ends ($g-1$ strictly between them).'
+  }
+};
+</script>
+<!-- hz-stepper engine --><style id="hz-stepper-css">
+.tutor{border:2px solid #3b4fa8;border-radius:18px;background:#fff;padding:1rem;margin:1.25rem 0}
+.tutor .who{font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#3b4fa8;margin-bottom:.15rem}
+.tutor .ttl{font-weight:700;color:#1c2230;margin-bottom:.4rem}
+.tutor .tq{font-size:1.05rem;margin:.5rem 0 .7rem;line-height:1.6}
+.tutor .tbtns{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.4rem}
+.tutor .tbtns button{background:#fff;color:#1c2230;border:2px solid #c9d0ef;border-radius:.5rem;padding:.4rem .9rem;font-weight:600;cursor:pointer}
+.tutor .tbtns button:hover{border-color:#3b4fa8;background:#eef0fa}
+.tutor .tbtns button:disabled{opacity:.45;color:#64748b;text-decoration:line-through;cursor:default}
+.tutor .tbtns button.primary{background:#3b4fa8;color:#fff;border-color:#3b4fa8}
+.tutor .tfb{border-radius:10px;padding:.5rem .8rem;margin:.4rem 0;font-size:.95rem}
+.tutor .tfb.ok{background:#e5f4ea;color:#24683b}.tutor .tfb.no{background:#fdecea;color:#9b2c2c}
+.tutor .dots{display:flex;gap:5px;margin:.3rem 0}.tutor .dots i{width:22px;height:6px;border-radius:3px;background:#dcd8e6}.tutor .dots i.on{background:#3b4fa8}
+</style><script id="hz-stepper-js">
+(function(){
+function tex(el){try{if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]);}catch(e){}}
+function run(box,S){var i=0,fb='',ok=true,solved=false;
+ function render(){var h='<div class="who">Let\'s do it together</div><div class="ttl">'+S.title+'</div>';
+  if(i>=S.steps.length){box.innerHTML=h+'<div class="tfb ok">'+S.end+'</div><div class="tbtns"><button type="button" data-again>Do it again</button></div>';
+   box.querySelector('[data-again]').onclick=function(){i=0;fb='';solved=false;render();};tex(box);return;}
+  var st=S.steps[i];h+='<div class="dots">'+S.steps.map(function(_,j){return '<i class="'+(j<=i?'on':'')+'"></i>';}).join('')+'</div>';
+  if(st.vis)h+='<div style="margin:.4rem 0">'+st.vis+'</div>';
+  h+='<div class="tq">'+st.q+'</div>';if(fb)h+='<div class="tfb '+(ok?'ok':'no')+'">'+fb+'</div>';
+  if(!solved){var n=st.opts.length,k=(i*2+1)%n;h+='<div class="tbtns">'+st.opts.map(function(_,j){return (j+k)%n;}).map(function(j){return '<button type="button" data-j="'+j+'"'+(st._off&&st._off[j]?' disabled':'')+'>'+st.opts[j][0]+'</button>';}).join('')+'</div>';}
+  else h+='<div class="tbtns"><button type="button" class="primary" data-next>'+(i<S.steps.length-1?'Next →':'Finish ✓')+'</button></div>';
+  box.innerHTML=h;
+  box.querySelectorAll('[data-j]').forEach(function(b){b.onclick=function(){var j=+b.dataset.j,o=st.opts[j];
+   if(o[1]){fb=st.ok;ok=true;solved=true;st._off=null;}else{fb=o[2]||'Not quite. Have another look.';ok=false;st._off=st._off||{};st._off[j]=1;}render();};});
+  var nx=box.querySelector('[data-next]');if(nx)nx.onclick=function(){i++;fb='';solved=false;render();};
+  tex(box);}
+ render();}
+function go(){var D=window.HZ_STEPPERS||{};document.querySelectorAll('.tutor[data-stepper]').forEach(function(box){var S=D[box.dataset.stepper];if(S)run(box,S);});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+</script><!-- end hz-stepper engine -->
+<!-- table-scroll-fix --><style id="tblfix">.katex{position:relative}.tblwrap{position:relative;display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.tblwrap>table{display:table!important;overflow:visible!important;max-width:none!important}</style><script id="tblfix-js">(function(){function wrap(){document.querySelectorAll("table").forEach(function(t){var p=t.parentElement;if(!p||p.classList.contains("tblwrap"))return;var w=document.createElement("div");w.className="tblwrap";p.insertBefore(w,t);w.appendChild(t);});}function go(){wrap();new MutationObserver(wrap).observe(document.body,{childList:true,subtree:true});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();</script><!-- end table-scroll-fix -->
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4572b9e5c4984cd3a0d53765770f398c"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
