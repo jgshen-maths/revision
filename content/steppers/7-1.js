@@ -119,7 +119,7 @@ window.HZ_STEPPERS = {
         ],
         ok: '$20\\times68.5=1370$ &#10003;.' }
     ],
-    end: 'Done! <b>Method (Technique 153):</b> count the terms with $\\dfrac{l-a}d+1$, then $S=\\dfrac n2(a+l)$; check with (number of terms) times the average of first and last.'
+    end: 'Done! <b>Method (Techniques 152 and 153):</b> count the terms with $\\dfrac{l-a}d+1$, then $S=\\dfrac n2(a+l)$; check with (number of terms) times the average of first and last.'
   },
   t4: {
     title: 'Find the first two common terms of $2,7,12,17,\\dots$ and $4,13,22,\\dots$',
