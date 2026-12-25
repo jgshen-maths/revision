@@ -54,6 +54,7 @@ Chapter 6 · Equations, in `horizon/`:
 - `6-2-quadratics.html`: 6.2 Quadratic equations
 - `6-3-linear-inequalities.html`: 6.3 Linear inequalities
 - `6-4-quadratic-inequalities.html`: 6.4 Quadratic inequalities
+- `gate-6.html`: Horizon Gate VI: The Border Country
 
 Horizon sections are listed in `HORIZON` in `index.html`, not in `RESOURCES`.
 
