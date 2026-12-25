@@ -193,6 +193,6 @@ window.HZ_STEPPERS = {
         ],
         ok: '$24\\times651=15624=5^6-1$ &#10003;.' }
     ],
-    end: 'Done! <b>Method (Technique 174):</b> for $\\dfrac{a^n-1}{a-1}$, call the power on the bottom $a$ and write the top as $a^n-1$; Theorem 71 then gives the quotient $a^{n-1}+\\dots+a+1$, and multiplying back checks it.'
+    end: 'Done! <b>Method (Technique 174):</b> to divide $b^{km}-1$ by $b^k-1$, put $a=b^k$, so the top is $a^m-1$ and the bottom is $a-1$; Theorem 71 then gives the quotient $a^{m-1}+\\dots+a+1$, and multiplying back checks it.'
   }
 };
