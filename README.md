@@ -56,6 +56,9 @@ Chapter 6 · Equations, in `horizon/`:
 - `6-4-quadratic-inequalities.html`: 6.4 Quadratic inequalities
 - `gate-6.html`: Horizon Gate VI: The Border Country
 
+Chapter 7 · Sequences, in `horizon/`:
+- `7-1-arithmetic.html`: 7.1 Patterns and arithmetic sequences
+
 Horizon sections are listed in `HORIZON` in `index.html`, not in `RESOURCES`.
 
 ## Workflow
