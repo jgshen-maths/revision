@@ -58,6 +58,7 @@ Chapter 6 · Equations, in `horizon/`:
 
 Chapter 7 · Sequences, in `horizon/`:
 - `7-1-arithmetic.html`: 7.1 Patterns and arithmetic sequences
+- `7-2-geometric.html`: 7.2 Geometric sequences and series
 
 Horizon sections are listed in `HORIZON` in `index.html`, not in `RESOURCES`.
 
