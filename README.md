@@ -59,6 +59,7 @@ Chapter 6 · Equations, in `horizon/`:
 Chapter 7 · Sequences, in `horizon/`:
 - `7-1-arithmetic.html`: 7.1 Patterns and arithmetic sequences
 - `7-2-geometric.html`: 7.2 Geometric sequences and series
+- `7-3-quadratic-sequences.html`: 7.3 Quadratic sequences and recurrence
 
 Horizon sections are listed in `HORIZON` in `index.html`, not in `RESOURCES`.
 
