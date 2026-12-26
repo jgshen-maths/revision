@@ -43,4 +43,8 @@ catalan : [1, 2, 5, 14, 42]
 - `node tools/check.js --shots horizon/gate-7.html horizon/7-4-series.html index.html` → `All 3 pages passed.`
 
 ## Independent review
-- Not done in this run: during the quota observation period a Claude session may not start a second review session. The PR waits for an independent review before merge.
+- Done 2026-12-27 in a new session (run 20261227-041033-35588c), not the author session. Same model family (Claude), so it is a same-family review, not a cross-model one.
+- Every number in the text recomputed with a separate script (`rev_gate7.py`): chase total 111.1 m; Archimedes 4/3; golden angle 137.508°; 12,367 terms to pass 10 and about 1.5 × 10^43 to pass 100; 4 books overhang 25/24, 31 books (30 give 1.997); ζ(2) = π²/6, 6/π² ≈ 0.6079, ζ(4) = π⁴/90; Leibniz 10,000 terms 3.14149; 1729 = 1³+12³ = 9³+10³ and smallest; p(4) = 5, p(100) = 190,569,292, p(5n+4) ≡ 0 mod 5; Collatz 27 → 111 steps, peak 9,232; 77031 longest under 100,000 (350 steps); 199 + 210k prime for k = 0..9; Euler 28 in 1735, Ramanujan 32 at death. 0 failures.
+- History checked panel by panel; legends and approximate dates are in the page's "Honest notes" box. No exercises on the page.
+- One change: Panel 7 "published dozens of series for π" → "published 17 series for 1/π in a single paper" (Ramanujan's 1914 paper gives 17 series, and they are for 1/π).
+- Verdict: passes after that change. `node tools/check.js --shots horizon/gate-7.html index.html` → all passed.
