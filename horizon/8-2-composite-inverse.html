@@ -688,8 +688,8 @@ input,select,button,textarea{font-family:inherit}
       <div class="ph">Theorem 88: composition is associative but not commutative</div>
       <p class="text-sm">(1) For functions $f,g,h$: $(f\circ g)\circ h=f\circ(g\circ h)$. (2) In general $f\circ g\ne g\circ f$. (3) For linear functions $f(x)=ax+b$ and $g(x)=cx+d$: $f(g(x))=acx+(ad+b)$.</p>
       <div class="seeit"><div class="sh">What this theorem says, with examples</div>
-        <div class="seg"><p class="et">Example 1: the order matters</p><p>$f(x)=x+1$, $g(x)=2x$. $f(g(x))=2x+1$ but $g(f(x))=2x+2$.</p></div>
-        <div class="seg"><p class="et">Example 2: three machines</p><p>You may group three machines either way, so we write $f\circ g\circ h$ with no brackets. $f(x)=x+1$, $g(x)=2x$, $h(x)=x^2$: $f(g(h(x)))=2x^2+1$.</p></div>
+        <div class="seg"><p class="et">Example 1: the order matters</p><p>$f(x)=x+2$, $g(x)=3x$. $f(g(x))=3x+2$ but $g(f(x))=3x+6$.</p></div>
+        <div class="seg"><p class="et">Example 2: three machines</p><p>You may group three machines either way, so we write $f\circ g\circ h$ with no brackets. $f(x)=x+2$, $g(x)=3x$, $h(x)=x^2$: $f(g(h(x)))=3x^2+2$.</p></div>
         <div class="seg"><p class="et">Example 3: linear rule</p><p>$f(x)=3x+2$, $g(x)=5x-1$: $f(g(x))=15x-3+2=15x-1$. Gradients multiply: $3\times5=15$.</p></div>
       </div>
       <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
@@ -705,7 +705,7 @@ input,select,button,textarea{font-family:inherit}
         <li>Use that number as the input of $f$.</li>
         <li>Write both steps; do not skip the middle number.</li>
       </ol>
-      <div class="eg"><p><strong>Example:</strong> $f(x)=2x+3$, $g(x)=x^2$. $f(g(3))$: $g(3)=9$, $f(9)=21$. And $g(f(3))$: $f(3)=9$, $g(9)=81$.</p></div>
+      <div class="eg"><p><strong>Example:</strong> $f(x)=4x-1$, $g(x)=x^2$. $f(g(2))$: $g(2)=4$, $f(4)=15$. And $g(f(2))$: $f(2)=7$, $g(7)=49$.</p></div>
     </div>
     <div class="tech">
       <div class="tt">Technique 218: build the composite expression</div>
@@ -714,7 +714,7 @@ input,select,button,textarea{font-family:inherit}
         <li>Put the whole inner expression in the bracket.</li>
         <li>Expand and simplify.</li>
       </ol>
-      <div class="eg"><p><strong>Example:</strong> $f(x)=x^2$, $g(x)=x-3$. $f(g(x))=(x-3)^2=x^2-6x+9$. But $g(f(x))=x^2-3$.</p></div>
+      <div class="eg"><p><strong>Example:</strong> $f(x)=x^2$, $g(x)=x+5$. $f(g(x))=(x+5)^2=x^2+10x+25$. But $g(f(x))=x^2+5$.</p></div>
     </div>
     <div class="tech">
       <div class="tt">Technique 219: check the domain of a composite</div>
@@ -723,7 +723,7 @@ input,select,button,textarea{font-family:inherit}
         <li>The output $g(x)$ must be allowed in the outer function $f$.</li>
         <li>Combine both conditions.</li>
       </ol>
-      <div class="eg"><p><strong>Example:</strong> $f(x)=\sqrt x$, $g(x)=x-4$. $f(g(x))=\sqrt{x-4}$ needs $x\ge4$. But $g(f(x))=\sqrt x-4$ only needs $x\ge0$.</p></div>
+      <div class="eg"><p><strong>Example:</strong> $f(x)=\sqrt x$, $g(x)=x-7$. $f(g(x))=\sqrt{x-7}$ needs $x\ge7$. But $g(f(x))=\sqrt x-7$ only needs $x\ge0$.</p></div>
     </div>
     <div class="tech">
       <div class="tt">Technique 220: solve $f(g(x))=k$</div>
@@ -732,15 +732,15 @@ input,select,button,textarea{font-family:inherit}
         <li>Set it equal to $k$ and solve.</li>
         <li>Check by running the two machines on your answer.</li>
       </ol>
-      <div class="eg"><p><strong>Example:</strong> $f(x)=2x+1$, $g(x)=x-5$, $f(g(x))=9$: $2(x-5)+1=9$, $x=9$. Check: $g(9)=4$, $f(4)=9$ &#10003;.</p></div>
+      <div class="eg"><p><strong>Example:</strong> $f(x)=5x-2$, $g(x)=x+4$, $f(g(x))=23$: $5(x+4)-2=23$, $5x+18=23$, $x=1$. Check: $g(1)=5$, $f(5)=23$ &#10003;.</p></div>
     </div>
 
     <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Try it: two machines in either order</h3></div>
     <p class="text-sm text-slate-600 mb-2">Each machine is $ax^2+bx+c$ (use $a=0$ for a line). Compare $f(g(x))$ with $g(f(x))$.</p>
     <div class="card mb-5">
-      <div class="flex items-center gap-1 flex-wrap mb-1"><span>$f$:</span><input type="number" id="cp1-fa" class="inp" style="max-width:4rem" value="0" oninput="cpUpdate()" aria-label="fa"><span>$x^2+$</span><input type="number" id="cp1-fb" class="inp" style="max-width:4rem" value="1" oninput="cpUpdate()" aria-label="fb"><span>$x+$</span><input type="number" id="cp1-fc" class="inp" style="max-width:4rem" value="1" oninput="cpUpdate()" aria-label="fc"></div>
-      <div class="flex items-center gap-1 flex-wrap mb-2"><span>$g$:</span><input type="number" id="cp1-ga" class="inp" style="max-width:4rem" value="0" oninput="cpUpdate()" aria-label="ga"><span>$x^2+$</span><input type="number" id="cp1-gb" class="inp" style="max-width:4rem" value="2" oninput="cpUpdate()" aria-label="gb"><span>$x+$</span><input type="number" id="cp1-gc" class="inp" style="max-width:4rem" value="0" oninput="cpUpdate()" aria-label="gc"><span>input $x$</span><input type="number" id="cp1-x" class="inp" style="max-width:4rem" value="3" oninput="cpUpdate()" aria-label="x"></div>
-      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="cpSet([0,1,1,0,2,0,3])">$x+1$ and $2x$</button><button class="btn-ghost" onclick="cpSet([1,0,0,0,1,-3,4])">$x^2$ and $x-3$</button><button class="btn-ghost" onclick="cpSet([0,2,3,0,1,4,2])">$2x+3$ and $x+4$</button></div>
+      <div class="flex items-center gap-1 flex-wrap mb-1"><span>$f$:</span><input type="number" id="cp1-fa" class="inp" style="max-width:4rem" value="0" oninput="cpUpdate()" aria-label="fa"><span>$x^2+$</span><input type="number" id="cp1-fb" class="inp" style="max-width:4rem" value="1" oninput="cpUpdate()" aria-label="fb"><span>$x+$</span><input type="number" id="cp1-fc" class="inp" style="max-width:4rem" value="2" oninput="cpUpdate()" aria-label="fc"></div>
+      <div class="flex items-center gap-1 flex-wrap mb-2"><span>$g$:</span><input type="number" id="cp1-ga" class="inp" style="max-width:4rem" value="0" oninput="cpUpdate()" aria-label="ga"><span>$x^2+$</span><input type="number" id="cp1-gb" class="inp" style="max-width:4rem" value="3" oninput="cpUpdate()" aria-label="gb"><span>$x+$</span><input type="number" id="cp1-gc" class="inp" style="max-width:4rem" value="0" oninput="cpUpdate()" aria-label="gc"><span>input $x$</span><input type="number" id="cp1-x" class="inp" style="max-width:4rem" value="3" oninput="cpUpdate()" aria-label="x"></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="cpSet([0,1,2,0,3,0,3])">$x+2$ and $3x$</button><button class="btn-ghost" onclick="cpSet([1,0,0,0,1,5,2])">$x^2$ and $x+5$</button><button class="btn-ghost" onclick="cpSet([0,4,-1,1,0,0,2])">$4x-1$ and $x^2$</button></div>
       <div id="cp1-out" class="text-sm"></div>
     </div>
 
@@ -763,7 +763,7 @@ input,select,button,textarea{font-family:inherit}
       <div class="ph">Theorem 89: when does an inverse exist?</div>
       <p class="text-sm">A function $f$ has an inverse $f^{-1}$ if and only if it is one-to-one (and we use as target set its range). Then $f^{-1}(f(x))=x$ for every $x$ in the domain, $f(f^{-1}(y))=y$ for every $y$ in the range, and the inverse is unique.</p>
       <div class="seeit"><div class="sh">What this theorem says, with examples</div>
-        <div class="seg"><p class="et">Example 1: it works</p><p>$f(x)=2x+7$ is one-to-one. $f^{-1}(x)=\frac{x-7}2$. $f(1)=9$ and $f^{-1}(9)=1$.</p></div>
+        <div class="seg"><p class="et">Example 1: it works</p><p>$f(x)=2x+5$ is one-to-one. $f^{-1}(x)=\frac{x-5}2$. $f(1)=7$ and $f^{-1}(7)=1$.</p></div>
         <div class="seg"><p class="et">Example 2: it fails</p><p>$f(x)=x^2$ on all real $x$: $f(2)=f(-2)=4$. No function can take $4$ back to both $2$ and $-2$.</p></div>
         <div class="seg"><p class="et">Example 3: from a table</p><p>$f$: $1\to a$, $2\to b$, $3\to c$ has inverse $a\to1$, $b\to2$, $c\to3$: just reverse the arrows.</p></div>
       </div>
@@ -780,7 +780,7 @@ input,select,button,textarea{font-family:inherit}
         <li>Solve the equation for $x$ in terms of $y$.</li>
         <li>Rename the variable to $x$: that is $f^{-1}(x)$.</li>
       </ol>
-      <div class="eg"><p><strong>Example:</strong> $f(x)=\frac{2}{x-1}$. $y=\frac2{x-1}$ gives $x-1=\frac2y$, $x=1+\frac2y$. So $f^{-1}(x)=1+\frac2x$.</p></div>
+      <div class="eg"><p><strong>Example:</strong> $f(x)=\frac{3}{x+2}$. $y=\frac3{x+2}$ gives $x+2=\frac3y$, $x=\frac3y-2$. So $f^{-1}(x)=\frac3x-2$.</p></div>
     </div>
     <div class="tech">
       <div class="tt">Technique 222: check an inverse</div>
@@ -788,7 +788,7 @@ input,select,button,textarea{font-family:inherit}
         <li>Compute $f(f^{-1}(x))$. It must simplify to $x$.</li>
         <li>Or test one number: pick $x$, compute $f(x)$, then apply $f^{-1}$ and see $x$ again.</li>
       </ol>
-      <div class="eg"><p><strong>Example:</strong> $f(x)=3x-6$ and $f^{-1}(x)=\frac{x+6}3$. $f\big(f^{-1}(x)\big)=3\cdot\frac{x+6}3-6=x$ &#10003;.</p></div>
+      <div class="eg"><p><strong>Example:</strong> $f(x)=2x-8$ and $f^{-1}(x)=\frac{x+8}2$. $f\big(f^{-1}(x)\big)=2\cdot\frac{x+8}2-8=x$ &#10003;.</p></div>
     </div>
     <div class="tech">
       <div class="tt">Technique 223: undo the machine in reverse order</div>
@@ -796,13 +796,13 @@ input,select,button,textarea{font-family:inherit}
         <li>List the steps of $f$ in order.</li>
         <li>Replace each step by its opposite, and read the list <em>backwards</em>.</li>
       </ol>
-      <div class="eg"><p><strong>Example:</strong> $f(x)=\frac x2-3$: halve, then subtract $3$. Undo: add $3$, then double: $f^{-1}(x)=2(x+3)$.</p></div>
+      <div class="eg"><p><strong>Example:</strong> $f(x)=\frac x3+4$: divide by $3$, then add $4$. Undo: subtract $4$, then multiply by $3$: $f^{-1}(x)=3(x-4)$.</p></div>
     </div>
 
     <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Try it: the inverse of a line</h3></div>
     <div class="card mb-5">
-      <div class="flex items-center gap-1 flex-wrap mb-2"><span>$f(x)=ax+b$: $a$</span><input type="number" id="iv2-a" class="inp" style="max-width:4.5rem" value="3" oninput="ivUpdate()" aria-label="a"><span>$b$</span><input type="number" id="iv2-b" class="inp" style="max-width:4.5rem" value="-6" oninput="ivUpdate()" aria-label="b"><span>find $f^{-1}(y)$ for $y$</span><input type="number" id="iv2-y" class="inp" style="max-width:4.5rem" value="9" oninput="ivUpdate()" aria-label="y"></div>
-      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="ivSet(3,-6,9)">$3x-6$</button><button class="btn-ghost" onclick="ivSet(-2,5,3)">$5-2x$</button><button class="btn-ghost" onclick="ivSet(0.5,-3,1)">$\tfrac x2-3$</button></div>
+      <div class="flex items-center gap-1 flex-wrap mb-2"><span>$f(x)=ax+b$: $a$</span><input type="number" id="iv2-a" class="inp" style="max-width:4.5rem" value="2" oninput="ivUpdate()" aria-label="a"><span>$b$</span><input type="number" id="iv2-b" class="inp" style="max-width:4.5rem" value="-8" oninput="ivUpdate()" aria-label="b"><span>find $f^{-1}(y)$ for $y$</span><input type="number" id="iv2-y" class="inp" style="max-width:4.5rem" value="6" oninput="ivUpdate()" aria-label="y"></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="ivSet(2,-8,6)">$2x-8$</button><button class="btn-ghost" onclick="ivSet(-3,7,1)">$7-3x$</button><button class="btn-ghost" onclick="ivSet(0.5,4,6)">$\tfrac x2+4$</button></div>
       <div id="iv2-out" class="text-sm"></div>
     </div>
 
@@ -825,8 +825,8 @@ input,select,button,textarea{font-family:inherit}
       <div class="ph">Theorem 90: the inverse of a composite</div>
       <p class="text-sm">If $f$ and $g$ both have inverses, then $f\circ g$ has an inverse and $(f\circ g)^{-1}=g^{-1}\circ f^{-1}$.</p>
       <div class="seeit"><div class="sh">What this theorem says, with examples</div>
-        <div class="seg"><p class="et">Example 1</p><p>$f(x)=x+3$, $g(x)=2x$. $f(g(x))=2x+3$ with inverse $\frac{x-3}2$. And $g^{-1}(f^{-1}(x))=\frac{x-3}2$ &#10003;. The same-order version $f^{-1}(g^{-1}(x))=\frac x2-3$ is wrong.</p></div>
-        <div class="seg"><p class="et">Example 2: a number</p><p>$(f\circ g)^{-1}(11)$ is the $x$ with $2x+3=11$, so $x=4$.</p></div>
+        <div class="seg"><p class="et">Example 1</p><p>$f(x)=x+1$, $g(x)=4x$. $f(g(x))=4x+1$ with inverse $\frac{x-1}4$. And $g^{-1}(f^{-1}(x))=\frac{x-1}4$ &#10003;. The same-order version $f^{-1}(g^{-1}(x))=\frac x4-1$ is wrong.</p></div>
+        <div class="seg"><p class="et">Example 2: a number</p><p>$(f\circ g)^{-1}(13)$ is the $x$ with $4x+1=13$, so $x=3$.</p></div>
         <div class="seg"><p class="et">Example 3: three steps</p><p>$(f\circ g\circ h)^{-1}=h^{-1}\circ g^{-1}\circ f^{-1}$.</p></div>
       </div>
       <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
@@ -838,9 +838,9 @@ input,select,button,textarea{font-family:inherit}
       <div class="ph">Theorem 91: inverse and self-inverse linear functions</div>
       <p class="text-sm">If $f(x)=ax+b$ with $a\ne0$ then $f^{-1}(x)=\dfrac{x-b}a$. The function is self-inverse ($f^{-1}=f$, that is $f(f(x))=x$) exactly when $a=-1$ (any $b$), or $a=1$ and $b=0$.</p>
       <div class="seeit"><div class="sh">What this theorem says, with examples</div>
-        <div class="seg"><p class="et">Example 1</p><p>$f(x)=4-x$ has $a=-1$, so it is self-inverse: $f(f(x))=4-(4-x)=x$.</p></div>
+        <div class="seg"><p class="et">Example 1</p><p>$f(x)=6-x$ has $a=-1$, so it is self-inverse: $f(f(x))=6-(6-x)=x$.</p></div>
         <div class="seg"><p class="et">Example 2: not self-inverse</p><p>$f(x)=x+2$: $f(f(x))=x+4\ne x$.</p></div>
-        <div class="seg"><p class="et">Example 3: not linear</p><p>$f(x)=\frac1x$ is also self-inverse, but it is not linear. Theorem 91 only classifies linear rules.</p></div>
+        <div class="seg"><p class="et">Example 3: not linear</p><p>$f(x)=\frac5x$ is also self-inverse, but it is not linear. Theorem 91 only classifies linear rules.</p></div>
       </div>
       <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
       <div class="ps"><b class="n">The inverse.</b> $y=ax+b$ gives $x=\frac{y-b}a$.</div>
@@ -854,7 +854,7 @@ input,select,button,textarea{font-family:inherit}
         <li>Apply them in the reverse order of the original composite.</li>
         <li>Check with a number: $f(g(x))$ then the inverse should return $x$.</li>
       </ol>
-      <div class="eg"><p><strong>Example:</strong> $f(x)=2x+1$, $g(x)=3x-4$. $f^{-1}(g(x))=\frac{(3x-4)-1}2=\frac{3x-5}2$ (this is $f^{-1}$ applied after $g$, <em>not</em> a composite inverse). The inverse of $f(g(x))=6x-7$ is $\frac{x+7}6$.</p></div>
+      <div class="eg"><p><strong>Example:</strong> $f(x)=3x+2$, $g(x)=2x-1$. $f^{-1}(g(x))=\frac{(2x-1)-2}3=\frac{2x-3}3$ (this is $f^{-1}$ applied after $g$, <em>not</em> a composite inverse). The inverse of $f(g(x))=6x-1$ is $\frac{x+1}6$.</p></div>
     </div>
     <div class="tech">
       <div class="tt">Technique 227: test for self-inverse</div>
@@ -893,8 +893,8 @@ input,select,button,textarea{font-family:inherit}
       <p class="text-sm">Let $f(x)=a(x-h)^2+k$ with $a\ne0$. On $x\ge h$ or on $x\le h$ the function is one-to-one, so it has an inverse. On $x\ge h$: $f^{-1}(x)=h+\sqrt{\dfrac{x-k}a}$; on $x\le h$: $f^{-1}(x)=h-\sqrt{\dfrac{x-k}a}$. In both cases the domain of $f^{-1}$ is the range of $f$, and the range of $f^{-1}$ is the domain of $f$.</p>
       <div class="seeit"><div class="sh">What this theorem says, with examples</div>
         <div class="seg"><p class="et">Example 1</p><p>$f(x)=x^2$, $x\ge0$: $f^{-1}(x)=\sqrt x$, for $x\ge0$.</p></div>
-        <div class="seg"><p class="et">Example 2: shifted</p><p>$f(x)=(x-2)^2+3$, $x\ge2$. Range $y\ge3$. $f^{-1}(x)=2+\sqrt{x-3}$, $x\ge3$.</p></div>
-        <div class="seg"><p class="et">Example 3: the other branch</p><p>$f(x)=(x-1)^2$, $x\le1$: $f^{-1}(x)=1-\sqrt x$. $f^{-1}(16)=1-4=-3$.</p></div>
+        <div class="seg"><p class="et">Example 2: shifted</p><p>$f(x)=(x-1)^2+4$, $x\ge1$. Range $y\ge4$. $f^{-1}(x)=1+\sqrt{x-4}$, $x\ge4$.</p></div>
+        <div class="seg"><p class="et">Example 3: the other branch</p><p>$f(x)=(x-3)^2$, $x\le3$: $f^{-1}(x)=3-\sqrt x$. $f^{-1}(25)=3-5=-2$.</p></div>
       </div>
       <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
       <div class="ps"><b class="n">One-to-one.</b> If $x_1,x_2\ge h$ and $f(x_1)=f(x_2)$ then $(x_1-h)^2=(x_2-h)^2$. Both $x_i-h$ are non-negative, so $x_1-h=x_2-h$ and $x_1=x_2$.</div>
@@ -908,7 +908,7 @@ input,select,button,textarea{font-family:inherit}
         <li>Write $y=f(x)$ and solve for $(x-h)^2$, then take the root.</li>
         <li>Choose $+$ or $-$ from the domain: $x\ge h$ gives $+$, $x\le h$ gives $-$.</li>
       </ol>
-      <div class="eg"><p><strong>Example:</strong> $f(x)=x^2-6x+11$, $x\ge3$. $f(x)=(x-3)^2+2$. $f^{-1}(x)=3+\sqrt{x-2}$. Check: $f^{-1}(11)=3+3=6$ and $f(6)=36-36+11=11$ &#10003;.</p></div>
+      <div class="eg"><p><strong>Example:</strong> $f(x)=x^2-10x+27$, $x\ge5$. $f(x)=(x-5)^2+2$. $f^{-1}(x)=5+\sqrt{x-2}$. Check: $f^{-1}(11)=5+3=8$ and $f(8)=64-80+27=11$ &#10003;.</p></div>
     </div>
     <div class="tech">
       <div class="tt">Technique 226: domain and range of the inverse</div>
@@ -916,12 +916,12 @@ input,select,button,textarea{font-family:inherit}
         <li>Find the range of $f$ on its domain (Technique 212).</li>
         <li>That range is the domain of $f^{-1}$; the domain of $f$ is the range of $f^{-1}$.</li>
       </ol>
-      <div class="eg"><p><strong>Example:</strong> $f(x)=\sqrt{x-2}+1$ for $x\ge2$. Range $y\ge1$. So $f^{-1}(x)=(x-1)^2+2$ for $x\ge1$, and its range is $y\ge2$.</p></div>
+      <div class="eg"><p><strong>Example:</strong> $f(x)=\sqrt{x-3}+2$ for $x\ge3$. Range $y\ge2$. So $f^{-1}(x)=(x-2)^2+3$ for $x\ge2$, and its range is $y\ge3$.</p></div>
     </div>
 
     <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Try it: cut the parabola</h3></div>
     <div class="card mb-5">
-      <div class="flex items-center gap-1 flex-wrap mb-2"><span>$f(x)=a(x-h)^2+k$: $a$</span><input type="number" id="rs4-a" class="inp" style="max-width:4rem" value="1" oninput="rsUpdate()" aria-label="a"><span>$h$</span><input type="number" id="rs4-h" class="inp" style="max-width:4rem" value="2" oninput="rsUpdate()" aria-label="h"><span>$k$</span><input type="number" id="rs4-k" class="inp" style="max-width:4rem" value="3" oninput="rsUpdate()" aria-label="k"><span>branch</span><select id="rs4-s" class="inp" style="max-width:9rem" onchange="rsUpdate()" aria-label="branch"><option value="r" selected>right, $x\ge h$</option><option value="l">left, $x\le h$</option></select><span>$y$</span><input type="number" id="rs4-y" class="inp" style="max-width:4rem" value="12" oninput="rsUpdate()" aria-label="y"></div>
+      <div class="flex items-center gap-1 flex-wrap mb-2"><span>$f(x)=a(x-h)^2+k$: $a$</span><input type="number" id="rs4-a" class="inp" style="max-width:4rem" value="1" oninput="rsUpdate()" aria-label="a"><span>$h$</span><input type="number" id="rs4-h" class="inp" style="max-width:4rem" value="1" oninput="rsUpdate()" aria-label="h"><span>$k$</span><input type="number" id="rs4-k" class="inp" style="max-width:4rem" value="4" oninput="rsUpdate()" aria-label="k"><span>branch</span><select id="rs4-s" class="inp" style="max-width:9rem" onchange="rsUpdate()" aria-label="branch"><option value="r" selected>right, $x\ge h$</option><option value="l">left, $x\le h$</option></select><span>$y$</span><input type="number" id="rs4-y" class="inp" style="max-width:4rem" value="13" oninput="rsUpdate()" aria-label="y"></div>
       <div id="rs4-out" class="text-sm"></div>
     </div>
 
@@ -947,7 +947,7 @@ input,select,button,textarea{font-family:inherit}
         <li>Compare coefficients (Theorem 87): $a^2$ and $ab+b$.</li>
         <li>Solve for $a$ then $b$, rejecting impossible cases; verify.</li>
       </ol>
-      <div class="eg"><p><strong>Example:</strong> $f(f(x))=x+14$. $a^2=1$ and $(a+1)b=14$. If $a=-1$ then $0=14$, impossible. So $a=1$, $2b=14$, $b=7$, $f(x)=x+7$.</p></div>
+      <div class="eg"><p><strong>Example:</strong> $f(f(x))=x+12$. $a^2=1$ and $(a+1)b=12$. If $a=-1$ then $0=12$, impossible. So $a=1$, $2b=12$, $b=6$, $f(x)=x+6$.</p></div>
     </div>
     <div class="tech">
       <div class="tt">Technique 229: laws with $f^{-1}$</div>
@@ -964,7 +964,7 @@ input,select,button,textarea{font-family:inherit}
         <li>About $(p,q)$: $(x,y)\to(2p-x,\ 2q-y)$, so $g(x)=2q-f(2p-x)$.</li>
         <li>Expand and simplify, or evaluate numbers inside out.</li>
       </ol>
-      <div class="eg"><p><strong>Example:</strong> $y=x^2-6x+11$ about the origin: $g(x)=-\big((-x)^2-6(-x)+11\big)=-x^2-6x-11$. About its own vertex $(3,2)$ the curve turns into $g(x)=4-f(6-x)=-x^2+6x-7$, an upside-down parabola with the same vertex.</p></div>
+      <div class="eg"><p><strong>Example:</strong> $y=x^2-8x+18$ about the origin: $g(x)=-\big((-x)^2-8(-x)+18\big)=-x^2-8x-18$. About its own vertex $(4,2)$ the curve turns into $g(x)=4-f(8-x)=-x^2+8x-14$, an upside-down parabola with the same vertex.</p></div>
     </div>
     <div class="proof">
       <div class="ph">Chains of values</div>
@@ -978,8 +978,8 @@ input,select,button,textarea{font-family:inherit}
     <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Try it: test a rule against a law</h3></div>
     <div class="card mb-5">
       <div class="flex items-center gap-2 flex-wrap mb-2"><span>$f(x)=$</span>
-        <select id="fe5-r" class="inp" style="max-width:8rem" onchange="feRun()" aria-label="rule"><option selected>x+7</option><option>x+3</option><option>x+4</option><option>2x</option><option>-x</option><option>3-x</option><option>x</option><option>2x+1</option><option>x/2+1</option></select>
-        <select id="fe5-q" class="inp" style="max-width:16rem" onchange="feRun()" aria-label="law"><option value="ff14" selected>f(f(x))=x+14</option><option value="inv">f(f(x))=x</option><option value="fi">f(x)+f&#8315;&#185;(x)=2x</option><option value="fg">f(f(x))=f&#8315;&#185;(x)</option></select>
+        <select id="fe5-r" class="inp" style="max-width:8rem" onchange="feRun()" aria-label="rule"><option selected>x+6</option><option>x+3</option><option>x+4</option><option>2x</option><option>-x</option><option>3-x</option><option>x</option><option>2x+1</option><option>x/2+1</option></select>
+        <select id="fe5-q" class="inp" style="max-width:16rem" onchange="feRun()" aria-label="law"><option value="ff12" selected>f(f(x))=x+12</option><option value="inv">f(f(x))=x</option><option value="fi">f(x)+f&#8315;&#185;(x)=2x</option><option value="fg">f(f(x))=f&#8315;&#185;(x)</option></select>
         <button class="btn-ghost" onclick="feRun()">Test</button></div>
       <div id="fe5-out" class="text-sm"></div>
     </div>
@@ -1379,11 +1379,11 @@ function rsUpdate(){
 }
 /* ---- Tab 5: law tester ---- */
 const FE_R={
- 'x+3':[t=>t+3,t=>t-3],'x+4':[t=>t+4,t=>t-4],'x+7':[t=>t+7,t=>t-7],'2x':[t=>2*t,t=>t/2],'-x':[t=>-t,t=>-t],'3-x':[t=>3-t,t=>3-t],'x':[t=>t,t=>t],'2x+1':[t=>2*t+1,t=>(t-1)/2],'x/2+1':[t=>t/2+1,t=>2*(t-1)]
+ 'x+3':[t=>t+3,t=>t-3],'x+4':[t=>t+4,t=>t-4],'x+6':[t=>t+6,t=>t-6],'2x':[t=>2*t,t=>t/2],'-x':[t=>-t,t=>-t],'3-x':[t=>3-t,t=>3-t],'x':[t=>t,t=>t],'2x+1':[t=>2*t+1,t=>(t-1)/2],'x/2+1':[t=>t/2+1,t=>2*(t-1)]
 };
 const FE_L={
  inv:{lab:'f(f(x))=x',chk:(f,g,x)=>f(f(x))===x},
- ff14:{lab:'f(f(x))=x+14',chk:(f,g,x)=>f(f(x))===x+14},
+ ff12:{lab:'f(f(x))=x+12',chk:(f,g,x)=>f(f(x))===x+12},
  fi:{lab:'f(x)+f\u207b\u00b9(x)=2x',chk:(f,g,x)=>Math.abs(f(x)+g(x)-2*x)<1e-9},
  fg:{lab:'f(f(x))=f\u207b\u00b9(x)',chk:(f,g,x)=>Math.abs(f(f(x))-g(x))<1e-9}
 };
