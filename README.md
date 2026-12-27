@@ -65,6 +65,7 @@ Chapter 7 · Sequences, in `horizon/`:
 
 Chapter 8 · Functions, in `horizon/`:
 - `8-1-functions.html`: 8.1 Mappings and function notation
+- `8-2-composite-inverse.html`: 8.2 Composite and inverse functions
 
 Horizon sections are listed in `HORIZON` in `index.html`, not in `RESOURCES`.
 
