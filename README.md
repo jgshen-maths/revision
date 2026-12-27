@@ -63,6 +63,9 @@ Chapter 7 · Sequences, in `horizon/`:
 - `7-4-series.html`: 7.4 Summation and infinite series
 - `gate-7.html`: Horizon Gate VII: The Infinite Staircase
 
+Chapter 8 · Functions, in `horizon/`:
+- `8-1-functions.html`: 8.1 Mappings and function notation
+
 Horizon sections are listed in `HORIZON` in `index.html`, not in `RESOURCES`.
 
 ## Workflow
