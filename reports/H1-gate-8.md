@@ -19,4 +19,9 @@ Branch `auto/rev-h1-gate-8`, stacked on `auto/rev-h1-8-3` (PR #36, Section 8.3),
 - `node tools/check.js --shots horizon/gate-8.html horizon/8-3-variation.html index.html` → `All 3 pages passed.` Full site `node tools/check.js --shots` → `All 52 pages passed.`
 
 ## Independent review
-- Not done in this run: during the quota observation period a Claude session may not start a second review session. The PR waits for an independent review before merge.
+- Done by a fresh Claude session (not the author session), with a cross-model review by Gemini (agy gemini-4-carbon-medium): PASS, no further issues.
+- Checked again: every Theorem/Technique number against the headings in Sections 8.1-8.3 (Theorems 88, 89, 90, 92, 94; Technique 227), and the tab references (Section 8.2 Tab 1 = Composite Functions; Section 8.1 Tab 5 = Functional Equations). All match.
+- Python (new script): RSA d = 2753 and a round trip for every m from 0 to 3232; birthday estimate sqrt(pi/2 x 65536) = 320.8 ("about 320"); 1000^0.75 = 177.8; 1 + sqrt 6 = 3.4495; the 9-pixel blur matrix has smallest eigenvalue 0.0302 (so the inverse exists but is delicate, as the text says); film examples 8 vs 7 and 7 -> 3.
+- Facts checked: Jacquard 1804, Lovelace 1843, Galileo 1638, Kleiber 1932 (70 x mass^0.75 kcal/day), Hounsfield and Cormack 1979 Nobel Prize, Turing and Church 1936, Lorenz 1961.
+- Found and fixed 1 issue: the top bar still said "Horizon Gate · Ch 9" (missed in the renumbering); now "Ch 8".
+- After the fix: tblfix (already fixed), inject_analytics (`done: 0`), `node tools/check.js --shots horizon/gate-8.html index.html` -> `All 2 pages passed.`
