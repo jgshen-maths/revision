@@ -67,6 +67,7 @@ Chapter 8 · Functions, in `horizon/`:
 - `8-1-functions.html`: 8.1 Mappings and function notation
 - `8-2-composite-inverse.html`: 8.2 Composite and inverse functions
 - `8-3-variation.html`: 8.3 Variation
+- `gate-8.html`: Horizon Gate VIII: Machines of Thought
 
 Horizon sections are listed in `HORIZON` in `index.html`, not in `RESOURCES`.
 
