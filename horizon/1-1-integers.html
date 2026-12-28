@@ -1140,7 +1140,7 @@ EX.t2=[
  { id:'t2q7', type:'set', q:R`List the integers in $\{x : x \in \mathbb{Z},\ -3 \le x < 2\}$. (Elements separated by commas.)`, ans:'-3,-2,-1,0,1',
    sol:S([R`$-3\le x$ includes $-3$. $x<2$ stops just before $2$.`,R`The integers are $-3,-2,-1,0,1$.`]) },
  { id:'t2q8', type:'num', q:R`How many integers satisfy $-4 < x \le 3$?`, ans:7,
-   sol:S([R`$-4<x$ means we start at $-3$ (not $-4$). $x\le3$ includes $3$.`,R`The integers are $-3,-2,-1,0,1,2,3$: that is $\mathbf{7}$ of them.`]) },
+   sol:S([R`$-4\lt x$ means we start at $-3$ (not $-4$). $x\le3$ includes $3$.`,R`The integers are $-3,-2,-1,0,1,2,3$: that is $\mathbf{7}$ of them.`]) },
  { id:'t2q9', type:'num', q:R`Find the value of $-(-12)$.`, ans:12,
    sol:S([R`The opposite of $-12$ is the number that cancels it: $-12+12=0$.`,R`So $-(-12)=\mathbf{12}$.`]) }
 ];
@@ -1193,7 +1193,7 @@ EX.t5=[
  { id:'h3', type:'seq', q:R`Write in increasing order: $\;-12,\ 7,\ -3,\ 0,\ -8$`, ans:'-12,-8,-3,0,7',
    sol:S([R`Negatives first, with the biggest-looking negative being the smallest: $-12<-8<-3$.`,R`Then $0$, then $7$: $-12,-8,-3,0,7$.`]) },
  { id:'h4', type:'set', q:R`List the elements of $\{x : x \in \mathbb{Z},\ -5 < x \le -1\}$.`, ans:'-4,-3,-2,-1',
-   sol:S([R`$-5<x$ excludes $-5$, so start at $-4$. $x\le-1$ includes $-1$.`,R`$\{-4,-3,-2,-1\}$.`]) },
+   sol:S([R`$-5\lt x$ excludes $-5$, so start at $-4$. $x\le-1$ includes $-1$.`,R`$\{-4,-3,-2,-1\}$.`]) },
  { id:'h5', type:'num', q:R`Find $-(-(-4))$.`, ans:-4,
    sol:S([R`Work from the inside: $-(-4)=4$.`,R`Then $-(4)=\mathbf{-4}$.`]) },
 

@@ -2057,10 +2057,10 @@ window.addEventListener('DOMContentLoaded',()=>{
       { q: 'Does the series have a sum to infinity?',
         opts: [
           ['Yes, because $|r|=\\tfrac12<1$', true],
-          ['No, because $r$ is negative', false, 'A negative ratio is fine. The test is the size: $-1<r<1$.'],
+          ['No, because $r$ is negative', false, 'A negative ratio is fine. The test is the size: $-1\\lt r<1$.'],
           ['No, the terms never reach $0$', false, 'They do not need to reach $0$. The terms shrink because $|r|<1$, and the partial sums settle down.']
         ],
-        ok: 'The condition is $-1<r<1$ (Technique 197). Here $|r|=\\tfrac12$, so the sum exists.' },
+        ok: 'The condition is $-1\\lt r<1$ (Technique 197). Here $|r|=\\tfrac12$, so the sum exists.' },
       { q: 'Use $S_\\infty=\\dfrac{a}{1-r}$. What is the sum?',
         opts: [
           ['$16$', true],
@@ -2076,7 +2076,7 @@ window.addEventListener('DOMContentLoaded',()=>{
         ],
         ok: 'The gaps to $16$ are $8,4,2,1,0.5,0.25$: they halve each time &#10003;.' }
     ],
-    end: 'Done! <b>Method (Technique 197):</b> find $a$ and $r=u_2\\div u_1$, check $-1<r<1$, then use $S_\\infty=\\dfrac{a}{1-r}$ with careful signs, and check that the partial sums close in on your answer.'
+    end: 'Done! <b>Method (Technique 197):</b> find $a$ and $r=u_2\\div u_1$, check $-1\\lt r<1$, then use $S_\\infty=\\dfrac{a}{1-r}$ with careful signs, and check that the partial sums close in on your answer.'
   },
   t4: {
     title: 'Find $\\lfloor\\sqrt{7000}\\rfloor$ and decide whether $7000$ is a perfect square.',
