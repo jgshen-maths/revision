@@ -53,7 +53,7 @@ function serve() {
     if (/Designed by Mr\.? Shen\s*·\s*V\d/i.test(src)) probs.push('version label inside the page');
     // a raw '<' before a letter inside inline maths is read as an HTML tag and eats the rest of the line (PITFALLS C4).
     // Static, because most solutions are only shown after 3 tries, so the browser check below never sees them.
-    for (const m of src.matchAll(/\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n{`][^$\n`]*?(?<!\\)\$|\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]/g)) {
+    for (const m of src.matchAll(/\$\$(?![({])[\s\S]+?\$\$|(?<!\\)\$[^$\n{`][^$\n`]*?(?<!\\)\$|\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]/g)) {
       const t = m[0];
       // '$' also appears around ordinary HTML (e.g. '$</p><p>$'), so a real tag such as <em> or </p> is not a problem.
       // A real tag is a known name followed by '>', '/>' or ' attr=' ('$0<a \le 1$' is not a tag but still breaks the page).
