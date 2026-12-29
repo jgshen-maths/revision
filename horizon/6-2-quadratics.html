@@ -688,7 +688,7 @@ input,select,button,textarea{font-family:inherit}
       <div class="ph">Theorem 43: the null factor law</div>
       <p class="text-sm">If $A\times B=0$ then $A=0$ or $B=0$ (or both). In particular, $(x-p)(x-q)=0$ has exactly the solutions $x=p$ and $x=q$. This works <strong>only</strong> when the product equals $0$.</p>
       <div class="seeit"><div class="sh">What this theorem says, with examples</div>
-        <div class="seg"><p class="et">Example 1: two brackets</p><p>$(x-3)(x+5)=0$ gives $x-3=0$ or $x+5=0$, so $x=3$ or $x=-5$.</p></div>
+        <div class="seg"><p class="et">Example 1: two brackets</p><p>$(x-2)(x+6)=0$ gives $x-2=0$ or $x+6=0$, so $x=2$ or $x=-6$.</p></div>
         <div class="seg"><p class="et">Example 2: a common factor, and the lost solution</p><p>$x(x-4)=0$ gives $x=0$ or $x=4$. If you divide both sides by $x$ you only find $x=4$ and <em>lose</em> $x=0$. Never divide by the unknown; factorise instead.</p></div>
         <div class="seg"><p class="et">Example 3: a repeated factor</p><p>$(x-2)(x-2)=0$ gives only $x=2$ (a repeated solution, the curve just touches the axis).</p></div>
         <div class="seg"><p class="et">Example 4: the law fails when the product is not zero</p><p>$(x-3)(x+5)=8$ does <em>not</em> mean $x-3=8$ or $x+5=8$. For instance $x=3$ would make the product $0$, not $8$. First move everything to one side so that the other side is $0$.</p></div>
@@ -707,7 +707,7 @@ input,select,button,textarea{font-family:inherit}
         <li>Use Theorem 43: set each bracket equal to $0$ and solve each little equation.</li>
         <li>Check each answer in the <em>original</em> equation and state both solutions.</li>
       </ol>
-      <div class="eg"><p><strong>Example:</strong> $x^2=4x+21$. Move all terms: $x^2-4x-21=0$. Factorise: $(x-7)(x+3)=0$. So $x=7$ or $x=-3$. Check $x=-3$: $9=-12+21=9$ &#10003;.</p></div>
+      <div class="eg"><p><strong>Example:</strong> $x^2=x+12$. Move all terms: $x^2-x-12=0$. Factorise: $(x-4)(x+3)=0$. So $x=4$ or $x=-3$. Check $x=-3$: $9=-3+12=9$ &#10003;.</p></div>
     </div>
 
     <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Four ways to factorise</h3></div>
@@ -719,15 +719,15 @@ input,select,button,textarea{font-family:inherit}
       <div class="tt">Technique 109: four factorising patterns</div>
       <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
         <li><strong>Common factor.</strong> $6x^2-9x=3x(2x-3)$. Always look for this first.</li>
-        <li><strong>Difference of two squares.</strong> $a^2-b^2=(a-b)(a+b)$, so $x^2-49=(x-7)(x+7)$ and $4x^2-9=(2x-3)(2x+3)$.</li>
-        <li><strong>$x^2+bx+c$.</strong> Find two numbers which <em>multiply to $c$ and add to $b$</em>. For $x^2-7x+12$: $-3$ and $-4$, so $(x-3)(x-4)$.</li>
+        <li><strong>Difference of two squares.</strong> $a^2-b^2=(a-b)(a+b)$, so $x^2-64=(x-8)(x+8)$ and $4x^2-9=(2x-3)(2x+3)$.</li>
+        <li><strong>$x^2+bx+c$.</strong> Find two numbers which <em>multiply to $c$ and add to $b$</em>. For $x^2-9x+14$: $-2$ and $-7$, so $(x-2)(x-7)$.</li>
         <li><strong>$ax^2+bx+c$ with $a\ne1$.</strong> Multiply $a\times c$. Find two numbers with that product which add to $b$. Split the middle term, then group.</li>
       </ol>
-      <div class="eg"><p><strong>Example for pattern 4:</strong> $2x^2+5x-3$. Here $a\times c=-6$, and $6$ and $-1$ multiply to $-6$ and add to $5$. Split: $2x^2+6x-x-3=2x(x+3)-1(x+3)=(2x-1)(x+3)$. So $2x^2+5x-3=0$ gives $x=\dfrac12$ or $x=-3$.</p></div>
+      <div class="eg"><p><strong>Example for pattern 4:</strong> $3x^2+5x-2$. Here $a\times c=-6$, and $6$ and $-1$ multiply to $-6$ and add to $5$. Split: $3x^2+6x-x-2=3x(x+2)-1(x+2)=(3x-1)(x+2)$. So $3x^2+5x-2=0$ gives $x=\dfrac13$ or $x=-2$.</p></div>
     </div>
 
     <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">3</span><h3 class="text-lg font-bold text-slate-800">Try it: does it factorise?</h3></div>
-    <p class="text-sm text-slate-600 mb-2">Type the three numbers of $ax^2+bx+c=0$. The tool draws the curve $y=ax^2+bx+c$. <strong>The solutions are exactly where the curve crosses the $x$-axis</strong> (the orange dots). Try $x^2-5x+6$, then $x^2+x+1$, then $x^2+4x+4$.</p>
+    <p class="text-sm text-slate-600 mb-2">Type the three numbers of $ax^2+bx+c=0$. The tool draws the curve $y=ax^2+bx+c$. <strong>The solutions are exactly where the curve crosses the $x$-axis</strong> (the orange dots). Try $x^2-5x+6$, then $x^2+x+1$, then $x^2+6x+9$.</p>
     <div class="card mb-5">
       <div class="flex items-center gap-1 flex-wrap mb-2"><input type="number" id="qf1-a" class="inp" style="max-width:4rem" value="1" oninput="qfUpdate()" aria-label="a"><span>x&sup2; +</span><input type="number" id="qf1-b" class="inp" style="max-width:4rem" value="-5" oninput="qfUpdate()" aria-label="b"><span>x +</span><input type="number" id="qf1-c" class="inp" style="max-width:4rem" value="6" oninput="qfUpdate()" aria-label="c"><span>= 0</span></div>
       <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="qfSet(1,-5,6)">x&sup2;-5x+6</button><button class="btn-ghost" onclick="qfSet(2,5,-3)">2x&sup2;+5x-3</button><button class="btn-ghost" onclick="qfSet(1,4,4)">x&sup2;+4x+4</button><button class="btn-ghost" onclick="qfSet(1,1,1)">x&sup2;+x+1</button><button class="btn-ghost" onclick="qfSet(1,-2,-1)">x&sup2;-2x-1</button></div>
@@ -742,21 +742,21 @@ input,select,button,textarea{font-family:inherit}
 
   <div id="t2" class="tab-content">
     <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 2: Completing the Square</h2>
-    <p class="text-slate-600 mb-5">Many quadratics do not factorise, for example $x^2+2x-1=0$. Completing the square solves <em>every</em> quadratic, and it also tells you the lowest or highest point of the curve.</p>
+    <p class="text-slate-600 mb-5">Many quadratics do not factorise, for example $x^2+4x-1=0$. Completing the square solves <em>every</em> quadratic, and it also tells you the lowest or highest point of the curve.</p>
 
     <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">Finishing a square with tiles</h3></div>
     <div class="scene">
       <div class="sh">Scene 1: the missing corner</div>
-      <p>You have a square tile of side $x$ and two strips, each $3$ wide and $x$ long. That is $x^2+6x$. Put the strips along two sides of the big square. There is a gap in the corner, a small $3$-by-$3$ square. Fill it with $9$ small tiles and the whole shape is a perfect square of side $x+3$. So $x^2+6x+9=(x+3)^2$, which means $x^2+6x=(x+3)^2-9$.</p>
-      <p class="mt-2">Notice the $3$: it is <em>half</em> of the $6$. The missing corner is always (half of the $x$ coefficient) squared.</p>
+      <p>You have a square tile of side $x$ and two strips, each $5$ wide and $x$ long. That is $x^2+10x$. Put the strips along two sides of the big square. There is a gap in the corner, a small $5$-by-$5$ square. Fill it with $25$ small tiles and the whole shape is a perfect square of side $x+5$. So $x^2+10x+25=(x+5)^2$, which means $x^2+10x=(x+5)^2-25$.</p>
+      <p class="mt-2">Notice the $5$: it is <em>half</em> of the $10$. The missing corner is always (half of the $x$ coefficient) squared.</p>
     </div>
     <div class="proof">
       <div class="ph">Theorem 44: completing the square</div>
       <p class="text-sm">For any numbers $p$ and $q$: $x^2+px+q=\left(x+\dfrac p2\right)^2+q-\dfrac{p^2}4$. Also, $(x+h)^2=k$ has two solutions $x=-h\pm\sqrt k$ if $k>0$, one solution $x=-h$ if $k=0$, and <strong>no real solution</strong> if $k<0$. Consequently every quadratic can be written as $a(x+h)^2+m$, and the number $m$ is the smallest value (if $a>0$) or largest value (if $a<0$) of the expression.</p>
       <div class="seeit"><div class="sh">What this theorem says, with examples</div>
-        <div class="seg"><p class="et">Example 1: rewrite</p><p>$x^2+6x+1=(x+3)^2-9+1=(x+3)^2-8$.</p></div>
-        <div class="seg"><p class="et">Example 2: negative middle term</p><p>$x^2-10x=(x-5)^2-25$. Half of $-10$ is $-5$.</p></div>
-        <div class="seg"><p class="et">Example 3: two square roots</p><p>$(x-2)^2=25$ gives $x-2=5$ or $x-2=-5$, so $x=7$ or $x=-3$. Do not forget the minus case.</p></div>
+        <div class="seg"><p class="et">Example 1: rewrite</p><p>$x^2+12x+1=(x+6)^2-36+1=(x+6)^2-35$.</p></div>
+        <div class="seg"><p class="et">Example 2: negative middle term</p><p>$x^2-14x=(x-7)^2-49$. Half of $-14$ is $-7$.</p></div>
+        <div class="seg"><p class="et">Example 3: two square roots</p><p>$(x-3)^2=16$ gives $x-3=4$ or $x-3=-4$, so $x=7$ or $x=-1$. Do not forget the minus case.</p></div>
         <div class="seg"><p class="et">Example 4: no solution</p><p>$(x+1)^2=-4$: a square is never negative, so there is no real $x$.</p></div>
       </div>
       <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
@@ -774,8 +774,8 @@ input,select,button,textarea{font-family:inherit}
         <li>Add $\left(\dfrac p2\right)^2$ to <strong>both</strong> sides. The left side becomes $\left(x+\dfrac p2\right)^2$.</li>
         <li>Take the square root of both sides, <strong>with $\pm$</strong>, and solve for $x$. If the right side is negative, write &ldquo;no real solution&rdquo;.</li>
       </ol>
-      <div class="eg"><p><strong>Example:</strong> $x^2+4x-5=0$. Then $x^2+4x=5$. Add $2^2=4$ to both sides: $(x+2)^2=9$. So $x+2=\pm3$ and $x=1$ or $x=-5$.</p>
-      <p class="mt-2"><strong>A surd answer:</strong> $x^2+2x-1=0$ gives $(x+1)^2=2$, so $x=-1\pm\sqrt2$. The answer is not a nice number, and factorising could never have found it.</p></div>
+      <div class="eg"><p><strong>Example:</strong> $x^2+6x-7=0$. Then $x^2+6x=7$. Add $3^2=9$ to both sides: $(x+3)^2=16$. So $x+3=\pm4$ and $x=1$ or $x=-7$.</p>
+      <p class="mt-2"><strong>A surd answer:</strong> $x^2+4x-1=0$ gives $(x+2)^2=5$, so $x=-2\pm\sqrt5$. The answer is not a nice number, and factorising could never have found it.</p></div>
     </div>
     <div class="tech">
       <div class="tt">Technique 111: find the turning point and the least or greatest value</div>
@@ -784,13 +784,13 @@ input,select,button,textarea{font-family:inherit}
         <li>The turning point is $(-h,\,m)$. It is a <strong>minimum</strong> if $a>0$ and a <strong>maximum</strong> if $a<0$.</li>
         <li>The least (or greatest) value of the expression is $m$, reached when $x=-h$.</li>
       </ol>
-      <div class="eg"><p><strong>Example:</strong> a ball has height $h=-5t^2+20t$. Then $h=-5(t^2-4t)=-5\left[(t-2)^2-4\right]=-5(t-2)^2+20$. The greatest height is $20$ m, at $t=2$ seconds.</p></div>
+      <div class="eg"><p><strong>Example:</strong> a ball has height $h=-5t^2+30t$. Then $h=-5(t^2-6t)=-5\left[(t-3)^2-9\right]=-5(t-3)^2+45$. The greatest height is $45$ m, at $t=3$ seconds.</p></div>
     </div>
 
     <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Try it: watch the square being completed</h3></div>
-    <p class="text-sm text-slate-600 mb-2">Enter any $ax^2+bx+c$. The tool shows each step of Technique 110, the solutions, and the turning point (the red dot). Try $x^2+4x-5$, then $x^2+2x-1$, then $x^2+2x+5$.</p>
+    <p class="text-sm text-slate-600 mb-2">Enter any $ax^2+bx+c$. The tool shows each step of Technique 110, the solutions, and the turning point (the red dot). Try $x^2+6x-7$, then $x^2+4x-1$, then $x^2+2x+5$.</p>
     <div class="card mb-5">
-      <div class="flex items-center gap-1 flex-wrap mb-2"><input type="number" id="cs2-a" class="inp" style="max-width:4rem" value="1" oninput="csUpdate2()" aria-label="a"><span>x&sup2; +</span><input type="number" id="cs2-b" class="inp" style="max-width:4rem" value="4" oninput="csUpdate2()" aria-label="b"><span>x +</span><input type="number" id="cs2-c" class="inp" style="max-width:4rem" value="-5" oninput="csUpdate2()" aria-label="c"><span>= 0</span></div>
+      <div class="flex items-center gap-1 flex-wrap mb-2"><input type="number" id="cs2-a" class="inp" style="max-width:4rem" value="1" oninput="csUpdate2()" aria-label="a"><span>x&sup2; +</span><input type="number" id="cs2-b" class="inp" style="max-width:4rem" value="6" oninput="csUpdate2()" aria-label="b"><span>x +</span><input type="number" id="cs2-c" class="inp" style="max-width:4rem" value="-7" oninput="csUpdate2()" aria-label="c"><span>= 0</span></div>
       <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="csSet2(1,4,-5)">x&sup2;+4x-5</button><button class="btn-ghost" onclick="csSet2(1,2,-1)">x&sup2;+2x-1</button><button class="btn-ghost" onclick="csSet2(2,-12,10)">2x&sup2;-12x+10</button><button class="btn-ghost" onclick="csSet2(1,2,5)">x&sup2;+2x+5</button><button class="btn-ghost" onclick="csSet2(-1,6,-9)">-x&sup2;+6x-9</button></div>
       <svg id="cs2-svg" class="plsvg" viewBox="0 0 320 260" role="img" aria-label="graph of the quadratic"></svg>
       <div id="cs2-out" class="text-sm mt-2"></div>
@@ -814,9 +814,9 @@ input,select,button,textarea{font-family:inherit}
       <div class="ph">Theorem 45: the quadratic formula</div>
       <p class="text-sm">The solutions of $ax^2+bx+c=0$, with $a\ne0$, are $$x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}.$$ The number under the square root, $\Delta=b^2-4ac$, is called the <strong>discriminant</strong>.</p>
       <div class="seeit"><div class="sh">What this theorem says, with examples</div>
-        <div class="seg"><p class="et">Example 1: it agrees with factorising</p><p>$x^2+x-6=0$: $a=1,b=1,c=-6$, $\Delta=1+24=25$, so $x=\dfrac{-1\pm5}2$, that is $x=2$ or $x=-3$.</p></div>
-        <div class="seg"><p class="et">Example 2: signs matter</p><p>$2x^2-7x+3=0$: $b=-7$, so $-b=7$ and $\Delta=49-24=25$. Then $x=\dfrac{7\pm5}4$, so $x=3$ or $x=\dfrac12$.</p></div>
-        <div class="seg"><p class="et">Example 3: a surd answer</p><p>$x^2-4x-1=0$: $\Delta=16+4=20$, $\sqrt{20}=2\sqrt5$. So $x=\dfrac{4\pm2\sqrt5}2=2\pm\sqrt5$.</p></div>
+        <div class="seg"><p class="et">Example 1: it agrees with factorising</p><p>$x^2+2x-8=0$: $a=1,b=2,c=-8$, $\Delta=4+32=36$, so $x=\dfrac{-2\pm6}2$, that is $x=2$ or $x=-4$.</p></div>
+        <div class="seg"><p class="et">Example 2: signs matter</p><p>$2x^2-9x+4=0$: $b=-9$, so $-b=9$ and $\Delta=81-32=49$. Then $x=\dfrac{9\pm7}4$, so $x=4$ or $x=\dfrac12$.</p></div>
+        <div class="seg"><p class="et">Example 3: a surd answer</p><p>$x^2-2x-4=0$: $\Delta=4+16=20$, $\sqrt{20}=2\sqrt5$. So $x=\dfrac{2\pm2\sqrt5}2=1\pm\sqrt5$.</p></div>
       </div>
       <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
       <div class="ps"><b class="n">Divide by $a$.</b> $x^2+\dfrac bax+\dfrac ca=0$.</div>
@@ -847,7 +847,7 @@ input,select,button,textarea{font-family:inherit}
         <div class="seg"><p class="et">Example 1: two solutions</p><p>$x^2-3x-4=0$: $\Delta=9+16=25>0$. Two solutions, $x=4$ and $x=-1$.</p></div>
         <div class="seg"><p class="et">Example 2: one solution</p><p>$x^2+6x+9=0$: $\Delta=36-36=0$. One solution, $x=-3$ (it is $(x+3)^2=0$).</p></div>
         <div class="seg"><p class="et">Example 3: none</p><p>$x^2+2x+5=0$: $\Delta=4-20=-16<0$. No real solution.</p></div>
-        <div class="seg"><p class="et">Example 4: not a perfect square</p><p>$x^2-4x-1=0$ has $\Delta=20$, which is positive but not a perfect square. Two solutions, but they are surds, so no integer factorisation exists.</p></div>
+        <div class="seg"><p class="et">Example 4: not a perfect square</p><p>$x^2-4x-2=0$ has $\Delta=24$, which is positive but not a perfect square. Two solutions, but they are surds, so no integer factorisation exists.</p></div>
       </div>
       <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
       <div class="ps"><b class="n">Use the working of Theorem 45.</b> $\left(x+\dfrac b{2a}\right)^2=\dfrac{\Delta}{4a^2}$, and $4a^2>0$.</div>
@@ -869,7 +869,7 @@ input,select,button,textarea{font-family:inherit}
     <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">3</span><h3 class="text-lg font-bold text-slate-800">Try it: formula and discriminant</h3></div>
     <p class="text-sm text-slate-600 mb-2">Enter $a$, $b$, $c$. The tool computes $\Delta$, says how many solutions there are, and uses the formula. Make $\Delta$ equal to $0$ by changing only $c$.</p>
     <div class="card mb-5">
-      <div class="flex items-center gap-1 flex-wrap mb-2"><input type="number" id="fm3-a" class="inp" style="max-width:4rem" value="2" oninput="fmUpdate()" aria-label="a"><span>x&sup2; +</span><input type="number" id="fm3-b" class="inp" style="max-width:4rem" value="-7" oninput="fmUpdate()" aria-label="b"><span>x +</span><input type="number" id="fm3-c" class="inp" style="max-width:4rem" value="3" oninput="fmUpdate()" aria-label="c"><span>= 0</span></div>
+      <div class="flex items-center gap-1 flex-wrap mb-2"><input type="number" id="fm3-a" class="inp" style="max-width:4rem" value="2" oninput="fmUpdate()" aria-label="a"><span>x&sup2; +</span><input type="number" id="fm3-b" class="inp" style="max-width:4rem" value="-9" oninput="fmUpdate()" aria-label="b"><span>x +</span><input type="number" id="fm3-c" class="inp" style="max-width:4rem" value="4" oninput="fmUpdate()" aria-label="c"><span>= 0</span></div>
       <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="fmSet(2,-7,3)">2x&sup2;-7x+3</button><button class="btn-ghost" onclick="fmSet(1,-4,-1)">x&sup2;-4x-1</button><button class="btn-ghost" onclick="fmSet(1,6,9)">x&sup2;+6x+9</button><button class="btn-ghost" onclick="fmSet(3,-2,5)">3x&sup2;-2x+5</button><button class="btn-ghost" onclick="fmSet(1,-6,7)">x&sup2;-6x+7</button></div>
       <svg id="fm3-svg" class="plsvg" viewBox="0 0 320 260" role="img" aria-label="graph of the quadratic"></svg>
       <div id="fm3-out" class="text-sm mt-2"></div>
@@ -887,7 +887,7 @@ input,select,button,textarea{font-family:inherit}
     <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">Forming a quadratic from a story</h3></div>
     <div class="scene">
       <div class="sh">Scene 1: the garden path</div>
-      <p>A rectangular lawn is $3$ m longer than it is wide, and its area is $70$ m&sup2;. If the width is $w$ metres then the length is $w+3$, and area is length times width: $w(w+3)=70$. That is $w^2+3w-70=0$, so $(w+10)(w-7)=0$ and $w=7$ or $w=-10$. A width cannot be negative, so the lawn is $7$ m by $10$ m. The maths gave two answers; <strong>the story chose one</strong>.</p>
+      <p>A rectangular lawn is $2$ m longer than it is wide, and its area is $48$ m&sup2;. If the width is $w$ metres then the length is $w+2$, and area is length times width: $w(w+2)=48$. That is $w^2+2w-48=0$, so $(w+8)(w-6)=0$ and $w=6$ or $w=-8$. A width cannot be negative, so the lawn is $6$ m by $8$ m. The maths gave two answers; <strong>the story chose one</strong>.</p>
     </div>
     <div class="tech">
       <div class="tt">Technique 114: form and solve a quadratic from a story</div>
@@ -897,8 +897,8 @@ input,select,button,textarea{font-family:inherit}
         <li>Rearrange to $=0$ and solve (factorise, or use the formula).</li>
         <li>Reject answers which do not fit the story (negative lengths, fractional people), then answer the question asked, with units.</li>
       </ol>
-      <div class="eg"><p><strong>Example (consecutive numbers):</strong> two consecutive positive integers have product $56$. Let them be $n$ and $n+1$: $n(n+1)=56$, so $n^2+n-56=0$, $(n+8)(n-7)=0$. Since $n>0$, $n=7$ and the numbers are $7$ and $8$.</p>
-      <p class="mt-2"><strong>Example (a thrown ball):</strong> $h=-5t^2+10t+15$. It lands when $h=0$: $t^2-2t-3=0$, $(t-3)(t+1)=0$, so $t=3$ seconds ($t=-1$ is before the throw).</p></div>
+      <div class="eg"><p><strong>Example (consecutive numbers):</strong> two consecutive positive integers have product $72$. Let them be $n$ and $n+1$: $n(n+1)=72$, so $n^2+n-72=0$, $(n+9)(n-8)=0$. Since $n>0$, $n=8$ and the numbers are $8$ and $9$.</p>
+      <p class="mt-2"><strong>Example (a thrown ball):</strong> $h=-5t^2+15t+20$. It lands when $h=0$: $t^2-3t-4=0$, $(t-4)(t+1)=0$, so $t=4$ seconds ($t=-1$ is before the throw).</p></div>
     </div>
 
     <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Fractions and square roots in the equation</h3></div>
@@ -914,15 +914,15 @@ input,select,button,textarea{font-family:inherit}
         <li>Expand, move everything to one side, and solve the quadratic.</li>
         <li>Cross out any solution which is an excluded value, and check one solution in the original.</li>
       </ol>
-      <div class="eg"><p><strong>Example:</strong> $x+\dfrac{12}x=7$ with $x\ne0$. Multiply by $x$: $x^2+12=7x$, so $x^2-7x+12=0$ and $(x-3)(x-4)=0$. Both $3$ and $4$ are allowed. Check $x=4$: $4+3=7$ &#10003;.</p></div>
+      <div class="eg"><p><strong>Example:</strong> $x+\dfrac{10}x=7$ with $x\ne0$. Multiply by $x$: $x^2+10=7x$, so $x^2-7x+10=0$ and $(x-2)(x-5)=0$. Both $2$ and $5$ are allowed. Check $x=5$: $5+2=7$ &#10003;.</p></div>
     </div>
     <div class="proof">
       <div class="ph">Theorem 47: squaring can create false solutions</div>
       <p class="text-sm">If $A=B$ then $A^2=B^2$. But $A^2=B^2$ means only $A=B$ <strong>or</strong> $A=-B$. So after squaring both sides of an equation, every solution found must be <strong>checked in the original equation</strong>; some may be false (&ldquo;extraneous&rdquo;).</p>
       <div class="seeit"><div class="sh">What this theorem says, with examples</div>
         <div class="seg"><p class="et">Example 1: a tiny case</p><p>$x=3$ is a solution of $x=3$. Squaring gives $x^2=9$, with solutions $3$ <em>and</em> $-3$. The extra $-3$ is false for the original.</p></div>
-        <div class="seg"><p class="et">Example 2: a square-root equation</p><p>$\sqrt{x+6}=x$. Square: $x+6=x^2$, so $(x-3)(x+2)=0$. Check $x=3$: $\sqrt9=3$ &#10003;. Check $x=-2$: $\sqrt4=2\ne-2$ &#10007;. Only $x=3$.</p></div>
-        <div class="seg"><p class="et">Example 3: no false solution this time</p><p>$\sqrt{x+2}=x$ gives $x^2-x-2=0$, so $x=2$ or $x=-1$. Check: $\sqrt4=2$ &#10003;; $\sqrt1=1\ne-1$ &#10007;. Again one is false.</p></div>
+        <div class="seg"><p class="et">Example 2: a square-root equation</p><p>$\sqrt{x+12}=x$. Square: $x+12=x^2$, so $(x-4)(x+3)=0$. Check $x=4$: $\sqrt{16}=4$ &#10003;. Check $x=-3$: $\sqrt9=3\ne-3$ &#10007;. Only $x=4$.</p></div>
+        <div class="seg"><p class="et">Example 3: the same trap again</p><p>$\sqrt{2x+3}=x$ gives $x^2-2x-3=0$, so $x=3$ or $x=-1$. Check: $\sqrt9=3$ &#10003;; $\sqrt1=1\ne-1$ &#10007;. Again one is false.</p></div>
         <div class="seg"><p class="et">Example 4: why it matters</p><p>Without the check you would report two solutions where there is only one. A square root symbol means the <em>non-negative</em> root.</p></div>
       </div>
       <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
@@ -952,7 +952,7 @@ input,select,button,textarea{font-family:inherit}
         <li>If the equation has only $x^4$, $x^2$ and a number, let $u=x^2$ and solve the quadratic in $u$.</li>
         <li>For each value of $u$, solve $x^2=u$: two solutions $\pm\sqrt u$ if $u>0$, one solution $x=0$ if $u=0$, and <strong>none</strong> if $u<0$.</li>
       </ol>
-      <div class="eg"><p><strong>Example:</strong> $x^4-13x^2+36=0$. Then $u^2-13u+36=0$, $(u-4)(u-9)=0$, so $u=4$ or $u=9$. Hence $x=\pm2$ or $x=\pm3$: four solutions. In contrast $x^4-3x^2-4=0$ gives $u=4$ or $u=-1$, and $u=-1$ gives nothing, so only $x=\pm2$.</p></div>
+      <div class="eg"><p><strong>Example:</strong> $x^4-17x^2+16=0$. Then $u^2-17u+16=0$, $(u-1)(u-16)=0$, so $u=1$ or $u=16$. Hence $x=\pm1$ or $x=\pm4$: four solutions. In contrast $x^4-x^2-12=0$ gives $u=4$ or $u=-3$, and $u=-3$ gives nothing, so only $x=\pm2$.</p></div>
     </div>
 
     <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">4</span><h3 class="text-lg font-bold text-slate-800">Try it: reduce it to a quadratic</h3></div>
@@ -980,15 +980,15 @@ input,select,button,textarea{font-family:inherit}
     <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">Sum and product of the roots</h3></div>
     <div class="scene">
       <div class="sh">Scene 1: two numbers and their secrets</div>
-      <p>Two friends each think of a secret number. They tell you only that the numbers add to $7$ and multiply to $12$. You can guess them: $3$ and $4$. Those two facts, the sum and the product, are exactly the clues which describe the quadratic $x^2-7x+12=0$, because $(x-3)(x-4)=x^2-7x+12$. The coefficients of a quadratic are made from the sum and product of its solutions.</p>
+      <p>Two friends each think of a secret number. They tell you only that the numbers add to $11$ and multiply to $24$. You can guess them: $3$ and $8$. Those two facts, the sum and the product, are exactly the clues which describe the quadratic $x^2-11x+24=0$, because $(x-3)(x-8)=x^2-11x+24$. The coefficients of a quadratic are made from the sum and product of its solutions.</p>
     </div>
     <div class="proof">
       <div class="ph">Theorem 48: sum and product of roots</div>
       <p class="text-sm">If $\alpha$ and $\beta$ are the solutions (roots) of $ax^2+bx+c=0$ then $$\alpha+\beta=-\frac ba,\qquad \alpha\beta=\frac ca.$$ Conversely, the quadratic with roots $\alpha$ and $\beta$ is $x^2-(\alpha+\beta)x+\alpha\beta=0$.</p>
       <div class="seeit"><div class="sh">What this theorem says, with examples</div>
-        <div class="seg"><p class="et">Example 1: read off</p><p>$2x^2-6x+1=0$: sum $=\dfrac62=3$, product $=\dfrac12$. No solving needed.</p></div>
-        <div class="seg"><p class="et">Example 2: find a missing number</p><p>$x^2-5x+k=0$ has a root $2$. The other root is $5-2=3$, and $k=2\times3=6$.</p></div>
-        <div class="seg"><p class="et">Example 3: expressions in the roots</p><p>For $x^2-7x+3=0$: $\alpha^2+\beta^2=(\alpha+\beta)^2-2\alpha\beta=49-6=43$, and $\dfrac1\alpha+\dfrac1\beta=\dfrac{\alpha+\beta}{\alpha\beta}=\dfrac73$.</p></div>
+        <div class="seg"><p class="et">Example 1: read off</p><p>$2x^2-8x+3=0$: sum $=\dfrac82=4$, product $=\dfrac32$. No solving needed.</p></div>
+        <div class="seg"><p class="et">Example 2: find a missing number</p><p>$x^2-10x+k=0$ has a root $3$. The other root is $10-3=7$, and $k=3\times7=21$.</p></div>
+        <div class="seg"><p class="et">Example 3: expressions in the roots</p><p>For $x^2-5x+2=0$: $\alpha^2+\beta^2=(\alpha+\beta)^2-2\alpha\beta=25-4=21$, and $\dfrac1\alpha+\dfrac1\beta=\dfrac{\alpha+\beta}{\alpha\beta}=\dfrac52$.</p></div>
         <div class="seg"><p class="et">Example 4: build an equation</p><p>Roots $3$ and $-2$ give $x^2-(1)x+(-6)=0$, that is $x^2-x-6=0$.</p></div>
       </div>
       <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
@@ -1008,12 +1008,12 @@ input,select,button,textarea{font-family:inherit}
     </div>
     <p class="text-sm text-slate-600 mb-2">Try it: change the coefficients to see $S$ and $P$, and a check by solving. Then use the second tool to build an equation from two chosen roots.</p>
     <div class="card mb-3">
-      <div class="flex items-center gap-1 flex-wrap mb-2"><input type="number" id="vt5-a" class="inp" style="max-width:4rem" value="2" oninput="vtUpdate()" aria-label="a"><span>x&sup2; +</span><input type="number" id="vt5-b" class="inp" style="max-width:4rem" value="-6" oninput="vtUpdate()" aria-label="b"><span>x +</span><input type="number" id="vt5-c" class="inp" style="max-width:4rem" value="1" oninput="vtUpdate()" aria-label="c"><span>= 0</span></div>
+      <div class="flex items-center gap-1 flex-wrap mb-2"><input type="number" id="vt5-a" class="inp" style="max-width:4rem" value="2" oninput="vtUpdate()" aria-label="a"><span>x&sup2; +</span><input type="number" id="vt5-b" class="inp" style="max-width:4rem" value="-8" oninput="vtUpdate()" aria-label="b"><span>x +</span><input type="number" id="vt5-c" class="inp" style="max-width:4rem" value="3" oninput="vtUpdate()" aria-label="c"><span>= 0</span></div>
       <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="vtSet(2,-6,1)">2x&sup2;-6x+1</button><button class="btn-ghost" onclick="vtSet(1,-7,3)">x&sup2;-7x+3</button><button class="btn-ghost" onclick="vtSet(3,5,-12)">3x&sup2;+5x-12</button></div>
       <div id="vt5-out" class="text-sm"></div>
     </div>
     <div class="card mb-5">
-      <div class="flex items-center gap-1 flex-wrap mb-2"><span>Roots</span><input type="number" id="vb5-r" class="inp" style="max-width:4rem" value="3" oninput="vbUpdate()" aria-label="first root"><span>and</span><input type="number" id="vb5-s" class="inp" style="max-width:4rem" value="-2" oninput="vbUpdate()" aria-label="second root"></div>
+      <div class="flex items-center gap-1 flex-wrap mb-2"><span>Roots</span><input type="number" id="vb5-r" class="inp" style="max-width:4rem" value="4" oninput="vbUpdate()" aria-label="first root"><span>and</span><input type="number" id="vb5-s" class="inp" style="max-width:4rem" value="-1" oninput="vbUpdate()" aria-label="second root"></div>
       <div id="vb5-out" class="text-sm"></div>
     </div>
 
@@ -1027,8 +1027,8 @@ input,select,button,textarea{font-family:inherit}
       <p class="text-sm">For $f(x)=ax^2+bx+c$ with $a\ne0$: $f(x)\ge0$ for <strong>all</strong> real $x$ exactly when $a>0$ and $\Delta=b^2-4ac\le0$. Also $f(x)>0$ for all $x$ exactly when $a>0$ and $\Delta<0$.</p>
       <div class="seeit"><div class="sh">What this theorem says, with examples</div>
         <div class="seg"><p class="et">Example 1: it holds</p><p>$x^2+2x+5$: $a=1>0$, $\Delta=4-20=-16<0$. So $x^2+2x+5>0$ for every $x$.</p></div>
-        <div class="seg"><p class="et">Example 2: it just fails</p><p>$x^2+2x-1$: $\Delta=4+4=8>0$. The curve crosses the axis, so there are $x$ with $x^2+2x-1<0$ (for example $x=0$).</p></div>
-        <div class="seg"><p class="et">Example 3: finding the best constant</p><p>$x^2+kx+9\ge0$ for all $x$ needs $k^2-36\le0$, so $-6\le k\le6$.</p></div>
+        <div class="seg"><p class="et">Example 2: it just fails</p><p>$x^2+4x-1$: $\Delta=16+4=20>0$. The curve crosses the axis, so there are $x$ with $x^2+4x-1<0$ (for example $x=0$).</p></div>
+        <div class="seg"><p class="et">Example 3: finding the best constant</p><p>$x^2+kx+16\ge0$ for all $x$ needs $k^2-64\le0$, so $-8\le k\le8$.</p></div>
         <div class="seg"><p class="et">Example 4: wrong sign of $a$</p><p>$-x^2+4x-5$ has $\Delta=16-20<0$ but $a=-1<0$, so it is <em>always negative</em>, not positive.</p></div>
       </div>
       <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
@@ -1441,10 +1441,10 @@ function fmUpdate(){
 const RD=[
  {eq:'x+\\dfrac6x=5',note:'The unknown is in a denominator, so $x\\ne0$. Multiply every term by $x$.',steps:[['Multiply every term by $x$.','x^2+6=5x'],['Move everything to one side.','x^2-5x+6=0'],['Factorise.','(x-2)(x-3)=0'],['Solve.','x=2\\ \\text{or}\\ x=3']],chk:'Both are allowed. Check: $2+3=5$ and $3+2=5$.'},
  {eq:'\\dfrac1x+\\dfrac1{x+2}=\\dfrac34',note:'Excluded values: $x=0$ and $x=-2$. Multiply every term by $4x(x+2)$.',steps:[['Multiply every term by $4x(x+2)$.','4(x+2)+4x=3x(x+2)'],['Expand.','8x+8=3x^2+6x'],['Move everything to one side.','3x^2-2x-8=0'],['Factorise.','(3x+4)(x-2)=0'],['Solve.','x=-\\dfrac43\\ \\text{or}\\ x=2']],chk:'Neither value is excluded. Check $x=2$: $\\dfrac12+\\dfrac14=\\dfrac34$.'},
- {eq:'\\sqrt{x+6}=x',note:'A square root is never negative, so any solution must have $x\\ge0$. Square both sides.',steps:[['Square both sides.','x+6=x^2'],['Rearrange.','x^2-x-6=0'],['Factorise.','(x-3)(x+2)=0'],['Candidates.','x=3\\ \\text{or}\\ x=-2']],chk:'<strong>Check in the original.</strong> $x=3$: $\\sqrt9=3$ &#10003;. $x=-2$: $\\sqrt4=2\\ne-2$ &#10007;. So the only solution is $x=3$; squaring created a false solution.'},
+ {eq:'\\sqrt{x+20}=x',note:'A square root is never negative, so any solution must have $x\\ge0$. Square both sides.',steps:[['Square both sides.','x+20=x^2'],['Rearrange.','x^2-x-20=0'],['Factorise.','(x-5)(x+4)=0'],['Candidates.','x=5\\ \\text{or}\\ x=-4']],chk:'<strong>Check in the original.</strong> $x=5$: $\\sqrt{25}=5$ &#10003;. $x=-4$: $\\sqrt{16}=4\\ne-4$ &#10007;. So the only solution is $x=5$; squaring created a false solution.'},
  {eq:'x-1=\\sqrt{x+5}',note:'The right side is never negative, so $x-1\\ge0$ is needed. Square both sides.',steps:[['Square both sides.','(x-1)^2=x+5'],['Expand and rearrange.','x^2-3x-4=0'],['Factorise.','(x-4)(x+1)=0'],['Candidates.','x=4\\ \\text{or}\\ x=-1']],chk:'$x=4$: $3=\\sqrt9$ &#10003;. $x=-1$: $-2=\\sqrt4$ &#10007;. The only solution is $x=4$.'},
  {eq:'x^4-5x^2+4=0',note:'This is a quadratic in $x^2$. Let $u=x^2$.',steps:[['Substitute $u=x^2$.','u^2-5u+4=0'],['Factorise.','(u-1)(u-4)=0'],['Solve for $u$.','u=1\\ \\text{or}\\ u=4'],['Go back: $x^2=1$ or $x^2=4$.','x=\\pm1\\ \\text{or}\\ x=\\pm2']],chk:'Four solutions: $-2,-1,1,2$. (If $u$ had come out negative, there would be no real $x$ for it.)'},
- {eq:'x^4-3x^2-4=0',note:'Let $u=x^2$. Remember $u=x^2$ can never be negative.',steps:[['Substitute.','u^2-3u-4=0'],['Factorise.','(u-4)(u+1)=0'],['Solve for $u$.','u=4\\ \\text{or}\\ u=-1'],['Go back.','x^2=4\\ \\text{gives}\\ x=\\pm2;\\ x^2=-1\\ \\text{is impossible}']],chk:'Two real solutions, $x=2$ and $x=-2$. The value $u=-1$ gives nothing.'}
+ {eq:'x^4-8x^2-9=0',note:'Let $u=x^2$. Remember $u=x^2$ can never be negative.',steps:[['Substitute.','u^2-8u-9=0'],['Factorise.','(u-9)(u+1)=0'],['Solve for $u$.','u=9\\ \\text{or}\\ u=-1'],['Go back.','x^2=9\\ \\text{gives}\\ x=\\pm3;\\ x^2=-1\\ \\text{is impossible}']],chk:'Two real solutions, $x=3$ and $x=-3$. The value $u=-1$ gives nothing.'}
 ];
 let rdK=0, rdI=0;
 function rdPick(k){ rdK=k; rdI=0; rdRender(); }
