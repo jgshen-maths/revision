@@ -12,7 +12,7 @@ Known traps, collected 2026-12-06 from the T001–T008 reports and reviews. Read
 3. **`tools/check.js` can miss an overflow**: `inScroll()` skips elements inside an ancestor with `overflow-x: auto|scroll|hidden`. To be sure, check `document.documentElement.scrollWidth`, not only `body.scrollWidth`. Source: T002.
 
 ## C. Maths in HTML
-4. **A raw `<` in inline maths eats the rest of the sentence**: `$a<b$` is read as an HTML tag `<b…>`. Use `\lt` (`$a\lt b$`), or `&lt;`. Same for `>` before a letter (`\gt`). Source: T006 report, fixed by T007.
+4. **A raw `<` in maths eats the rest of the sentence**: `$a<b$` is read as an HTML tag `<b…>`. Use `\lt` (`$a\lt b$`), or `&lt;`. Same for `>` before a letter (`\gt`). Source: T006 report, fixed by T007. `tools/check.js` now flags it statically (hidden solutions too) and fails on unknown HTML tags (`HTMLUnknownElement`) in the page. The static scan skips spans with `${…}` or `=>` and cannot see `'<'+x` string concatenation, so check maths built in JS by eye.
 5. **Steppers are JS strings**: every backslash is doubled (`'\\dfrac{3}{4}'`). Add steppers only with `tools/add_steppers.py` (it validates); never hand-edit the page.
 6. **Stepper `end` text states the general method** ("Done! <b>Method (Technique n):</b> …"), not this problem's numbers (content/steppers/README.md rule 7). This was the only change request on T008. Source: PR #8 review.
 

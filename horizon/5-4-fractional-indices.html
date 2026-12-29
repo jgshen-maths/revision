@@ -1432,7 +1432,7 @@ function egUpdate(){
   if(xs>=x0&&xs<=x1) svg+='<line x1="'+sx(xs)+'" y1="'+sy(c)+'" x2="'+sx(xs)+'" y2="'+(H-20)+'" stroke="#4f46e5" stroke-dasharray="4 3"/><circle cx="'+sx(xs)+'" cy="'+sy(c)+'" r="4" fill="#4f46e5"/>';
   svg+='</svg>';
   const lo=Math.floor(xs), hi=lo+1; const exact=Math.abs(xs-Math.round(xs))<1e-9;
-  let t= exact ? 'The curve meets the line exactly at $x='+Math.round(xs)+'$, because $'+a+'^{'+Math.round(xs)+'}='+c+'$.' : 'The curve meets the line at about $x='+(Math.round(xs*100)/100)+'$. We can trap it between whole numbers: $'+a+'^{'+lo+'}='+Number(Math.pow(a,lo).toPrecision(5))+'<'+c+'<'+Number(Math.pow(a,hi).toPrecision(5))+'='+a+'^{'+hi+'}$, so $'+lo+'<x<'+hi+'$.';
+  let t= exact ? 'The curve meets the line exactly at $x='+Math.round(xs)+'$, because $'+a+'^{'+Math.round(xs)+'}='+c+'$.' : 'The curve meets the line at about $x='+(Math.round(xs*100)/100)+'$. We can trap it between whole numbers: $'+a+'^{'+lo+'}='+Number(Math.pow(a,lo).toPrecision(5))+'<'+c+'<'+Number(Math.pow(a,hi).toPrecision(5))+'='+a+'^{'+hi+'}$, so $'+lo+'\\lt x\\lt '+hi+'$.';
   out.innerHTML=svg+'<p class="mt-1">Solving $'+a+'^x='+c+'$: '+t+'</p>'; done(out);
 }
 function initWidgets(){
