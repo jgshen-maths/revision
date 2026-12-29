@@ -774,7 +774,7 @@ input,select,button,textarea{font-family:inherit}
         <li>Add $\left(\dfrac p2\right)^2$ to <strong>both</strong> sides. The left side becomes $\left(x+\dfrac p2\right)^2$.</li>
         <li>Take the square root of both sides, <strong>with $\pm$</strong>, and solve for $x$. If the right side is negative, write &ldquo;no real solution&rdquo;.</li>
       </ol>
-      <div class="eg"><p><strong>Example:</strong> $x^2+6x-7=0$. Then $x^2+6x=7$. Add $3^2=9$ to both sides: $(x+3)^2=16$. So $x+3=\pm4$ and $x=1$ or $x=-7$.</p>
+      <div class="eg"><p><strong>Example:</strong> $x^2+10x+9=0$. Then $x^2+10x=-9$. Add $5^2=25$ to both sides: $(x+5)^2=16$. So $x+5=\pm4$ and $x=-1$ or $x=-9$.</p>
       <p class="mt-2"><strong>A surd answer:</strong> $x^2+4x-1=0$ gives $(x+2)^2=5$, so $x=-2\pm\sqrt5$. The answer is not a nice number, and factorising could never have found it.</p></div>
     </div>
     <div class="tech">
@@ -788,10 +788,10 @@ input,select,button,textarea{font-family:inherit}
     </div>
 
     <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Try it: watch the square being completed</h3></div>
-    <p class="text-sm text-slate-600 mb-2">Enter any $ax^2+bx+c$. The tool shows each step of Technique 110, the solutions, and the turning point (the red dot). Try $x^2+6x-7$, then $x^2+4x-1$, then $x^2+2x+5$.</p>
+    <p class="text-sm text-slate-600 mb-2">Enter any $ax^2+bx+c$. The tool shows each step of Technique 110, the solutions, and the turning point (the red dot). Try $x^2+10x+9$, then $x^2+4x-1$, then $x^2+2x+5$.</p>
     <div class="card mb-5">
-      <div class="flex items-center gap-1 flex-wrap mb-2"><input type="number" id="cs2-a" class="inp" style="max-width:4rem" value="1" oninput="csUpdate2()" aria-label="a"><span>x&sup2; +</span><input type="number" id="cs2-b" class="inp" style="max-width:4rem" value="6" oninput="csUpdate2()" aria-label="b"><span>x +</span><input type="number" id="cs2-c" class="inp" style="max-width:4rem" value="-7" oninput="csUpdate2()" aria-label="c"><span>= 0</span></div>
-      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="csSet2(1,6,-7)">x&sup2;+6x-7</button><button class="btn-ghost" onclick="csSet2(1,4,-1)">x&sup2;+4x-1</button><button class="btn-ghost" onclick="csSet2(2,-8,6)">2x&sup2;-8x+6</button><button class="btn-ghost" onclick="csSet2(1,2,5)">x&sup2;+2x+5</button><button class="btn-ghost" onclick="csSet2(-1,2,-1)">-x&sup2;+2x-1</button></div>
+      <div class="flex items-center gap-1 flex-wrap mb-2"><input type="number" id="cs2-a" class="inp" style="max-width:4rem" value="1" oninput="csUpdate2()" aria-label="a"><span>x&sup2; +</span><input type="number" id="cs2-b" class="inp" style="max-width:4rem" value="10" oninput="csUpdate2()" aria-label="b"><span>x +</span><input type="number" id="cs2-c" class="inp" style="max-width:4rem" value="9" oninput="csUpdate2()" aria-label="c"><span>= 0</span></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="csSet2(1,10,9)">x&sup2;+10x+9</button><button class="btn-ghost" onclick="csSet2(1,4,-1)">x&sup2;+4x-1</button><button class="btn-ghost" onclick="csSet2(2,-8,6)">2x&sup2;-8x+6</button><button class="btn-ghost" onclick="csSet2(1,2,5)">x&sup2;+2x+5</button><button class="btn-ghost" onclick="csSet2(-1,2,-1)">-x&sup2;+2x-1</button></div>
       <svg id="cs2-svg" class="plsvg" viewBox="0 0 320 260" role="img" aria-label="graph of the quadratic"></svg>
       <div id="cs2-out" class="text-sm mt-2"></div>
     </div>
@@ -1530,8 +1530,8 @@ EX.t3=[
    sol:S([R`$a=2$, $b=-7$, $c=3$. $\Delta=49-24=25$.`,R`$x=\dfrac{7\pm5}4$, so $x=3$ or $x=\dfrac12$. The larger one is $\mathbf3$.`]) },
  { id:'t3q6', type:'mc', q:R`How many real solutions does $3x^2-2x+5=0$ have?`, opts:[R`None`,R`Exactly one`,R`Exactly two`,R`It cannot be decided`], ans:0,
    sol:S([R`$\Delta=(-2)^2-4(3)(5)=4-60=-56<0$.`,R`By Theorem 46 there is <strong>no</strong> real solution.`]) },
- { id:'t3q7', type:'num', q:R`The solutions of $x^2-4x-1=0$ are $x=2\pm\sqrt k$. Find $k$. ${NUMF}`, ans:5,
-   sol:S([R`$\Delta=16+4=20$ and $\sqrt{20}=2\sqrt5$.`,R`$x=\dfrac{4\pm2\sqrt5}2=2\pm\sqrt5$, so $k=\mathbf5$.`]) },
+ { id:'t3q7', type:'num', q:R`The solutions of $x^2-4x-3=0$ are $x=2\pm\sqrt k$. Find $k$. ${NUMF}`, ans:7,
+   sol:S([R`$\Delta=16+12=28$ and $\sqrt{28}=2\sqrt7$.`,R`$x=\dfrac{4\pm2\sqrt7}2=2\pm\sqrt7$, so $k=\mathbf7$.`]) },
  { level:'C. Choosing the unknown number', id:'t3q8', type:'num', q:R`For which positive value of $k$ does $x^2+kx+9=0$ have exactly one solution? ${NUMF}`, ans:6,
    sol:S([R`Exactly one solution means $\Delta=0$ (Technique 113): $k^2-4(1)(9)=0$, so $k^2=36$.`,R`$k=6$ or $k=-6$. The positive value is $\mathbf6$. Check: $x^2+6x+9=(x+3)^2$. &#10003;`]) },
  { id:'t3q9', type:'num', q:R`For how many whole numbers $k$ from $1$ to $20$ does $x^2+kx+k=0$ have at least one real solution? ${NUMF}`, ans:17,
