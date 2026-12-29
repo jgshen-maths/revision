@@ -13,6 +13,7 @@ const args = process.argv.slice(2);
 const SHOTS = args.includes('--shots');
 const KATEX_DIR = process.env.KATEX_DIR || '';            // offline sandboxes only
 const SHOT_DIR = '/tmp/atlas-shots';
+const HTML_TAGS = new Set('a abbr b br button code dd del details div dl dt em h1 h2 h3 h4 h5 h6 hr i img input ins label li mark ol option p pre s select small span strong sub summary sup svg table tbody td th thead tr u ul'.split(' '));
 
 function listPages(dir = ROOT, out = []) {
   for (const n of fs.readdirSync(dir)) {
@@ -50,6 +51,18 @@ function serve() {
     if ((src.match(new RegExp(TOKEN, 'g')) || []).length !== 1) probs.push('analytics beacon missing or duplicated (run python3 inject_analytics.py)');
     if (p !== 'index.html' && !/href="\.\.\/index\.html/.test(src)) probs.push('no Home link to ../index.html');
     if (/Designed by Mr\.? Shen\s*·\s*V\d/i.test(src)) probs.push('version label inside the page');
+    // a raw '<' before a letter inside inline maths is read as an HTML tag and eats the rest of the line (PITFALLS C4).
+    // Static, because most solutions are only shown after 3 tries, so the browser check below never sees them.
+    for (const m of src.matchAll(/\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n{`][^$\n`]*?(?<!\\)\$|\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]/g)) {
+      const t = m[0];
+      // '$' also appears around ordinary HTML (e.g. '$</p><p>$'), so a real tag such as <em> or </p> is not a problem.
+      // A real tag is a known name followed by '>', '/>' or ' attr=' ('$0<a \le 1$' is not a tag but still breaks the page).
+      const bad = [...t.matchAll(/<([A-Za-z]+)/g)].some(m => !HTML_TAGS.has(m[1].toLowerCase()) || !/^(\s*\/?>|\s+[A-Za-z-]+=)/.test(t.slice(m.index + m[0].length)));
+      if (t.length < (t[0] === '\\' || t.startsWith('$$') ? 2000 : 300) && bad && !t.includes('=>') && !t.includes('${')) {   // skip JS template code
+        const ln = src.slice(0, m.index).split('\n').length;
+        probs.push(`line ${ln}: raw < in maths ${JSON.stringify(t.slice(0, 60))} (write \\lt)`);
+      }
+    }
     // dynamic checks, tab by tab
     const tabs = await pg.$$('#tabs button, #tabs .tab, #tabs .tab-link');
     const n = Math.max(tabs.length, 1);
@@ -59,6 +72,7 @@ function serve() {
         document.querySelectorAll('details').forEach(d => d.open = true);
         const sw = document.documentElement.scrollWidth;
         const kerr = document.querySelectorAll('.katex-error').length;
+        const unk = [...document.querySelectorAll('body *')].filter(e => e instanceof HTMLUnknownElement).map(e => '<' + e.tagName.toLowerCase() + '>');
         // elements that stick out past the phone edge and are not inside a narrower scroll box
         const inScroll = e => { let a = e.parentElement; while (a && a !== document.body) { const ov = getComputedStyle(a).overflowX; if ((ov === 'auto' || ov === 'scroll' || ov === 'hidden') && a.getBoundingClientRect().right <= 392) return true; a = a.parentElement; } return false; };
         const past = e => { const b = e.getBoundingClientRect(); return b.width && b.right > 392 && getComputedStyle(e).position !== 'fixed'; };
@@ -68,11 +82,12 @@ function serve() {
         const top = out.filter(e => !out.includes(e.parentElement));
         const desc = e => { let d = e.tagName.toLowerCase(); if (e.id) d += '#' + e.id; if (typeof e.className === 'string' && e.className.trim()) d += '.' + e.className.trim().split(/\s+/).slice(0, 2).join('.'); const k = e.closest('.katex') || e.querySelector('.katex'); const t = (k || e).textContent.replace(/\s+/g, ' ').trim().slice(0, 60); return `${d} (right edge ${Math.round(e.getBoundingClientRect().right)}px${k ? ', inside maths' : ''}) "${t}"`; };
         const wide = top.slice(0, 4).map(desc);
-        return { sw, kerr, wide };
+        return { sw, kerr, wide, unk };
       });
       const lab = tabs.length ? `tab ${i + 1}` : 'page';
       if (r.sw > 392) { probs.push(`${lab}: page is ${r.sw}px wide on a 390px phone`); r.wide.forEach(w => probs.push('    sticks out: ' + w)); }
       if (r.kerr) probs.push(`${lab}: ${r.kerr} KaTeX error(s)`);
+      if (r.unk.length) probs.push(`${lab}: unknown HTML tag(s) ${[...new Set(r.unk)].slice(0, 3).join(' ')} (raw < in text or maths?)`);
       if (SHOTS) await pg.screenshot({ path: `${SHOT_DIR}/${p.replace(/[\/.]/g, '_')}_${i + 1}.png`, fullPage: true });
     }
     // index: every lesson link must exist
