@@ -681,17 +681,17 @@ input,select,button,textarea{font-family:inherit}
     <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">The treasure map</h3></div>
     <div class="scene">
       <div class="sh">Scene 1: two torn clues</div>
-      <p>A treasure map is torn in two. One half says: &ldquo;the treasure is $x$ paces east and $y$ paces north, and $x+y=7$.&rdquo; The other half says: &ldquo;the east distance is $3$ paces more than the north distance, so $x-y=3$.&rdquo; The first clue alone is not enough: $(1,6)$, $(2,5)$, $(3,4)$ and many other places all fit it. The second clue alone is not enough either. Together, only one place fits both: $x=5$ paces east and $y=2$ paces north.</p>
+      <p>A treasure map is torn in two. One half says: &ldquo;the treasure is $x$ paces east and $y$ paces north, and $x+y=11$.&rdquo; The other half says: &ldquo;the east distance is $7$ paces more than the north distance, so $x-y=7$.&rdquo; The first clue alone is not enough: $(1,10)$, $(2,9)$, $(3,8)$ and many other places all fit it. The second clue alone is not enough either. Together, only one place fits both: $x=9$ paces east and $y=2$ paces north.</p>
       <p class="mt-2">Each clue is a <em>line of possible places</em>. The treasure is where the two lines cross.</p>
     </div>
     <div class="proof">
       <div class="ph">Theorem 39: a solution is a pair, and it is where the lines cross</div>
       <p class="text-sm">A solution of a system of two equations in $x$ and $y$ is a <strong>pair</strong> $(x,y)$ which satisfies <strong>both</strong> equations. A pair which satisfies only one equation is not a solution of the system. Each linear equation $ax+by=c$ has a straight line as its graph, so the solutions of the system are the points where the two lines <strong>meet</strong>.</p>
       <div class="seeit"><div class="sh">What this theorem says, with examples</div>
-        <div class="seg"><p class="et">Example 1: a pair which works</p><p>For $x+y=7$ and $x-y=3$, the pair $(5,2)$ gives $5+2=7$ and $5-2=3$. Both true: a solution.</p></div>
-        <div class="seg"><p class="et">Example 2: a pair which half works</p><p>$(6,1)$ gives $6+1=7$ but $6-1=5\ne3$. It lies on the first line but not the second, so it is <em>not</em> a solution.</p></div>
-        <div class="seg"><p class="et">Example 3: finding the crossing</p><p>$y=x+3$ and $y=-2x+9$ meet where $x+3=-2x+9$, so $x=2$ and $y=5$: the point $(2,5)$.</p></div>
-        <div class="seg"><p class="et">Example 4: parallel lines</p><p>$y=x+1$ and $y=x+4$ never meet, so the system has no solution.</p></div>
+        <div class="seg"><p class="et">Example 1: a pair which works</p><p>For $x+y=11$ and $x-y=7$, the pair $(9,2)$ gives $9+2=11$ and $9-2=7$. Both true: a solution.</p></div>
+        <div class="seg"><p class="et">Example 2: a pair which half works</p><p>$(10,1)$ gives $10+1=11$ but $10-1=9\ne7$. It lies on the first line but not the second, so it is <em>not</em> a solution.</p></div>
+        <div class="seg"><p class="et">Example 3: finding the crossing</p><p>$y=2x+1$ and $y=-x+10$ meet where $2x+1=-x+10$, so $x=3$ and $y=7$: the point $(3,7)$.</p></div>
+        <div class="seg"><p class="et">Example 4: parallel lines</p><p>$y=2x+1$ and $y=2x-3$ never meet, so the system has no solution.</p></div>
       </div>
       <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
       <div class="ps"><b class="n">Points of a line.</b> The graph of $ax+by=c$ is the set of all points $(x,y)$ whose coordinates satisfy that equation, and nothing else.</div>
@@ -707,15 +707,15 @@ input,select,button,textarea{font-family:inherit}
         <li>Substitute into the <strong>second</strong> equation and compare both sides.</li>
         <li>Only if both agree is it a solution.</li>
       </ol>
-      <div class="eg"><p><strong>Example:</strong> is $(2,3)$ a solution of $2x+3y=13$ and $4x-y=5$? First: $4+9=13$ &#10003;. Second: $8-3=5$ &#10003;. Yes.</p></div>
+      <div class="eg"><p><strong>Example:</strong> is $(1,4)$ a solution of $3x+2y=11$ and $5x-y=1$? First: $3+8=11$ &#10003;. Second: $5-4=1$ &#10003;. Yes.</p></div>
     </div>
 
     <p class="text-sm font-bold text-slate-700 mb-2 mt-5">Try it: the Two-Lines Solver</p>
     <p class="text-sm text-slate-600 mb-2">The equations are $ax+by=c$ (green) and $dx+ey=f$ (red). Change the numbers and watch where the lines cross. Type your own pair to test it in both equations.</p>
     <div class="card mb-5">
-      <div class="flex items-center gap-1 flex-wrap mb-2"><input type="number" id="ls1-a" class="inp" style="max-width:4rem" value="1" oninput="lsUpdate()" aria-label="a"><span>x +</span><input type="number" id="ls1-b" class="inp" style="max-width:4rem" value="1" oninput="lsUpdate()" aria-label="b"><span>y =</span><input type="number" id="ls1-c" class="inp" style="max-width:4rem" value="7" oninput="lsUpdate()" aria-label="c"></div>
-      <div class="flex items-center gap-1 flex-wrap mb-2"><input type="number" id="ls1-d" class="inp" style="max-width:4rem" value="1" oninput="lsUpdate()" aria-label="d"><span>x +</span><input type="number" id="ls1-e" class="inp" style="max-width:4rem" value="-1" oninput="lsUpdate()" aria-label="e"><span>y =</span><input type="number" id="ls1-f" class="inp" style="max-width:4rem" value="3" oninput="lsUpdate()" aria-label="f"></div>
-      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="lsSet(1,1,7,1,-1,3)">x+y=7, x-y=3</button><button class="btn-ghost" onclick="lsSet(2,1,11,1,-1,1)">2x+y=11, x-y=1</button><button class="btn-ghost" onclick="lsSet(1,1,5,1,1,8)">Parallel</button><button class="btn-ghost" onclick="lsSet(1,1,5,2,2,10)">Same line</button></div>
+      <div class="flex items-center gap-1 flex-wrap mb-2"><input type="number" id="ls1-a" class="inp" style="max-width:4rem" value="1" oninput="lsUpdate()" aria-label="a"><span>x +</span><input type="number" id="ls1-b" class="inp" style="max-width:4rem" value="1" oninput="lsUpdate()" aria-label="b"><span>y =</span><input type="number" id="ls1-c" class="inp" style="max-width:4rem" value="11" oninput="lsUpdate()" aria-label="c"></div>
+      <div class="flex items-center gap-1 flex-wrap mb-2"><input type="number" id="ls1-d" class="inp" style="max-width:4rem" value="1" oninput="lsUpdate()" aria-label="d"><span>x +</span><input type="number" id="ls1-e" class="inp" style="max-width:4rem" value="-1" oninput="lsUpdate()" aria-label="e"><span>y =</span><input type="number" id="ls1-f" class="inp" style="max-width:4rem" value="7" oninput="lsUpdate()" aria-label="f"></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="lsSet(1,1,11,1,-1,7)">x+y=11, x-y=7</button><button class="btn-ghost" onclick="lsSet(3,1,14,1,-1,2)">3x+y=14, x-y=2</button><button class="btn-ghost" onclick="lsSet(1,1,4,1,1,9)">Parallel</button><button class="btn-ghost" onclick="lsSet(1,1,4,2,2,8)">Same line</button></div>
       <svg id="ls1-svg" class="plsvg" viewBox="0 0 320 260" role="img" aria-label="graph of the two lines"></svg>
       <div class="flex items-center gap-2 flex-wrap mt-2"><span class="text-sm">Test a pair: $x=$</span><input type="text" id="ls1-px" class="inp" style="max-width:5rem" oninput="lsUpdate()" aria-label="x guess"><span class="text-sm">$y=$</span><input type="text" id="ls1-py" class="inp" style="max-width:5rem" oninput="lsUpdate()" aria-label="y guess"></div>
       <div id="ls1-out" class="text-sm mt-2"></div>
@@ -724,7 +724,7 @@ input,select,button,textarea{font-family:inherit}
     <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Substitution: one clue tells you what to swap</h3></div>
     <div class="scene">
       <div class="sh">Scene 2: two taxi companies</div>
-      <p>Taxi A charges $C=3+2d$ dollars for a ride of $d$ km. Taxi B charges $C=7+d$. Both formulae give the cost $C$, so for the distance where they cost the same the two expressions must be equal: $3+2d=7+d$. One equation, one unknown, and we already know how to solve a linear equation: $d=4$ km, and the cost is $3+8=11$ dollars.</p>
+      <p>Taxi A charges $C=4+3d$ dollars for a ride of $d$ km. Taxi B charges $C=10+d$. Both formulae give the cost $C$, so for the distance where they cost the same the two expressions must be equal: $4+3d=10+d$. One equation, one unknown, and we already know how to solve a linear equation: $d=3$ km, and the cost is $4+9=13$ dollars.</p>
       <p class="mt-2">What we did was <strong>substitute</strong>: because $C$ equals the first expression, we replaced $C$ in the second formula by it. Whenever one equation tells you what a letter equals ($y=\ldots$ or $x=\ldots$), swap that expression into the other equation. Put the swapped expression in <em>brackets</em>, so that a minus sign or a multiplier acts on all of it.</p>
     </div>
     <div class="tech">
@@ -735,7 +735,7 @@ input,select,button,textarea{font-family:inherit}
         <li>Solve it, then put the answer back into the equation from step 1 to find the other letter.</li>
         <li>Check the pair in <strong>both</strong> original equations.</li>
       </ol>
-      <div class="eg"><p><strong>Example:</strong> $2x+y=11$ and $x-y=1$. From the first, $y=11-2x$. Substitute into the second: $x-(11-2x)=1$, so $x-11+2x=1$, $3x=12$, $x=4$. Then $y=11-8=3$. Check: $4-3=1$ &#10003;.</p></div>
+      <div class="eg"><p><strong>Example:</strong> $3x+y=14$ and $x-y=2$. From the first, $y=14-3x$. Substitute into the second: $x-(14-3x)=2$, so $x-14+3x=2$, $4x=16$, $x=4$. Then $y=14-12=2$. Check: $4-2=2$ &#10003;.</p></div>
     </div>
 
     <div class="tutor" data-stepper="t1"></div>
@@ -757,10 +757,10 @@ input,select,button,textarea{font-family:inherit}
       <div class="ph">Theorem 40: combining equations keeps the solutions</div>
       <p class="text-sm">If $(x,y)$ satisfies two equations $A=B$ and $C=D$, then it also satisfies $A+C=B+D$ and $A-C=B-D$. It also satisfies $kA=kB$ for any number $k$. So we may <strong>add or subtract the two equations</strong>, and <strong>multiply an equation by a non-zero number</strong>, and the solution is still a solution of the new system. If $k\ne0$ the new system has exactly the same solutions as the old one.</p>
       <div class="seeit"><div class="sh">What this theorem says, with examples</div>
-        <div class="seg"><p class="et">Example 1: adding</p><p>$x+y=10$ and $x-y=4$. Adding both left sides and both right sides: $2x=14$.</p></div>
-        <div class="seg"><p class="et">Example 2: subtracting</p><p>$3x+2y=16$ and $3x-y=1$. Subtracting the second from the first: $3y=15$.</p></div>
-        <div class="seg"><p class="et">Example 3: multiplying one equation</p><p>$5x-2y=4$ and $3x+4y=18$. Multiply the first by $2$: $10x-4y=8$. Now adding to the second removes $y$.</p></div>
-        <div class="seg"><p class="et">Example 4: multiplying both</p><p>$2x+3y=12$ and $3x+2y=13$. Multiply the first by $3$ and the second by $2$: both get $6x$, and subtraction removes $x$.</p></div>
+        <div class="seg"><p class="et">Example 1: adding</p><p>$x+y=12$ and $x-y=6$. Adding both left sides and both right sides: $2x=18$.</p></div>
+        <div class="seg"><p class="et">Example 2: subtracting</p><p>$3x+4y=22$ and $3x-y=2$. Subtracting the second from the first: $5y=20$.</p></div>
+        <div class="seg"><p class="et">Example 3: multiplying one equation</p><p>$3x-2y=1$ and $5x+4y=31$. Multiply the first by $2$: $6x-4y=2$. Now adding to the second removes $y$.</p></div>
+        <div class="seg"><p class="et">Example 4: multiplying both</p><p>$2x+5y=16$ and $5x+2y=19$. Multiply the first by $5$ and the second by $2$: both get $10x$, and subtraction removes $x$.</p></div>
       </div>
       <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
       <div class="ps"><b class="n">Equal things, added.</b> Suppose $A=B$ and $C=D$ are true for a particular $(x,y)$. Then $A$ and $B$ are the same number, and $C$ and $D$ are the same number. Adding the same-valued numbers to each other gives the same total, so $A+C=B+D$. Subtraction is the same.</div>
@@ -775,7 +775,7 @@ input,select,button,textarea{font-family:inherit}
         <li>If the signs are the same, <strong>subtract</strong> the equations. If the signs are different, <strong>add</strong> them.</li>
         <li>Solve the one equation left, then find the other letter by substitution. Check in the other original equation.</li>
       </ol>
-      <div class="eg"><p><strong>Example:</strong> $2x+3y=13$ and $4x-3y=-1$. The $y$ terms are $+3y$ and $-3y$, so add: $6x=12$, $x=2$. Then $4+3y=13$, $y=3$. Check: $8-9=-1$ &#10003;.</p></div>
+      <div class="eg"><p><strong>Example:</strong> $3x+2y=17$ and $5x-2y=7$. The $y$ terms are $+2y$ and $-2y$, so add: $8x=24$, $x=3$. Then $9+2y=17$, $y=4$. Check: $15-8=7$ &#10003;.</p></div>
     </div>
     <div class="tech">
       <div class="tt">Technique 99: elimination after multiplying</div>
@@ -784,15 +784,15 @@ input,select,button,textarea{font-family:inherit}
         <li>Multiply <strong>every</strong> term, including the right-hand side.</li>
         <li>Then add or subtract as in Technique 98, solve, and check.</li>
       </ol>
-      <div class="eg"><p><strong>Example:</strong> $2x+3y=7$ and $3x+4y=10$. To remove $x$, multiply the first by $3$ and the second by $2$: $6x+9y=21$ and $6x+8y=20$. Subtract: $y=1$. Then $2x+3=7$, $x=2$.</p></div>
+      <div class="eg"><p><strong>Example:</strong> $3x+2y=19$ and $4x+3y=26$. To remove $x$, multiply the first by $4$ and the second by $3$: $12x+8y=76$ and $12x+9y=78$. Subtract: $y=2$. Then $3x+4=19$, $x=5$.</p></div>
     </div>
 
     <p class="text-sm font-bold text-slate-700 mb-2 mt-5">Try it: the Elimination Stepper</p>
     <p class="text-sm text-slate-600 mb-2">The system is $ax+by=c$ and $dx+ey=f$. The stepper removes $y$ and shows every line. Try your own numbers.</p>
     <div class="card mb-5">
-      <div class="flex items-center gap-1 flex-wrap mb-2"><input type="number" id="el2-a" class="inp" style="max-width:4rem" value="2" oninput="elUpdate()" aria-label="a"><span>x +</span><input type="number" id="el2-b" class="inp" style="max-width:4rem" value="3" oninput="elUpdate()" aria-label="b"><span>y =</span><input type="number" id="el2-c" class="inp" style="max-width:4rem" value="12" oninput="elUpdate()" aria-label="c"></div>
-      <div class="flex items-center gap-1 flex-wrap mb-2"><input type="number" id="el2-d" class="inp" style="max-width:4rem" value="3" oninput="elUpdate()" aria-label="d"><span>x +</span><input type="number" id="el2-e" class="inp" style="max-width:4rem" value="2" oninput="elUpdate()" aria-label="e"><span>y =</span><input type="number" id="el2-f" class="inp" style="max-width:4rem" value="13" oninput="elUpdate()" aria-label="f"></div>
-      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="elSet(2,3,12,3,2,13)">2x+3y=12, 3x+2y=13</button><button class="btn-ghost" onclick="elSet(5,-2,4,3,4,18)">5x-2y=4, 3x+4y=18</button><button class="btn-ghost" onclick="elSet(4,3,-1,3,2,0)">4x+3y=-1, 3x+2y=0</button><button class="btn-ghost" onclick="elSet(2,3,7,4,6,14)">Same line</button><button class="btn-ghost" onclick="elSet(2,3,7,4,6,3)">Parallel</button></div>
+      <div class="flex items-center gap-1 flex-wrap mb-2"><input type="number" id="el2-a" class="inp" style="max-width:4rem" value="2" oninput="elUpdate()" aria-label="a"><span>x +</span><input type="number" id="el2-b" class="inp" style="max-width:4rem" value="5" oninput="elUpdate()" aria-label="b"><span>y =</span><input type="number" id="el2-c" class="inp" style="max-width:4rem" value="16" oninput="elUpdate()" aria-label="c"></div>
+      <div class="flex items-center gap-1 flex-wrap mb-2"><input type="number" id="el2-d" class="inp" style="max-width:4rem" value="5" oninput="elUpdate()" aria-label="d"><span>x +</span><input type="number" id="el2-e" class="inp" style="max-width:4rem" value="2" oninput="elUpdate()" aria-label="e"><span>y =</span><input type="number" id="el2-f" class="inp" style="max-width:4rem" value="19" oninput="elUpdate()" aria-label="f"></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="elSet(2,5,16,5,2,19)">2x+5y=16, 5x+2y=19</button><button class="btn-ghost" onclick="elSet(3,-2,1,5,4,31)">3x-2y=1, 5x+4y=31</button><button class="btn-ghost" onclick="elSet(4,3,2,3,2,1)">4x+3y=2, 3x+2y=1</button><button class="btn-ghost" onclick="elSet(3,2,5,6,4,10)">Same line</button><button class="btn-ghost" onclick="elSet(3,2,5,6,4,7)">Parallel</button></div>
       <div id="el2-out" class="text-sm"></div>
     </div>
 
@@ -808,8 +808,8 @@ input,select,button,textarea{font-family:inherit}
     <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">Two baskets, two prices</h3></div>
     <div class="scene">
       <div class="sh">Scene 1: the school canteen</div>
-      <p>At the canteen, Mia buys $2$ pens and $1$ notebook for $11$ dollars. Later Noa buys $1$ pen and $2$ notebooks for $10$ dollars. Neither receipt lists the prices. But if $p$ is the price of a pen and $n$ the price of a notebook, each receipt is an equation: $2p+n=11$ and $p+2n=10$. Two unknowns, two equations. Solve them and the prices appear: pen $4$, notebook $3$.</p>
-      <p class="mt-2">Notice that the same numbers $2,1,1,2$ could not give us the prices if the second basket were a copy of the first. We need the two baskets to be <em>different</em>. That is the same as saying the lines must cross, which you will study in Step 4.</p>
+      <p>At the canteen, Mia buys $3$ pens and $1$ notebook for $13$ dollars. Later Noa buys $1$ pen and $2$ notebooks for $11$ dollars. Neither receipt lists the prices. But if $p$ is the price of a pen and $n$ the price of a notebook, each receipt is an equation: $3p+n=13$ and $p+2n=11$. Two unknowns, two equations. Solve them and the prices appear: pen $3$, notebook $4$.</p>
+      <p class="mt-2">Notice that the same numbers $3,1,1,2$ could not give us the prices if the second basket were a copy of the first. We need the two baskets to be <em>different</em>. That is the same as saying the lines must cross, which you will study in Step 4.</p>
     </div>
     <div class="tech">
       <div class="tt">Technique 100: form a system from a story</div>
@@ -819,24 +819,24 @@ input,select,button,textarea{font-family:inherit}
         <li>Solve (substitution or elimination) and then <strong>read the question again</strong>.</li>
         <li>Check in the <em>story</em>: do the numbers give the totals in the problem?</li>
       </ol>
-      <div class="eg"><p><strong>Example:</strong> two numbers add to $40$ and differ by $12$. $x+y=40$, $x-y=12$. Add: $2x=52$, $x=26$, $y=14$. The larger number is $26$.</p></div>
+      <div class="eg"><p><strong>Example:</strong> two numbers add to $34$ and differ by $8$. $x+y=34$, $x-y=8$. Add: $2x=42$, $x=21$, $y=13$. The larger number is $21$.</p></div>
     </div>
     <p class="text-sm font-bold text-slate-700 mb-2 mt-5">Try it: the Basket Lab</p>
     <p class="text-sm text-slate-600 mb-2">Choose a story and change the numbers. The lab finds the two unit prices and prices a new basket. Try making the second basket a copy of the first!</p>
     <div class="card mb-5">
       <div class="flex items-center gap-2 flex-wrap mb-2"><span class="text-sm">Story:</span><select id="bk3-n" class="inp" style="max-width:14rem" onchange="bkUpdate()" aria-label="story"><option value="0">pens and notebooks</option><option value="1">green and blue notes</option><option value="2">adult and child tickets</option></select></div>
-      <div class="flex items-center gap-1 flex-wrap mb-2"><span class="text-sm">Basket A:</span><input type="number" id="bk3-a" class="inp" style="max-width:4rem" value="2" oninput="bkUpdate()" aria-label="A first count"><span class="text-sm bk3-x">pens</span><input type="number" id="bk3-b" class="inp" style="max-width:4rem" value="1" oninput="bkUpdate()" aria-label="A second count"><span class="text-sm bk3-y">notebooks</span><span class="text-sm">&nbsp;cost&nbsp;</span><input type="number" id="bk3-t1" class="inp" style="max-width:4.5rem" value="11" oninput="bkUpdate()" aria-label="A total"></div>
-      <div class="flex items-center gap-1 flex-wrap mb-2"><span class="text-sm">Basket B:</span><input type="number" id="bk3-d" class="inp" style="max-width:4rem" value="1" oninput="bkUpdate()" aria-label="B first count"><span class="text-sm bk3-x">pens</span><input type="number" id="bk3-e" class="inp" style="max-width:4rem" value="2" oninput="bkUpdate()" aria-label="B second count"><span class="text-sm bk3-y">notebooks</span><span class="text-sm">&nbsp;cost&nbsp;</span><input type="number" id="bk3-t2" class="inp" style="max-width:4.5rem" value="10" oninput="bkUpdate()" aria-label="B total"></div>
+      <div class="flex items-center gap-1 flex-wrap mb-2"><span class="text-sm">Basket A:</span><input type="number" id="bk3-a" class="inp" style="max-width:4rem" value="3" oninput="bkUpdate()" aria-label="A first count"><span class="text-sm bk3-x">pens</span><input type="number" id="bk3-b" class="inp" style="max-width:4rem" value="1" oninput="bkUpdate()" aria-label="A second count"><span class="text-sm bk3-y">notebooks</span><span class="text-sm">&nbsp;cost&nbsp;</span><input type="number" id="bk3-t1" class="inp" style="max-width:4.5rem" value="13" oninput="bkUpdate()" aria-label="A total"></div>
+      <div class="flex items-center gap-1 flex-wrap mb-2"><span class="text-sm">Basket B:</span><input type="number" id="bk3-d" class="inp" style="max-width:4rem" value="1" oninput="bkUpdate()" aria-label="B first count"><span class="text-sm bk3-x">pens</span><input type="number" id="bk3-e" class="inp" style="max-width:4rem" value="2" oninput="bkUpdate()" aria-label="B second count"><span class="text-sm bk3-y">notebooks</span><span class="text-sm">&nbsp;cost&nbsp;</span><input type="number" id="bk3-t2" class="inp" style="max-width:4.5rem" value="11" oninput="bkUpdate()" aria-label="B total"></div>
       <div class="flex items-center gap-1 flex-wrap mb-2"><span class="text-sm">New basket:</span><input type="number" id="bk3-u" class="inp" style="max-width:4rem" value="3" oninput="bkUpdate()" aria-label="new first count"><span class="text-sm bk3-x">pens</span><input type="number" id="bk3-w" class="inp" style="max-width:4rem" value="3" oninput="bkUpdate()" aria-label="new second count"><span class="text-sm bk3-y">notebooks</span></div>
-      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="bkSet(0,2,1,11,1,2,10,3,3)">Canteen</button><button class="btn-ghost" onclick="bkSet(1,3,8,46,8,3,31,2,3)">Alien currency</button><button class="btn-ghost" onclick="bkSet(2,3,2,38,2,3,37,1,1)">Tickets</button><button class="btn-ghost" onclick="bkSet(0,2,1,11,4,2,22,3,3)">Copy of A</button></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="bkSet(0,3,1,13,1,2,11,3,3)">Canteen</button><button class="btn-ghost" onclick="bkSet(1,2,5,31,5,2,25,1,2)">Alien currency</button><button class="btn-ghost" onclick="bkSet(2,2,3,33,3,1,32,1,1)">Tickets</button><button class="btn-ghost" onclick="bkSet(0,3,1,13,6,2,26,3,3)">Copy of A</button></div>
       <div id="bk3-out" class="text-sm"></div>
     </div>
 
     <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Ages, speeds and coins</h3></div>
     <div class="scene">
       <div class="sh">Scene 2: the river boat</div>
-      <p>A river boat takes $2$ hours to travel $24$ km downstream, and $3$ hours to come back upstream. Downstream the river helps the boat, and upstream it slows it down. Let $b$ be the speed of the boat in still water and $c$ the speed of the current, both in km/h. Downstream speed: $b+c=24\div2=12$. Upstream speed: $b-c=24\div3=8$. Two equations in $b$ and $c$! Add them: $2b=20$, so the boat goes $10$ km/h in still water and the current is $2$ km/h.</p>
-      <p class="mt-2">The same idea works for ages (&ldquo;the sum of their ages is $50$ and in $5$ years the father will be twice as old&rdquo;), coins (&ldquo;$22$ coins worth $170$ cents&rdquo;: one equation for the count and one for the value), and for any question which gives two facts about two unknowns.</p>
+      <p>A river boat takes $2$ hours to travel $40$ km downstream, and $4$ hours to come back upstream. Downstream the river helps the boat, and upstream it slows it down. Let $b$ be the speed of the boat in still water and $c$ the speed of the current, both in km/h. Downstream speed: $b+c=40\div2=20$. Upstream speed: $b-c=40\div4=10$. Two equations in $b$ and $c$! Add them: $2b=30$, so the boat goes $15$ km/h in still water and the current is $5$ km/h.</p>
+      <p class="mt-2">The same idea works for ages (&ldquo;the sum of their ages is $56$ and in $4$ years the father will be three times as old&rdquo;), coins (&ldquo;$25$ coins worth $195$ cents&rdquo;: one equation for the count and one for the value), and for any question which gives two facts about two unknowns.</p>
     </div>
     <div class="tech">
       <div class="tt">Technique 101: standard pairs of equations</div>
@@ -846,7 +846,7 @@ input,select,button,textarea{font-family:inherit}
         <li><strong>With a current or wind:</strong> speed with $=b+c$ and speed against $=b-c$.</li>
         <li><strong>Ages:</strong> use today&rsquo;s ages $f$ and $s$, and write the later (or earlier) condition with $f+t$ and $s+t$.</li>
       </ol>
-      <div class="eg"><p><strong>Example:</strong> $22$ coins, $5$ cents or $10$ cents, worth $170$ cents. $x+y=22$ and $5x+10y=170$. Multiply the first by $5$: $5x+5y=110$. Subtract from the second: $5y=60$, so $y=12$ ten-cent coins.</p></div>
+      <div class="eg"><p><strong>Example:</strong> $25$ coins, $5$ cents or $10$ cents, worth $195$ cents. $x+y=25$ and $5x+10y=195$. Multiply the first by $5$: $5x+5y=125$. Subtract from the second: $5y=70$, so $y=14$ ten-cent coins.</p></div>
     </div>
 
     <div class="tutor" data-stepper="t3"></div>
@@ -861,17 +861,17 @@ input,select,button,textarea{font-family:inherit}
     <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">One, none or infinitely many</h3></div>
     <div class="scene">
       <div class="sh">Scene 1: a flawed puzzle</div>
-      <p>A puzzle maker writes: &ldquo;$x+y=5$ and $2x+2y=10$. Find $x$ and $y$.&rdquo; A solver tries $x=1,y=4$, which works. Then $x=2,y=3$, which also works. In fact every point on the line works, because the second sentence says nothing new: it is the first one doubled. Another puzzle maker writes $x+y=5$ and $2x+2y=11$. Now the second sentence <em>contradicts</em> the first, since twice $5$ is $10$, not $11$. No pair works.</p>
+      <p>A puzzle maker writes: &ldquo;$x+y=6$ and $3x+3y=18$. Find $x$ and $y$.&rdquo; A solver tries $x=1,y=5$, which works. Then $x=2,y=4$, which also works. In fact every point on the line works, because the second sentence says nothing new: it is the first one tripled. Another puzzle maker writes $x+y=6$ and $3x+3y=20$. Now the second sentence <em>contradicts</em> the first, since three times $6$ is $18$, not $20$. No pair works.</p>
       <p class="mt-2">A good puzzle has two clues which are really <em>different</em>. This matches the picture in Step 1: two lines either cross once, are parallel, or are the same line.</p>
     </div>
     <div class="proof">
       <div class="ph">Theorem 41: counting solutions of two linear equations</div>
       <p class="text-sm">For the system $ax+by=c$ and $dx+ey=f$ (with $a,b$ not both zero, and $d,e$ not both zero), let $\Delta=ae-bd$. If $\Delta\ne0$ there is <strong>exactly one solution</strong>: $x=\dfrac{ce-bf}{\Delta}$ and $y=\dfrac{af-cd}{\Delta}$. If $\Delta=0$, the two lines have the same direction: there is <strong>no solution</strong> if they are different lines, and <strong>infinitely many</strong> if they are the same line. There are never exactly two solutions.</p>
       <div class="seeit"><div class="sh">What this theorem says, with examples</div>
-        <div class="seg"><p class="et">Example 1: one solution</p><p>$2x+3y=12$ and $3x+2y=13$: $\Delta=4-9=-5\ne0$, and $x=\dfrac{24-39}{-5}=3$, $y=\dfrac{26-36}{-5}=2$.</p></div>
-        <div class="seg"><p class="et">Example 2: no solution</p><p>$x+y=5$ and $2x+2y=11$: $\Delta=2-2=0$ and the right sides do not match ($2\times5\ne11$).</p></div>
-        <div class="seg"><p class="et">Example 3: infinitely many</p><p>$3x-y=4$ and $6x-2y=8$: $\Delta=-6+6=0$ and the second is exactly twice the first.</p></div>
-        <div class="seg"><p class="et">Example 4: choosing a constant</p><p>For which $k$ does $2x+3y=7$ and $4x+ky=3$ have no solution? $\Delta=2k-12=0$ gives $k=6$, and then the right sides $7\times2=14\ne3$ do not match. So $k=6$.</p></div>
+        <div class="seg"><p class="et">Example 1: one solution</p><p>$2x+y=7$ and $x+3y=11$: $\Delta=6-1=5\ne0$, and $x=\dfrac{21-11}{5}=2$, $y=\dfrac{22-7}{5}=3$.</p></div>
+        <div class="seg"><p class="et">Example 2: no solution</p><p>$x+y=6$ and $3x+3y=20$: $\Delta=3-3=0$ and the right sides do not match ($3\times6\ne20$).</p></div>
+        <div class="seg"><p class="et">Example 3: infinitely many</p><p>$2x-y=3$ and $4x-2y=6$: $\Delta=-4+4=0$ and the second is exactly twice the first.</p></div>
+        <div class="seg"><p class="et">Example 4: choosing a constant</p><p>For which $k$ does $x+4y=5$ and $3x+ky=2$ have no solution? $\Delta=k-12=0$ gives $k=12$, and then the right sides $5\times3=15\ne2$ do not match. So $k=12$.</p></div>
       </div>
       <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
       <div class="ps"><b class="n">Eliminate $y$.</b> Multiply the first equation by $e$ and the second by $b$: $aex+bey=ce$ and $bdx+bey=bf$. Subtract: $(ae-bd)x=ce-bf$, that is $\Delta x=ce-bf$.</div>
@@ -886,13 +886,13 @@ input,select,button,textarea{font-family:inherit}
         <li>$k\ne0$: exactly one solution.</li>
         <li>$k=0$ and $m\ne0$: a false statement, so <strong>no solution</strong>. $k=0$ and $m=0$: always true, so <strong>infinitely many</strong>.</li>
       </ol>
-      <div class="eg"><p><strong>Example:</strong> $x+y=5$ and $2x+2y=11$. Double the first and subtract: $0=1$. No solution.</p></div>
+      <div class="eg"><p><strong>Example:</strong> $x+y=6$ and $3x+3y=20$. Triple the first and subtract: $0=2$. No solution.</p></div>
     </div>
     <p class="text-sm font-bold text-slate-700 mb-2 mt-5">Try it: the System Classifier</p>
     <div class="card mb-5">
-      <div class="flex items-center gap-1 flex-wrap mb-2"><input type="number" id="cs4-a" class="inp" style="max-width:4rem" value="2" oninput="csUpdate()" aria-label="a"><span>x +</span><input type="number" id="cs4-b" class="inp" style="max-width:4rem" value="3" oninput="csUpdate()" aria-label="b"><span>y =</span><input type="number" id="cs4-c" class="inp" style="max-width:4rem" value="12" oninput="csUpdate()" aria-label="c"></div>
-      <div class="flex items-center gap-1 flex-wrap mb-2"><input type="number" id="cs4-d" class="inp" style="max-width:4rem" value="3" oninput="csUpdate()" aria-label="d"><span>x +</span><input type="number" id="cs4-e" class="inp" style="max-width:4rem" value="2" oninput="csUpdate()" aria-label="e"><span>y =</span><input type="number" id="cs4-f" class="inp" style="max-width:4rem" value="13" oninput="csUpdate()" aria-label="f"></div>
-      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="csSet(2,3,12,3,2,13)">One solution</button><button class="btn-ghost" onclick="csSet(1,1,5,2,2,11)">No solution</button><button class="btn-ghost" onclick="csSet(3,-1,4,6,-2,8)">Infinitely many</button></div>
+      <div class="flex items-center gap-1 flex-wrap mb-2"><input type="number" id="cs4-a" class="inp" style="max-width:4rem" value="2" oninput="csUpdate()" aria-label="a"><span>x +</span><input type="number" id="cs4-b" class="inp" style="max-width:4rem" value="1" oninput="csUpdate()" aria-label="b"><span>y =</span><input type="number" id="cs4-c" class="inp" style="max-width:4rem" value="7" oninput="csUpdate()" aria-label="c"></div>
+      <div class="flex items-center gap-1 flex-wrap mb-2"><input type="number" id="cs4-d" class="inp" style="max-width:4rem" value="1" oninput="csUpdate()" aria-label="d"><span>x +</span><input type="number" id="cs4-e" class="inp" style="max-width:4rem" value="3" oninput="csUpdate()" aria-label="e"><span>y =</span><input type="number" id="cs4-f" class="inp" style="max-width:4rem" value="11" oninput="csUpdate()" aria-label="f"></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="csSet(2,1,7,1,3,11)">One solution</button><button class="btn-ghost" onclick="csSet(1,1,6,3,3,20)">No solution</button><button class="btn-ghost" onclick="csSet(2,-1,3,4,-2,6)">Infinitely many</button></div>
       <svg id="cs4-svg" class="plsvg" viewBox="0 0 320 260" role="img" aria-label="graph of the two lines"></svg>
       <div id="cs4-out" class="text-sm mt-2"></div>
     </div>
@@ -900,12 +900,12 @@ input,select,button,textarea{font-family:inherit}
     <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">When only whole numbers make sense</h3></div>
     <div class="scene">
       <div class="sh">Scene 2: the gift shop</div>
-      <p>A gift shop sells badges at $3$ dollars and postcards at $5$ dollars. A tourist spends exactly $41$ dollars and wants at least one of each. How many badges $x$ and postcards $y$? There is only one equation, $3x+5y=41$, so algebra alone cannot give a single pair. But badges and postcards are <em>whole numbers</em>, and that condition helps. Try $y=1,2,3,\dots$ and keep only the values for which $41-5y$ is a positive multiple of $3$: $y=1$ gives $36$, so $x=12$; $y=4$ gives $21$, so $x=7$; $y=7$ gives $6$, so $x=2$. Three ways, and we found them all, because $y=8$ would leave only $1$ dollar.</p>
+      <p>A gift shop sells badges at $3$ dollars and postcards at $5$ dollars. A tourist spends exactly $46$ dollars and wants at least one of each. How many badges $x$ and postcards $y$? There is only one equation, $3x+5y=46$, so algebra alone cannot give a single pair. But badges and postcards are <em>whole numbers</em>, and that condition helps. Try $y=1,2,3,\dots$ and keep only the values for which $46-5y$ is a positive multiple of $3$: $y=2$ gives $36$, so $x=12$; $y=5$ gives $21$, so $x=7$; $y=8$ gives $6$, so $x=2$. Three ways, and we found them all, because $y=9$ would leave only $1$ dollar.</p>
     </div>
     <div class="tech">
       <div class="tt">Technique 103: whole-number solutions</div>
       <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
-        <li>Write one letter in terms of the other: $x=\dfrac{41-5y}{3}$.</li>
+        <li>Write one letter in terms of the other: $x=\dfrac{46-5y}{3}$.</li>
         <li>Find the <strong>range</strong> of the letter which keeps the other positive.</li>
         <li>Try each value in the range and keep those where the result is a whole number. Use <em>divisibility</em> to jump (the next $y$ is $3$ more).</li>
         <li>For extra equations (such as a total count), eliminate to get back to one equation, then go to step 1.</li>
@@ -916,8 +916,8 @@ input,select,button,textarea{font-family:inherit}
     <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">3</span><h3 class="text-lg font-bold text-slate-800">Add them, subtract them, multiply them</h3></div>
     <div class="scene">
       <div class="sh">Scene 3: a lopsided pair</div>
-      <p>The system $7x-y=27$ and $7y-x=3$ looks awkward, because there is no matching coefficient. But look at the pattern: each equation has $7$ times one letter minus the other. Add them: $6x+6y=30$. Subtract: $8x-8y=24$. Divide, and the answers pop out: $x+y=5$ and $x-y=3$. A symmetric-looking system usually hides a sum and a difference.</p>
-      <p class="mt-2">Another trick: if the equations give <em>products</em>, such as $ab=2$, $bc=24$, $ca=3$, multiply all three together. The product of the three left sides is $(abc)^2$, which gives $abc$ at once, and then dividing $abc$ by each product gives each letter.</p>
+      <p>The system $5x-y=18$ and $5y-x=6$ looks awkward, because there is no matching coefficient. But look at the pattern: each equation has $5$ times one letter minus the other. Add them: $4x+4y=24$. Subtract: $6x-6y=12$. Divide, and the answers pop out: $x+y=6$ and $x-y=2$. A symmetric-looking system usually hides a sum and a difference.</p>
+      <p class="mt-2">Another trick: if the equations give <em>products</em>, such as $ab=12$, $bc=20$, $ca=15$, multiply all three together. The product of the three left sides is $(abc)^2$, which gives $abc$ at once, and then dividing $abc$ by each product gives each letter.</p>
     </div>
     <div class="tech">
       <div class="tt">Technique 104: add and subtract a symmetric pair</div>
@@ -935,7 +935,7 @@ input,select,button,textarea{font-family:inherit}
         <li>Take the square root (watch the sign condition) to find the product of all letters.</li>
         <li>Divide by each given product to find each letter.</li>
       </ol>
-      <div class="eg"><p><strong>Example:</strong> $ab=6$, $bc=12$, $ca=2$ with positive letters. $(abc)^2=144$, $abc=12$. So $c=12\div6=2$, $a=12\div12=1$, $b=12\div2=6$.</p></div>
+      <div class="eg"><p><strong>Example:</strong> $ab=6$, $bc=15$, $ca=10$ with positive letters. $(abc)^2=900$, $abc=30$. So $c=30\div6=5$, $a=30\div15=2$, $b=30\div10=3$.</p></div>
     </div>
 
     <div class="tutor" data-stepper="t4"></div>
@@ -950,17 +950,17 @@ input,select,button,textarea{font-family:inherit}
     <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">A ball and a ramp</h3></div>
     <div class="scene">
       <div class="sh">Scene 1: where does the rolling ball meet the ramp?</div>
-      <p>A ball rolls off a curved slide whose shape is $y=x^2$ (heights in metres, $x$ along the ground). A straight ramp of height $y=x+2$ has been placed so that it crosses the slide. Where do the ball and the ramp meet? At such a point both equations hold, so the two $y$-values are equal: $x^2=x+2$, that is $x^2-x-2=0$. Factorise: $(x-2)(x+1)=0$, so $x=2$ or $x=-1$. The heights come from the ramp: $y=4$ or $y=1$. The slide and the ramp meet at <strong>two</strong> points, $(2,4)$ and $(-1,1)$.</p>
+      <p>A ball rolls off a curved slide whose shape is $y=x^2$ (heights in metres, $x$ along the ground). A straight ramp of height $y=3x-2$ has been placed so that it crosses the slide. Where do the ball and the ramp meet? At such a point both equations hold, so the two $y$-values are equal: $x^2=3x-2$, that is $x^2-3x+2=0$. Factorise: $(x-1)(x-2)=0$, so $x=1$ or $x=2$. The heights come from the ramp: $y=1$ or $y=4$. The slide and the ramp meet at <strong>two</strong> points, $(1,1)$ and $(2,4)$.</p>
       <p class="mt-2">Two crossing points are typical. But a line can also just <em>touch</em> the curve at one point, or miss it altogether.</p>
     </div>
     <div class="proof">
       <div class="ph">Theorem 42: a line meets a quadratic curve in at most two points</div>
-      <p class="text-sm">Substituting a line $y=mx+n$ into $y=x^2+px+q$ gives a quadratic equation $x^2+(p-m)x+(q-n)=0$. A quadratic equation has <strong>at most two solutions</strong>, so a line and a parabola meet in <strong>two, one or no points</strong>. (If $x^2-2x+1=0$, the single root means the line touches the curve.)</p>
+      <p class="text-sm">Substituting a line $y=mx+n$ into $y=x^2+px+q$ gives a quadratic equation $x^2+(p-m)x+(q-n)=0$. A quadratic equation has <strong>at most two solutions</strong>, so a line and a parabola meet in <strong>two, one or no points</strong>. (If $x^2-4x+4=0$, the single root means the line touches the curve.)</p>
       <div class="seeit"><div class="sh">What this theorem says, with examples</div>
-        <div class="seg"><p class="et">Example 1: two points</p><p>$y=2x-1$ and $y=x^2-4$: $x^2-2x-3=0$, $(x-3)(x+1)=0$. Points $(3,5)$ and $(-1,-3)$.</p></div>
-        <div class="seg"><p class="et">Example 2: one point (touching)</p><p>$y=2x-1$ and $y=x^2$: $x^2-2x+1=0$, $(x-1)^2=0$. The line touches at $(1,1)$.</p></div>
-        <div class="seg"><p class="et">Example 3: no points</p><p>$y=2x-5$ and $y=x^2$: $x^2-2x+5=0$, that is $(x-1)^2+4=0$, impossible. The line misses the curve.</p></div>
-        <div class="seg"><p class="et">Example 4: a circle</p><p>$x^2+y^2=25$ and $x+y=7$: substituting $y=7-x$ gives $x^2-7x+12=0$, so $x=3$ or $4$: the points $(3,4)$ and $(4,3)$.</p></div>
+        <div class="seg"><p class="et">Example 1: two points</p><p>$y=3x+1$ and $y=x^2-3$: $x^2-3x-4=0$, $(x-4)(x+1)=0$. Points $(4,13)$ and $(-1,-2)$.</p></div>
+        <div class="seg"><p class="et">Example 2: one point (touching)</p><p>$y=4x-4$ and $y=x^2$: $x^2-4x+4=0$, $(x-2)^2=0$. The line touches at $(2,4)$.</p></div>
+        <div class="seg"><p class="et">Example 3: no points</p><p>$y=2x-3$ and $y=x^2$: $x^2-2x+3=0$, that is $(x-1)^2+2=0$, impossible. The line misses the curve.</p></div>
+        <div class="seg"><p class="et">Example 4: a circle</p><p>$x^2+y^2=10$ and $x+y=4$: substituting $y=4-x$ gives $x^2-4x+3=0$, so $x=1$ or $3$: the points $(1,3)$ and $(3,1)$.</p></div>
       </div>
       <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
       <div class="ps"><b class="n">Substitute.</b> A point on both graphs has $y=mx+n$ and $y=x^2+px+q$, so $mx+n=x^2+px+q$. Subtract the left side: $x^2+(p-m)x+(q-n)=0$.</div>
@@ -976,14 +976,14 @@ input,select,button,textarea{font-family:inherit}
         <li>Rearrange to $\ldots=0$ and factorise (Section 5.2). Solve for both values.</li>
         <li>Use the <strong>linear</strong> equation to find the matching second value for <em>each</em>. Write the answers as pairs, and check in both equations.</li>
       </ol>
-      <div class="eg"><p><strong>Example:</strong> $x-y=2$ and $x^2+y^2=34$. $y=x-2$, so $x^2+(x-2)^2=34$, giving $2x^2-4x-30=0$, $x^2-2x-15=0$, $(x-5)(x+3)=0$. Pairs: $(5,3)$ and $(-3,-5)$.</p></div>
+      <div class="eg"><p><strong>Example:</strong> $x-y=6$ and $x^2+y^2=50$. $y=x-6$, so $x^2+(x-6)^2=50$, giving $2x^2-12x-14=0$, $x^2-6x-7=0$, $(x-7)(x+1)=0$. Pairs: $(7,1)$ and $(-1,-7)$.</p></div>
     </div>
     <p class="text-sm font-bold text-slate-700 mb-2 mt-5">Try it: the Line and Curve Explorer</p>
     <p class="text-sm text-slate-600 mb-2">The curve is $y=x^2+px+q$ (green) and the line is $y=mx+n$ (red).</p>
     <div class="card mb-5">
       <div class="flex items-center gap-1 flex-wrap mb-2"><span class="text-sm">Curve: $y=x^2+$</span><input type="number" id="lq5-p" class="inp" style="max-width:4rem" value="0" oninput="lqUpdate()" aria-label="p"><span class="text-sm">x +</span><input type="number" id="lq5-q" class="inp" style="max-width:4rem" value="0" oninput="lqUpdate()" aria-label="q"></div>
-      <div class="flex items-center gap-1 flex-wrap mb-2"><span class="text-sm">Line: $y=$</span><input type="number" id="lq5-m" class="inp" style="max-width:4rem" value="1" oninput="lqUpdate()" aria-label="m"><span class="text-sm">x +</span><input type="number" id="lq5-n" class="inp" style="max-width:4rem" value="2" oninput="lqUpdate()" aria-label="n"></div>
-      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="lqSet(0,0,1,2)">Two points</button><button class="btn-ghost" onclick="lqSet(0,0,2,-1)">Touching</button><button class="btn-ghost" onclick="lqSet(0,0,2,-5)">Missing</button><button class="btn-ghost" onclick="lqSet(0,-4,2,-1)">y=x&sup2;-4, y=2x-1</button></div>
+      <div class="flex items-center gap-1 flex-wrap mb-2"><span class="text-sm">Line: $y=$</span><input type="number" id="lq5-m" class="inp" style="max-width:4rem" value="3" oninput="lqUpdate()" aria-label="m"><span class="text-sm">x +</span><input type="number" id="lq5-n" class="inp" style="max-width:4rem" value="-2" oninput="lqUpdate()" aria-label="n"></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="lqSet(0,0,3,-2)">Two points</button><button class="btn-ghost" onclick="lqSet(0,0,4,-4)">Touching</button><button class="btn-ghost" onclick="lqSet(0,0,2,-3)">Missing</button><button class="btn-ghost" onclick="lqSet(0,-3,3,1)">y=x&sup2;-3, y=3x+1</button></div>
       <svg id="lq5-svg" class="plsvg" viewBox="0 0 320 250" role="img" aria-label="graph of a line and a curve"></svg>
       <div id="lq5-out" class="text-sm mt-2"></div>
     </div>
@@ -991,8 +991,8 @@ input,select,button,textarea{font-family:inherit}
     <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Sums, products and squares</h3></div>
     <div class="scene">
       <div class="sh">Scene 2: the garden bed</div>
-      <p>A gardener has $26$ metres of edging for a rectangular bed whose area must be $40$ square metres. If the sides are $x$ and $y$, then $2(x+y)=26$ and $xy=40$. The first gives $x+y=13$, and substituting $y=13-x$ gives $x(13-x)=40$, so $x^2-13x+40=0$ and $(x-5)(x-8)=0$. The bed is $5$ m by $8$ m.</p>
-      <p class="mt-2">A different kind of problem asks only for $xy$ when $x+y$ and $x^2+y^2$ are given. There is a shortcut: $(x+y)^2=x^2+2xy+y^2$. If $x+y=7$ and $x^2+y^2=25$ then $49=25+2xy$, so $xy=12$ without finding $x$ and $y$ at all.</p>
+      <p>A gardener has $22$ metres of edging for a rectangular bed whose area must be $30$ square metres. If the sides are $x$ and $y$, then $2(x+y)=22$ and $xy=30$. The first gives $x+y=11$, and substituting $y=11-x$ gives $x(11-x)=30$, so $x^2-11x+30=0$ and $(x-5)(x-6)=0$. The bed is $5$ m by $6$ m.</p>
+      <p class="mt-2">A different kind of problem asks only for $xy$ when $x+y$ and $x^2+y^2$ are given. There is a shortcut: $(x+y)^2=x^2+2xy+y^2$. If $x+y=6$ and $x^2+y^2=20$ then $36=20+2xy$, so $xy=8$ without finding $x$ and $y$ at all.</p>
     </div>
     <div class="tech">
       <div class="tt">Technique 107: use $(x+y)^2$ and $(x-y)^2$</div>
