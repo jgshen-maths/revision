@@ -681,7 +681,7 @@ input,select,button,textarea{font-family:inherit}
     <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">Where does the shop make a profit?</h3></div>
     <div class="scene">
       <div class="sh">Scene 1: the market stall</div>
-      <p>A market stall sells $x$ hundred sandwiches in a day, and its profit in thousands of dollars is $P=-x^2+8x-7$. At $x=0$ the stall has paid for its rent and made a loss of $7$. As more sandwiches sell, the profit rises, reaches a peak, and then falls again because the stall runs out of fresh bread. The stall makes a profit only while $P&gt;0$. Factorise: $P=-(x-1)(x-7)$, so $P=0$ at $x=1$ and $x=7$. The profit is positive <em>between</em> $1$ and $7$ hundred sandwiches and negative outside.</p>
+      <p>A market stall sells $x$ hundred sandwiches in a day, and its profit in thousands of dollars is $P=-x^2+10x-9$. At $x=0$ the stall has paid for its rent and made a loss of $9$. As more sandwiches sell, the profit rises, reaches a peak, and then falls again because the stall runs out of fresh bread. The stall makes a profit only while $P&gt;0$. Factorise: $P=-(x-1)(x-9)$, so $P=0$ at $x=1$ and $x=9$. The profit is positive <em>between</em> $1$ and $9$ hundred sandwiches and negative outside.</p>
       <p class="mt-2">Notice what happened: the roots cut the number line into three pieces, and on each piece the curve is entirely above or entirely below the axis. We only need to find out which.</p>
     </div>
     <div class="proof">
@@ -690,8 +690,8 @@ input,select,button,textarea{font-family:inherit}
       <div class="seeit"><div class="sh">What this theorem says, with examples</div>
         <div class="seg"><p class="et">Example 1: $a&gt;0$, positive outside</p><p>$x^2-x-6&gt;0$. Roots: $(x-3)(x+2)=0$, so $-2$ and $3$. Since $a=1&gt;0$, the curve is above the axis outside the roots: $x&lt;-2$ or $x&gt;3$.</p></div>
         <div class="seg"><p class="et">Example 2: $a&gt;0$, negative between</p><p>$x^2-x-6\le0$: between the roots, with filled circles because of the &ldquo;equal&rdquo;: $-2\le x\le3$.</p></div>
-        <div class="seg"><p class="et">Example 3: $a&lt;0$ reverses it</p><p>The stall: $-x^2+8x-7&gt;0$ has $a=-1&lt;0$, so it is positive <em>between</em> the roots: $1&lt;x&lt;7$.</p></div>
-        <div class="seg"><p class="et">Example 4: a trap</p><p>$x^2&gt;9$ is <strong>not</strong> $x&gt;3$. Rewrite it as $x^2-9&gt;0$, roots $\pm3$, positive outside: $x&lt;-3$ or $x&gt;3$. For instance $x=-5$ works: $25&gt;9$.</p></div>
+        <div class="seg"><p class="et">Example 3: $a&lt;0$ reverses it</p><p>The stall: $-x^2+10x-9&gt;0$ has $a=-1&lt;0$, so it is positive <em>between</em> the roots: $1&lt;x&lt;9$.</p></div>
+        <div class="seg"><p class="et">Example 4: a trap</p><p>$x^2&gt;16$ is <strong>not</strong> $x&gt;4$. Rewrite it as $x^2-16&gt;0$, roots $\pm4$, positive outside: $x&lt;-4$ or $x&gt;4$. For instance $x=-5$ works: $25&gt;16$.</p></div>
       </div>
       <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
       <div class="ps"><b class="n">Factorise.</b> A quadratic with roots $r$ and $s$ equals $a(x-r)(x-s)$ (Theorem 43 and the factor form from Section 6.2).</div>
@@ -708,7 +708,7 @@ input,select,button,textarea{font-family:inherit}
         <li>Read off the part of the curve you want: above the axis for $&gt;0$, below for $&lt;0$. Use filled circles for $\le$ and $\ge$, open circles for $&lt;$ and $&gt;$.</li>
         <li><strong>Test</strong> one number from your answer, and one number which you excluded.</li>
       </ol>
-      <div class="eg"><p><strong>Example:</strong> $x^2-5x+6&gt;0$. Roots: $(x-2)(x-3)=0$, so $2$ and $3$. The parabola opens up, so it is above the axis for $x&lt;2$ or $x&gt;3$. Test $x=0$: $6&gt;0$ &#10003;. Test $x=2.5$: $6.25-12.5+6=-0.25$, not $&gt;0$, so it is correctly excluded.</p></div>
+      <div class="eg"><p><strong>Example:</strong> $x^2-7x+12&gt;0$. Roots: $(x-3)(x-4)=0$, so $3$ and $4$. The parabola opens up, so it is above the axis for $x&lt;3$ or $x&gt;4$. Test $x=0$: $12&gt;0$ &#10003;. Test $x=3.5$: $12.25-24.5+12=-0.25$, not $&gt;0$, so it is correctly excluded.</p></div>
     </div>
     <div class="tech">
       <div class="tt">Technique 134: when the roots are not whole numbers</div>
@@ -723,7 +723,7 @@ input,select,button,textarea{font-family:inherit}
     <p class="text-sm text-slate-600 mb-2">Enter $ax^2+bx+c$ and choose the sign. The green stripe on the $x$-axis shows where the inequality is true; the number line under the curve shows the same set. Try $x^2-x-6$ with the four signs, then a downward curve.</p>
     <div class="card mb-5">
       <div class="flex items-center gap-1 flex-wrap mb-2"><input type="number" id="qs1-a" class="inp" style="max-width:4rem" value="1" oninput="qsUpdate()" aria-label="a"><span>x&sup2; +</span><input type="number" id="qs1-b" class="inp" style="max-width:4rem" value="-1" oninput="qsUpdate()" aria-label="b"><span>x +</span><input type="number" id="qs1-c" class="inp" style="max-width:4rem" value="-6" oninput="qsUpdate()" aria-label="c"><select id="qs1-op" class="inp" style="max-width:4.5rem" onchange="qsUpdate()" aria-label="sign"><option value="lt">&lt;</option><option value="le">&le;</option><option value="gt" selected>&gt;</option><option value="ge">&ge;</option></select><span>0</span></div>
-      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="qsSet(1,-1,-6,'gt')">x&sup2;-x-6 &gt; 0</button><button class="btn-ghost" onclick="qsSet(1,-1,-6,'le')">x&sup2;-x-6 &le; 0</button><button class="btn-ghost" onclick="qsSet(-1,8,-7,'gt')">-x&sup2;+8x-7 &gt; 0</button><button class="btn-ghost" onclick="qsSet(1,2,5,'gt')">x&sup2;+2x+5 &gt; 0</button><button class="btn-ghost" onclick="qsSet(1,-4,4,'le')">x&sup2;-4x+4 &le; 0</button></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="qsSet(1,-1,-6,'gt')">x&sup2;-x-6 &gt; 0</button><button class="btn-ghost" onclick="qsSet(1,-1,-6,'le')">x&sup2;-x-6 &le; 0</button><button class="btn-ghost" onclick="qsSet(-1,10,-9,'gt')">-x&sup2;+10x-9 &gt; 0</button><button class="btn-ghost" onclick="qsSet(1,2,5,'gt')">x&sup2;+2x+5 &gt; 0</button><button class="btn-ghost" onclick="qsSet(1,-4,4,'le')">x&sup2;-4x+4 &le; 0</button></div>
       <svg id="qs1-svg" class="plsvg" viewBox="0 0 320 260" role="img" aria-label="graph of the quadratic"></svg>
       <svg id="qs1-nl" class="plsvg mt-2" viewBox="0 0 360 88" role="img" aria-label="number line of the solution"></svg>
       <div id="qs1-out" class="text-sm mt-2"></div>
@@ -736,7 +736,7 @@ input,select,button,textarea{font-family:inherit}
 
   <div id="t2" class="tab-content">
     <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 2: Sign Tables and Repeated Factors</h2>
-    <p class="text-slate-600 mb-5">Quadratics have two roots. What about three or more? A cubic, or a product like $(x+1)(x-2)(x-4)$? The idea of Step 1 still works: the roots cut the line into pieces, and on each piece the sign is fixed. A <strong>sign table</strong> keeps track of it, and one special case, the repeated root, needs care.</p>
+    <p class="text-slate-600 mb-5">Quadratics have two roots. What about three or more? A cubic, or a product like $(x+3)(x-1)(x-4)$? The idea of Step 1 still works: the roots cut the line into pieces, and on each piece the sign is fixed. A <strong>sign table</strong> keeps track of it, and one special case, the repeated root, needs care.</p>
 
     <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">Crossing zero, one factor at a time</h3></div>
     <div class="scene">
@@ -748,9 +748,9 @@ input,select,button,textarea{font-family:inherit}
       <div class="ph">Theorem 57: where the sign of a product changes</div>
       <p class="text-sm">Let $f(x)=k(x-r_1)(x-r_2)\cdots(x-r_n)$ with $k\ne0$. The value of $f$ is $0$ only at the roots, so on each interval between neighbouring roots it has one fixed sign. As $x$ passes a root which appears an <strong>odd</strong> number of times, the sign of $f$ <strong>changes</strong>; as $x$ passes a root which appears an <strong>even</strong> number of times (a repeated root), the sign does <strong>not</strong> change. For $x$ larger than every root the sign is the sign of $k$.</p>
       <div class="seeit"><div class="sh">What this theorem says, with examples</div>
-        <div class="seg"><p class="et">Example 1: three different roots</p><p>$(x+1)(x-2)(x-4)$: signs from the right are $+,-,+,-$. So it is positive for $-1&lt;x&lt;2$ and for $x&gt;4$.</p></div>
-        <div class="seg"><p class="et">Example 2: a negative leading number</p><p>$-(x+1)(x-2)(x-4)$: the sign on the far right is now $-$, so every sign is reversed.</p></div>
-        <div class="seg"><p class="et">Example 3: a repeated root</p><p>$(x-2)^2(x+3)$: on the right of $2$ and just left of $2$ the sign is the same (the factor $(x-2)^2$ is positive on both sides), so only $x=-3$ changes the sign.</p></div>
+        <div class="seg"><p class="et">Example 1: three different roots</p><p>$(x+3)(x-1)(x-4)$: signs from the right are $+,-,+,-$. So it is positive for $-3&lt;x&lt;1$ and for $x&gt;4$.</p></div>
+        <div class="seg"><p class="et">Example 2: a negative leading number</p><p>$-(x+3)(x-1)(x-4)$: the sign on the far right is now $-$, so every sign is reversed.</p></div>
+        <div class="seg"><p class="et">Example 3: a repeated root</p><p>$(x-4)^2(x+2)$: on the right of $4$ and just left of $4$ the sign is the same (the factor $(x-4)^2$ is positive on both sides), so only $x=-2$ changes the sign.</p></div>
         <div class="seg"><p class="et">Example 4: a perfect square</p><p>$(x-5)^2&gt;0$ is true for <em>every</em> $x$ except $x=5$. And $(x-5)^2\le0$ is true only at $x=5$.</p></div>
       </div>
       <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
@@ -767,7 +767,7 @@ input,select,button,textarea{font-family:inherit}
         <li>Pick the intervals which match the inequality. Include a root (filled circle) only for $\le$ or $\ge$.</li>
         <li>Test one number in each interval you chose.</li>
       </ol>
-      <div class="eg"><p><strong>Example:</strong> $(x+1)(x-2)(x-4)\ge0$. Roots $-1,2,4$. Signs from the right: $+,-,+,-$. So $-1\le x\le2$ or $x\ge4$. Test $x=0$: $(1)(-2)(-4)=8\ge0$ &#10003;.</p></div>
+      <div class="eg"><p><strong>Example:</strong> $(x+3)(x-1)(x-4)\ge0$. Roots $-3,1,4$. Signs from the right: $+,-,+,-$. So $-3\le x\le1$ or $x\ge4$. Test $x=0$: $(3)(-1)(-4)=12\ge0$ &#10003;.</p></div>
     </div>
     <div class="tech">
       <div class="tt">Technique 136: repeated roots and perfect squares</div>
@@ -775,22 +775,22 @@ input,select,button,textarea{font-family:inherit}
         <li>A square $(\ldots)^2$ is never negative: it can be $0$ but never below.</li>
         <li>For $(x-p)^2(\ldots)$, solve with the other factors and then <strong>deal with $x=p$ separately</strong>: it makes the whole product $0$.</li>
       </ol>
-      <div class="eg"><p><strong>Example:</strong> $(x+3)(x-1)^2&lt;0$. The factor $(x-1)^2\ge0$, so the product is negative only if $x+3&lt;0$ <em>and</em> $x\ne1$. Since $x&lt;-3$ already excludes $1$, the answer is $x&lt;-3$.</p></div>
+      <div class="eg"><p><strong>Example:</strong> $(x+2)(x-3)^2&lt;0$. The factor $(x-3)^2\ge0$, so the product is negative only if $x+2&lt;0$ <em>and</em> $x\ne3$. Since $x&lt;-2$ already excludes $3$, the answer is $x&lt;-2$.</p></div>
     </div>
     <div class="tech">
       <div class="tt">Technique 137: factorise, never divide by $x$</div>
       <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
-        <li>Rewrite $x^2&gt;3x$ as $x^2-3x&gt;0$, then factorise: $x(x-3)&gt;0$. Dividing by $x$ would lose the whole case $x&lt;0$.</li>
+        <li>Rewrite $x^2&gt;5x$ as $x^2-5x&gt;0$, then factorise: $x(x-5)&gt;0$. Dividing by $x$ would lose the whole case $x&lt;0$.</li>
         <li>Take out common factors from cubics: $x^3-4x=x(x-2)(x+2)$, then use a sign table.</li>
       </ol>
-      <div class="eg"><p><strong>Example:</strong> $x^2&gt;3x$. Then $x(x-3)&gt;0$ with roots $0,3$ and an upward curve: $x&lt;0$ or $x&gt;3$.</p></div>
+      <div class="eg"><p><strong>Example:</strong> $x^2&gt;5x$. Then $x(x-5)&gt;0$ with roots $0,5$ and an upward curve: $x&lt;0$ or $x&gt;5$.</p></div>
     </div>
 
     <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Try it: the sign line</h3></div>
     <p class="text-sm text-slate-600 mb-2">Choose three roots and the sign of the product. The sign line shows $+$ or $-$ on each piece (not to scale). Try making two roots equal and watch the sign stop changing.</p>
     <div class="card mb-5">
-      <div class="flex items-center gap-1 flex-wrap mb-2"><select id="sg2-s" class="inp" style="max-width:4rem" onchange="sgUpdate()" aria-label="leading sign"><option value="1" selected>+</option><option value="-1">&minus;</option></select><span>(x &minus;</span><input type="number" id="sg2-r1" class="inp" style="max-width:4rem" value="-1" oninput="sgUpdate()" aria-label="root 1"><span>)(x &minus;</span><input type="number" id="sg2-r2" class="inp" style="max-width:4rem" value="2" oninput="sgUpdate()" aria-label="root 2"><span>)(x &minus;</span><input type="number" id="sg2-r3" class="inp" style="max-width:4rem" value="4" oninput="sgUpdate()" aria-label="root 3"><span>)</span><select id="sg2-op" class="inp" style="max-width:4.5rem" onchange="sgUpdate()" aria-label="sign"><option value="lt">&lt;</option><option value="le">&le;</option><option value="gt" selected>&gt;</option><option value="ge">&ge;</option></select><span>0</span></div>
-      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="sgSet(-1,2,4,1,'gt')">(x+1)(x-2)(x-4) &gt; 0</button><button class="btn-ghost" onclick="sgSet(-1,2,4,-1,'gt')">-(x+1)(x-2)(x-4) &gt; 0</button><button class="btn-ghost" onclick="sgSet(-3,1,1,1,'lt')">(x+3)(x-1)&sup2; &lt; 0</button><button class="btn-ghost" onclick="sgSet(-3,1,1,1,'le')">(x+3)(x-1)&sup2; &le; 0</button></div>
+      <div class="flex items-center gap-1 flex-wrap mb-2"><select id="sg2-s" class="inp" style="max-width:4rem" onchange="sgUpdate()" aria-label="leading sign"><option value="1" selected>+</option><option value="-1">&minus;</option></select><span>(x &minus;</span><input type="number" id="sg2-r1" class="inp" style="max-width:4rem" value="-3" oninput="sgUpdate()" aria-label="root 1"><span>)(x &minus;</span><input type="number" id="sg2-r2" class="inp" style="max-width:4rem" value="1" oninput="sgUpdate()" aria-label="root 2"><span>)(x &minus;</span><input type="number" id="sg2-r3" class="inp" style="max-width:4rem" value="4" oninput="sgUpdate()" aria-label="root 3"><span>)</span><select id="sg2-op" class="inp" style="max-width:4.5rem" onchange="sgUpdate()" aria-label="sign"><option value="lt">&lt;</option><option value="le">&le;</option><option value="gt" selected>&gt;</option><option value="ge">&ge;</option></select><span>0</span></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="sgSet(-3,1,4,1,'gt')">(x+3)(x-1)(x-4) &gt; 0</button><button class="btn-ghost" onclick="sgSet(-3,1,4,-1,'gt')">-(x+3)(x-1)(x-4) &gt; 0</button><button class="btn-ghost" onclick="sgSet(-2,3,3,1,'lt')">(x+2)(x-3)&sup2; &lt; 0</button><button class="btn-ghost" onclick="sgSet(-2,3,3,1,'le')">(x+2)(x-3)&sup2; &le; 0</button></div>
       <svg id="sg2-sl" class="plsvg" viewBox="0 0 360 84" role="img" aria-label="sign line"></svg>
       <svg id="sg2-svg" class="plsvg mt-2" viewBox="0 0 360 88" role="img" aria-label="number line of the solution"></svg>
       <div id="sg2-out" class="text-sm mt-2"></div>
@@ -815,7 +815,7 @@ input,select,button,textarea{font-family:inherit}
       <div class="ph">Theorem 58: the discriminant and the sign of a quadratic</div>
       <p class="text-sm">Let $f(x)=ax^2+bx+c$ with $a\ne0$ and $\Delta=b^2-4ac$. If $\Delta&lt;0$, then $f(x)$ has the sign of $a$ for <strong>every</strong> $x$ (so for $a&gt;0$ it is always positive). If $\Delta=0$, then $f(x)$ has the sign of $a$ or is $0$, touching zero at one point $x=-\dfrac b{2a}$. If $\Delta&gt;0$, then $f$ takes both signs: the sign changes at two roots.</p>
       <div class="seeit"><div class="sh">What this theorem says, with examples</div>
-        <div class="seg"><p class="et">Example 1: $\Delta&lt;0$</p><p>$x^2-4x+7$: $\Delta=16-28=-12&lt;0$ and $a=1&gt;0$, so $x^2-4x+7&gt;0$ for all $x$.</p></div>
+        <div class="seg"><p class="et">Example 1: $\Delta&lt;0$</p><p>$x^2+2x+6$: $\Delta=4-24=-20&lt;0$ and $a=1&gt;0$, so $x^2+2x+6&gt;0$ for all $x$.</p></div>
         <div class="seg"><p class="et">Example 2: $\Delta=0$</p><p>$x^2-4x+4=(x-2)^2\ge0$, equal to $0$ only at $x=2$.</p></div>
         <div class="seg"><p class="et">Example 3: $a&lt;0$</p><p>$-x^2+2x-5$: $\Delta=4-20&lt;0$ and $a&lt;0$, so it is negative for all $x$.</p></div>
         <div class="seg"><p class="et">Example 4: $\Delta&gt;0$</p><p>$x^2-x-6$ has $\Delta=25&gt;0$, and takes both positive values (at $x=5$) and negative values (at $x=0$).</p></div>
@@ -834,7 +834,7 @@ input,select,button,textarea{font-family:inherit}
         <li>No real roots: $\Delta&lt;0$. For &ldquo;$\ge0$ for all $x$&rdquo; we allow touching, so $\Delta\le0$.</li>
         <li>Solve the inequality for the letter, and test a value of the letter.</li>
       </ol>
-      <div class="eg"><p><strong>Example:</strong> $x^2+kx+16\ge0$ for all $x$. $\Delta=k^2-64\le0$, so $-8\le k\le8$. Test $k=8$: $(x+4)^2\ge0$ &#10003;.</p></div>
+      <div class="eg"><p><strong>Example:</strong> $x^2+kx+25\ge0$ for all $x$. $\Delta=k^2-100\le0$, so $-10\le k\le10$. Test $k=10$: $(x+5)^2\ge0$ &#10003;.</p></div>
     </div>
     <div class="tech">
       <div class="tt">Technique 139: two distinct real roots</div>
@@ -842,7 +842,7 @@ input,select,button,textarea{font-family:inherit}
         <li>Write $\Delta=b^2-4ac$ in terms of the letter.</li>
         <li>Two different real roots needs $\Delta&gt;0$; one repeated root needs $\Delta=0$; none needs $\Delta&lt;0$.</li>
       </ol>
-      <div class="eg"><p><strong>Example:</strong> $x^2-4x+k=0$ has two different real roots when $16-4k&gt;0$, that is $k&lt;4$.</p></div>
+      <div class="eg"><p><strong>Example:</strong> $x^2-8x+k=0$ has two different real roots when $64-4k&gt;0$, that is $k&lt;16$.</p></div>
     </div>
     <div class="tech">
       <div class="tt">Technique 140: whole numbers in a window</div>
@@ -850,13 +850,13 @@ input,select,button,textarea{font-family:inherit}
         <li>Translate the situation into one or two quadratic inequalities.</li>
         <li>Solve each, intersect the answers, and list the whole numbers inside.</li>
       </ol>
-      <div class="eg"><p><strong>Example:</strong> A rectangle has perimeter $20$, so sides $w$ and $10-w$ and area $w(10-w)$. For area $&gt;21$: $w^2-10w+21&lt;0$, so $3&lt;w&lt;7$ and the whole-number widths are $4,5,6$.</p></div>
+      <div class="eg"><p><strong>Example:</strong> A rectangle has perimeter $16$, so sides $w$ and $8-w$ and area $w(8-w)$. For area $&gt;12$: $w^2-8w+12&lt;0$, so $2&lt;w&lt;6$ and the whole-number widths are $3,4,5$.</p></div>
     </div>
 
     <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Try it: slide the parameter</h3></div>
-    <p class="text-sm text-slate-600 mb-2">The curve is $y=ax^2+kx+c$. Choose $a$ and $c$, then change $k$ and watch the discriminant: the green interval shows the values of $k$ for which the curve stays on one side of the axis. Try $a=1,\ c=16$ and move $k$ to $8$, then $9$.</p>
+    <p class="text-sm text-slate-600 mb-2">The curve is $y=ax^2+kx+c$. Choose $a$ and $c$, then change $k$ and watch the discriminant: the green interval shows the values of $k$ for which the curve stays on one side of the axis. Try $a=1,\ c=25$ and move $k$ to $10$, then $11$.</p>
     <div class="card mb-5">
-      <div class="flex items-center gap-1 flex-wrap mb-2"><input type="number" id="dc3-a" class="inp" style="max-width:4rem" value="1" oninput="dcUpdate()" aria-label="a"><span>x&sup2; +</span><input type="number" id="dc3-k" class="inp" style="max-width:4rem" value="6" oninput="dcUpdate()" aria-label="k"><span>x +</span><input type="number" id="dc3-c" class="inp" style="max-width:4rem" value="16" oninput="dcUpdate()" aria-label="c"></div>
+      <div class="flex items-center gap-1 flex-wrap mb-2"><input type="number" id="dc3-a" class="inp" style="max-width:4rem" value="1" oninput="dcUpdate()" aria-label="a"><span>x&sup2; +</span><input type="number" id="dc3-k" class="inp" style="max-width:4rem" value="6" oninput="dcUpdate()" aria-label="k"><span>x +</span><input type="number" id="dc3-c" class="inp" style="max-width:4rem" value="25" oninput="dcUpdate()" aria-label="c"></div>
       <svg id="dc3-svg" class="plsvg" viewBox="0 0 320 260" role="img" aria-label="graph of the quadratic"></svg>
       <svg id="dc3-nl" class="plsvg mt-2" viewBox="0 0 360 88" role="img" aria-label="number line"></svg>
       <div id="dc3-out" class="text-sm mt-2"></div>
@@ -869,22 +869,22 @@ input,select,button,textarea{font-family:inherit}
 
   <div id="t4" class="tab-content">
     <h2 class="text-2xl font-bold text-slate-800 mb-1">Step 4: Rational Inequalities</h2>
-    <p class="text-slate-600 mb-5">What if $x$ is in a denominator, as in $\dfrac{x+1}{x-2}&gt;0$ or $\dfrac1x&lt;1$? The temptation is to multiply both sides by the denominator, but you do not know whether it is positive or negative. We shall avoid that by using sign tables again.</p>
+    <p class="text-slate-600 mb-5">What if $x$ is in a denominator, as in $\dfrac{x+4}{x-2}&gt;0$ or $\dfrac1x&lt;2$? The temptation is to multiply both sides by the denominator, but you do not know whether it is positive or negative. We shall avoid that by using sign tables again.</p>
 
     <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">A fraction has the sign of its parts</h3></div>
     <div class="scene">
       <div class="sh">Scene 1: the speed limit</div>
-      <p>A truck drives $60$ km at speed $v$ km/h, and the journey takes $\dfrac{60}{v}$ hours. The company wants it to take under $2$ hours: $\dfrac{60}v&lt;2$. If you multiply by $v$ and get $60&lt;2v$, so $v&gt;30$, this is right for a speed (since $v&gt;0$). But the same working on the pure inequality $\dfrac1x&lt;1$ would give $1&lt;x$, and miss every negative number, because for $x=-3$ we have $\dfrac1{-3}&lt;1$. The denominator&rsquo;s sign matters.</p>
-      <p class="mt-2">Rewrite as $\dfrac1x-1&lt;0$, that is $\dfrac{1-x}{x}&lt;0$, and look at the signs of the top and the bottom separately.</p>
+      <p>A truck drives $90$ km at speed $v$ km/h, and the journey takes $\dfrac{90}{v}$ hours. The company wants it to take under $3$ hours: $\dfrac{90}v&lt;3$. If you multiply by $v$ and get $90&lt;3v$, so $v&gt;30$, this is right for a speed (since $v&gt;0$). But the same working on the pure inequality $\dfrac1x&lt;2$ would give $1&lt;2x$, and miss every negative number, because for $x=-3$ we have $\dfrac1{-3}&lt;2$. The denominator&rsquo;s sign matters.</p>
+      <p class="mt-2">Rewrite as $\dfrac1x-2&lt;0$, that is $\dfrac{1-2x}{x}&lt;0$, and look at the signs of the top and the bottom separately.</p>
     </div>
     <div class="proof">
       <div class="ph">Theorem 59: a fraction and the product of its parts</div>
       <p class="text-sm">For $Q\ne0$, the fraction $\dfrac PQ$ has the <strong>same sign</strong> as the product $PQ$, and $\dfrac PQ=0$ exactly when $P=0$. So $\dfrac PQ&gt;0\iff PQ&gt;0$, and $\dfrac PQ\le0\iff PQ\le0$ <em>with $Q\ne0$</em>. The value $x$ which makes $Q=0$ is <strong>never</strong> in the answer.</p>
       <div class="seeit"><div class="sh">What this theorem says, with examples</div>
-        <div class="seg"><p class="et">Example 1</p><p>$\dfrac{x+1}{x-2}&gt;0$ has the same solutions as $(x+1)(x-2)&gt;0$: $x&lt;-1$ or $x&gt;2$.</p></div>
-        <div class="seg"><p class="et">Example 2: the excluded value</p><p>$\dfrac{x-3}{x+1}\le0$: the product $(x-3)(x+1)\le0$ gives $-1\le x\le3$, but $x=-1$ makes the denominator zero. So the answer is $-1&lt;x\le3$.</p></div>
-        <div class="seg"><p class="et">Example 3: the sign is the same either way</p><p>At $x=5$: $\dfrac{5-3}{5+1}=\dfrac26&gt;0$ and $(5-3)(5+1)=12&gt;0$.</p></div>
-        <div class="seg"><p class="et">Example 4: a trap</p><p>$\dfrac{x}{x-1}&gt;2$: multiplying by $x-1$ is invalid. Instead $\dfrac{x}{x-1}-2=\dfrac{2-x}{x-1}&gt;0$, giving $1&lt;x&lt;2$.</p></div>
+        <div class="seg"><p class="et">Example 1</p><p>$\dfrac{x+4}{x-2}&gt;0$ has the same solutions as $(x+4)(x-2)&gt;0$: $x&lt;-4$ or $x&gt;2$.</p></div>
+        <div class="seg"><p class="et">Example 2: the excluded value</p><p>$\dfrac{x-5}{x+3}\le0$: the product $(x-5)(x+3)\le0$ gives $-3\le x\le5$, but $x=-3$ makes the denominator zero. So the answer is $-3&lt;x\le5$.</p></div>
+        <div class="seg"><p class="et">Example 3: the sign is the same either way</p><p>At $x=7$: $\dfrac{7-5}{7+3}=\dfrac2{10}&gt;0$ and $(7-5)(7+3)=20&gt;0$.</p></div>
+        <div class="seg"><p class="et">Example 4: a trap</p><p>$\dfrac{x}{x-2}&gt;3$: multiplying by $x-2$ is invalid. Instead $\dfrac{x}{x-2}-3=\dfrac{6-2x}{x-2}&gt;0$, giving $2&lt;x&lt;3$.</p></div>
       </div>
       <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
       <div class="ps"><b class="n">Multiply by a square.</b> For $Q\ne0$, $Q^2&gt;0$, and $\dfrac PQ=\dfrac{PQ}{Q^2}$.</div>
@@ -898,7 +898,7 @@ input,select,button,textarea{font-family:inherit}
         <li>Make a sign table using Theorem 57 (every factor has odd multiplicity, so each critical value flips the sign).</li>
         <li>Choose the intervals; a root of the <em>numerator</em> is included only for $\le$ or $\ge$; a root of the <em>denominator</em> is never included.</li>
       </ol>
-      <div class="eg"><p><strong>Example:</strong> $\dfrac{x-2}{x+3}\le0$. Critical values $-3$ and $2$. Signs from the right: $+,-,+$. So $-3&lt;x\le2$.</p></div>
+      <div class="eg"><p><strong>Example:</strong> $\dfrac{x-6}{x+1}\le0$. Critical values $-1$ and $6$. Signs from the right: $+,-,+$. So $-1&lt;x\le6$.</p></div>
     </div>
     <div class="tech">
       <div class="tt">Technique 142: one side zero, one fraction</div>
@@ -907,7 +907,7 @@ input,select,button,textarea{font-family:inherit}
         <li>Combine into a single fraction over a common denominator.</li>
         <li>Then use Technique 141.</li>
       </ol>
-      <div class="eg"><p><strong>Example:</strong> $\dfrac{x+1}{x-2}\ge3$. Then $\dfrac{x+1}{x-2}-3=\dfrac{x+1-3(x-2)}{x-2}=\dfrac{7-2x}{x-2}\ge0$. Critical values $2$ and $3.5$; the answer is $2&lt;x\le3.5$.</p></div>
+      <div class="eg"><p><strong>Example:</strong> $\dfrac{x+5}{x-1}\ge2$. Then $\dfrac{x+5}{x-1}-2=\dfrac{x+5-2(x-1)}{x-1}=\dfrac{7-x}{x-1}\ge0$. Critical values $1$ and $7$; the answer is $1&lt;x\le7$.</p></div>
     </div>
     <div class="tech">
       <div class="tt">Technique 143: test points and excluded values</div>
@@ -915,14 +915,14 @@ input,select,button,textarea{font-family:inherit}
         <li>Test one number from each interval of your answer in the <em>original</em> inequality.</li>
         <li>Check the excluded values: put each one in the original fraction and make sure it is undefined.</li>
       </ol>
-      <div class="eg"><p><strong>Example:</strong> For $2&lt;x\le3.5$ above, test $x=3$: $\dfrac{4}{1}=4\ge3$ &#10003;. Test $x=1$: $\dfrac{2}{-1}=-2$, not $\ge3$, so it is correctly outside.</p></div>
+      <div class="eg"><p><strong>Example:</strong> For $1&lt;x\le7$ above, test $x=3$: $\dfrac{8}{2}=4\ge2$ &#10003;. Test $x=0$: $\dfrac{5}{-1}=-5$, not $\ge2$, so it is correctly outside.</p></div>
     </div>
 
     <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Try it: the fraction solver</h3></div>
-    <p class="text-sm text-slate-600 mb-2">Enter $\dfrac{ax+b}{cx+d}$ compared with a number $t$. The red dashed line is the value which makes the denominator zero. Try $\dfrac{x+1}{x-2}\ge3$.</p>
+    <p class="text-sm text-slate-600 mb-2">Enter $\dfrac{ax+b}{cx+d}$ compared with a number $t$. The red dashed line is the value which makes the denominator zero. Try $\dfrac{x+5}{x-1}\ge2$.</p>
     <div class="card mb-5">
-      <div class="flex items-center gap-1 flex-wrap mb-2"><span>(</span><input type="number" id="rt4-a" class="inp" style="max-width:3.5rem" value="1" oninput="rtUpdate()" aria-label="a"><span>x +</span><input type="number" id="rt4-b" class="inp" style="max-width:3.5rem" value="1" oninput="rtUpdate()" aria-label="b"><span>) / (</span><input type="number" id="rt4-c" class="inp" style="max-width:3.5rem" value="1" oninput="rtUpdate()" aria-label="c"><span>x +</span><input type="number" id="rt4-d" class="inp" style="max-width:3.5rem" value="-2" oninput="rtUpdate()" aria-label="d"><span>)</span><select id="rt4-op" class="inp" style="max-width:4.5rem" onchange="rtUpdate()" aria-label="sign"><option value="lt">&lt;</option><option value="le">&le;</option><option value="gt" selected>&gt;</option><option value="ge">&ge;</option></select><input type="number" id="rt4-t" class="inp" style="max-width:3.5rem" value="0" oninput="rtUpdate()" aria-label="t"></div>
-      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="rtSet(1,1,1,-2,'gt',0)">(x+1)/(x-2) &gt; 0</button><button class="btn-ghost" onclick="rtSet(1,-3,1,1,'le',0)">(x-3)/(x+1) &le; 0</button><button class="btn-ghost" onclick="rtSet(0,1,1,0,'lt',1)">1/x &lt; 1</button><button class="btn-ghost" onclick="rtSet(1,1,1,-2,'ge',3)">(x+1)/(x-2) &ge; 3</button></div>
+      <div class="flex items-center gap-1 flex-wrap mb-2"><span>(</span><input type="number" id="rt4-a" class="inp" style="max-width:3.5rem" value="1" oninput="rtUpdate()" aria-label="a"><span>x +</span><input type="number" id="rt4-b" class="inp" style="max-width:3.5rem" value="4" oninput="rtUpdate()" aria-label="b"><span>) / (</span><input type="number" id="rt4-c" class="inp" style="max-width:3.5rem" value="1" oninput="rtUpdate()" aria-label="c"><span>x +</span><input type="number" id="rt4-d" class="inp" style="max-width:3.5rem" value="-2" oninput="rtUpdate()" aria-label="d"><span>)</span><select id="rt4-op" class="inp" style="max-width:4.5rem" onchange="rtUpdate()" aria-label="sign"><option value="lt">&lt;</option><option value="le">&le;</option><option value="gt" selected>&gt;</option><option value="ge">&ge;</option></select><input type="number" id="rt4-t" class="inp" style="max-width:3.5rem" value="0" oninput="rtUpdate()" aria-label="t"></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="rtSet(1,4,1,-2,'gt',0)">(x+4)/(x-2) &gt; 0</button><button class="btn-ghost" onclick="rtSet(1,-5,1,3,'le',0)">(x-5)/(x+3) &le; 0</button><button class="btn-ghost" onclick="rtSet(0,1,1,0,'lt',2)">1/x &lt; 2</button><button class="btn-ghost" onclick="rtSet(1,5,1,-1,'ge',2)">(x+5)/(x-1) &ge; 2</button></div>
       <svg id="rt4-svg" class="plsvg" viewBox="0 0 360 88" role="img" aria-label="number line of the solution"></svg>
       <div id="rt4-out" class="text-sm mt-2"></div>
     </div>
@@ -947,7 +947,7 @@ input,select,button,textarea{font-family:inherit}
       <p class="text-sm">For all real numbers $a,b,c$: $a^2+b^2\ge2ab$, with equality exactly when $a=b$. Consequently $(a+b)^2\ge4ab$, and $a^2+b^2+c^2\ge ab+bc+ca$, with equality exactly when $a=b=c$. If $a,b&gt;0$ then $\dfrac{a+b}2\ge\sqrt{ab}$.</p>
       <div class="seeit"><div class="sh">What this theorem says, with examples</div>
         <div class="seg"><p class="et">Example 1</p><p>$a=3,\ b=7$: $a^2+b^2=58$, $2ab=42$, and the gap is $(3-7)^2=16$.</p></div>
-        <div class="seg"><p class="et">Example 2: smallest value of $x+\dfrac1x$ for $x&gt;0$</p><p>$x+\dfrac1x-2=\dfrac{x^2-2x+1}x=\dfrac{(x-1)^2}x\ge0$, so $x+\dfrac1x\ge2$, with equality at $x=1$.</p></div>
+        <div class="seg"><p class="et">Example 2: smallest value of $x+\dfrac4x$ for $x&gt;0$</p><p>$x+\dfrac4x-4=\dfrac{x^2-4x+4}x=\dfrac{(x-2)^2}x\ge0$, so $x+\dfrac4x\ge4$, with equality at $x=2$.</p></div>
         <div class="seg"><p class="et">Example 3: sum of squares with a fixed sum</p><p>$x+y=10$: $x^2+y^2\ge\dfrac{(x+y)^2}2=50$, equality at $x=y=5$.</p></div>
         <div class="seg"><p class="et">Example 4: three variables</p><p>$a^2+b^2+c^2-ab-bc-ca=\tfrac12\left[(a-b)^2+(b-c)^2+(c-a)^2\right]\ge0$.</p></div>
       </div>
@@ -975,8 +975,8 @@ input,select,button,textarea{font-family:inherit}
       <div class="ph">Theorem 61: the chord trick</div>
       <p class="text-sm">If $p\le x\le q$ then $(x-p)(q-x)\ge0$, so $x^2\le(p+q)x-pq$. Equality holds only at $x=p$ or $x=q$. For $n$ numbers in $[p,q]$ with sum $S$: $\sum x^2\le(p+q)S-npq$.</p>
       <div class="seeit"><div class="sh">What this theorem says, with examples</div>
-        <div class="seg"><p class="et">Example 1: a single number</p><p>$2\le x\le6$: $x^2\le8x-12$. At $x=4$: $16\le20$ &#10003;. At $x=6$: $36\le36$, equality.</p></div>
-        <div class="seg"><p class="et">Example 2: two numbers</p><p>$x,y\in[2,6]$: $x^2+y^2\le8(x+y)-24$.</p></div>
+        <div class="seg"><p class="et">Example 1: a single number</p><p>$1\le x\le5$: $x^2\le6x-5$. At $x=3$: $9\le13$ &#10003;. At $x=5$: $25\le25$, equality.</p></div>
+        <div class="seg"><p class="et">Example 2: two numbers</p><p>$x,y\in[1,5]$: $x^2+y^2\le6(x+y)-10$.</p></div>
         <div class="seg"><p class="et">Example 3: the quiz</p><p>$n=10,\ [1,5],\ S=30$: $\sum x^2\le6\times30-10\times5=130$. Equality needs every score at $1$ or $5$: $k$ fives and $10-k$ ones give $5k+10-k=30$, so $k=5$. Five $5$s and five $1$s: $125+5=130$ &#10003;.</p></div>
         <div class="seg"><p class="et">Example 4: why equality matters</p><p>A bound is only the <em>maximum</em> if some choice actually reaches it.</p></div>
       </div>
@@ -993,7 +993,7 @@ input,select,button,textarea{font-family:inherit}
         <li>Use $(x_i-p)(q-x_i)\ge0$ for each number and add.</li>
         <li>Substitute $S$ to get the bound.</li>
       </ol>
-      <div class="eg"><p><strong>Example:</strong> $74$ numbers in $[4,10]$ with sum $356$: $\sum x^2\le14\times356-74\times40=4984-2960=2024$.</p></div>
+      <div class="eg"><p><strong>Example:</strong> $50$ numbers in $[2,8]$ with sum $220$: $\sum x^2\le10\times220-50\times16=2200-800=1400$.</p></div>
     </div>
     <div class="tech">
       <div class="tt">Technique 146: is the bound reached?</div>
@@ -1002,18 +1002,18 @@ input,select,button,textarea{font-family:inherit}
         <li>Say $k$ numbers equal $q$. Then $kq+(n-k)p=S$, so $k=\dfrac{S-np}{q-p}$.</li>
         <li>If $k$ is a whole number between $0$ and $n$, the bound is the maximum. If not, the bound is <strong>never reached</strong>.</li>
       </ol>
-      <div class="eg"><p><strong>Example:</strong> $74$ numbers in $[4,10]$, sum $356$: $k=\dfrac{356-296}6=10$, a whole number. So ten $10$s and sixty-four $4$s reach $2024$.</p></div>
+      <div class="eg"><p><strong>Example:</strong> $50$ numbers in $[2,8]$, sum $220$: $k=\dfrac{220-100}6=20$, a whole number. So twenty $8$s and thirty $2$s reach $1400$.</p></div>
     </div>
 
     <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">3</span><h3 class="text-lg font-bold text-slate-800">Try it: the gap and the bound</h3></div>
     <p class="text-sm text-slate-600 mb-2">First widget: choose $a$ and $b$ and see the gap $(a-b)^2$. Second: choose how many numbers, the range and the total, and see the bound and whether it is reached.</p>
     <div class="card mb-3">
-      <div class="flex items-center gap-1 flex-wrap mb-2"><span>a =</span><input type="number" id="am5-p" class="inp" style="max-width:4rem" value="3" oninput="amUpdate()" aria-label="a"><span>b =</span><input type="number" id="am5-q" class="inp" style="max-width:4rem" value="7" oninput="amUpdate()" aria-label="b"><button class="btn-ghost" onclick="amSet(5,5)">a = b</button><button class="btn-ghost" onclick="amSet(1,9)">1 and 9</button></div>
+      <div class="flex items-center gap-1 flex-wrap mb-2"><span>a =</span><input type="number" id="am5-p" class="inp" style="max-width:4rem" value="4" oninput="amUpdate()" aria-label="a"><span>b =</span><input type="number" id="am5-q" class="inp" style="max-width:4rem" value="9" oninput="amUpdate()" aria-label="b"><button class="btn-ghost" onclick="amSet(5,5)">a = b</button><button class="btn-ghost" onclick="amSet(1,9)">1 and 9</button></div>
       <div id="am5-out" class="text-sm"></div>
     </div>
     <div class="card mb-5">
-      <div class="flex items-center gap-1 flex-wrap mb-2"><span>n =</span><input type="number" id="ch5-n" class="inp" style="max-width:4rem" value="10" oninput="chUpdate()" aria-label="n"><span>from</span><input type="number" id="ch5-p" class="inp" style="max-width:4rem" value="1" oninput="chUpdate()" aria-label="lower"><span>to</span><input type="number" id="ch5-q" class="inp" style="max-width:4rem" value="5" oninput="chUpdate()" aria-label="upper"><span>sum =</span><input type="number" id="ch5-s" class="inp" style="max-width:4rem" value="30" oninput="chUpdate()" aria-label="sum"></div>
-      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="chSet(10,1,5,30)">10 scores, 1 to 5</button><button class="btn-ghost" onclick="chSet(74,4,10,356)">74 numbers, 4 to 10</button><button class="btn-ghost" onclick="chSet(101,-2,10,0)">101 numbers, -2 to 10</button></div>
+      <div class="flex items-center gap-1 flex-wrap mb-2"><span>n =</span><input type="number" id="ch5-n" class="inp" style="max-width:4rem" value="8" oninput="chUpdate()" aria-label="n"><span>from</span><input type="number" id="ch5-p" class="inp" style="max-width:4rem" value="1" oninput="chUpdate()" aria-label="lower"><span>to</span><input type="number" id="ch5-q" class="inp" style="max-width:4rem" value="6" oninput="chUpdate()" aria-label="upper"><span>sum =</span><input type="number" id="ch5-s" class="inp" style="max-width:4rem" value="30" oninput="chUpdate()" aria-label="sum"></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="chSet(8,1,6,30)">8 scores, 1 to 6</button><button class="btn-ghost" onclick="chSet(50,2,8,220)">50 numbers, 2 to 8</button><button class="btn-ghost" onclick="chSet(60,-3,9,0)">60 numbers, -3 to 9</button></div>
       <div id="ch5-out" class="text-sm"></div>
     </div>
 
