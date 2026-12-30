@@ -897,7 +897,7 @@ input,select,button,textarea{font-family:inherit}
         <li>Rewrite as $-c&lt;ax+b&lt;c$.</li>
         <li>Solve it as a double inequality (Technique 124).</li>
       </ol>
-      <div class="eg"><p><strong>Example:</strong> $|2x+1|&lt;9$. So $-9&lt;2x+1&lt;9$, then $-10&lt;2x&lt;8$, then $-5&lt;x&lt;4$. The whole numbers are $-4,-3,-2,-1,0,1,2,3$.</p></div>
+      <div class="eg"><p><strong>Example:</strong> $|2x+1|&lt;11$. So $-11&lt;2x+1&lt;11$, then $-12&lt;2x&lt;10$, then $-6&lt;x&lt;5$. The whole numbers are $-5,-4,\dots,4$.</p></div>
     </div>
     <div class="tech">
       <div class="tt">Technique 128: solve $|ax+b|&gt;c$ (an &ldquo;or&rdquo;)</div>
@@ -919,10 +919,10 @@ input,select,button,textarea{font-family:inherit}
     </div>
 
     <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Try it: the distance meter</h3></div>
-    <p class="text-sm text-slate-600 mb-2">Choose the centre $a$, the sign and the distance $r$. The red dot is the centre. Try $|x-1|&lt;4$ and then change &lsquo;less than&rsquo; to &lsquo;more than&rsquo;.</p>
+    <p class="text-sm text-slate-600 mb-2">Choose the centre $a$, the sign and the distance $r$. The red dot is the centre. Try $|x-6|&lt;2$ and then change &lsquo;less than&rsquo; to &lsquo;more than&rsquo;.</p>
     <div class="card mb-5">
-      <div class="flex items-center gap-1 flex-wrap mb-2"><span>|x &minus;</span><input type="number" id="ab4-a" class="inp" style="max-width:4rem" value="1" oninput="abUpdate()" aria-label="centre"><span>|</span><select id="ab4-op" class="inp" style="max-width:4.5rem" onchange="abUpdate()" aria-label="sign"><option value="lt" selected>&lt;</option><option value="le">&le;</option><option value="gt">&gt;</option><option value="ge">&ge;</option></select><input type="number" id="ab4-r" class="inp" style="max-width:4rem" value="4" oninput="abUpdate()" aria-label="distance"></div>
-      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="abSet(1,'lt',4)">|x-1|&lt;4</button><button class="btn-ghost" onclick="abSet(1,'gt',4)">|x-1|&gt;4</button><button class="btn-ghost" onclick="abSet(-3,'le',4)">|x+3|&le;4</button><button class="btn-ghost" onclick="abSet(0,'lt',-1)">|x|&lt;-1</button></div>
+      <div class="flex items-center gap-1 flex-wrap mb-2"><span>|x &minus;</span><input type="number" id="ab4-a" class="inp" style="max-width:4rem" value="6" oninput="abUpdate()" aria-label="centre"><span>|</span><select id="ab4-op" class="inp" style="max-width:4.5rem" onchange="abUpdate()" aria-label="sign"><option value="lt" selected>&lt;</option><option value="le">&le;</option><option value="gt">&gt;</option><option value="ge">&ge;</option></select><input type="number" id="ab4-r" class="inp" style="max-width:4rem" value="2" oninput="abUpdate()" aria-label="distance"></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="abSet(6,'lt',2)">|x-6|&lt;2</button><button class="btn-ghost" onclick="abSet(6,'gt',2)">|x-6|&gt;2</button><button class="btn-ghost" onclick="abSet(-3,'le',4)">|x+3|&le;4</button><button class="btn-ghost" onclick="abSet(0,'lt',-1)">|x|&lt;-1</button></div>
       <svg id="ab4-svg" class="plsvg" viewBox="0 0 360 88" role="img" aria-label="number line"></svg>
       <div id="ab4-out" class="text-sm mt-2"></div>
     </div>
