@@ -2,10 +2,13 @@
 //   node tools/check.js                 -> check every page
 //   node tools/check.js horizon/1-0-sets.html   -> check some pages
 //   node tools/check.js --shots         -> also save phone screenshots of every tab to /tmp/atlas-shots/
+// "warn ... leak" lines (examples or widget presets that reuse a practice question's maths) never fail a page;
+// check each one by hand (full list: node tools/leakscan.js <page>).
 // Needs: cd tools && npm install && npx playwright install chromium   (once per Mac)
 // Exit code 0 = all checks passed, 1 = something failed (details printed).
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
+const { leakWarns } = require('./leakscan');
 
 const ROOT = path.resolve(__dirname, '..');
 const TOKEN = '4572b9e5c4984cd3a0d53765770f398c';
@@ -99,6 +102,7 @@ function serve() {
     if (errs.length) probs.push('JavaScript errors: ' + errs.slice(0, 2).join(' | '));
     console.log((probs.length ? 'FAIL ' : 'ok   ') + p + (tabs.length ? `  (${tabs.length} tabs)` : ''));
     probs.forEach(x => console.log('       - ' + x)); if (probs.length) failed++;
+    leakWarns(src, 8).forEach(x => console.log('       warn leak ' + x));
     await ctx.close();
   }
   await browser.close(); srv.close();
