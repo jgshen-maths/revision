@@ -678,7 +678,7 @@ input,select,button,textarea{font-family:inherit}
       <div class="seeit"><div class="sh">What this theorem says, with examples</div>
         <div class="seg"><p class="et">Example 1: numbers only</p><p>$6x+15=3(2x+5)$. The HCF of $6$ and $15$ is $3$.</p></div>
         <div class="seg"><p class="et">Example 2: letters too</p><p>$12a^2-8a=4a(3a-2)$. The HCF is $4a$: the number $4$ and one $a$ (the lower power of $a$).</p></div>
-        <div class="seg"><p class="et">Example 3: a negative common factor</p><p>$-5x-15=-5(x+3)$. Taking out the negative flips every sign inside.</p></div>
+        <div class="seg"><p class="et">Example 3: a negative common factor</p><p>$-4x-12=-4(x+3)$. Taking out the negative flips every sign inside.</p></div>
         <div class="seg"><p class="et">Example 4: in arithmetic</p><p>$17\times36+17\times64=17(36+64)=1700$.</p></div>
       </div>
       <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
@@ -689,8 +689,8 @@ input,select,button,textarea{font-family:inherit}
     </div>
     <p class="text-sm font-bold text-slate-700 mb-2">Try it: the HCF Finder</p>
     <div class="card mb-5">
-      <div class="flex items-center gap-2 flex-wrap mb-2"><span>Expression:</span><input type="text" id="hf-e" class="inp" style="max-width:22rem" value="15x^2y-10xy^2" oninput="hfUpdate()" aria-label="expression to factorise"></div>
-      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="hfSet('6x+15')">6x+15</button><button class="btn-ghost" onclick="hfSet('12a^2-8a')">12a^2-8a</button><button class="btn-ghost" onclick="hfSet('-5x-15')">-5x-15</button><button class="btn-ghost" onclick="hfSet('15x^2y-10xy^2')">15x^2y-10xy^2</button><button class="btn-ghost" onclick="hfSet('8x^2+12x')">8x^2+12x</button></div>
+      <div class="flex items-center gap-2 flex-wrap mb-2"><span>Expression:</span><input type="text" id="hf-e" class="inp" style="max-width:22rem" value="14x^2y-21xy^2" oninput="hfUpdate()" aria-label="expression to factorise"></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="hfSet('6x+15')">6x+15</button><button class="btn-ghost" onclick="hfSet('10a^2-15a')">10a^2-15a</button><button class="btn-ghost" onclick="hfSet('-4x-12')">-4x-12</button><button class="btn-ghost" onclick="hfSet('14x^2y-21xy^2')">14x^2y-21xy^2</button><button class="btn-ghost" onclick="hfSet('6x^2+9x')">6x^2+9x</button></div>
       <div id="hf-out" class="text-sm space-y-1"></div>
     </div>
     <div class="tech">
@@ -701,7 +701,7 @@ input,select,button,textarea{font-family:inherit}
         <li>Divide each term by the HCF to find what goes inside the bracket.</li>
         <li>Check: expand. You must get the original back, and the bracket must have no common factor left.</li>
       </ol>
-      <div class="eg"><p><strong>Example:</strong> $15x^2y-10xy^2$. HCF $=5xy$. $15x^2y\div5xy=3x$ and $10xy^2\div5xy=2y$. So $5xy(3x-2y)$.</p></div>
+      <div class="eg"><p><strong>Example:</strong> $14x^2y-21xy^2$. HCF $=7xy$. $14x^2y\div7xy=2x$ and $21xy^2\div7xy=3y$. So $7xy(2x-3y)$.</p></div>
     </div>
     <div class="tech">
       <div class="tt">Technique 19: factorise numbers cleverly</div>
@@ -715,7 +715,7 @@ input,select,button,textarea{font-family:inherit}
     <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">A whole bracket as the common factor</h3></div>
     <div class="scene">
       <div class="sh">Scene 2: the same bracket twice</div>
-      <p>Suppose you are asked to solve $(x-2013)(x-2012)-(x-2012)(x-2011)=0$. If you expand it, you meet numbers like $2013\times2012$. But look: both products contain the bracket $(x-2012)$. Replace that bracket by a single letter, $B$. The equation is $(x-2013)B-B(x-2011)=0$, that is $B\big[(x-2013)-(x-2011)\big]=0$. Inside the square bracket the big numbers cancel: $x-2013-x+2011=-2$. So $-2B=0$, so $B=0$ and $x=2012$. No big arithmetic at all.</p>
+      <p>Suppose you are asked to solve $(x-1999)(x-1998)-(x-1998)(x-1997)=0$. If you expand it, you meet numbers like $1999\times1998$. But look: both products contain the bracket $(x-1998)$. Replace that bracket by a single letter, $B$. The equation is $(x-1999)B-B(x-1997)=0$, that is $B\big[(x-1999)-(x-1997)\big]=0$. Inside the square bracket the big numbers cancel: $x-1999-x+1997=-2$. So $-2B=0$, so $B=0$ and $x=1998$. No big arithmetic at all.</p>
       <p class="mt-2">The lesson: <strong>a bracket is just a number in a coat.</strong> If it is a common factor, take it out like any other factor.</p>
     </div>
     <div class="tech">
@@ -749,9 +749,9 @@ input,select,button,textarea{font-family:inherit}
       To factorise four terms, group them in two pairs so that each pair has a common factor, take it out, and look for a <strong>common bracket</strong>.</p>
       <div class="seeit"><div class="sh">What this theorem says, with examples</div>
         <div class="seg"><p class="et">Example 1: letters</p><p>$ax+ay+bx+by=a(x+y)+b(x+y)=(a+b)(x+y)$.</p></div>
-        <div class="seg"><p class="et">Example 2: with numbers</p><p>$ab-3a+2b-6=a(b-3)+2(b-3)=(a+2)(b-3)$. The pair $2b-6$ gives $2(b-3)$.</p></div>
+        <div class="seg"><p class="et">Example 2: with numbers</p><p>$ab-4a+5b-20=a(b-4)+5(b-4)=(a+5)(b-4)$. The pair $5b-20$ gives $5(b-4)$.</p></div>
         <div class="seg"><p class="et">Example 3: a hidden $1$</p><p>$2x^2+6x+x+3=2x(x+3)+1(x+3)=(2x+1)(x+3)$. The last pair $x+3$ is $1\times(x+3)$.</p></div>
-        <div class="seg"><p class="et">Example 4: a clever puzzle</p><p>$a\oplus b=ab+a+b$. Then $ab+a+b+1=a(b+1)+1(b+1)=(a+1)(b+1)$, so $a\oplus b+1=(a+1)(b+1)$.</p></div>
+        <div class="seg"><p class="et">Example 4: a clever puzzle</p><p>$a\otimes b=ab-a-b$. Then $ab-a-b+1=a(b-1)-1(b-1)=(a-1)(b-1)$, so $a\otimes b+1=(a-1)(b-1)$.</p></div>
       </div>
       <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
       <div class="ps"><b class="n">Group the first pair and the second pair.</b> $(ax+ay)+(bx+by)$ (associative law).</div>
@@ -780,7 +780,7 @@ input,select,button,textarea{font-family:inherit}
     <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">The difference of two squares</h3></div>
     <div class="scene">
       <div class="sh">Scene 2: a mental-arithmetic trick</div>
-      <p>How would you work out $52^2-48^2$ without a calculator? Square each ($2704-2304$) and subtract: possible but slow. Or notice a pattern: it is a difference of two squares, so it equals $(52-48)(52+48)=4\times100=400$. The pattern works for <em>every</em> pair of numbers, as you proved in Section 5.1: $(a-b)(a+b)=a^2-b^2$. Run it backwards and it becomes a factorising tool.</p>
+      <p>How would you work out $53^2-47^2$ without a calculator? Square each ($2809-2209$) and subtract: possible but slow. Or notice a pattern: it is a difference of two squares, so it equals $(53-47)(53+47)=6\times100=600$. The pattern works for <em>every</em> pair of numbers, as you proved in Section 5.1: $(a-b)(a+b)=a^2-b^2$. Run it backwards and it becomes a factorising tool.</p>
     </div>
     <div class="proof">
       <div class="ph">Theorem 8: factorising a difference of two squares</div>
@@ -792,7 +792,7 @@ input,select,button,textarea{font-family:inherit}
         <div class="seg"><p class="et">Example 2: with coefficients</p><p>$9x^2-4=(3x)^2-2^2=(3x-2)(3x+2)$ and $25a^2-16b^2=(5a-4b)(5a+4b)$.</p></div>
         <div class="seg"><p class="et">Example 3: common factor first</p><p>$18x^2-50=2(9x^2-25)=2(3x-5)(3x+5)$.</p></div>
         <div class="seg"><p class="et">Example 4: repeat it</p><p>$x^4-16=(x^2-4)(x^2+4)=(x-2)(x+2)(x^2+4)$. The factor $x^2+4$ cannot be split further.</p></div>
-        <div class="seg"><p class="et">Example 5: a big number</p><p>$2^{48}-1=(2^{24}-1)(2^{24}+1)$, and $2^{24}-1=(2^{12}-1)(2^{12}+1)$, $2^{12}-1=(2^6-1)(2^6+1)=63\times65$. So $63$ and $65$ divide $2^{48}-1$.</p></div>
+        <div class="seg"><p class="et">Example 5: a big number</p><p>$2^{32}-1=(2^{16}-1)(2^{16}+1)$, and $2^{16}-1=(2^{8}-1)(2^{8}+1)$, $2^{8}-1=(2^4-1)(2^4+1)=15\times17$. So $15$ and $17$ divide $2^{32}-1$.</p></div>
       </div>
       <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
       <div class="ps"><b class="n">Expand the right side.</b> By Theorem 3 of Section 5.1, $(a-b)(a+b)=a^2+ab-ba-b^2$.</div>
@@ -810,7 +810,7 @@ input,select,button,textarea{font-family:inherit}
     <div class="tech">
       <div class="tt">Technique 22: recognise and factorise a difference of two squares</div>
       <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
-        <li><strong>Take out any common factor first</strong> ($18x^2-50$ becomes $2(9x^2-25)$).</li>
+        <li><strong>Take out any common factor first</strong> ($27x^2-12$ becomes $3(9x^2-4)$).</li>
         <li>Check: two terms, a <strong>minus</strong> sign, and each term a perfect square (take the square root of the number and halve the powers).</li>
         <li>Write $(A-B)(A+B)$.</li>
         <li>Look at each bracket: can it be factorised again?</li>
@@ -851,7 +851,7 @@ input,select,button,textarea{font-family:inherit}
         <div class="seg"><p class="et">Example 2: negative $b$, positive $c$</p><p>$x^2-9x+20$: both numbers negative. $(-4)+(-5)=-9$ and $(-4)(-5)=20$. So $(x-4)(x-5)$.</p></div>
         <div class="seg"><p class="et">Example 3: negative $c$</p><p>$x^2+2x-15$: opposite signs. $(-3)+5=2$ and $(-3)(5)=-15$. So $(x-3)(x+5)$.</p></div>
         <div class="seg"><p class="et">Example 4: special cases</p><p>$x^2-10x+25=(x-5)^2$ (perfect square, $p=q$), and $x^2-49=(x-7)(x+7)$ (here $b=0$, $p=-q$): both are covered by the same theorem.</p></div>
-        <div class="seg"><p class="et">Example 5: no answer</p><p>$x^2+3x+4$: pairs for $4$ are $(1,4),(2,2)$ and negatives, with sums $\pm5,\pm4$. None is $3$: it does not factorise.</p></div>
+        <div class="seg"><p class="et">Example 5: no answer</p><p>$x^2+4x+6$: pairs for $6$ are $(1,6),(2,3)$ and negatives, with sums $\pm7,\pm5$. None is $4$: it does not factorise.</p></div>
       </div>
       <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
       <div class="ps"><b class="n">Expand with the box method.</b> $(x+p)(x+q)=x^2+qx+px+pq=x^2+(p+q)x+pq$ (Theorem 3 of Section 5.1, then collect the like terms $qx$ and $px$).</div>
@@ -874,12 +874,12 @@ input,select,button,textarea{font-family:inherit}
         <li>Add each pair until the sum is $b$. If none works, the quadratic does not factorise with whole numbers.</li>
         <li>Write $(x+p)(x+q)$ and check by expanding.</li>
       </ol>
-      <div class="eg"><p><strong>Example:</strong> $x^2-x-12$: $c=-12$ so opposite signs; $b=-1$ so the bigger number is negative. Pairs: $(1,-12)$: $-11$; $(2,-6)$: $-4$; $(3,-4)$: $-1$ &#10003;. Result $(x+3)(x-4)$.</p></div>
+      <div class="eg"><p><strong>Example:</strong> $x^2-2x-15$: $c=-15$ so opposite signs; $b=-2$ so the bigger number is negative. Pairs: $(1,-15)$: $-14$; $(3,-5)$: $-2$ &#10003;. Result $(x+3)(x-5)$.</p></div>
     </div>
     <div class="tech">
       <div class="tt">Technique 25: always take out a common factor first</div>
       <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
-        <li>Look for a common factor of all three terms, such as in $3x^2+18x+24$.</li>
+        <li>Look for a common factor of all three terms, such as in $2x^2+10x+12$.</li>
         <li>Take it out, then factorise the quadratic inside the bracket.</li>
         <li>Keep the common factor in front in your final answer.</li>
       </ol>
@@ -931,7 +931,7 @@ input,select,button,textarea{font-family:inherit}
     <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">What the box must contain</h3></div>
     <div class="scene">
       <div class="sh">Scene 1: a rectangular patio</div>
-      <p>A patio has area $6x^2+x-2$. Its sides are $(px+q)$ and $(rx+s)$. Draw the box: the corner pieces are $pr\,x^2$ and $qs$, and the two side pieces are $ps\,x$ and $qr\,x$. So we need $pr=6$, $qs=-2$, and the side pieces to add to $+1x$. The side pieces are the key: call them $m=ps$ and $n=qr$. Then $m+n=b$ and $mn=pqrs=(pr)(qs)=a\times c$. So <strong>$m$ and $n$ are two numbers with sum $b$ and product $ac$</strong>. For $6x^2+x-2$: $ac=-12$ and $b=1$, so $m,n=4,-3$.</p>
+      <p>A patio has area $6x^2+5x-6$. Its sides are $(px+q)$ and $(rx+s)$. Draw the box: the corner pieces are $pr\,x^2$ and $qs$, and the two side pieces are $ps\,x$ and $qr\,x$. So we need $pr=6$, $qs=-6$, and the side pieces to add to $+5x$. The side pieces are the key: call them $m=ps$ and $n=qr$. Then $m+n=b$ and $mn=pqrs=(pr)(qs)=a\times c$. So <strong>$m$ and $n$ are two numbers with sum $b$ and product $ac$</strong>. For $6x^2+5x-6$: $ac=-36$ and $b=5$, so $m,n=9,-4$.</p>
     </div>
     <div class="proof">
       <div class="ph">Theorem 11: the split-and-group method</div>
@@ -939,9 +939,9 @@ input,select,button,textarea{font-family:inherit}
       $$pr=a,\quad qs=c,\quad ps+qr=b .$$
       The two &ldquo;side pieces&rdquo; $m=ps$ and $n=qr$ satisfy $m+n=b$ and $mn=ac$. Conversely, if whole numbers $m,n$ have $m+n=b$ and $mn=ac$, then splitting $bx$ as $mx+nx$ and grouping factorises the quadratic.</p>
       <div class="seeit"><div class="sh">What this theorem says, with examples</div>
-        <div class="seg"><p class="et">Example 1</p><p>$2x^2+7x+3$: $ac=6$, $b=7$; $m,n=1,6$. Split: $2x^2+x+6x+3=x(2x+1)+3(2x+1)=(x+3)(2x+1)$.</p></div>
-        <div class="seg"><p class="et">Example 2: negative $c$</p><p>$6x^2+x-2$: $ac=-12$, $b=1$; $m,n=4,-3$. $6x^2+4x-3x-2=2x(3x+2)-1(3x+2)=(2x-1)(3x+2)$.</p></div>
-        <div class="seg"><p class="et">Example 3: perfect square</p><p>$4x^2-20x+25$: $ac=100$, $b=-20$; $m,n=-10,-10$. $4x^2-10x-10x+25=2x(2x-5)-5(2x-5)=(2x-5)^2$.</p></div>
+        <div class="seg"><p class="et">Example 1</p><p>$2x^2+9x+4$: $ac=8$, $b=9$; $m,n=1,8$. Split: $2x^2+x+8x+4=x(2x+1)+4(2x+1)=(x+4)(2x+1)$.</p></div>
+        <div class="seg"><p class="et">Example 2: negative $c$</p><p>$5x^2+3x-2$: $ac=-10$, $b=3$; $m,n=5,-2$. $5x^2+5x-2x-2=5x(x+1)-2(x+1)=(5x-2)(x+1)$.</p></div>
+        <div class="seg"><p class="et">Example 3: perfect square</p><p>$9x^2-12x+4$: $ac=36$, $b=-12$; $m,n=-6,-6$. $9x^2-6x-6x+4=3x(3x-2)-2(3x-2)=(3x-2)^2$.</p></div>
         <div class="seg"><p class="et">Example 4: not possible</p><p>$2x^2+x+3$: $ac=6$, $b=1$. Pairs for $6$: $(1,6),(2,3)$ and negatives, sums $\pm7,\pm5$. None is $1$: no whole-number factorisation.</p></div>
       </div>
       <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
@@ -966,14 +966,14 @@ input,select,button,textarea{font-family:inherit}
         <li>Group in pairs, take out a common factor from each pair (write a $1$ or a $-1$ if needed), and then take out the common bracket.</li>
         <li>Check with the box method.</li>
       </ol>
-      <div class="eg"><p><strong>Example:</strong> $3x^2-10x+8$: $ac=24$, $b=-10$, pair $-4,-6$. $3x^2-4x-6x+8=x(3x-4)-2(3x-4)=(x-2)(3x-4)$.</p></div>
+      <div class="eg"><p><strong>Example:</strong> $3x^2-11x+6$: $ac=18$, $b=-11$, pair $-2,-9$. $3x^2-2x-9x+6=x(3x-2)-3(3x-2)=(x-3)(3x-2)$.</p></div>
     </div>
     <div class="tech">
       <div class="tt">Technique 28: solve $ax^2+bx+c=0$ using factors</div>
       <ol class="list-decimal pl-6 text-sm text-slate-700 space-y-1">
         <li>Factorise with Technique 27. 2. Set each bracket to $0$ (Theorem 10). 3. Solve each small equation; fractions are fine.</li>
       </ol>
-      <div class="eg"><p><strong>Example:</strong> $2x^2+x-6=0$: $(2x-3)(x+2)=0$, so $x=\tfrac32$ or $x=-2$.</p></div>
+      <div class="eg"><p><strong>Example:</strong> $2x^2+3x-5=0$: $(2x+5)(x-1)=0$, so $x=-\tfrac52$ or $x=1$.</p></div>
     </div>
 
     <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Factors in puzzles: ages, powers and divisors</h3></div>
@@ -990,7 +990,7 @@ input,select,button,textarea{font-family:inherit}
         <li>List all solutions, then reject any that break a condition (positive, whole, a probability).</li>
         <li>If there are two clues, keep only the solutions that satisfy both.</li>
       </ol>
-      <div class="eg"><p><strong>Example:</strong> Clue 1: $x^2=x+12$ gives $x=4$ or $-3$. Clue 2: $x^3=9x$ gives $x=0,3,-3$. Both: $x=-3$.</p></div>
+      <div class="eg"><p><strong>Example:</strong> Clue 1: $x^2=x+6$ gives $x=3$ or $-2$. Clue 2: $x^3=4x$ gives $x=0,2,-2$. Both: $x=-2$.</p></div>
     </div>
 
     <div class="tutor" data-stepper="t4"></div>
@@ -1005,8 +1005,8 @@ input,select,button,textarea{font-family:inherit}
     <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">Cancelling factors, never terms</h3></div>
     <div class="scene">
       <div class="sh">Scene 1: speed from a formula</div>
-      <p>A cyclist travels $(x^2-9)$ km in $(x+3)$ hours. Her speed is $\dfrac{x^2-9}{x+3}$ km/h. Substitute $x=7$: $\dfrac{40}{10}=4$. Substitute $x=5$: $\dfrac{16}{8}=2$. A pattern: it is $x-3$. Why? Factorise the top: $x^2-9=(x-3)(x+3)$. The factor $(x+3)$ is in the numerator and in the denominator, so it cancels: speed $=x-3$.</p>
-      <p class="mt-2">Now a warning. Is $\dfrac{x+3}{3}$ equal to $x$? Test $x=3$: the left side is $\dfrac63=2$, but the right side is $3$. No! You may not cancel the $3$ in the denominator against the $3$ in $x+3$, because it is only <em>one term</em> of the numerator. Cancelling needs a <strong>factor of the whole numerator</strong> and of the <strong>whole denominator</strong>.</p>
+      <p>A cyclist travels $(x^2-36)$ km in $(x+6)$ hours. Her speed is $\dfrac{x^2-36}{x+6}$ km/h. Substitute $x=8$: $\dfrac{28}{14}=2$. Substitute $x=10$: $\dfrac{64}{16}=4$. A pattern: it is $x-6$. Why? Factorise the top: $x^2-36=(x-6)(x+6)$. The factor $(x+6)$ is in the numerator and in the denominator, so it cancels: speed $=x-6$.</p>
+      <p class="mt-2">Now a warning. Is $\dfrac{x+5}{5}$ equal to $x$? Test $x=5$: the left side is $\dfrac{10}5=2$, but the right side is $5$. No! You may not cancel the $5$ in the denominator against the $5$ in $x+5$, because it is only <em>one term</em> of the numerator. Cancelling needs a <strong>factor of the whole numerator</strong> and of the <strong>whole denominator</strong>.</p>
     </div>
     <div class="proof">
       <div class="ph">Theorem 12: cancelling a common factor</div>
@@ -1015,21 +1015,21 @@ input,select,button,textarea{font-family:inherit}
       A common <strong>factor</strong> of the whole numerator and the whole denominator can be cancelled, provided it is not zero. An algebraic fraction is in <strong>simplest form</strong> when the numerator and the denominator have no common factor other than $1$.</p>
       <div class="seeit"><div class="sh">What this theorem says, with examples</div>
         <div class="seg"><p class="et">Example 1: a common factor in numbers</p><p>$\dfrac{4x+8}{6}=\dfrac{4(x+2)}{6}=\dfrac{2(x+2)}{3}$.</p></div>
-        <div class="seg"><p class="et">Example 2: factorise first</p><p>$\dfrac{x^2-9}{x^2+3x}=\dfrac{(x-3)(x+3)}{x(x+3)}=\dfrac{x-3}{x}$.</p></div>
+        <div class="seg"><p class="et">Example 2: factorise first</p><p>$\dfrac{x^2-36}{x^2-6x}=\dfrac{(x-6)(x+6)}{x(x-6)}=\dfrac{x+6}{x}$.</p></div>
         <div class="seg"><p class="et">Example 3: quadratics</p><p>$\dfrac{x^2+5x+6}{x^2-4}=\dfrac{(x+2)(x+3)}{(x-2)(x+2)}=\dfrac{x+3}{x-2}$.</p></div>
-        <div class="seg"><p class="et">Example 4: what you must not do</p><p>$\dfrac{x+4}{x+6}\ne\dfrac46$ (test $x=2$: $\dfrac68=0.75$ but $\dfrac46\approx0.67$).</p></div>
-        <div class="seg"><p class="et">Example 5: the condition</p><p>$\dfrac{x^2-9}{x+3}=x-3$ only for $x\ne-3$, because at $x=-3$ the original has $0$ in the denominator and is undefined.</p></div>
+        <div class="seg"><p class="et">Example 4: what you must not do</p><p>$\dfrac{x+2}{x+5}\ne\dfrac25$ (test $x=1$: $\dfrac36=0.5$ but $\dfrac25=0.4$).</p></div>
+        <div class="seg"><p class="et">Example 5: the condition</p><p>$\dfrac{x^2-36}{x+6}=x-6$ only for $x\ne-6$, because at $x=-6$ the original has $0$ in the denominator and is undefined.</p></div>
       </div>
       <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
       <div class="ps"><b class="n">From Section 2.2.</b> Two fractions are equal when their cross-products agree: $\dfrac pq=\dfrac rs$ exactly when $ps=qr$ (with $q,s\ne0$).</div>
       <div class="ps"><b class="n">Apply it.</b> Take $\dfrac{ac}{bc}$ and $\dfrac ab$: the cross-products are $ac\cdot b$ and $bc\cdot a$. They are equal because $acb=bca$ (commutative law). So the fractions are equal. $\blacksquare$</div>
-      <div class="ps"><b class="n">Why terms cannot be cancelled.</b> $\dfrac{x+3}{3}$ is $\dfrac{x}{3}+1$, not $x$. A sum $x+3$ has no factor $3$ unless $x$ itself is a multiple of $3$.</div>
+      <div class="ps"><b class="n">Why terms cannot be cancelled.</b> $\dfrac{x+5}{5}$ is $\dfrac{x}{5}+1$, not $x$. A sum $x+5$ has no factor $5$ unless $x$ itself is a multiple of $5$.</div>
       </details>
     </div>
     <p class="text-sm font-bold text-slate-700 mb-2">Try it: the Fraction Simplifier</p>
     <div class="card mb-5">
-      <div class="flex items-center gap-2 flex-wrap mb-2"><span>Numerator:</span><input type="text" id="af-n" class="inp" style="max-width:12rem" value="x^2+5x+6" oninput="afUpdate()" aria-label="numerator"><span>Denominator:</span><input type="text" id="af-d" class="inp" style="max-width:12rem" value="x^2-4" oninput="afUpdate()" aria-label="denominator"></div>
-      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="afSet('x^2-9','x^2+3x')">(x&sup2;&minus;9)/(x&sup2;+3x)</button><button class="btn-ghost" onclick="afSet('x^2+5x+6','x^2-4')">(x&sup2;+5x+6)/(x&sup2;&minus;4)</button><button class="btn-ghost" onclick="afSet('2x^2-8','x^2-x-6')">(2x&sup2;&minus;8)/(x&sup2;&minus;x&minus;6)</button><button class="btn-ghost" onclick="afSet('x+3','3')">(x+3)/3</button></div>
+      <div class="flex items-center gap-2 flex-wrap mb-2"><span>Numerator:</span><input type="text" id="af-n" class="inp" style="max-width:12rem" value="x^2+7x+10" oninput="afUpdate()" aria-label="numerator"><span>Denominator:</span><input type="text" id="af-d" class="inp" style="max-width:12rem" value="x^2-4" oninput="afUpdate()" aria-label="denominator"></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="afSet('x^2-36','x^2-6x')">(x&sup2;&minus;36)/(x&sup2;&minus;6x)</button><button class="btn-ghost" onclick="afSet('x^2+7x+10','x^2-4')">(x&sup2;+7x+10)/(x&sup2;&minus;4)</button><button class="btn-ghost" onclick="afSet('5x^2-20','x^2-x-2')">(5x&sup2;&minus;20)/(x&sup2;&minus;x&minus;2)</button><button class="btn-ghost" onclick="afSet('x+5','5')">(x+5)/5</button></div>
       <div id="af-out" class="text-sm space-y-1"></div>
     </div>
     <div class="tech">
@@ -1045,7 +1045,7 @@ input,select,button,textarea{font-family:inherit}
     <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Multiplying, dividing, adding and subtracting</h3></div>
     <div class="scene">
       <div class="sh">Scene 2: two pipes and a tank</div>
-      <p>One pipe fills a tank in $x+1$ hours and another in $x+2$ hours. In one hour the first fills $\dfrac1{x+1}$ of the tank and the second $\dfrac1{x+2}$. Together they fill $\dfrac1{x+1}+\dfrac1{x+2}$ of the tank per hour. To add fractions we need a common denominator, just as for $\dfrac12+\dfrac13$ in Section 2.3. Here it is $(x+1)(x+2)$: $\dfrac{(x+2)+(x+1)}{(x+1)(x+2)}=\dfrac{2x+3}{(x+1)(x+2)}$. With $x=1$: $\dfrac12+\dfrac13=\dfrac56$ and the formula gives $\dfrac{5}{6}$. &#10003;</p>
+      <p>One pipe fills a tank in $x+5$ hours and another in $x+6$ hours. In one hour the first fills $\dfrac1{x+5}$ of the tank and the second $\dfrac1{x+6}$. Together they fill $\dfrac1{x+5}+\dfrac1{x+6}$ of the tank per hour. To add fractions we need a common denominator, just as for $\dfrac12+\dfrac13$ in Section 2.3. Here it is $(x+5)(x+6)$: $\dfrac{(x+6)+(x+5)}{(x+5)(x+6)}=\dfrac{2x+11}{(x+5)(x+6)}$. With $x=1$: $\dfrac16+\dfrac17=\dfrac{13}{42}$ and the formula gives $\dfrac{13}{42}$. &#10003;</p>
     </div>
     <div class="proof">
       <div class="ph">Theorem 13: the four operations on fractions</div>
