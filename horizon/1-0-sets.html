@@ -660,7 +660,7 @@ input,select,button,textarea{font-family:inherit}
       <p class="text-sm">If $n(A)=n$, then $A$ has exactly $2^n$ subsets, and $2^n-1$ of them are proper subsets.</p>
       <div class="eg"><p><strong>Example 1.</strong> Pizza toppings $\{\text{ham},\ \text{cheese},\ \text{olive}\}$: $2^3=8$ possible pizzas, from plain (the empty set) to everything.</p>
         <p class="mt-1"><strong>Example 2.</strong> A set with $10$ elements has $2^{10}=1024$ subsets. Listing them by hand is hopeless; the rule counts them instantly.</p>
-        <p class="mt-1"><strong>Example 3.</strong> Subsets of $\{1,2,3,4,5\}$ that contain $1$: the $1$ is fixed “in”, and the other $4$ elements each choose freely, so $2^4=16$.</p></div>
+        <p class="mt-1"><strong>Example 3.</strong> Subsets of $\{a,b,c,d,e,f\}$ that contain $a$: the $a$ is fixed “in”, and the other $5$ elements each choose freely, so $2^5=32$.</p></div>
       <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
       <div class="ps">To build a subset, go through the $n$ elements one at a time and decide <strong>in</strong> or <strong>out</strong>. Each element gives $2$ choices, and the choices are independent, so there are $2\times2\times\cdots\times2=2^n$ ways. Different choices give different subsets, and every subset arises this way. Exactly one of them is $A$ itself, so $2^n-1$ are proper. $\blacksquare$</div>
       </details>
@@ -743,16 +743,16 @@ input,select,button,textarea{font-family:inherit}
         <li>Only $A$ $=n(A)-$ both. Only $B$ $=n(B)-$ both.</li>
         <li>Outside (neither) $=n(\mathscr{E})-$ (everything inside the circles).</li>
       </ol>
-      <div class="eg"><p><strong>Worked example.</strong> In a class of $30$, $18$ study Art, $16$ study Music and $4$ study neither. How many study both?</p>
-        <p class="mt-1">Inside the circles: $30-4=26$ students. But $18+16=34$, which is $8$ too many: those $8$ students were counted twice, once in each circle. So <strong>$8$ study both</strong>. Then only Art $=10$, only Music $=8$. Check: $10+8+8+4=30$ ✔.</p></div>
+      <div class="eg"><p><strong>Worked example.</strong> In a class of $28$, $19$ study Art, $15$ study Music and $3$ study neither. How many study both?</p>
+        <p class="mt-1">Inside the circles: $28-3=25$ students. But $19+15=34$, which is $9$ too many: those $9$ students were counted twice, once in each circle. So <strong>$9$ study both</strong>. Then only Art $=10$, only Music $=6$. Check: $10+9+6+3=28$ ✔.</p></div>
     </div>
 
     <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">The counting rule</h3></div>
     <div class="proof">
       <div class="ph">Theorem 2: inclusion–exclusion for two sets</div>
       <p class="text-sm">$n(A\cup B)=n(A)+n(B)-n(A\cap B)$, and $n\big((A\cup B)'\big)=n(\mathscr{E})-n(A\cup B)$.</p>
-      <div class="eg"><p><strong>Example 1.</strong> $50$ club members: $30$ basketball, $25$ soccer, $10$ both. $n(B\cup S)=30+25-10=45$, so $50-45=5$ play neither.</p>
-        <p class="mt-1"><strong>Example 2 (running it backwards).</strong> If $n(A\cup B)$ is known, the rule gives the overlap: $n(A\cap B)=n(A)+n(B)-n(A\cup B)$. That is exactly the Art and Music example: $18+16-26=8$.</p>
+      <div class="eg"><p><strong>Example 1.</strong> $75$ club members: $41$ basketball, $33$ soccer, $12$ both. $n(B\cup S)=41+33-12=62$, so $75-62=13$ play neither.</p>
+        <p class="mt-1"><strong>Example 2 (running it backwards).</strong> If $n(A\cup B)$ is known, the rule gives the overlap: $n(A\cap B)=n(A)+n(B)-n(A\cup B)$. That is exactly the Art and Music example: $19+15-25=9$.</p>
         <p class="mt-1"><strong>Example 3 (disjoint sets).</strong> If $A$ and $B$ have no elements in common, $n(A\cap B)=0$ and the rule becomes plain adding: $n(A\cup B)=n(A)+n(B)$.</p></div>
       <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
       <div class="ps">Let the three regions inside the circles hold $x$ (only $A$), $y$ (both), $z$ (only $B$). Then $n(A)=x+y$, $n(B)=y+z$ and $n(A\cup B)=x+y+z$. So $n(A)+n(B)-n(A\cap B)=(x+y)+(y+z)-y=x+y+z=n(A\cup B)$. The overlap $y$ was counted twice and is taken away once. $\blacksquare$</div>
@@ -764,10 +764,10 @@ input,select,button,textarea{font-family:inherit}
     <p class="text-sm font-bold text-slate-700 mb-2">Try it: the Venn Filler</p>
     <div class="card mb-5">
       <div class="grid grid-cols-2 gap-2 text-sm mb-3" style="max-width:26rem">
-        <label>Total $n(\mathscr{E})$ <input type="number" id="vf-e" class="inp" value="50" oninput="vfUpdate()"></label>
-        <label>$n(A)$ <input type="number" id="vf-a" class="inp" value="30" oninput="vfUpdate()"></label>
-        <label>$n(B)$ <input type="number" id="vf-b" class="inp" value="25" oninput="vfUpdate()"></label>
-        <label>Both $n(A\cap B)$ <input type="number" id="vf-ab" class="inp" value="10" oninput="vfUpdate()"></label>
+        <label>Total $n(\mathscr{E})$ <input type="number" id="vf-e" class="inp" value="48" oninput="vfUpdate()"></label>
+        <label>$n(A)$ <input type="number" id="vf-a" class="inp" value="26" oninput="vfUpdate()"></label>
+        <label>$n(B)$ <input type="number" id="vf-b" class="inp" value="19" oninput="vfUpdate()"></label>
+        <label>Both $n(A\cap B)$ <input type="number" id="vf-ab" class="inp" value="9" oninput="vfUpdate()"></label>
       </div>
       <div id="vf-svg" class="max-w-md mx-auto"></div>
       <div id="vf-out" class="text-sm mt-2"></div>
@@ -777,7 +777,7 @@ input,select,button,textarea{font-family:inherit}
     <div class="tech">
       <div class="tt">Technique 2: three circles, same idea</div>
       <p class="text-sm text-slate-700">With three circles there are $8$ regions. Fill the centre ($A\cap B\cap C$) first. Then each “two clubs but not the third” region is the pair total <strong>minus the centre</strong>. Then the “only” regions, then outside.</p>
-      <div class="eg"><p><strong>Worked example.</strong> $3$ students are in Drama, Music and Art; $5$ are in Drama and Music. How many are in Drama and Music <strong>but not</strong> Art? The $5$ includes the $3$ in all three clubs, so $5-3=2$.</p></div>
+      <div class="eg"><p><strong>Worked example.</strong> $2$ students are in Drama, Music and Art; $7$ are in Drama and Music. How many are in Drama and Music <strong>but not</strong> Art? The $7$ includes the $2$ in all three clubs, so $7-2=5$.</p></div>
     </div>
 
     <h3 class="text-xl font-bold text-slate-800 mb-3 bg-slate-100 p-3 rounded-lg inline-block">Check your understanding</h3>
@@ -907,11 +907,11 @@ function c1Steppers(){
     {vis:V1,q:R`Look at the diagram. Which region holds $1$, $5$ and $7$?`,opts:[[R`$(A\cup B)'$, outside both`,1],[R`$A\cap B$`,0,'They are neither even nor multiples of 3.'],[R`$A\setminus B$`,0,'They are not even.']],ok:R`Outside both circles: $(A\cup B)'=\{1,5,7\}$.`}],
     `<div class="tfb ok"><b>Done!</b> ∩ = both, ∪ = either, ′ = not, ∖ = but not. Every element sits in exactly one region.</div>`);
   stepper($('#tt4'),[
-    {q:'A youth club has 50 members: 30 play basketball, 25 play soccer and 10 play both. Which number do you write in the Venn diagram first?',opts:[['10, in the overlap',1],['30, in the basketball circle',0,'30 includes the 10 who also play soccer. Start with the overlap.'],['50, outside',0,'50 is everyone. Fill the inside first.']],ok:'Start with the overlap: 10.'},
-    {vis:vennSVG([],{nums:{ab:10},la:'Basketball',lb:'Soccer'}),q:'Only basketball $=30-10=$',opts:[['20',1],['30',0,'Take away the 10 who also play soccer.'],['40',0,'Subtract, do not add.']],ok:'20 play only basketball.'},
-    {q:'Only soccer $=$',opts:[['15',1],['25',0,'Take away the overlap.'],['5',0,'25 − 10.']],ok:'15 play only soccer.'},
-    {vis:vennSVG([],{nums:{a:20,ab:10,b:15},la:'Basketball',lb:'Soccer'}),q:'How many play at least one sport?',opts:[['45',1],['55',0,'30 + 25 counts the 10 twice.'],['35',0,'Add all three inside regions: 20 + 10 + 15.']],ok:R`$20+10+15=45$. The rule gives the same: $30+25-10=45$.`},
-    {q:'How many play neither?',opts:[['5',1],['10',0,'50 − 45.'],['0',0,'Everyone outside the circles plays neither.']],ok:R`$50-45=5$. Check: $20+10+15+5=50$ ✔`}],
+    {q:'A sports club has 75 members: 41 play basketball, 33 play soccer and 12 play both. Which number do you write in the Venn diagram first?',opts:[['12, in the overlap',1],['41, in the basketball circle',0,'41 includes the 12 who also play soccer. Start with the overlap.'],['75, outside',0,'75 is everyone. Fill the inside first.']],ok:'Start with the overlap: 12.'},
+    {vis:vennSVG([],{nums:{ab:12},la:'Basketball',lb:'Soccer'}),q:'Only basketball $=41-12=$',opts:[['29',1],['41',0,'Take away the 12 who also play soccer.'],['53',0,'Subtract, do not add.']],ok:'29 play only basketball.'},
+    {q:'Only soccer $=$',opts:[['21',1],['33',0,'Take away the overlap.'],['20',0,'Check the subtraction: 33 − 12.']],ok:'21 play only soccer.'},
+    {vis:vennSVG([],{nums:{a:29,ab:12,b:21},la:'Basketball',lb:'Soccer'}),q:'How many play at least one sport?',opts:[['62',1],['74',0,'41 + 33 counts the 12 twice.'],['50',0,'Add all three inside regions: 29 + 12 + 21.']],ok:R`$29+12+21=62$. The rule gives the same: $41+33-12=62$.`},
+    {q:'How many play neither?',opts:[['13',1],['12',0,'75 − 62.'],['0',0,'Everyone outside the circles plays neither.']],ok:R`$75-62=13$. Check: $29+12+21+13=75$ ✔`}],
     `<div class="tfb ok"><b>Done!</b> Overlap first, then the only parts, then outside; check the four regions add up to the total.</div>`);
 }
 
