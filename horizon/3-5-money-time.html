@@ -664,7 +664,7 @@ input,select,button,textarea{font-family:inherit}
       <p class="text-sm">If $1$ unit of currency $A$ is worth $r$ units of currency $B$, then $1$ unit of $B$ is worth $\dfrac1r$ units of $A$. If $1$ unit of $B$ is worth $s$ units of $C$, then $1$ unit of $A$ is worth $r\times s$ units of $C$: the rates <strong>multiply</strong> along a chain. This is Theorem 2 of section 3.4 with money in place of lengths.</p>
       <div class="seeit"><div class="sh">What this theorem says, with examples</div>
         <div class="seg"><p class="et">Example 1: going back</p><p>NZD 1 $=$ AUD 0.92, so AUD 1 $=\dfrac1{0.92}=$ NZD 1.087. Check: $1.087\times0.92\approx1$.</p></div>
-        <div class="seg"><p class="et">Example 2: a chain</p><p>NZD 1 $=$ USD 0.60 and USD 1 $=$ 150 yen. Then NZD 1 $=0.60\times150=90$ yen. So NZD 40 $=40\times90=3600$ yen.</p></div>
+        <div class="seg"><p class="et">Example 2: a chain</p><p>NZD 1 $=$ USD 0.50 and USD 1 $=$ 160 yen. Then NZD 1 $=0.50\times160=80$ yen. So NZD 40 $=40\times80=3200$ yen.</p></div>
         <div class="seg"><p class="et">Example 3: a loop should return you to where you started</p><p>If NZD 1 $=$ AUD 0.92 and AUD 1 $=$ USD 0.65 and USD 1 $=$ NZD 1.70, then going round the loop NZD  to AUD  to USD  to NZD  multiplies by $0.92\times0.65\times1.70=1.0166$, so NZD 1000 becomes NZD 1016.60 for free! Real markets remove such loops quickly, but a made-up set of rates like this one has one.</p></div>
       </div>
       <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
@@ -687,7 +687,7 @@ input,select,button,textarea{font-family:inherit}
         <li>List the rates so that each one starts with the currency the last one ended with.</li>
         <li>Multiply the rates to find one combined rate, then use Technique 1.</li>
       </ol>
-      <div class="eg"><p><strong>Example:</strong> NZD 1 $=$ USD 0.60 and USD 1 $=$ 150 yen give NZD 1 $=90$ yen. So NZD 260 gives $260\times90=23\,400$ yen.</p></div>
+      <div class="eg"><p><strong>Example:</strong> NZD 1 $=$ USD 0.50 and USD 1 $=$ 160 yen give NZD 1 $=80$ yen. So NZD 260 gives $260\times80=20\,800$ yen.</p></div>
     </div>
 
     <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Fees, and why a round trip costs you</h3></div>
@@ -734,7 +734,7 @@ input,select,button,textarea{font-family:inherit}
         <li>Do not judge by the rate alone. Work out what you actually receive from each offer.</li>
         <li>Include every fee, then compare the final amounts.</li>
       </ol>
-      <div class="eg"><p><strong>Example:</strong> Shop A gives 88 yen per NZD 1 with no fee. Shop B gives 90 yen per NZD 1 but charges NZD 5. For NZD 300, A gives $26\,400$ yen and B gives $295\times90=26\,550$ yen. B gives $150$ yen more, even though its fee looks annoying.</p></div>
+      <div class="eg"><p><strong>Example:</strong> Shop A gives 86 yen per NZD 1 with no fee. Shop B gives 89 yen per NZD 1 but charges NZD 4. For NZD 300, A gives $25\,800$ yen and B gives $296\times89=26\,344$ yen. B gives $544$ yen more, even though its fee looks annoying.</p></div>
     </div>
 
     <div class="tutor" data-stepper="t1"></div>
@@ -1081,14 +1081,14 @@ input,select,button,textarea{font-family:inherit}
     <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">Average speed is not the average of the speeds</h3></div>
     <div class="scene">
       <div class="sh">Scene 1: the trip to the beach and back</div>
-      <p>The beach is $60$ km away. Sam drives there at $30$ km/h in the morning traffic and drives home at $60$ km/h on a quiet road. What is his average speed for the whole trip? Many people say $\dfrac{30+60}2=45$ km/h. Check with time. Going: $60\div30=2$ hours. Returning: $60\div60=1$ hour. Total distance $120$ km in $3$ hours is $120\div3=40$ km/h. He spent <em>more time</em> at the slow speed, so the average is pulled towards the slow speed and is less than $45$.</p>
+      <p>The beach is $40$ km away. Sam drives there at $20$ km/h in the morning traffic and drives home at $80$ km/h on a quiet road. What is his average speed for the whole trip? Many people say $\dfrac{20+80}2=50$ km/h. Check with time. Going: $40\div20=2$ hours. Returning: $40\div80=\tfrac12$ hour. Total distance $80$ km in $2\tfrac12$ hours is $80\div2.5=32$ km/h. He spent <em>more time</em> at the slow speed, so the average is pulled towards the slow speed and is less than $50$.</p>
       <div class="ask">Average speed is always <strong>total distance $\div$ total time</strong>. Never average the speeds unless the times are equal.</div>
     </div>
     <div class="proof">
       <div class="ph">Theorem 9: average speed</div>
       <p class="text-sm">Average speed $=\dfrac{\text{total distance}}{\text{total time}}$. For two legs of the <strong>same distance</strong> at speeds $a$ and $b$ it equals $\dfrac{2ab}{a+b}$ (the harmonic mean), which is never more than $\dfrac{a+b}2$. For two legs of the <strong>same time</strong> it is exactly $\dfrac{a+b}2$. In general it is the average of the speeds <strong>weighted by time</strong>.</p>
       <div class="seeit"><div class="sh">What this theorem says, with examples</div>
-        <div class="seg"><p class="et">Example 1: the trip to the beach</p><p>$\dfrac{2\times30\times60}{30+60}=\dfrac{3600}{90}=40$ km/h.</p></div>
+        <div class="seg"><p class="et">Example 1: the trip to the beach</p><p>$\dfrac{2\times20\times80}{20+80}=\dfrac{3200}{100}=32$ km/h.</p></div>
         <div class="seg"><p class="et">Example 2: equal times</p><p>Two hours at $40$ km/h and two hours at $60$ km/h: $80+120=200$ km in $4$ hours, so $50$ km/h, the plain average.</p></div>
         <div class="seg"><p class="et">Example 3: up and down the same path</p><p>A walker climbs a hill at $2$ km/h and comes down the same path at $6$ km/h. Average speed $\dfrac{2\times2\times6}{8}=3$ km/h, not $4$.</p></div>
       </div>
@@ -1101,10 +1101,10 @@ input,select,button,textarea{font-family:inherit}
     <p class="text-sm font-bold text-slate-700 mb-2">Try it: the Average Speed Lab</p>
     <div class="card mb-5">
       <div class="flex items-center gap-2 flex-wrap mb-2">
-        <span>Leg 1: distance</span><input type="number" id="av-d1" class="inp" style="max-width:5rem" value="60" min="0" step="any" oninput="avUpdate()" aria-label="distance 1"><span>speed</span><input type="number" id="av-v1" class="inp" style="max-width:5rem" value="30" min="0" step="any" oninput="avUpdate()" aria-label="speed 1">
-        <span>Leg 2: distance</span><input type="number" id="av-d2" class="inp" style="max-width:5rem" value="60" min="0" step="any" oninput="avUpdate()" aria-label="distance 2"><span>speed</span><input type="number" id="av-v2" class="inp" style="max-width:5rem" value="60" min="0" step="any" oninput="avUpdate()" aria-label="speed 2">
+        <span>Leg 1: distance</span><input type="number" id="av-d1" class="inp" style="max-width:5rem" value="40" min="0" step="any" oninput="avUpdate()" aria-label="distance 1"><span>speed</span><input type="number" id="av-v1" class="inp" style="max-width:5rem" value="20" min="0" step="any" oninput="avUpdate()" aria-label="speed 1">
+        <span>Leg 2: distance</span><input type="number" id="av-d2" class="inp" style="max-width:5rem" value="40" min="0" step="any" oninput="avUpdate()" aria-label="distance 2"><span>speed</span><input type="number" id="av-v2" class="inp" style="max-width:5rem" value="80" min="0" step="any" oninput="avUpdate()" aria-label="speed 2">
       </div>
-      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="avSet(60,30,60,60)">the beach</button><button class="btn-ghost" onclick="avSet(80,40,120,60)">equal times</button><button class="btn-ghost" onclick="avSet(10,2,10,6)">up and down</button></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="avSet(40,20,40,80)">the beach</button><button class="btn-ghost" onclick="avSet(80,40,120,60)">equal times</button><button class="btn-ghost" onclick="avSet(10,2,10,6)">up and down</button></div>
       <div id="av-out" class="text-sm space-y-1"></div>
     </div>
     <div class="tech">
