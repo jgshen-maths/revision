@@ -722,7 +722,7 @@ input,select,button,textarea{font-family:inherit}
     <div class="scene">
       <div class="sh">Scene 3: what you pay per unit</div>
       <p>Which is the better buy: $2$ litres of milk for $\$4.60$ or $6$ litres for $\$13.20$? Do not compare the totals. Compare the <strong>unit rates</strong>: $4.60\div2=\$2.30$ per litre and $13.20\div6=\$2.20$ per litre. The second is cheaper. A unit rate is the constant of proportionality, so it lets different amounts be compared fairly.</p>
-      <p class="mt-2">Percentages are proportions too. If the price per litre rises from $\$2.20$ to $\$2.75$, the unit rate is multiplied by $\dfrac{2.75}{2.20}=1.25$. That is a $25\%$ increase. And a statement such as &ldquo;there are $20\%$ more cats than dogs&rdquo; says <em>cats $=1.20\times$ dogs</em>, a direct proportion with $k=1.2$, so the ratio of dogs to cats is $1:1.2=5:6$.</p>
+      <p class="mt-2">Percentages are proportions too. If the price per litre rises from $\$2.20$ to $\$2.53$, the unit rate is multiplied by $\dfrac{2.53}{2.20}=1.15$. That is a $15\%$ increase. And a statement such as &ldquo;there are $20\%$ more cats than dogs&rdquo; says <em>cats $=1.20\times$ dogs</em>, a direct proportion with $k=1.2$, so the ratio of dogs to cats is $1:1.2=5:6$.</p>
     </div>
     <div class="tech">
       <div class="tt">Technique 4: compare, and change, unit rates</div>
@@ -963,7 +963,7 @@ input,select,button,textarea{font-family:inherit}
       <div class="seeit"><div class="sh">What this theorem says, with examples</div>
         <div class="seg"><p class="et">Example 1: the taps</p><p>$T=\dfrac{12\times24}{12+24}=\dfrac{288}{36}=8$ minutes.</p></div>
         <div class="seg"><p class="et">Example 2: equal workers</p><p>Two people who each take $8$ hours need $\dfrac{64}{16}=4$ hours together, half the time, as common sense says.</p></div>
-        <div class="seg"><p class="et">Example 3: an escalator</p><p>Omar rides an escalator alone in $40$ s. If it were broken he would walk it in $120$ s. Walking up the moving escalator, his rates add: $\dfrac1{40}+\dfrac1{120}=\dfrac3{120}+\dfrac1{120}=\dfrac4{120}=\dfrac1{30}$, so $30$ s.</p></div>
+        <div class="seg"><p class="et">Example 3: an escalator</p><p>Omar rides an escalator alone in $35$ s. If it were broken he would walk it in $140$ s. Walking up the moving escalator, his rates add: $\dfrac1{35}+\dfrac1{140}=\dfrac4{140}+\dfrac1{140}=\dfrac5{140}=\dfrac1{28}$, so $28$ s.</p></div>
       </div>
       <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
       <div class="ps"><b class="n">Rates.</b> In one hour A does $\dfrac1p$ of the job and B does $\dfrac1q$. Working together for one hour they do $\dfrac1p+\dfrac1q=\dfrac{q+p}{pq}$ of the job.</div>
@@ -973,11 +973,11 @@ input,select,button,textarea{font-family:inherit}
     <p class="text-sm font-bold text-slate-700 mb-2">Try it: the Rate Combiner</p>
     <div class="card mb-5">
       <div class="flex items-center gap-2 flex-wrap mb-2">
-        <span>A alone takes</span><input type="number" id="rt-p" class="inp" style="max-width:5rem" value="40" min="1" step="any" oninput="rtUpdate()" aria-label="time A">
-        <span>B alone takes</span><input type="number" id="rt-q" class="inp" style="max-width:5rem" value="120" min="1" step="any" oninput="rtUpdate()" aria-label="time B">
+        <span>A alone takes</span><input type="number" id="rt-p" class="inp" style="max-width:5rem" value="35" min="1" step="any" oninput="rtUpdate()" aria-label="time A">
+        <span>B alone takes</span><input type="number" id="rt-q" class="inp" style="max-width:5rem" value="140" min="1" step="any" oninput="rtUpdate()" aria-label="time B">
         <span>drain empties in (0 for none)</span><input type="number" id="rt-r" class="inp" style="max-width:5rem" value="0" min="0" step="any" oninput="rtUpdate()" aria-label="drain time">
       </div>
-      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="rtSet(40,120,0)">escalator</button><button class="btn-ghost" onclick="rtSet(12,24,0)">two taps</button><button class="btn-ghost" onclick="rtSet(6,12,8)">two taps and a drain</button></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="rtSet(35,140,0)">escalator</button><button class="btn-ghost" onclick="rtSet(12,24,0)">two taps</button><button class="btn-ghost" onclick="rtSet(8,10,5)">two taps and a drain</button></div>
       <div id="rt-out" class="text-sm space-y-1"></div>
     </div>
     <div class="tech">
@@ -1151,7 +1151,7 @@ input,select,button,textarea{font-family:inherit}
         <li>Write the new percentage of the whole in terms of that fixed part: fixed part $=$ new percentage $\times$ new total.</li>
         <li>Find the new total, then subtract the old total to see what was added.</li>
       </ol>
-      <div class="eg"><p><strong>Example:</strong> A $20$ L mixture is $25\%$ juice. How much water must be added to make it $20\%$ juice? Juice: $5$ L, fixed. New total $=5\div0.2=25$ L. Water added $=25-20=5$ L.</p></div>
+      <div class="eg"><p><strong>Example:</strong> A $24$ L mixture is $25\%$ juice. How much water must be added to make it $20\%$ juice? Juice: $6$ L, fixed. New total $=6\div0.2=30$ L. Water added $=30-24=6$ L.</p></div>
     </div>
 
     <div class="tutor" data-stepper="t5"></div>
