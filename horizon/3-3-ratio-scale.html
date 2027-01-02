@@ -664,9 +664,9 @@ input,select,button,textarea{font-family:inherit}
       <div class="ph">Theorem 1: equivalent ratios and the simplest form</div>
       <p class="text-sm">(a) For whole numbers, $a:b=c:d$ exactly when $a\times d=b\times c$ (cross-multiplication). (b) Multiplying or dividing <strong>both</strong> terms of a ratio by the same non-zero number gives an equal ratio. (c) Every ratio of whole numbers has exactly one <strong>simplest form</strong>, in which the terms are coprime. It is found by dividing every term by the highest common factor.</p>
       <div class="seeit"><div class="sh">What this theorem says, with examples</div>
-        <div class="seg"><p class="et">Example 1: cross-multiplication</p><p>Is $6:9=10:15$? $6\times15=90$ and $9\times10=90$. Yes.</p></div>
-        <div class="seg"><p class="et">Example 2: simplest form</p><p>$24:36$. The HCF of $24$ and $36$ is $12$, so $24:36=2:3$. Since $\gcd(2,3)=1$ we cannot go further.</p></div>
-        <div class="seg"><p class="et">Example 3: three terms</p><p>$24:36:60$. The HCF of all three is $12$. So $24:36:60=2:3:5$.</p></div>
+        <div class="seg"><p class="et">Example 1: cross-multiplication</p><p>Is $4:10=6:15$? $4\times15=60$ and $10\times6=60$. Yes.</p></div>
+        <div class="seg"><p class="et">Example 2: simplest form</p><p>$18:45$. The HCF of $18$ and $45$ is $9$, so $18:45=2:5$. Since $\gcd(2,5)=1$ we cannot go further.</p></div>
+        <div class="seg"><p class="et">Example 3: three terms</p><p>$18:30:42$. The HCF of all three is $6$. So $18:30:42=3:5:7$.</p></div>
         <div class="seg"><p class="et">Example 4: why &ldquo;add the same&rdquo; fails</p><p>$2:3\to4:5$ is not equal to $2:3$ because $2\times5=10$ but $3\times4=12$.</p></div>
       </div>
       <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
@@ -679,11 +679,11 @@ input,select,button,textarea{font-family:inherit}
     <p class="text-sm font-bold text-slate-700 mb-2">Try it: the Ratio Simplifier</p>
     <div class="card mb-5">
       <div class="flex items-center gap-2 flex-wrap mb-2">
-        <input type="text" id="rs-a" class="inp" style="max-width:5rem" value="24" inputmode="decimal" oninput="rsUpdate()" aria-label="first term"><span>:</span>
-        <input type="text" id="rs-b" class="inp" style="max-width:5rem" value="36" inputmode="decimal" oninput="rsUpdate()" aria-label="second term"><span>:</span>
+        <input type="text" id="rs-a" class="inp" style="max-width:5rem" value="18" inputmode="decimal" oninput="rsUpdate()" aria-label="first term"><span>:</span>
+        <input type="text" id="rs-b" class="inp" style="max-width:5rem" value="45" inputmode="decimal" oninput="rsUpdate()" aria-label="second term"><span>:</span>
         <input type="text" id="rs-c" class="inp" style="max-width:5rem" value="" inputmode="decimal" oninput="rsUpdate()" aria-label="third term (optional)" placeholder="(optional)">
       </div>
-      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="rsSet(24,36)">24 : 36</button><button class="btn-ghost" onclick="rsSet(24,36,60)">24 : 36 : 60</button><button class="btn-ghost" onclick="rsSet(2.5,10)">2.5 : 10</button><button class="btn-ghost" onclick="rsSet(45,120)">45 : 120</button></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="rsSet(18,45)">18 : 45</button><button class="btn-ghost" onclick="rsSet(18,30,42)">18 : 30 : 42</button><button class="btn-ghost" onclick="rsSet(3.5,10)">3.5 : 10</button><button class="btn-ghost" onclick="rsSet(40,96)">40 : 96</button></div>
       <div id="rs-out" class="text-sm space-y-1"></div>
     </div>
 
@@ -695,15 +695,15 @@ input,select,button,textarea{font-family:inherit}
         <li>Divide every term by the <strong>HCF</strong>. Check that the answer is coprime.</li>
         <li>The <strong>order</strong> matters: &ldquo;boys to girls&rdquo; $=3:2$ means girls to boys $=2:3$.</li>
       </ol>
-      <div class="eg"><p><strong>Example 1 (units):</strong> $90$ cm to $1.5$ m. $1.5$ m $=150$ cm. So $90:150$, HCF $30$, giving $3:5$.</p>
+      <div class="eg"><p><strong>Example 1 (units):</strong> $70$ cm to $1.2$ m. $1.2$ m $=120$ cm. So $70:120$, HCF $10$, giving $7:12$.</p>
         <p class="mt-1"><strong>Example 2 (decimals):</strong> $0.6:1.5$. Multiply by $10$: $6:15$. HCF $3$, giving $2:5$.</p>
-        <p class="mt-1"><strong>Example 3 (fractions):</strong> $\dfrac12:\dfrac34$. Multiply by $4$: $2:3$.</p></div>
+        <p class="mt-1"><strong>Example 3 (fractions):</strong> $\dfrac34:\dfrac56$. Multiply by $12$: $9:10$.</p></div>
     </div>
 
     <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Ratios as fractions, and the form 1 : n</h3></div>
     <div class="scene">
       <div class="sh">Scene 2: a recipe for any size of party</div>
-      <p>A pancake recipe uses flour and sugar in the ratio $5:2$. For $350$ g of flour how much sugar is needed? The ratio says &ldquo;for every $5$ parts of flour there are $2$ parts of sugar&rdquo;. $350\div5=70$ g is one part, so the sugar is $2\times70=140$ g. We used the <strong>unit</strong> $1:n$ form in disguise: $5:2=1:0.4$ means that there is $0.4$ g of sugar for every $1$ g of flour. Then $350\times0.4=140$ g.</p>
+      <p>A pancake recipe uses flour and sugar in the ratio $5:3$. For $300$ g of flour how much sugar is needed? The ratio says &ldquo;for every $5$ parts of flour there are $3$ parts of sugar&rdquo;. $300\div5=60$ g is one part, so the sugar is $3\times60=180$ g. We used the <strong>unit</strong> $1:n$ form in disguise: $5:3=1:0.6$ means that there is $0.6$ g of sugar for every $1$ g of flour. Then $300\times0.6=180$ g.</p>
       <div class="ask">Every ratio $a:b$ is a fraction in disguise: the second term is $\dfrac ba$ times the first. The number $\dfrac ba$ is the <strong>multiplier</strong> from the first quantity to the second.</div>
     </div>
     <div class="tech">
@@ -713,9 +713,9 @@ input,select,button,textarea{font-family:inherit}
         <li>For the form $1:n$, divide both terms by the first: $a:b=1:\dfrac ba$. For the form $n:1$ divide both by the second.</li>
         <li>To compare two ratios, put both in the form $1:n$ (or both as decimals $\dfrac ab$).</li>
       </ol>
-      <div class="eg"><p><strong>Example 1:</strong> $3:7=21:\square$. The scale factor is $21\div3=7$, so $\square=7\times7=49$.</p>
-        <p class="mt-1"><strong>Example 2:</strong> Which is redder, $3:5$ or $4:7$ (red to yellow)? $\dfrac35=0.6$ and $\dfrac47=0.571\ldots$ Since $0.6>0.571$ the first mix has more red for each yellow.</p>
-        <p class="mt-1"><strong>Example 3:</strong> $5:4=1:\dfrac45=1:0.8$.</p></div>
+      <div class="eg"><p><strong>Example 1:</strong> $2:9=12:\square$. The scale factor is $12\div2=6$, so $\square=9\times6=54$.</p>
+        <p class="mt-1"><strong>Example 2:</strong> Which is redder, $5:8$ or $7:11$ (red to yellow)? $\dfrac58=0.625$ and $\dfrac7{11}=0.636\ldots$ Since $0.636>0.625$ the second mix has more red for each yellow.</p>
+        <p class="mt-1"><strong>Example 3:</strong> $8:5=1:\dfrac58=1:0.625$.</p></div>
     </div>
 
     <div class="tutor" data-stepper="t1"></div>
@@ -730,16 +730,16 @@ input,select,button,textarea{font-family:inherit}
     <div class="flex items-start gap-3 mb-3"><span class="step-badge">1</span><h3 class="text-lg font-bold text-slate-800">Sharing a prize</h3></div>
     <div class="scene">
       <div class="sh">Scene 1: the raffle money</div>
-      <p>Mia and Ben win $\$720$ and agree to split it in the ratio of the tickets they bought, $5:3$. Think of the prize as $5+3=8$ equal parts. One part is $720\div8=\$90$. Mia gets $5\times90=\$450$ and Ben $3\times90=\$270$. Check: $450+270=720$.</p>
+      <p>Mia and Ben win $\$480$ and agree to split it in the ratio of the tickets they bought, $5:3$. Think of the prize as $5+3=8$ equal parts. One part is $480\div8=\$60$. Mia gets $5\times60=\$300$ and Ben $3\times60=\$180$. Check: $300+180=480$.</p>
       <div class="ask">The first share is the fraction $\dfrac58$ of the total, and the second is $\dfrac38$. A ratio $a:b$ is a part-to-part comparison, and the total gives the part-to-whole fractions.</div>
     </div>
     <div class="proof">
       <div class="ph">Theorem 2: sharing in a ratio</div>
       <p class="text-sm">If a total $T$ is shared in the ratio $a:b:c$, the shares are $\dfrac{a}{a+b+c}T$, $\dfrac{b}{a+b+c}T$ and $\dfrac{c}{a+b+c}T$. In particular a ratio $a:b$ means the first part is $\dfrac a{a+b}$ of the whole.</p>
       <div class="seeit"><div class="sh">What this theorem says, with examples</div>
-        <div class="seg"><p class="et">Example 1</p><p>$\$720$ in the ratio $5:3$: $\dfrac58\times720=450$ and $\dfrac38\times720=270$.</p></div>
-        <div class="seg"><p class="et">Example 2: three people</p><p>$\$450$ in the ratio $2:3:4$: there are $9$ parts, so $\$50$ per part and shares $\$100$, $\$150$, $\$200$.</p></div>
-        <div class="seg"><p class="et">Example 3: from a part to the total</p><p>If the ratio of red to blue marbles is $3:7$ and there are $21$ red marbles, one part is $7$, so blue is $49$ and the total is $70$.</p></div>
+        <div class="seg"><p class="et">Example 1</p><p>$\$880$ in the ratio $5:3$: $\dfrac58\times880=550$ and $\dfrac38\times880=330$.</p></div>
+        <div class="seg"><p class="et">Example 2: three people</p><p>$\$990$ in the ratio $2:3:4$: there are $9$ parts, so $\$110$ per part and shares $\$220$, $\$330$, $\$440$.</p></div>
+        <div class="seg"><p class="et">Example 3: from a part to the total</p><p>If the ratio of red to blue marbles is $4:9$ and there are $24$ red marbles, one part is $6$, so blue is $54$ and the total is $78$.</p></div>
       </div>
       <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
       <div class="ps"><b class="n">Parts.</b> The shares are $ak,\ bk,\ ck$ for some number $k$ (the size of one part), because their ratio is $a:b:c$.</div>
@@ -754,24 +754,24 @@ input,select,button,textarea{font-family:inherit}
         <li>Multiply one part by each term of the ratio. Check that the shares add up to the total.</li>
         <li>If you are given <em>one share</em> and not the total, divide that share by its own ratio term to find one part.</li>
       </ol>
-      <div class="eg"><p><strong>Example 1:</strong> $36$ students, boys to girls $4:5$. There are $9$ parts, so one part is $4$. Girls $=5\times4=20$.</p>
+      <div class="eg"><p><strong>Example 1:</strong> $72$ students, boys to girls $5:7$. There are $12$ parts, so one part is $6$. Girls $=7\times6=42$.</p>
         <p class="mt-1"><strong>Example 2:</strong> The ratio of cats to dogs is $2:7$ and there are $14$ cats. One part is $14\div2=7$, so dogs are $49$ and the total is $63$.</p></div>
     </div>
 
     <div class="flex items-start gap-3 mb-3 mt-6"><span class="step-badge">2</span><h3 class="text-lg font-bold text-slate-800">Two ratios that share a member</h3></div>
     <div class="scene">
       <div class="sh">Scene 2: the swimming club</div>
-      <p>A swimming club has juniors, seniors and veterans. The ratio of juniors to seniors is $3:2$ and the ratio of seniors to veterans is $5:2$. What is the ratio of all three, and what is the least possible number of members? The seniors appear in both ratios but as $2$ parts in the first and $5$ parts in the second. They must be the <em>same number</em> of people, so we rewrite both ratios with the same number of seniors. The lowest common multiple of $2$ and $5$ is $10$:</p>
-      <p class="mt-2">$3:2=15:10$ (multiply by $5$) and $5:2=10:4$ (multiply by $2$). Now the seniors are $10$ in both, so juniors : seniors : veterans $=15:10:4$. The ratio is in simplest form because $\gcd(15,10,4)=1$. The smallest possible club has $15+10+4=29$ members.</p>
+      <p>A swimming club has juniors, seniors and veterans. The ratio of juniors to seniors is $4:3$ and the ratio of seniors to veterans is $5:2$. What is the ratio of all three, and what is the least possible number of members? The seniors appear in both ratios but as $3$ parts in the first and $5$ parts in the second. They must be the <em>same number</em> of people, so we rewrite both ratios with the same number of seniors. The lowest common multiple of $3$ and $5$ is $15$:</p>
+      <p class="mt-2">$4:3=20:15$ (multiply by $5$) and $5:2=15:6$ (multiply by $3$). Now the seniors are $15$ in both, so juniors : seniors : veterans $=20:15:6$. The ratio is in simplest form because $\gcd(20,15,6)=1$. The smallest possible club has $20+15+6=41$ members.</p>
       <div class="ask">Match the member that appears in both ratios. Use the lowest common multiple, as in Chapter 1.</div>
     </div>
     <div class="proof">
       <div class="ph">Theorem 3: linking two ratios</div>
       <p class="text-sm">If $a:b=p:q$ and $b:c=r:s$ then $a:b:c=pr:qr:qs$. If it is $a:b=p:q$ and $a:c=r:s$ (the <em>first</em> term is shared), then $a:b:c=pr:qr:ps$. Each result can then be divided by its HCF. The <strong>least possible total</strong> of whole numbers is the sum of the terms of the simplest form.</p>
       <div class="seeit"><div class="sh">What this theorem says, with examples</div>
-        <div class="seg"><p class="et">Example 1: the club</p><p>$a:b=3:2$, $b:c=5:2$ gives $a:b:c=3\cdot5:2\cdot5:2\cdot2=15:10:4$.</p></div>
-        <div class="seg"><p class="et">Example 2: a shared first term</p><p>$a:b=2:3$ and $a:c=3:4$. The first term must be the same, so use $6$: $a:b=6:9$ and $a:c=6:8$. So $a:b:c=6:9:8$ and $b:c=9:8$.</p></div>
-        <div class="seg"><p class="et">Example 3: simplifying afterwards</p><p>$a:b=2:3$ and $b:c=3:4$. Here $b$ is already the same ($3$), so $a:b:c=2:3:4$. No scaling needed.</p></div>
+        <div class="seg"><p class="et">Example 1: the club</p><p>$a:b=4:3$, $b:c=5:2$ gives $a:b:c=4\cdot5:3\cdot5:3\cdot2=20:15:6$.</p></div>
+        <div class="seg"><p class="et">Example 2: a shared first term</p><p>$a:b=4:5$ and $a:c=6:7$. The first term must be the same, so use $12$: $a:b=12:15$ and $a:c=12:14$. So $a:b:c=12:15:14$ and $b:c=15:14$.</p></div>
+        <div class="seg"><p class="et">Example 3: simplifying afterwards</p><p>$a:b=4:7$ and $b:c=7:3$. Here $b$ is already the same ($7$), so $a:b:c=4:7:3$. No scaling needed.</p></div>
         <div class="seg"><p class="et">Example 4: the least total</p><p>For $a:b=4:6$ and $b:c=9:5$: the middle terms are $6$ and $9$, so use $18$. $a:b=12:18$ and $b:c=18:10$. So $12:18:10$, which simplifies to $6:9:5$ and the least total is $20$.</p></div>
       </div>
       <details class="pf"><summary>Show the proof (optional reading for the curious)</summary>
@@ -784,10 +784,10 @@ input,select,button,textarea{font-family:inherit}
     <div class="card mb-5">
       <div class="flex items-center gap-2 flex-wrap mb-2">
         <select id="ch-mode" class="inp" style="max-width:15rem" onchange="chUpdate()"><option value="mid">shared middle: a:b and b:c</option><option value="first">shared first: a:b and a:c</option></select>
-        <input type="number" id="ch-p" class="inp" style="max-width:4.5rem" value="3" min="1" oninput="chUpdate()" aria-label="p"><span>:</span><input type="number" id="ch-q" class="inp" style="max-width:4.5rem" value="2" min="1" oninput="chUpdate()" aria-label="q">
+        <input type="number" id="ch-p" class="inp" style="max-width:4.5rem" value="4" min="1" oninput="chUpdate()" aria-label="p"><span>:</span><input type="number" id="ch-q" class="inp" style="max-width:4.5rem" value="3" min="1" oninput="chUpdate()" aria-label="q">
         <span>and</span><input type="number" id="ch-r" class="inp" style="max-width:4.5rem" value="5" min="1" oninput="chUpdate()" aria-label="r"><span>:</span><input type="number" id="ch-s" class="inp" style="max-width:4.5rem" value="2" min="1" oninput="chUpdate()" aria-label="s">
       </div>
-      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="chSet('mid',3,2,5,2)">swimming club</button><button class="btn-ghost" onclick="chSet('first',2,3,3,4)">shared first term</button><button class="btn-ghost" onclick="chSet('mid',4,6,9,5)">4:6 and 9:5</button></div>
+      <div class="flex gap-2 flex-wrap mb-2"><button class="btn-ghost" onclick="chSet('mid',4,3,5,2)">swimming club</button><button class="btn-ghost" onclick="chSet('first',4,5,6,7)">shared first term</button><button class="btn-ghost" onclick="chSet('mid',4,6,9,5)">4:6 and 9:5</button></div>
       <div id="ch-out" class="text-sm space-y-1"></div>
     </div>
     <div class="tech">
